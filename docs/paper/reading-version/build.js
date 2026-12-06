@@ -112,7 +112,7 @@ c.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 },
 c.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 },
   children: [new TextRun({ text: 'Independent researcher · ', size: 21 }), link('almoutasem.com', 'https://almoutasem.com')] }));
 c.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 300 },
-  children: [new TextRun({ text: 'Draft, 7 December 2026', size: 21, italics: true })] }));
+  children: [new TextRun({ text: '7 December 2026 · doi:10.5281/zenodo.24908099', size: 21, italics: true })] }));
 
 c.push(H1('Abstract'));
 c.push(P(`We report what it took to run LXR, a reference-counting garbage collector with concurrent tracing, inside the Android Runtime (ART), and what we measured when it ran. Building on the existing MMTk binding for ART, we connected interpreted and compiled reference stores, native-owned references and weak-reference reads to the collector, then validated the result with fault-injection controls and long randomized stress runs. The stress runs mattered: an unscripted run exposed two collector defects that 48,000 scripted runs had passed. The final build completed 16,765 checked tracing cycles in a two-hour unscripted run with no failures. Performance did not follow. On three small allocation-heavy workloads, our restricted build (non-moving, one collector thread) was ${wallPct[0]}–${wallPct[1]}% slower than ART's mark-sweep collector, used ${rssPct[0]}–${rssPct[1]}% more memory, and had median pauses ${p50x[0]}–${p50x[1]} times longer. A continuation test declared before the final round failed on both of its conditions, and we stopped. We show where the pause time goes, show that one change removed the largest cost, and set out what a fair evaluation would need. The result concerns this restricted port. It is not a general result about LXR or about reference counting.`));
@@ -269,7 +269,7 @@ c.push(P(`**Scope of our search.** We found the existing binding and the evaluat
 
 c.push(H1('12. Artifact and AI-use disclosure'));
 c.push(P(`The implementation, experiments, data analysis and drafting were AI-assisted under the author's direction. The author is responsible for the claims in this paper. No AI system is an author.`));
-c.push(P(`The artifact contains the ART and MMTk source patches against identified upstream commits, the test harness and fixtures, raw results, the failure ledger including every failed attempt, and the recorded continuation test. Numbers in the tables are generated from the saved result files. Build instructions, licence notes and the mapping from each claim to its evidence file are in the artifact's README. The repository is at github.com/AlmoutasemNabil/lxr-on-art. [[CHECK: add the archive DOI at release]]`));
+c.push(P(`The artifact contains the ART and MMTk source patches against identified upstream commits, the test harness and fixtures, raw results, the failure ledger including every failed attempt, and the recorded continuation test. Numbers in the tables are generated from the saved result files. Build instructions, licence notes and the mapping from each claim to its evidence file are in the artifact's README. The repository is at github.com/AlmoutasemNabil/lxr-on-art, and the archived version is at https://doi.org/10.5281/zenodo.24908099.`));
 
 c.push(H1('References'));
 c.push(Ref('W. Zhao, S. M. Blackburn and K. S. McKinley. ', 'Low-Latency, High-Throughput Garbage Collection', 'https://www.steveblackburn.org/pubs/papers/lxr-pldi-2022.pdf', '. PLDI 2022.'));

@@ -48,13 +48,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 5244,
-      "sha256": "74b354c31c12d9e047bee313ac0ec65972927bf820662c0e8728ec06ef37e358"
+      "bytes": 5275,
+      "sha256": "c2c4dd270fa77ce96f3b876d6c8f79c2077b05a4fc9c5f0f5dbb00cc951e1e56"
     },
     {
       "path": "docs/FILE-TREE.txt",
       "bytes": 1126,
-      "sha256": "ab3a067b24e3ec99a2b0d063d6b5ed9c4c13f13c3312226feddb5e01b0fb9998"
+      "sha256": "53e11ebfc646af6abbec108febee5ae21da3d74529f59f690833a199eb337d86"
     },
     {
       "path": "docs/LICENSING.md",
@@ -1938,8 +1938,8 @@
     },
     {
       "path": "harness/release/render_readme.py",
-      "bytes": 8174,
-      "sha256": "d6db9d2fac6a8be3365142ab88bd3305b9f00174445ef37339009b79a570b2b0"
+      "bytes": 8205,
+      "sha256": "8ff2082fd4b70491a9a449fd8d032253475321eea5ae361bf55f8b03827a3b6a"
     },
     {
       "path": "harness/release/scrub-patterns.txt",
@@ -20398,23 +20398,23 @@
     },
     {
       "path": "docs/paper/counting-the-cost.docx",
-      "bytes": 250648,
-      "sha256": "f9b842ef7895ac9949a38b5ee7b8cc15be8853e508b824856ee54d789375e0f8"
+      "bytes": 250667,
+      "sha256": "4c01f96c587817e69aa3aff6ef1291df7fc842c64a11a93fbd8390efe1094f88"
     },
     {
       "path": "docs/paper/counting-the-cost.pdf",
-      "bytes": 482787,
-      "sha256": "1aad9b959cefd0ec95771d7e8ceca320f0227c4b8d1854c3f32c2a188a24ff6b"
+      "bytes": 482831,
+      "sha256": "1f67692d56befab35e45a20b432c6930ba7b6dd172d862bf3a36576ea73b905f"
     },
     {
       "path": "docs/paper/reading-version/README.md",
-      "bytes": 860,
-      "sha256": "f9487db6aa032dc0866a0afbe544dc1b250fb4c725d2731b407a9a304ffd8c54"
+      "bytes": 780,
+      "sha256": "59d1460f4618c1483fb168357ae28f2e6f4ac943ce9a748134564f25d23612f6"
     },
     {
       "path": "docs/paper/reading-version/build.js",
-      "bytes": 39900,
-      "sha256": "bfdbfa41afb9ed2ae8cbe3a1afc2271ae8e51c08e94788000eb5b96f54654558"
+      "bytes": 39954,
+      "sha256": "ef4edbd03de2356c126207acf99d7bb8e0f5d7f38f60649b0e08d77c8c9174a4"
     },
     {
       "path": "docs/paper/reading-version/fig.py",
@@ -20433,5 +20433,5 @@
     }
   ],
   "file_count_excluding_inventory": 4086,
-  "bytes_excluding_inventory": 222755329
+  "bytes_excluding_inventory": 222755428
 }

@@ -9,7 +9,7 @@ lxr-on-art/
     mmtk-core/0001-integration-before-bounded-round.patch
     mmtk-core/0002-bounded-round-remembered-set-and-metadata.patch
     mmtk-core/series
-  harness/ (409 files; 2,628,606 bytes)
+  harness/ (409 files; 2,628,637 bytes)
     bounded-round/
     concurrent-stress/
     exploratory/
@@ -22,7 +22,7 @@ lxr-on-art/
     concurrent-stress/
     exploratory/
     raw-log-manifest.json
-  docs/ (36 files; 8,751,196 bytes)
+  docs/ (36 files; 8,751,233 bytes)
     FILE-TREE.txt
     LICENSING.md
     REPRODUCING.md

@@ -16,4 +16,4 @@ node build.js ../paper-draft.txt fig1.png ../counting-the-cost.docx \
 
 Then export the Word file to PDF.
 
-The evidence draft and its numeric provenance map remain the source of truth for measured values. A yellow note in the Word file marks the one item still open before publication.
+The evidence draft and its numeric provenance map remain the source of truth for measured values. 

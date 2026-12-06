@@ -37,7 +37,7 @@ The continuation test, recorded locally before the final round, failed. Successf
 
 These are handicapped exploratory container measurements: nonmoving LXR, a single GC worker and interpreted workloads. Production ART CMC was unavailable. In the {len(_wall)} cells where both collectors completed, this restricted build was **{_pct(_wall)} slower** than ART mark-sweep in wall time, used **{_pct(_rss)} more memory**, and had **median pauses {round(min(_p50))}–{round(max(_p50))} times longer**. It was better on no measure.
 
-Read the [paper (PDF)](docs/paper/counting-the-cost.pdf) or its [Word source](docs/paper/counting-the-cost.docx). The paper is a **draft** until its archive DOI is added. Supporting material: the [generated evidence draft](docs/paper/paper-draft.txt) that supplies the paper's result tables, the [barrier benchmark summary](results/compiled-ownership/benchmark-v6/summary.json) behind its Table 3, [result table](results/bounded-round/RESULTS-TABLE.txt), [generated CSV](results/bounded-round/campaign/summary/summary.csv), [feature matrix](results/bounded-round/FEATURE-MATRIX.json), and [verbatim criteria](results/PRE-REGISTERED-CRITERIA.md).
+Read the [paper (PDF)](docs/paper/counting-the-cost.pdf) or its [Word source](docs/paper/counting-the-cost.docx). The archived version is [doi:10.5281/zenodo.24908099](https://doi.org/10.5281/zenodo.24908099). Supporting material: the [generated evidence draft](docs/paper/paper-draft.txt) that supplies the paper's result tables, the [barrier benchmark summary](results/compiled-ownership/benchmark-v6/summary.json) behind its Table 3, [result table](results/bounded-round/RESULTS-TABLE.txt), [generated CSV](results/bounded-round/campaign/summary/summary.csv), [feature matrix](results/bounded-round/FEATURE-MATRIX.json), and [verbatim criteria](results/PRE-REGISTERED-CRITERIA.md).
 
 ## What is validated
 
@@ -61,7 +61,7 @@ LICENSE        Licence for new standalone research material
 NOTICE         Component attribution and distribution scope
 ```
 
-Full upstream source trees, AOSP, binaries, boot images and caches are excluded. Large raw logs are outside Git in a scrubbed local archive prepared for a later Zenodo deposit; [the manifest](results/raw-log-manifest.json) and [archive receipt](docs/provenance/raw-archive.json) provide hashes. No public upload, Zenodo deposit or DOI has been created.
+Full upstream source trees, AOSP, binaries, boot images and caches are excluded. Large raw logs are outside Git in a scrubbed local archive prepared for a later Zenodo deposit; [the manifest](results/raw-log-manifest.json) and [archive receipt](docs/provenance/raw-archive.json) provide hashes. The Zenodo record is doi:10.5281/zenodo.24908099.
 
 ## Reproduce
 
