@@ -1,0 +1,19 @@
+{
+  "run": "core-stress-cycle-v4r",
+  "profile": "cm",
+  "selector": "plan::lxr::mock_test_lxr_rc_checkpoint::mock_test_lxr_initial_interrupted_rc_final_native_and_weak_order",
+  "expected": 1,
+  "selected": [
+    1
+  ],
+  "results": [
+    [
+      1,
+      0
+    ]
+  ],
+  "names": [
+    "plan::lxr::mock_test_lxr_rc_checkpoint::mock_test_lxr_initial_interrupted_rc_final_native_and_weak_order"
+  ],
+  "valid": true
+}

@@ -1,0 +1,8 @@
+{"schema":2,"event":"case","name":"activation","status":"passed","collections":2,"collector":"headless","allocated_bytes":49009544}
+{"schema":2,"event":"case","name":"strong-overwrite-null","status":"passed","collections":12,"collector":"headless","allocated_bytes":293100040}
+{"schema":2,"event":"case","name":"weak-large-object","status":"passed","collections":14,"collector":"headless","allocated_bytes":341809888}
+{"schema":2,"event":"case","name":"soft-retain-explicit-clear","status":"passed","collections":20,"collector":"headless","allocated_bytes":487280232}
+{"schema":2,"event":"case","name":"finalizer-resurrection-phantom","status":"passed","collections":26,"collector":"headless","allocated_bytes":632457512}
+{"schema":2,"event":"case","name":"unreachable-cycle","status":"passed","collections":28,"collector":"headless","allocated_bytes":680741872}
+{"schema":2,"event":"case","name":"native-classloader-dexcache","status":"passed","collections":32,"collector":"headless","allocated_bytes":776935704}
+{"schema":2,"event":"summary","suite":"headless-reference-smoke","status":"passed","cases":7,"finalizations":1,"native_gc_requests":16,"collections_before":0,"collections_after":32,"collector":"headless","headless_private_metrics":"measured","allocated_bytes_before":22184,"allocated_bytes_after":776936744,"pause_ns_before":0,"pause_ns_after":1432202700}

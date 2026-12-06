@@ -1,0 +1,28 @@
+{
+  "status": "linked",
+  "profile": "release",
+  "path": "/round/candidate-measurement-final-v1-release/libmmtk_art_headless_host.so",
+  "sha256": "171ba3f38766772c401ddd24e89a35c8e298622ff0fffbc5cbd36a70c5c60080",
+  "wrapper": "/round/candidate-measurement-final-v1-release/launch.sh",
+  "wrapper_sha256": "e4e2fac26262f57ea9498d0c0da4245e0d848be3e155ea14ec21d34fa8062314",
+  "archive_sha256": "10c25850c2109705e29ea91fa7284d497603867d650c2f615f3162b350159409",
+  "rust_receipt_sha256": "38e0fa9e3242637bc02bb9dfdae3d1c64f260f74fc2baf3173bb6e8eb9a93c1e",
+  "rust_features": [
+    "headless_host_trial",
+    "headless_concurrent"
+  ],
+  "sanity_enabled": false,
+  "audit_enabled": false,
+  "oom_diagnostics_compiled": false,
+  "metadata_change_applied": true,
+  "source_manifest_sha256": "522b07d029805e32f43cd823fa2a6b08a6edd04ba7d23ceaf1a807bc0c4893ce",
+  "base_native_receipt_sha256": "3771e790d02beadac7ce2bc8c5454fe6862f19772f256a3bcd70c19063896c63",
+  "native_build_receipt_sha256": "f068b9f236e536bba93833fd626d823f8ce14775a504517eb5e1d447f3f38fcb",
+  "abi_versions": [
+    10,
+    11
+  ],
+  "abi_upcalls_size": 200,
+  "abi_native_owner_kind_offset": 192,
+  "purpose": "measurement"
+}

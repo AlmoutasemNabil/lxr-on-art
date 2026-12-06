@@ -1,0 +1,13 @@
+{
+  "hypothesis": "Final/Full processing drops the RC lease for all Java referents, but skips already-marked referents. A retained weak pointer can then point to an object freed by the following zero-count decrement. Give every noncleared referent a balanced LateTracer lease during tracing reference closure, without marking white weak referents.",
+  "prediction": "The existing four-mutator ungated fixture no longer fails at Reference.get/RefreshNative after Final, and existing weak-clear controls still pass.",
+  "falsifiers": [
+    "Same invalid-reference failure persists under the corrected candidate.",
+    "Previously white weak/phantom controls stay live or finalizers change behavior.",
+    "Soft-before-OOM fails."
+  ],
+  "baseline": "accepted ART stress-v4, Rust stress-v7; frozen build-v1 Java fixture",
+  "candidate_art": "<AOSP_ROOT>/out/lxr-phase1-closeout-v1/art",
+  "candidate_output": "<AOSP_ROOT>/out/lxr-phase1-closeout-v1/build",
+  "started_utc": "2026-11-16T12:15:15.333280+00:00"
+}

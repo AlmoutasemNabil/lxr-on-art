@@ -1,0 +1,100 @@
+BOUNDED LXR ROUND — NO-GO
+Generated UTC: 2026-11-23T20:41:33.287386+00:00
+
+The stated gate was not met. Optimization is stopped. This is a conclusion about this restricted ART integration and these workloads; it is not a conclusion that LXR or reference counting can never be competitive.
+The hypothesis, falsification criteria and original one-week limit were recorded in protocol.json before execution. The heap basis, workload, seeds and 120-process order were retained from the accepted exploratory signal.
+
+FINAL 120-PROCESS TABLE
+| Workload | Heap | Collector | Completed | Wall s | GC CPU % | Pause p50 / p99 / max ms | RSS MiB |
+|---|---:|---|---:|---:|---:|---:|---:|
+| churn | 2× | LXR | 10/10 | 17.92 | 9.67 | 37.96 / 55.92 / 100.73 | 56.78 |
+| churn | 2× | MS | 10/10 | 14.95 | 0.86 | 1.64 / 2.20 / 3.53 | 44.51 |
+| churn | 4× | LXR | 10/10 | 16.32 | 3.77 | 41.92 / 104.03 / 111.16 | 65.05 |
+| churn | 4× | MS | 10/10 | 14.73 | 0.37 | 1.45 / 2.44 / 2.48 | 54.74 |
+| list | 2× | LXR | 10/10 | 18.38 | 10.36 | 38.79 / 107.56 / 126.32 | 55.36 |
+| list | 2× | MS | 10/10 | 15.34 | 0.71 | 1.33 / 1.88 / 2.04 | 44.53 |
+| list | 4× | LXR | 10/10 | 16.74 | 3.49 | 43.11 / 108.67 / 110.56 | 62.92 |
+| list | 4× | MS | 10/10 | 15.10 | 0.35 | 1.34 / 1.64 / 2.07 | 54.81 |
+| cache | 2× | LXR | 0/10 | — | — | — / — / — | — |
+| cache | 2× | MS | 10/10 | 9.58 | 0.82 | 2.31 / 3.56 / 4.57 | 44.66 |
+| cache | 4× | LXR | 10/10 | 10.49 | 5.33 | 48.64 / 105.97 / 107.01 | 65.49 |
+| cache | 4× | MS | 10/10 | 9.28 | 0.33 | 2.38 / 3.35 / 3.35 | 54.03 |
+
+Ten fresh processes per cell; all attempted outcomes retained. Counts: {"failed": 10, "incomplete": 0, "invalid": 0, "missing": 0, "passed": 110}.
+Wall, GC CPU percentage and RSS are per-process medians. Pauses are pooled individual-pause nearest-rank quantiles, including all GC kinds. RSS is the process high-water mark through the timing-end snapshot, including startup/warmup; it is not average RSS or a timed-only peak. Failed cells have no imputed performance values.
+The exact caps are 8,634,368 and 17,268,736 bytes, relative to the unchanged 4,317,184-byte basis. Equal caps do not mean equal available object capacity: remaining LXR side metadata is charged to the cap, while some stock collector memory lies outside its managed-heap cap.
+
+GO/NO-GO GATES
+| Workload | Heap | Completed | RC count | RC-only pooled p50 ms | Per-run p50 range ms |
+|---|---:|---:|---:|---:|---:|
+| cache | 2× | 0/10 | 0 | — | — |
+| cache | 4× | 10/10 | 80 | 48.35 | 47.03–52.20 |
+| churn | 2× | 10/10 | 450 | 37.96 | 37.46–39.18 |
+| churn | 4× | 10/10 | 110 | 41.69 | 41.41–42.75 |
+| list | 2× | 10/10 | 427 | 38.78 | 38.28–39.61 |
+| list | 4× | 10/10 | 100 | 42.91 | 42.03–45.61 |
+RC p50 below 10 ms: False. All three 2× cells complete 10/10: False.
+The rule required each successful process and each pooled LXR cell to be below 10 ms; RC-count evidence is retained per process in campaign/rc-gate.json. This RC-only gate differs from the all-GC-kind table above.
+
+PAUSE ATTRIBUTION
+Mean exclusive CPU per RC, diagnostic scopes with overhead included. Four matched list/churn4× processes per stage, 136 baseline versus 42 post-change timed RC pauses; all endpoint checksums and graph sizes matched, every CPU/wall partition conserved.
+
+Before
+| Rank | Contributor | Mean ms/RC | CPU share % |
+|---:|---|---:|---:|
+| 1 | Native-owner rescan | 72.756 | 40.12 |
+| 2 | Mature increments/promotion | 52.096 | 28.73 |
+| 3 | Image-root object scanning | 26.326 | 14.52 |
+| 4 | Nursery increments/promotion | 16.018 | 8.83 |
+| 5 | RC decrements | 12.256 | 6.76 |
+
+After combined changes
+| Rank | Contributor | Mean ms/RC | CPU share % |
+|---:|---|---:|---:|
+| 1 | Image-root object scanning | 26.033 | 60.03 |
+| 2 | RC decrements | 7.863 | 18.13 |
+| 3 | Nursery increments/promotion | 5.384 | 12.41 |
+| 4 | Mature increments/promotion | 2.296 | 5.29 |
+| 5 | FinishRC retirement cleanup | 0.572 | 1.32 |
+
+Native-owner rescan fell from 72.756 to 0.00958 ms/RC; owner visits fell from about 65,915/RC to 40 across 42 RC pauses. Image-root scanning remained 26.033 ms/RC (five packets/RC), versus 26.326 before. That is the largest remaining observed fixed cost. Native suspension and unscoped scheduler work were small.
+The repeated native-owner and image-root scans together accounted for about 99.081 ms/RC in the baseline diagnostic profile.
+Both changes were applied together; collection cadence and per-pause work changed. These profiles are attribution evidence, not isolated causal estimates or application speedups. No extra optimization was attempted after the failed gate was observed.
+
+IMPLEMENTATION AND CORRECTNESS
+Implemented a nonrooting dirty-owner remembered set plus native-owner capability filtering. RC processes written tracked owners; promotion captures new snapshots. The first retaining pause after Final/Full also restores unchanged Reference leases. Initial/Final/Full retain full tracked-native-owner refresh. Retired owner identities are removed before address reuse. Image roots retain their existing complete scan.
+Native notifications cover Reference writes, class/DexCache/ClassLoader publication, image class-root publication, temporary-class retirement, and JIT MethodType-root installation/removal. JVMTI redefine/retransform is explicitly unsupported because obsolete-method aliases lack full coverage; managed fork is unsupported.
+Removed only the unused forwarding-pointer per-space mapping and charge in the strictly nonmoving/no-evacuation RCImmix profile. Forwarding bits, other metadata and virtual-address layout are retained.
+Ten focused final-source checks passed; deliberate missing dirty notification was detected as stale-child reclamation failure. Phase 1 regression controls: 48/48 expected outcomes (26 clean, 22 deliberate omissions detected), debug and release. These fault controls run diagnostic instrumentation; the audit-off measurement artifact is not claimed to have passed those diagnostic hooks.
+Release ungated stress: 7208.692 s, four mutators, seed 20261123001; 45,684 RC + 16,765 Initial + 16,765 Final +0 Full. All 16,765 completed tracing cycles had nonempty sanity checks: 0 unexpected failures, 0/1000 cycles. Full was covered by controls and SoftBeforeOom; the latter had 0 uncleared soft references at first caught OOM. Derived seeds and raw log hashes are in correctness-summary.json.
+
+CAPACITY DIAGNOSIS AND SMALLEST TESTED HEAPS
+Before the metadata fix, all three 2× diagnostic runs failed an aligned 80-byte byte-array allocation. Immix was charged 936 data+1084 metadata pages for churn/cache and 952+1100 for list. The unused forwarding pointer accounted for 936/952 of those metadata pages. This was a per-space accounting/mapping cost, not a measured equal RSS saving.
+After the fix, the diagnostic cache run still failed at 2× on a 40-byte aligned Node allocation before the timed window. The 2,108-page budget had 2,016 used, 2,101 reserved, 85 collection-reserve and 7 available pages. Seven pages (28 KiB) cannot refill the 8-page (32 KiB) Immix data block, even before remaining metadata. Reported 92 free pages included the 85 reserved pages. Exact live counters were uninformative (all zero); these records do not prove fragmentation, a leak, or exact retained-live size.
+| Workload | Smallest 3/3-completing tested bytes | Ratio | Adjacent lower bytes | Ratio | Lower cap completed |
+|---|---:|---:|---:|---:|---:|
+| churn | 5181440 | 1.200190× | 5177344 | 1.199241× | 0/3 |
+| list | 5009408 | 1.160342× | 5005312 | 1.159393× | 0/3 |
+| cache | 15605760 | 3.614801× | 15601664 | 3.613852× | 2/3 |
+Three fixed seeds per tested cap, 4,096-byte bracket resolution. These are empirical completion brackets, not mathematical minima or proof of monotonicity for unseen seeds/caps. Search timings do not enter the final table, and completion-only upper probes may have no timed GC. All failed attempts and the original harness-interleaving rejection remain preserved.
+
+COMPARISON WITH THE ACCEPTED SIGNAL
+cache 2×: completion 0/10 → 0/10.
+cache 4×: completion 0/10 → 10/10.
+churn 2×: completion 0/10 → 10/10.
+churn 4×: completion 10/10 → 10/10. wall s 22.14 → 16.32; GC CPU % 29.32 → 3.77; RSS MiB 76.35 → 65.05;
+list 2×: completion 0/10 → 10/10.
+list 4×: completion 10/10 → 10/10. wall s 22.39 → 16.74; GC CPU % 28.76 → 3.49; RSS MiB 74.08 → 62.92;
+Cross-round changes combine collector modifications with host/VM variability. Only complete checksum-matched cells support within-campaign relative timing/RSS. No timing baseline is invented for old OOM cells.
+
+SCOPE AND STOP
+Exploratory Docker Desktop Linux VM/x86_64; interpreted allocation-heavy microbenchmarks; VM affinity 0,1; host frequency unpinned. LXR is nonmoving with one GC worker. MS also uses constrained worker settings. Production CMC is unavailable in this VM (userfaultfd); there is no CMC performance row, ARM64/device result, or bare-metal conclusion. Evacuation and parallel workers remain required before an unhandicapped performance evaluation.
+Measurement audit/sanity/detailed scope/OOM instrumentation is compiled out; timing/counter hooks remain. Correctness used diagnostic variants of the same frozen source. References/finalizers are processed at tracing Final/Full and referents retained through RC, a documented design limitation.
+No further optimization is started. Continuing toward the 10 ms goal would require addressing the remaining image-scan work and cache capacity/allocator constraints; that work is outside this accepted round. Source patches are preserved for research and are not an upstream-ready Android PR.
+
+DETAIL FILES (relative to this results directory)
+campaign/summary/summary.json and summary.md; campaign/rc-gate.json; campaign/manifest.json; campaign/state.json; runs/<manifest-label>/{run.json,stdout.jsonl,stderr.log}
+PROFILE-FINDINGS.txt; FINAL-PROFILE-FINDINGS.txt; profile-ranking.json; final-profile-ranking.json
+correctness-summary.json; harness-record/closeout/final-controls-v2/; harness-record/closeout/final-ungated-release-2h-v1-native/
+OOM-DIAGNOSIS.txt; POST-METADATA-CACHE-OOM-DIAGNOSIS.txt; minimum-heap-sweep-v2-state.json
+FEATURE-MATRIX.json; FINAL-REPORT-METHODS.txt; failures.jsonl; harness-record/failures.jsonl; patches/index.json and the three component.patch files

@@ -1,0 +1,61 @@
+{
+  "status": "bounded_round_complete_no_go",
+  "rust_snapshot": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-snapshots/final-metadata-v1",
+  "native_receipt": "native-incremental-candidate-pre-metadata-v2-receipt.json",
+  "note": "Exact tested source deltas including local Cargo path. Build/diagnostic harnesses remain in results folder. This is not an upstream-ready PR.",
+  "patches": [
+    {
+      "component": "core",
+      "patch": "<WORKSPACE>/results/lxr-bounded-round-20261123/patches/core-bounded-round.patch",
+      "sha256": "75e016468db91d502457473db9445a73810e3f284187c5d9517d10a33878cb4d",
+      "changed_files": [
+        "core/src/memory_manager.rs",
+        "core/src/mock_test_lxr_rc_checkpoint.rs",
+        "core/src/plan/lxr/full_references.rs",
+        "core/src/plan/lxr/native_remembered_tests.rs",
+        "core/src/policy/immix/immixspace.rs",
+        "core/src/policy/immix/metadata_omission_validation.rs",
+        "core/src/util/test_util/mock_vm/vm.rs",
+        "core/src/vm/scanning.rs"
+      ]
+    },
+    {
+      "component": "binding",
+      "patch": "<WORKSPACE>/results/lxr-bounded-round-20261123/patches/binding-bounded-round.patch",
+      "sha256": "b17c3ea87bfcf046757ec9186b5033f16e5206abf7a27758ab28937180043a60",
+      "changed_files": [
+        "binding/Cargo.toml",
+        "binding/binding-src/api.rs",
+        "binding/binding-src/collection.rs",
+        "binding/binding-src/headless_bridge.rs",
+        "binding/binding-src/headless_host.rs",
+        "binding/binding-src/lib.rs",
+        "binding/binding-src/oom_diagnostics.rs",
+        "binding/binding-src/scanning.rs",
+        "binding/binding/Cargo.toml"
+      ]
+    },
+    {
+      "component": "art",
+      "patch": "<WORKSPACE>/results/lxr-bounded-round-20261123/patches/art-bounded-round.patch",
+      "sha256": "44699e698315142601c2277222c409adde8248d09299fc2c2ca63e31467e77fe",
+      "changed_files": [
+        "openjdkjvmti/ti_redefine.cc",
+        "openjdkjvmti/transform.cc",
+        "runtime/class_linker.cc",
+        "runtime/gc/heap-inl.h",
+        "runtime/jit/jit_code_cache.cc",
+        "runtime/jit/jit_code_cache.h",
+        "runtime/mmtk/host_barrier.cc",
+        "runtime/mmtk/host_barrier.h",
+        "runtime/mmtk/host_heap.cc",
+        "runtime/mmtk/host_upcalls.cc",
+        "tools/mmtk-headless-prebuilt/include/mmtk.h"
+      ]
+    }
+  ],
+  "correctness": "48controls and7208.69second ungated stress passed",
+  "results": "../ROUND-REPORT.txt",
+  "performance_gate": "failed:RCp50above10ms andcache2xOOM",
+  "closed_utc": "2026-11-23T20:43:08.056176+00:00"
+}

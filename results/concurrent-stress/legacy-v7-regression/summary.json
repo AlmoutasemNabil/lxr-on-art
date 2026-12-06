@@ -1,0 +1,420 @@
+{
+  "boot_configuration": {
+    "android_log_tags": "*:w",
+    "bitness": 64,
+    "bootclasspath_order": [
+      "apex/com.android.art/javalib/core-oj.jar",
+      "apex/com.android.art/javalib/core-libart.jar",
+      "apex/com.android.art/javalib/okhttp.jar",
+      "apex/com.android.art/javalib/bouncycastle.jar",
+      "apex/com.android.art/javalib/apache-xml.jar",
+      "apex/com.android.i18n/javalib/core-icu4j.jar",
+      "apex/com.android.conscrypt/javalib/conscrypt.jar"
+    ],
+    "files_sha256": {
+      "apex/art_boot_images/javalib/x86_64/boot-apache-xml.art": "64ac84e5c37c84e44f01ffad398091d50cb78ca3cfca59c51bc089947080d2e6",
+      "apex/art_boot_images/javalib/x86_64/boot-apache-xml.oat": "b6c2ed641742c5b33e5ec621202a5ea42c8a20e14848395688a3e040e19db632",
+      "apex/art_boot_images/javalib/x86_64/boot-apache-xml.vdex": "c13ca13bd4a510817b1031cf3a66e68bd99deffd9d2f5f628fd08e708addbe7e",
+      "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.art": "74c645937d0e02f58874b3e4d5b07660938317025a47c21b6e655106f944cf48",
+      "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.oat": "a1f96f123fc9139bd8881dae367e8fbf7d70f8c95fff888f9b19c03fc3355554",
+      "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.vdex": "854c375a240bf95f5b5f782fd2b9b4c4efcdb65de73b3296ec509f85cc63aa91",
+      "apex/art_boot_images/javalib/x86_64/boot-conscrypt.art": "1e105ab983fe2969c362d04347c15ce849073654f18508e67add2f631566a392",
+      "apex/art_boot_images/javalib/x86_64/boot-conscrypt.oat": "4b686de7c76a448e3140b7d303c3fc90c8487657fb89ad21021519df9408117f",
+      "apex/art_boot_images/javalib/x86_64/boot-conscrypt.vdex": "b9ea1cb73b1958a095f616b4e28ddb853bc38a1ea7b7cf0dc430283b1235e542",
+      "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.art": "a52c7a6874313c2cb5636a77d88f04ad136f340383a23bdef74ed467794e6633",
+      "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.oat": "f21ee20958033499fa3069b68072c7b48a851c798d802671e9df7af2d0ad2828",
+      "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.vdex": "5363ddd3450c3f1a71f66226df252c1409d737feb7d0aa28a26bd430da1db977",
+      "apex/art_boot_images/javalib/x86_64/boot-core-libart.art": "377f7d2f83aa554a83c73dc307147a5cc2f932d99a2f5efa4426e061f6202763",
+      "apex/art_boot_images/javalib/x86_64/boot-core-libart.oat": "bbe5c2cef9b77196561f987165db8ece5fdb61cf7021c6aa36c31f67370015f4",
+      "apex/art_boot_images/javalib/x86_64/boot-core-libart.vdex": "7a97847053bb00d567c4a8a5425c4c9eb3011ccde72a583166d174340d9e198a",
+      "apex/art_boot_images/javalib/x86_64/boot-okhttp.art": "3544ad540f2fa6a327fd6ee709c819138debef8c7178c7223d67e5009ece6a02",
+      "apex/art_boot_images/javalib/x86_64/boot-okhttp.oat": "887b9281d0033c5daa01035b174b0e417cbc2849c6afab82e20cde248b5ce305",
+      "apex/art_boot_images/javalib/x86_64/boot-okhttp.vdex": "f2f5f5c5c632dd46c9c18a7414f9a290162fad30a09433db167c559c518859da",
+      "apex/art_boot_images/javalib/x86_64/boot.art": "e438cbc6e8d748a81e6f0f8e2f596be5f82eb0d12b044fe2425b42592f72444a",
+      "apex/art_boot_images/javalib/x86_64/boot.oat": "0dfcf7e4c0f0659ef709fb659954f0bd4cca828c71062a4ff4e9407953fcc3be",
+      "apex/art_boot_images/javalib/x86_64/boot.vdex": "68fe95c8948f7a861d20efd46329c3e4772e07ed7ec6251d0b7be924a347c3a1",
+      "apex/com.android.art/javalib/apache-xml.jar": "3bb9166a2fcdb150b6e392647f4b72a5e63629caf2e1409d96d23e0258277934",
+      "apex/com.android.art/javalib/bouncycastle.jar": "e9fe1c19ad6de6297fccf2a720919e2119cc3157b2f59ceb1c7040f98f2394eb",
+      "apex/com.android.art/javalib/core-libart.jar": "6310594261034180b9ccac3b912c18cdba1517c22152e89b075949ea7e4c6ef0",
+      "apex/com.android.art/javalib/core-oj.jar": "a219b0e9bf505ddf72363039e91a3aaf8236bc75f814135dd704ab4d5eff4af4",
+      "apex/com.android.art/javalib/okhttp.jar": "d5f4ead977e8ce3058c4f80ade4df9ac76d7fa590d7272d462906478326834c0",
+      "apex/com.android.conscrypt/javalib/conscrypt.jar": "83bf914ede22cd75e76d2d75fe7ace0dee6f027edc449c269a39d91f2f33e219",
+      "apex/com.android.i18n/javalib/core-icu4j.jar": "e55e50e11e80f6c85207323ffe59e3873fd2026a7e9f0eac728b62f24d4b37a8"
+    },
+    "host_out": "/src/out/mmtk-headless-v2/host/linux-x86",
+    "image_base": "/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/boot.art",
+    "isa": "x86_64",
+    "required_image_files": [
+      "apex/art_boot_images/javalib/x86_64/boot.art",
+      "apex/art_boot_images/javalib/x86_64/boot.oat",
+      "apex/art_boot_images/javalib/x86_64/boot.vdex",
+      "apex/art_boot_images/javalib/x86_64/boot-core-libart.art",
+      "apex/art_boot_images/javalib/x86_64/boot-core-libart.oat",
+      "apex/art_boot_images/javalib/x86_64/boot-core-libart.vdex",
+      "apex/art_boot_images/javalib/x86_64/boot-okhttp.art",
+      "apex/art_boot_images/javalib/x86_64/boot-okhttp.oat",
+      "apex/art_boot_images/javalib/x86_64/boot-okhttp.vdex",
+      "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.art",
+      "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.oat",
+      "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.vdex",
+      "apex/art_boot_images/javalib/x86_64/boot-apache-xml.art",
+      "apex/art_boot_images/javalib/x86_64/boot-apache-xml.oat",
+      "apex/art_boot_images/javalib/x86_64/boot-apache-xml.vdex",
+      "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.art",
+      "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.oat",
+      "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.vdex",
+      "apex/art_boot_images/javalib/x86_64/boot-conscrypt.art",
+      "apex/art_boot_images/javalib/x86_64/boot-conscrypt.oat",
+      "apex/art_boot_images/javalib/x86_64/boot-conscrypt.vdex"
+    ],
+    "required_isa_image": "/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot.art",
+    "runtime_flags": [
+      "-Xbootclasspath:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+      "-Xbootclasspath-locations:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+      "-Ximage:/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/boot.art"
+    ],
+    "schema": 2,
+    "selection": "Explicit absolute locations matching host boot-image dex2oat order"
+  },
+  "build_receipts": {
+    "debug": {
+      "path": "/record/build-receipt.json",
+      "sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790"
+    },
+    "release": {
+      "path": "/record/build-receipt.json",
+      "sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790"
+    }
+  },
+  "dex_inputs": {
+    "concurrency.dex": {
+      "path": "/record/regression-inputs/concurrency.dex",
+      "sha256": "a91abaaf6b3555ba92a6c8d57d8349f9e854eafe75c3d500082fd0eaf049ed77"
+    },
+    "interpreter-main.dex": {
+      "path": "/record/regression-inputs/interpreter-main.dex",
+      "sha256": "bbb72c47b333b69fe5d230a41b5530f2f8f6b5f7ce2e1fca8ec68834e0eedd19"
+    },
+    "payload.dex": {
+      "path": "/record/regression-inputs/payload.dex",
+      "sha256": "6c570b0206aefac12e3e444da69e5c00b9d15cd43b6ec7e94e23649b61c78c34"
+    }
+  },
+  "launchers": {
+    "art": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/art",
+      "sha256": "15b14087920fa376d99dbddbe2385321e03ae850b0d9b525073ad0db8dc15c41"
+    },
+    "dalvikvm64": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dalvikvm64",
+      "sha256": "5c34041ebc40e6c208122fc33534b56ae17c9dea4cb8819e0ea57632955e7000"
+    }
+  },
+  "native_tree": "45ba78fc01a01a45423c1ffcbc2dc82df4137861",
+  "process_count": 12,
+  "results": [
+    {
+      "mode": "stock",
+      "process": {
+        "path": "/record/legacy-v7-regression/release-stock-reference/process.json",
+        "sha256": "2799765d16aa98e8fcc7dba5e2d0b2ecdbdc16f24dd56dda78cd28a6130d8a49"
+      },
+      "status": "passed",
+      "suite": "reference",
+      "validation": {
+        "allocated_bytes_after": null,
+        "allocated_bytes_before": null,
+        "cases": 7,
+        "collections_after": 17,
+        "collections_before": 0,
+        "collector": "stock",
+        "event": "summary",
+        "finalizations": 1,
+        "headless_private_metrics": "unavailable_stock",
+        "native_gc_requests": 17,
+        "pause_ns_after": null,
+        "pause_ns_before": null,
+        "schema": 2,
+        "status": "passed",
+        "suite": "headless-reference-smoke"
+      },
+      "variant": "release"
+    },
+    {
+      "mode": "stock",
+      "process": {
+        "path": "/record/legacy-v7-regression/release-stock-semantics/process.json",
+        "sha256": "502b307a95afb0ac78c8d0fc385df0ec75ec3e3f4dafa4a88171378058cfd854"
+      },
+      "status": "passed",
+      "suite": "semantics",
+      "validation": {
+        "cases": 8,
+        "collections_after": 12,
+        "collections_before": 1,
+        "collector": "stock",
+        "status": "passed"
+      },
+      "variant": "release"
+    },
+    {
+      "mode": "stock",
+      "process": {
+        "path": "/record/legacy-v7-regression/release-stock-concurrency/process.json",
+        "sha256": "2f083e3eb6409d1cb23e28f68e612b85a91025916ddc2f8c5afb4fabba5fa01f"
+      },
+      "status": "passed",
+      "suite": "concurrency",
+      "validation": {
+        "arraycopies": 992,
+        "collections_after": 16,
+        "collections_before": 0,
+        "collector": "stock",
+        "expected_cas_failure": 992,
+        "mutation_rounds": 6,
+        "native_gc_requests": 16,
+        "owned_cas_success": 992,
+        "retired_markers": 15,
+        "scalar_writes": 992,
+        "schema": 1,
+        "scope": "correctness_only_no_timing_measurement",
+        "shared_cas_failure": 107,
+        "shared_cas_success": 885,
+        "status": "passed",
+        "suite": "headless-concurrent-smoke",
+        "threads_joined": 9,
+        "volatile_writes": 992,
+        "waves": 3
+      },
+      "variant": "release"
+    },
+    {
+      "mode": "headless",
+      "process": {
+        "path": "/record/legacy-v7-regression/release-headless-reference/process.json",
+        "sha256": "080e2e914360c1c297f6e15da8d93f4fa838b4efd302323845464e761451fd07"
+      },
+      "status": "passed",
+      "suite": "reference",
+      "validation": {
+        "allocated_bytes_after": 776936744,
+        "allocated_bytes_before": 22184,
+        "cases": 7,
+        "collections_after": 32,
+        "collections_before": 0,
+        "collector": "headless",
+        "event": "summary",
+        "finalizations": 1,
+        "headless_private_metrics": "measured",
+        "native_gc_requests": 16,
+        "pause_ns_after": 1432202700,
+        "pause_ns_before": 0,
+        "schema": 2,
+        "status": "passed",
+        "suite": "headless-reference-smoke"
+      },
+      "variant": "release"
+    },
+    {
+      "mode": "headless",
+      "process": {
+        "path": "/record/legacy-v7-regression/release-headless-semantics/process.json",
+        "sha256": "2649b644e7ad62c257b21a8af07aa1cc78a650c7d83dd465c9c10c1fc60b7258"
+      },
+      "status": "passed",
+      "suite": "semantics",
+      "validation": {
+        "cases": 8,
+        "collections_after": 14,
+        "collections_before": 2,
+        "collector": "headless",
+        "status": "passed"
+      },
+      "variant": "release"
+    },
+    {
+      "mode": "headless",
+      "process": {
+        "path": "/record/legacy-v7-regression/release-headless-concurrency/process.json",
+        "sha256": "6d7c364b135ee702a1744e1cccc4dd7f4ed7eed3b251db59b598ccc865201338"
+      },
+      "status": "passed",
+      "suite": "concurrency",
+      "validation": {
+        "arraycopies": 24957,
+        "collections_after": 32,
+        "collections_before": 0,
+        "collector": "headless",
+        "expected_cas_failure": 24957,
+        "mutation_rounds": 6,
+        "native_gc_requests": 16,
+        "owned_cas_success": 24957,
+        "retired_markers": 15,
+        "scalar_writes": 24957,
+        "schema": 1,
+        "scope": "correctness_only_no_timing_measurement",
+        "shared_cas_failure": 2999,
+        "shared_cas_success": 21958,
+        "status": "passed",
+        "suite": "headless-concurrent-smoke",
+        "threads_joined": 9,
+        "volatile_writes": 24957,
+        "waves": 3
+      },
+      "variant": "release"
+    },
+    {
+      "mode": "stock",
+      "process": {
+        "path": "/record/legacy-v7-regression/debug-stock-reference/process.json",
+        "sha256": "121047593155b7028d59edb63fdfe2370832bd4c9e574905e0b1aeae2f98debf"
+      },
+      "status": "passed",
+      "suite": "reference",
+      "validation": {
+        "allocated_bytes_after": null,
+        "allocated_bytes_before": null,
+        "cases": 7,
+        "collections_after": 15,
+        "collections_before": 0,
+        "collector": "stock",
+        "event": "summary",
+        "finalizations": 1,
+        "headless_private_metrics": "unavailable_stock",
+        "native_gc_requests": 15,
+        "pause_ns_after": null,
+        "pause_ns_before": null,
+        "schema": 2,
+        "status": "passed",
+        "suite": "headless-reference-smoke"
+      },
+      "variant": "debug"
+    },
+    {
+      "mode": "stock",
+      "process": {
+        "path": "/record/legacy-v7-regression/debug-stock-semantics/process.json",
+        "sha256": "77def7e0c12ca246576fce53957c527c2a3c132c43e9931f554a24cb58a06ca2"
+      },
+      "status": "passed",
+      "suite": "semantics",
+      "validation": {
+        "cases": 8,
+        "collections_after": 12,
+        "collections_before": 1,
+        "collector": "stock",
+        "status": "passed"
+      },
+      "variant": "debug"
+    },
+    {
+      "mode": "stock",
+      "process": {
+        "path": "/record/legacy-v7-regression/debug-stock-concurrency/process.json",
+        "sha256": "a3451331cb1d39b5b632d55a936bcc36469cc7858942d5413315002cd847a1c4"
+      },
+      "status": "passed",
+      "suite": "concurrency",
+      "validation": {
+        "arraycopies": 170,
+        "collections_after": 16,
+        "collections_before": 0,
+        "collector": "stock",
+        "expected_cas_failure": 170,
+        "mutation_rounds": 6,
+        "native_gc_requests": 16,
+        "owned_cas_success": 170,
+        "retired_markers": 15,
+        "scalar_writes": 170,
+        "schema": 1,
+        "scope": "correctness_only_no_timing_measurement",
+        "shared_cas_failure": 11,
+        "shared_cas_success": 159,
+        "status": "passed",
+        "suite": "headless-concurrent-smoke",
+        "threads_joined": 9,
+        "volatile_writes": 170,
+        "waves": 3
+      },
+      "variant": "debug"
+    },
+    {
+      "mode": "headless",
+      "process": {
+        "path": "/record/legacy-v7-regression/debug-headless-reference/process.json",
+        "sha256": "e3b2c9a0d428a6eddef5d124fb990fef9c9fe84a38a361bd242846c59f898a1e"
+      },
+      "status": "passed",
+      "suite": "reference",
+      "validation": {
+        "allocated_bytes_after": 776936752,
+        "allocated_bytes_before": 22192,
+        "cases": 7,
+        "collections_after": 32,
+        "collections_before": 0,
+        "collector": "headless",
+        "event": "summary",
+        "finalizations": 1,
+        "headless_private_metrics": "measured",
+        "native_gc_requests": 16,
+        "pause_ns_after": 1775775913,
+        "pause_ns_before": 0,
+        "schema": 2,
+        "status": "passed",
+        "suite": "headless-reference-smoke"
+      },
+      "variant": "debug"
+    },
+    {
+      "mode": "headless",
+      "process": {
+        "path": "/record/legacy-v7-regression/debug-headless-semantics/process.json",
+        "sha256": "42dce6a79c782e7d47c1e43b798daa4b4fe22ebc67c3d2e0d442a0c71016c8e4"
+      },
+      "status": "passed",
+      "suite": "semantics",
+      "validation": {
+        "cases": 8,
+        "collections_after": 14,
+        "collections_before": 2,
+        "collector": "headless",
+        "status": "passed"
+      },
+      "variant": "debug"
+    },
+    {
+      "mode": "headless",
+      "process": {
+        "path": "/record/legacy-v7-regression/debug-headless-concurrency/process.json",
+        "sha256": "0ea80dbe58348ad9968bc1b0f42205013ec32c9ba9e6bcaa58548b667f10dd68"
+      },
+      "status": "passed",
+      "suite": "concurrency",
+      "validation": {
+        "arraycopies": 5904,
+        "collections_after": 32,
+        "collections_before": 0,
+        "collector": "headless",
+        "expected_cas_failure": 5904,
+        "mutation_rounds": 6,
+        "native_gc_requests": 16,
+        "owned_cas_success": 5904,
+        "retired_markers": 15,
+        "scalar_writes": 5904,
+        "schema": 1,
+        "scope": "correctness_only_no_timing_measurement",
+        "shared_cas_failure": 583,
+        "shared_cas_success": 5321,
+        "status": "passed",
+        "suite": "headless-concurrent-smoke",
+        "threads_joined": 9,
+        "volatile_writes": 5904,
+        "waves": 3
+      },
+      "variant": "debug"
+    }
+  ],
+  "schema": 1,
+  "scope": "release/debug x stock/MS/LXR; interpreter only; no performance claim",
+  "status": "passed_all_regressions"
+}

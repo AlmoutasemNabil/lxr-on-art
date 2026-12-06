@@ -1,0 +1,14 @@
+{
+  "profile": "debug",
+  "archive_path": "<WORKSPACE>/results/lxr-exploratory-20261120/rust-target-diagnostic-debug/debug/libmmtk_art_headless_host.a",
+  "archive_sha256": "09794ec78689d1fc31895ecdaea06777d508397185deaf5768a6523e14b580a3",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit"
+  ],
+  "sanity_enabled": false,
+  "audit_enabled": true,
+  "source_manifest_sha256": "ef9fb81919841ad44f0a1f52f35705fbecb6bb5543a028c1360573b950e131d7",
+  "source_manifest": "<WORKSPACE>/results/lxr-exploratory-20261120/diagnostic-debug-sources.json"
+}

@@ -1,0 +1,6 @@
+{"event":"timing_seed","seed":835029184671}
+{"event":"compiled","name":"single","bytes":275}
+{"event":"compiled","name":"clearSource","bytes":176}
+{"event":"mutation_graph_promoted","case":"satb","mode":"conservative","counts":[1,0,0,0],"black_owner":8268232,"source":8268248,"target":8268304,"cycle_peer":8268320}
+{"event":"controlled_store_completed","case":"satb","mode":"conservative","compiled_prewrites":2}
+{"event":"mutation_final_endpoint","case":"satb","mode":"conservative","first_state":3,"second_state":3,"first_status":0,"second_status":0,"destination":8268304,"target":8268304,"gate_state":383,"counts":[2,1,1,0]}

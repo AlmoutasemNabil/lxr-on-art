@@ -1,0 +1,43 @@
+lxr-on-art/
+  patches/ (9 files; 971,239 bytes)
+    art/0001-integration-before-bounded-round.patch
+    art/0002-bounded-round-native-owners.patch
+    art/series
+    mmtk-art/0001-integration-before-bounded-round.patch
+    mmtk-art/0002-bounded-round-native-owners.patch
+    mmtk-art/series
+    mmtk-core/0001-integration-before-bounded-round.patch
+    mmtk-core/0002-bounded-round-remembered-set-and-metadata.patch
+    mmtk-core/series
+  harness/ (409 files; 2,628,606 bytes)
+    bounded-round/
+    concurrent-stress/
+    exploratory/
+    history/
+    release/
+    support/
+  results/ (3623 files; 211,200,769 bytes)
+    PRE-REGISTERED-CRITERIA.md
+    bounded-round/
+    concurrent-stress/
+    exploratory/
+    raw-log-manifest.json
+  docs/ (36 files; 8,751,196 bytes)
+    FILE-TREE.txt
+    LICENSING.md
+    REPRODUCING.md
+    SCOPE-AND-EXCLUSIONS.md
+    SCRUB-REPORT.md
+    paper/
+    provenance/
+  LICENSES/ (6 files; 33,013 bytes)
+    ART-NOTICE
+    mmtk-art-LICENSE-APACHE
+    mmtk-art-LICENSE-MIT
+    mmtk-core-COPYRIGHT
+    mmtk-core-LICENSE-APACHE
+    mmtk-core-LICENSE-MIT
+  README.md
+  LICENSE
+  NOTICE
+  .gitignore

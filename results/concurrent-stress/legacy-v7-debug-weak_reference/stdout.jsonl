@@ -1,0 +1,6 @@
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"weak-prepared","refcount":0,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":0}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"weak-retained-after-rc","refcount":2,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":97517568}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"weak-explicit-clear-reclaimed","refcount":5,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":146276352}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"weak-before-full","refcount":7,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":96993280}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"weak-cleared-by-full","refcount":7,"initial_mark":0,"final_mark":0,"full":2,"pressure_bytes":0}
+{"event":"fixture_result","fixture":"lxr_rc_bringup","test":"weak_reference","status":"passed"}

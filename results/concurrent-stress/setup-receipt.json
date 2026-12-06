@@ -1,0 +1,5 @@
+{
+  "status": "baseline_copied_and_7_native_artifact_hashes_verified",
+  "method": "APFS clone copies of build, boot images and Cargo caches; new ART index from immutable baseline tree; old checkpoints unchanged",
+  "baseline_tree": "8869db5bd8f4aa16a97cc0be1b993cc663e44372"
+}

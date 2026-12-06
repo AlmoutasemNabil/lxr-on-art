@@ -1,0 +1,16 @@
+{
+  "phase": "stress audit primitives initial compile",
+  "status": "pretest",
+  "source_sha256": {
+    "core-cm-staging/src/util/lxr_audit.rs": "7de9fafeafbdc60570d3ba62e85af1bcd23dbc6c61ee88ab9589e47abdcf6014",
+    "core-cm-staging/src/plan/lxr/barrier.rs": "73fe93ae4ca2e8b81a3e3a5b0ca75be5fef99314e992741de9873ec5dbbbabfd",
+    "core-cm-staging/src/plan/lxr/gc_work/tracing.rs": "a3cd0be5dccf89c43f2a0a992679dc8d4229e581af0986bde146a7881b47ef40",
+    "core-cm-staging/src/memory_manager.rs": "adbae1b1d9128f469171fb67e9f0f1a32e40e2e7416d8ed22748270f7bfaecab",
+    "rust-cm-staging/binding-src/headless_requests.rs": "7fff64a1623439d35bfb406032773ec8ca92b8588337781fd7674c0ce01aeb0d"
+  },
+  "selector": "util::lxr_audit::stress_tests::exact_compiled_slot_suppresses_one_satb_value_after_owner_scan_gate",
+  "features": "side_metadata_32bit,mock_test,vo_bit,vm_space,non_moving_root,object_pinning,single_worker,lxr_no_lazy,lxr_no_evac,immix_non_moving,set_unlog_bits_vm_space,lxr_audit",
+  "target": "/record/core-stress-target-v1",
+  "expected": "one selected test, pass; core compile must pass",
+  "no_native_build": true
+}

@@ -1,0 +1,19 @@
+{
+  "source_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/stress-source-manifest-v2.json",
+  "source_manifest_sha256": "20290110490a73e544cd6e7c95e8cb76fb1388493e0579e2da9c33063dd881af",
+  "changed_since_pending_v1": [
+    "core-cm-staging/src/plan/lxr/gc_work/tracing.rs",
+    "core-cm-staging/src/util/lxr_audit.rs",
+    "rust-cm-staging/binding-src/headless_requests.rs"
+  ],
+  "audit_header_proposal": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/audit-stress-abi.h",
+  "core_feature_profile": "side_metadata_32bit,mock_test,vo_bit,vm_space,non_moving_root,object_pinning,single_worker,lxr_no_lazy,lxr_no_evac,immix_non_moving,set_unlog_bits_vm_space,lxr_audit,sanity",
+  "tests": [
+    "exact audit gate/single compiled SATB suppression selector",
+    "existing CM lifecycle under genuine sanity",
+    "binding headless_concurrent+headless_audit+headless_sanity contracts"
+  ],
+  "cache": "/record/core-cm-target-v1 reused after cargo clean -p mmtk; binding separate cached target",
+  "failure_policy": "append every failed command to failures.jsonl; no validity claim for stale/zero-selected tests",
+  "native_build": false
+}

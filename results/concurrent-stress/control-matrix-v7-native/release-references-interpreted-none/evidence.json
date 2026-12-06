@@ -1,0 +1,174 @@
+{
+  "status": "passed",
+  "first_counts": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "full_counts": [
+    1,
+    1,
+    1,
+    2
+  ],
+  "final_emergency": false,
+  "concurrent_overlaps": [
+    {
+      "scope_id": 1,
+      "packet": 1,
+      "scanned": 135,
+      "heartbeat_delta": 307
+    },
+    {
+      "scope_id": 2,
+      "packet": 2,
+      "scanned": 31,
+      "heartbeat_delta": 3
+    },
+    {
+      "scope_id": 3,
+      "packet": 3,
+      "scanned": 54,
+      "heartbeat_delta": 1
+    },
+    {
+      "scope_id": 4,
+      "packet": 4,
+      "scanned": 297,
+      "heartbeat_delta": 1
+    },
+    {
+      "scope_id": 6,
+      "packet": 6,
+      "scanned": 2,
+      "heartbeat_delta": 1
+    },
+    {
+      "scope_id": 7,
+      "packet": 7,
+      "scanned": 39,
+      "heartbeat_delta": 1
+    },
+    {
+      "scope_id": 11,
+      "packet": 11,
+      "scanned": 6,
+      "heartbeat_delta": 1
+    },
+    {
+      "scope_id": 16,
+      "packet": 16,
+      "scanned": 8143,
+      "heartbeat_delta": 4
+    },
+    {
+      "scope_id": 17,
+      "packet": 17,
+      "scanned": 8193,
+      "heartbeat_delta": 3
+    },
+    {
+      "scope_id": 28,
+      "packet": 28,
+      "scanned": 8,
+      "heartbeat_delta": 1
+    },
+    {
+      "scope_id": 34,
+      "packet": 34,
+      "scanned": 8193,
+      "heartbeat_delta": 3
+    }
+  ],
+  "explicit_final_only_endpoint": {
+    "event": "references_final_only_endpoint",
+    "rc": 1,
+    "initial": 1,
+    "final": 1,
+    "full": 0,
+    "weak_present": false,
+    "soft_present": true,
+    "ordinary_phantom_enqueued": true,
+    "finalized": 1,
+    "child_seen": 20903
+  },
+  "sanity": [
+    {
+      "pause": 3,
+      "kind": "FinalMark",
+      "events": [
+        [
+          120,
+          "sanity_traversal_begin"
+        ],
+        [
+          121,
+          "sanity_traversal_scanned"
+        ],
+        [
+          122,
+          "sanity_traversal_completed"
+        ]
+      ],
+      "counts": {
+        "root_slots": 0,
+        "root_nodes": 29162,
+        "visited_objects": 45222,
+        "native_edges": 48807
+      }
+    },
+    {
+      "pause": 4,
+      "kind": "Full",
+      "events": [
+        [
+          127,
+          "sanity_traversal_begin"
+        ],
+        [
+          128,
+          "sanity_traversal_scanned"
+        ],
+        [
+          129,
+          "sanity_traversal_completed"
+        ]
+      ],
+      "counts": {
+        "root_slots": 0,
+        "root_nodes": 29168,
+        "visited_objects": 45231,
+        "native_edges": 48824
+      }
+    },
+    {
+      "pause": 5,
+      "kind": "Full",
+      "events": [
+        [
+          134,
+          "sanity_traversal_begin"
+        ],
+        [
+          135,
+          "sanity_traversal_scanned"
+        ],
+        [
+          136,
+          "sanity_traversal_completed"
+        ]
+      ],
+      "counts": {
+        "root_slots": 0,
+        "root_nodes": 29167,
+        "visited_objects": 45231,
+        "native_edges": 48824
+      }
+    }
+  ],
+  "seed": 113301,
+  "case": "references",
+  "mode": "interpreted",
+  "mutation": "none"
+}

@@ -1,0 +1,363 @@
+diff --git a/src/memory_manager.rs b/src/memory_manager.rs
+index 7204663..93d63d3 100644
+--- a/src/memory_manager.rs
++++ b/src/memory_manager.rs
+@@ -1060,0 +1061,14 @@ pub unsafe fn lxr_collector_write_pre<VM: VMBinding>(
++
++/// Notify a mutation of an owner's native values or synthetic referent lease.
++///
++/// # Safety
++/// The caller must keep owner alive and exclude a GC safepoint between mutation
++/// and notification. The collector may also notify while holding VM exclusion.
++/// This remembered identity is not a strong root and must not outlive its owner.
++pub unsafe fn lxr_native_owner_dirty<VM: VMBinding>(
++    mmtk: &'static MMTK<VM>, owner: ObjectReference,
++) {
++    let lxr = mmtk.get_plan().downcast_ref::<crate::plan::LXR<VM>>()
++        .expect("LXR native-owner remembered set required");
++    lxr.full_references.native_owner_dirty(lxr, owner);
++}
+diff --git a/src/mock_test_lxr_rc_checkpoint.rs b/src/mock_test_lxr_rc_checkpoint.rs
+index 78a6052..e025aef 100644
+--- a/src/mock_test_lxr_rc_checkpoint.rs
++++ b/src/mock_test_lxr_rc_checkpoint.rs
+@@ -94,0 +95,6 @@ impl MockVMConfig for Config {
++    const LXR_NATIVE_REMEMBERED_SET: bool = true;
++    fn native_owner_kind(_tls: VMWorkerThread, owner: ObjectReference) -> u32 {
++        let state=STATE.lock().unwrap();
++        if state.referent.is_some_and(|(r,_)|r==owner) || state.born_referent.is_some_and(|(r,_)|r==owner) {2}
++        else if state.native.contains_key(&owner) {1} else {0}
++    }
+@@ -284,0 +291 @@ fn mock_test_lxr_rc_acyclic_cycle_native_and_deferred_referent() {
++        unsafe { memory_manager::lxr_native_owner_dirty(mmtk(),owner); }
+@@ -307,0 +315,15 @@ fn mock_test_lxr_rc_acyclic_cycle_native_and_deferred_referent() {
++        // Full keeps this referent genuinely strongly live, but excludes its weak
++        // lease. The next RC removes that strong root without any weak-field store:
++        // the remembered Reference set must restore the lease before root decrements.
++        let lease_reference=allocate(mutator); let lease_target=allocate(mutator);
++        { let mut state=STATE.lock().unwrap();state.roots.extend([lease_reference,lease_target]);state.referent=Some((lease_reference,lease_target)); }
++        { let _done=collect(mutator,&mut counts,true);assert!(is_vo_bit_set(lease_target));
++          assert_eq!(snapshots.native_views(lease_reference),(vec![],vec![])); }
++        STATE.lock().unwrap().roots.retain(|o|*o!=lease_target);
++        { let _done=collect(mutator,&mut counts,false);assert!(is_vo_bit_set(lease_target),"unchanged weak lease lost after Full");
++          assert_eq!(snapshots.native_views(lease_reference),(vec![lease_target],vec![]));
++          assert_eq!(mmtk().get_plan().downcast_ref::<LXR<VM>>().unwrap().rc.count(lease_target),1); }
++        { let mut state=STATE.lock().unwrap();state.roots.retain(|o|*o!=lease_reference);state.referent=None; }
++        unsafe { memory_manager::lxr_native_owner_dirty(mmtk(),lease_reference); }
++        { let _done=collect(mutator,&mut counts,false);assert!(!is_vo_bit_set(lease_reference)&&!is_vo_bit_set(lease_target));
++          assert!(!snapshots.has_native_snapshot(lease_reference)); }
+@@ -418,0 +441 @@ fn mock_test_lxr_initial_interrupted_rc_final_native_and_weak_order() {
++        unsafe { memory_manager::lxr_native_owner_dirty(mmtk(),owner); }
+diff --git a/src/plan/lxr/full_references.rs b/src/plan/lxr/full_references.rs
+index 030923c..e547ea4 100644
+--- a/src/plan/lxr/full_references.rs
++++ b/src/plan/lxr/full_references.rs
+@@ -16 +16 @@ use std::collections::{HashMap, HashSet};
+-use std::sync::atomic::{AtomicUsize, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+@@ -123,2 +123,3 @@ pub(crate) struct FullReferences<VM: VMBinding> {
+-    // Entries exist for every promoted owner, including an empty native snapshot.
+-    // This permits a later null -> native edge transition without a fake slot.
++    // Legacy bindings register every promoted owner. Remembered-set bindings
++    // register only native-capable owners, including empty snapshots so later
++    // null -> native-edge transitions remain observable.
+@@ -125,0 +127,6 @@ pub(crate) struct FullReferences<VM: VMBinding> {
++    // Mutation notifications are identities, not roots. Retirement removes them
++    // before object storage can be reused. Young owners get their first snapshot
++    // at promotion, after the dirty set for existing owners has been drained.
++    native_dirty: Mutex<HashSet<ObjectReference>>,
++    referent_owners: Mutex<HashSet<ObjectReference>>,
++    retaining_weak_leases: AtomicBool,
+@@ -134,0 +142,3 @@ impl<VM: VMBinding> Default for FullReferences<VM> {
++            native_dirty: Mutex::new(HashSet::new()),
++            referent_owners: Mutex::new(HashSet::new()),
++            retaining_weak_leases: AtomicBool::new(false),
+@@ -169 +179 @@ impl<VM: VMBinding> FullReferences<VM> {
+-        // Both pauses must refresh mature owners before any root/field decrements.
++        // Refresh mature native ownership before any root/field decrements.
+@@ -190,0 +201,8 @@ impl<VM: VMBinding> FullReferences<VM> {
++        if VM::VMScanning::LXR_NATIVE_REMEMBERED_SET {
++            match VM::VMScanning::native_owner_kind(tls, owner) {
++                0 => return (Vec::new(), Vec::new()),
++                1 => {},
++                2 => { self.referent_owners.lock().unwrap().insert(owner); },
++                kind => panic!("unsupported native owner kind {kind}"),
++            }
++        }
+@@ -198,0 +217,28 @@ impl<VM: VMBinding> FullReferences<VM> {
++    pub(crate) fn native_owner_dirty(&self, lxr: &LXR<VM>, owner: ObjectReference) {
++        assert!(VM::VMScanning::LXR_NATIVE_REMEMBERED_SET);
++        // Permanent image owners continue to use the existing image-root scan.
++        if lxr.is_rc_object(owner) {
++            self.native_dirty.lock().unwrap().insert(owner);
++        }
++    }
++
++    fn refresh_owners(&self, pause: Pause) -> Vec<ObjectReference> {
++        let dirty = std::mem::take(&mut *self.native_dirty.lock().unwrap());
++        let retaining = matches!(pause, Pause::RefCount | Pause::InitialMark);
++        let previously_retaining = self.retaining_weak_leases.swap(retaining, Ordering::Relaxed);
++        let restore_leases = retaining && !previously_retaining;
++        let snapshots = self.native.lock().unwrap();
++        if !VM::VMScanning::LXR_NATIVE_REMEMBERED_SET || pause != Pause::RefCount {
++            return snapshots.keys().copied().collect();
++        }
++        let mut owners: HashSet<_> = dirty.into_iter()
++            .filter(|owner| snapshots.contains_key(owner)).collect();
++        drop(snapshots);
++        // Final/Full remove synthetic weak leases even without a field store.
++        // The next RC must restore leases for unchanged surviving references.
++        if restore_leases {
++            owners.extend(self.referent_owners.lock().unwrap().iter().copied());
++        }
++        owners.into_iter().collect()
++    }
++
+@@ -228,2 +274,6 @@ impl<VM: VMBinding> FullReferences<VM> {
+-        self.native.lock().unwrap().remove(&owner)
+-            .map(|snapshot| snapshot.counted.0).unwrap_or_default()
++        let snapshot = self.native.lock().unwrap().remove(&owner);
++        if snapshot.is_some() {
++            self.native_dirty.lock().unwrap().remove(&owner);
++            self.referent_owners.lock().unwrap().remove(&owner);
++        }
++        snapshot.map(|snapshot| snapshot.counted.0).unwrap_or_default()
+@@ -234 +284,6 @@ impl<VM: VMBinding> FullReferences<VM> {
+-        self.native.lock().unwrap().remove(&owner)
++        let snapshot = self.native.lock().unwrap().remove(&owner);
++        if snapshot.is_some() {
++            self.native_dirty.lock().unwrap().remove(&owner);
++            self.referent_owners.lock().unwrap().remove(&owner);
++        }
++        snapshot
+@@ -337 +392 @@ impl<VM: VMBinding> GCWork<VM> for RefreshNative {
+-        let owners: Vec<_> = lxr.full_references.native.lock().unwrap().keys().copied().collect();
++        let owners = lxr.full_references.refresh_owners(lxr.current_pause().unwrap());
+@@ -583,0 +639,4 @@ impl<VM: VMBinding> GCWork<VM> for ScanMarked {
++
++#[cfg(all(test, feature = "mock_test"))]
++#[path = "native_remembered_tests.rs"]
++mod native_remembered_tests;
+diff --git a/src/plan/lxr/native_remembered_tests.rs b/src/plan/lxr/native_remembered_tests.rs
+new file mode 100644
+index 0000000..9366f99
+--- /dev/null
++++ b/src/plan/lxr/native_remembered_tests.rs
+@@ -0,0 +1,91 @@
++//! Test the real remembered-set state transitions without a second selection implementation.
++use super::*;
++use crate::util::test_util::mock_vm::{MockVM, MockVMConfig};
++use crate::util::{VMWorkerThread, VMThread, OpaquePointer};
++use std::cell::RefCell;
++#[derive(Clone)]
++struct View { kind: u32, counted: Vec<ObjectReference>, strong: Vec<ObjectReference> }
++thread_local! { static VIEWS: RefCell<HashMap<ObjectReference, View>> = RefCell::new(HashMap::new()); }
++struct Config;
++type VM = MockVM<Config>;
++impl MockVMConfig for Config {
++    type VMSlot = Address;
++    type VMMemorySlice = std::ops::Range<Address>;
++    type FinalizableType = ObjectReference;
++    const LXR_NATIVE_REMEMBERED_SET: bool = true;
++    fn native_owner_kind(_tls: VMWorkerThread, owner: ObjectReference) -> u32 {
++        VIEWS.with(|v|v.borrow().get(&owner).map_or(0,|v|v.kind))
++    }
++    fn scan_native_object_values(_tls: VMWorkerThread, owner: ObjectReference, mut report: impl FnMut(ObjectReference)) {
++        VIEWS.with(|v| {for o in &v.borrow()[&owner].counted {report(*o);}});
++    }
++    fn scan_native_strong_values(_tls: VMWorkerThread, owner: ObjectReference, mut report: impl FnMut(ObjectReference)) {
++        VIEWS.with(|v| {for o in &v.borrow()[&owner].strong {report(*o);}});
++    }
++}
++fn object(n: usize)->ObjectReference { ObjectReference::from_raw_address(unsafe{Address::from_usize(n)}).unwrap() }
++fn tls()->VMWorkerThread { VMWorkerThread(VMThread(OpaquePointer::UNINITIALIZED)) }
++fn view(owner:ObjectReference,kind:u32,counted:Vec<ObjectReference>,strong:Vec<ObjectReference>) {
++    VIEWS.with(|v|{v.borrow_mut().insert(owner,View{kind,counted,strong});});
++}
++fn set(v:Vec<ObjectReference>)->HashSet<ObjectReference>{v.into_iter().collect()}
++#[test]
++fn dirty_selection_coalesces_tracked_ids_and_tracing_refreshes_all() {
++    let state=FullReferences::<VM>::default();let a=object(0x10000);let b=object(0x20000);let child=object(0x30000);
++    for owner in [a,b] {view(owner,1,vec![child],vec![child]);state.capture_new(tls(),owner,Pause::RefCount);}
++    assert!(state.refresh_owners(Pause::RefCount).is_empty());
++    state.native_dirty.lock().unwrap().extend([a,a,object(0x90000)]);
++    assert_eq!(set(state.refresh_owners(Pause::RefCount)),set(vec![a]));
++    assert!(state.refresh_owners(Pause::RefCount).is_empty(),"dirty epoch consumed exactly once");
++    for pause in [Pause::InitialMark,Pause::FinalMark,Pause::Full] {
++        assert_eq!(set(state.refresh_owners(pause)),set(vec![a,b]),"trace boundaries cannot skip clean owners");
++    }
++}
++#[test]
++fn young_dirty_is_drained_before_promotion_and_fresh_snapshot_covers_change() {
++    let state=FullReferences::<VM>::default();let owner=object(0x11000);let child=object(0x31000);
++    state.native_dirty.lock().unwrap().insert(owner);
++    assert!(state.refresh_owners(Pause::RefCount).is_empty());
++    assert!(state.native_dirty.lock().unwrap().is_empty(),"untracked identity cannot remain through reclamation");
++    view(owner,1,vec![child],vec![child]);
++    assert_eq!(state.capture_new(tls(),owner,Pause::RefCount),(vec![child],vec![child]));
++    assert!(state.refresh_owners(Pause::RefCount).is_empty(),"promotion captured current native values without a lost notification");
++}
++#[test]
++fn incapable_owner_never_creates_an_empty_snapshot() {
++    let state=FullReferences::<VM>::default();let ordinary=object(0x12000);
++    view(ordinary,0,vec![],vec![]);
++    assert_eq!(state.capture_new(tls(),ordinary,Pause::RefCount),(vec![],vec![]));
++    assert!(!state.has_native_snapshot(ordinary));
++    assert!(state.refresh_owners(Pause::Full).is_empty());
++}
++#[test]
++fn unchanged_reference_lease_is_selected_after_full_and_final_only_once() {
++    let state=FullReferences::<VM>::default();let reference=object(0x13000);let strong=object(0x23000);let target=object(0x33000);
++    view(reference,2,vec![],vec![]);view(strong,1,vec![target],vec![target]);
++    state.capture_new(tls(),reference,Pause::Full);state.capture_new(tls(),strong,Pause::Full);
++    for boundary in [Pause::Full,Pause::FinalMark] {
++        assert_eq!(set(state.refresh_owners(boundary)),set(vec![reference,strong]));
++        // The native Full/Final view removes synthetic weak ownership without a field store.
++        state.native.lock().unwrap().insert(reference,NativeSnapshot::from_views(vec![],vec![],boundary));
++        assert_eq!(set(state.refresh_owners(Pause::RefCount)),set(vec![reference]));
++        view(reference,2,vec![target],vec![]);
++        let restored=NativeSnapshot::capture::<VM>(tls(),reference,Pause::RefCount);
++        assert_eq!(restored.counted_only(),vec![target]);assert!(restored.mark_strong().is_empty());
++        state.native.lock().unwrap().insert(reference,restored);
++        assert!(state.refresh_owners(Pause::RefCount).is_empty(),"no repeated lease restoration on unchanged RC");
++    }
++}
++#[test]
++fn retirement_clears_all_identities_before_address_reuse() {
++    let state=FullReferences::<VM>::default();let owner=object(0x14000);let old=object(0x24000);let new=object(0x34000);
++    view(owner,2,vec![old],vec![]);state.capture_new(tls(),owner,Pause::RefCount);state.native_dirty.lock().unwrap().insert(owner);
++    assert_eq!(state.take_dead_views(owner),(vec![old],vec![]));
++    assert!(!state.native_dirty.lock().unwrap().contains(&owner));assert!(!state.referent_owners.lock().unwrap().contains(&owner));
++    assert_eq!(state.take_dead_views(owner),(vec![],vec![]),"old lease retired once");
++    view(owner,1,vec![new,new],vec![new,new]);state.capture_new(tls(),owner,Pause::RefCount);
++    assert!(state.refresh_owners(Pause::RefCount).is_empty(),"old weak-owner identity must not select reused native owner");
++    assert_eq!(state.native_views(owner),(vec![new,new],vec![new,new]));
++    assert_eq!(state.take_dead(owner),vec![new,new],"duplicate native leases survive retirement");
++    assert!(state.take_dead(owner).is_empty());
++}
+diff --git a/src/policy/immix/immixspace.rs b/src/policy/immix/immixspace.rs
+index 4158f35..b8a76f9 100644
+--- a/src/policy/immix/immixspace.rs
++++ b/src/policy/immix/immixspace.rs
+@@ -375 +375,4 @@ impl<VM: VMBinding> ImmixSpace<VM> {
+-    fn side_metadata_specs(rc_enabled: bool) -> Vec<SideMetadataSpec> {
++    fn side_metadata_specs(
++        rc_enabled: bool,
++        omit_unused_forwarding_pointer: bool,
++    ) -> Vec<SideMetadataSpec> {
+@@ -388 +391,12 @@ impl<VM: VMBinding> ImmixSpace<VM> {
+-            return metadata::extract_side_metadata(&meta);
++            let mut specs = metadata::extract_side_metadata(&meta);
++            if omit_unused_forwarding_pointer {
++                // Nonmoving LXR never publishes a forwarding pointer. Keep the bits:
++                // RC liveness queries still read them, and their zero state guards
++                // the pointer-reading branches. Preserve the declared VM layout.
++                if let MetadataSpec::OnSide(pointer) =
++                    *VM::VMObjectModel::LOCAL_FORWARDING_POINTER_SPEC
++                {
++                    specs.retain(|spec| *spec != pointer);
++                }
++            }
++            return specs;
+@@ -456,0 +471,9 @@ impl<VM: VMBinding> ImmixSpace<VM> {
++        // Restrict this charge/mapping reduction to the audited low32 nonmoving
++        // LXR profile; all moving and non-RC Immix configurations are unchanged.
++        let omit_unused_forwarding_pointer = cfg!(all(
++            feature = "side_metadata_32bit",
++            feature = "immix_non_moving",
++            feature = "lxr_no_nursery_evac",
++            feature = "lxr_no_mature_evac",
++        )) && space_args.never_move_objects
++            && !args.constraints.moves_objects;
+@@ -460 +483 @@ impl<VM: VMBinding> ImmixSpace<VM> {
+-            Self::side_metadata_specs(rc_enabled),
++            Self::side_metadata_specs(rc_enabled, omit_unused_forwarding_pointer),
+@@ -1725,0 +1749,4 @@ impl ClearVOBitsAfterPrepare {
++
++#[cfg(all(test, feature = "mock_test", feature = "object_pinning", target_pointer_width = "64"))]
++#[path = "metadata_omission_validation.rs"]
++mod metadata_omission_validation;
+diff --git a/src/policy/immix/metadata_omission_validation.rs b/src/policy/immix/metadata_omission_validation.rs
+new file mode 100644
+index 0000000..be10837
+--- /dev/null
++++ b/src/policy/immix/metadata_omission_validation.rs
+@@ -0,0 +1,53 @@
++// Pending: include as a child of immixspace.rs only in an approved disposable
++// post-metadata test snapshot. The proposal is NOT applied by this file.
++use super::*;
++use crate::util::metadata::side_metadata::SideMetadataContext;
++use crate::util::test_util::mock_vm::{MockVM, MockVMConfig};
++use crate::vm::*;
++struct Layout;
++type VM = MockVM<Layout>;
++impl MockVMConfig for Layout {
++    type VMSlot = Address;
++    type VMMemorySlice = std::ops::Range<Address>;
++    type FinalizableType = ObjectReference;
++    const GLOBAL_FIELD_UNLOG_BIT_SPEC: VMGlobalFieldUnlogBitSpec = VMGlobalFieldUnlogBitSpec::side_first_compressed();
++    const GLOBAL_LOG_BIT_SPEC: VMGlobalLogBitSpec = VMGlobalLogBitSpec::side_after(Self::GLOBAL_FIELD_UNLOG_BIT_SPEC.as_spec());
++    const LOCAL_LOS_MARK_NURSERY_SPEC: VMLocalLOSMarkNurserySpec = VMLocalLOSMarkNurserySpec::side_first();
++    const LOCAL_MARK_BIT_SPEC: VMLocalMarkBitSpec = VMLocalMarkBitSpec::side_after(Self::LOCAL_LOS_MARK_NURSERY_SPEC.as_spec());
++    const LOCAL_PINNING_BIT_SPEC: VMLocalPinningBitSpec = VMLocalPinningBitSpec::side_after(Self::LOCAL_MARK_BIT_SPEC.as_spec());
++    const LOCAL_FORWARDING_BITS_SPEC: VMLocalForwardingBitsSpec = VMLocalForwardingBitsSpec::side_after(Self::LOCAL_PINNING_BIT_SPEC.as_spec());
++    const LOCAL_FORWARDING_POINTER_SPEC: VMLocalForwardingPointerSpec = VMLocalForwardingPointerSpec::side_after(Self::LOCAL_FORWARDING_BITS_SPEC.as_spec());
++}
++fn pointer()->SideMetadataSpec {
++    match *<<VM as VMBinding>::VMObjectModel as ObjectModel<VM>>::LOCAL_FORWARDING_POINTER_SPEC {MetadataSpec::OnSide(s)=>s,_=>panic!("side layout required")}
++}
++fn bits()->SideMetadataSpec {
++    match *<<VM as VMBinding>::VMObjectModel as ObjectModel<VM>>::LOCAL_FORWARDING_BITS_SPEC {MetadataSpec::OnSide(s)=>s,_=>panic!("side layout required")}
++}
++#[test]
++fn omission_removes_only_pointer_and_keeps_forwarding_bits_and_offsets() {
++    let before=ImmixSpace::<VM>::side_metadata_specs(true,false);
++    let after=ImmixSpace::<VM>::side_metadata_specs(true,true);
++    assert!(before.contains(&pointer()));assert!(!after.contains(&pointer()));
++    assert!(after.contains(&bits()),"RC forwarding-state reads must remain mapped");
++    let expected:Vec<_>=before.iter().copied().filter(|s|*s!=pointer()).collect();
++    assert_eq!(after,expected,"no other metadata, names or offsets may change");
++    assert_eq!(before,ImmixSpace::<VM>::side_metadata_specs(true,false),"declared VM layout remains stable");
++}
++#[test]
++fn side_forwarding_pointer_charge_is_exactly_one_data_page_per_data_page() {
++    let before=SideMetadataContext{global:vec![],local:ImmixSpace::<VM>::side_metadata_specs(true,false)};
++    let after=SideMetadataContext{global:vec![],local:ImmixSpace::<VM>::side_metadata_specs(true,true)};
++    // A word-sized pointer per word-sized object region has a 1:1 byte charge.
++    assert_eq!(pointer().log_num_of_bits,crate::util::constants::LOG_BITS_IN_WORD);
++    assert_eq!(pointer().log_bytes_in_region,crate::util::constants::LOG_MIN_OBJECT_SIZE as usize);
++    for pages in [0,1,7,63,1024,2048] {
++        assert_eq!(before.calculate_reserved_pages(pages)-after.calculate_reserved_pages(pages),pages);
++    }
++}
++#[test]
++fn unrelated_non_rc_immix_keeps_its_original_metadata_vector() {
++    let before=ImmixSpace::<VM>::side_metadata_specs(false,false);
++    assert!(before.contains(&pointer()));
++    assert_eq!(ImmixSpace::<VM>::side_metadata_specs(false,true),before,"the optimization is RC-only");
++}
+diff --git a/src/util/test_util/mock_vm/vm.rs b/src/util/test_util/mock_vm/vm.rs
+index 929520b..85d9b89 100644
+--- a/src/util/test_util/mock_vm/vm.rs
++++ b/src/util/test_util/mock_vm/vm.rs
+@@ -239,0 +240,2 @@ pub trait MockVMConfig: 'static + Send + Sync {
++    const LXR_NATIVE_REMEMBERED_SET: bool = false;
++    fn native_owner_kind(_tls: VMWorkerThread, _owner: ObjectReference) -> u32 { 1 }
+@@ -953,0 +956,2 @@ impl<C: MockVMConfig> crate::vm::Scanning<MockVM<C>> for MockVM<C> {
++    const LXR_NATIVE_REMEMBERED_SET: bool = C::LXR_NATIVE_REMEMBERED_SET;
++    fn native_owner_kind(tls: VMWorkerThread, owner: ObjectReference) -> u32 { C::native_owner_kind(tls, owner) }
+diff --git a/src/vm/scanning.rs b/src/vm/scanning.rs
+index 4f05fbe..6bcff3c 100644
+--- a/src/vm/scanning.rs
++++ b/src/vm/scanning.rs
+@@ -184,0 +185,10 @@ pub trait Scanning<VM: VMBinding> {
++    /// The VM reports every native-owner mutation through lxr_native_owner_dirty.
++    /// Opting in permits dirty-only RC refresh; tracing boundaries still refresh
++    /// all native owners. The VM must reject unsupported mutation facilities.
++    const LXR_NATIVE_REMEMBERED_SET: bool = false;
++
++    /// Stable owner capability, queried under stopped mutators on promotion:
++    /// 0 = no native values, 1 = native strong values, 2 = weak-referent lease.
++    /// Empty snapshots alone cannot establish that an owner has no capability.
++    fn native_owner_kind(_tls: VMWorkerThread, _owner: ObjectReference) -> u32 { 1 }
++

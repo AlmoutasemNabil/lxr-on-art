@@ -1,0 +1,485 @@
+{
+  "baseline_ledger": "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/failures.jsonl",
+  "baseline_ledger_sha256": "3e4e2c02417d67507e6ebafac489c523183856113a5b479aa7cd542b25813ab7",
+  "classification_counts": {
+    "aborted_incremental_build_replaced": 1,
+    "aborted_infrastructure_attempt": 4,
+    "expected_negative_regression_failure": 1,
+    "fixed_audit_gate_instrumentation": 2,
+    "fixed_binding_compile_defect_verified": 1,
+    "fixed_collector_defect_reproduced": 2,
+    "invalidated_controlled_fixture_setup": 8,
+    "invalidated_source_freeze": 1
+  },
+  "created_utc": "2026-11-15T02:26:08.778657+00:00",
+  "current_ledger_sha256": "ba35618236d1bd37dcc191da5e3ec17c8c3478d855a0e41f16fea84f38844f41",
+  "historical_open_ids": 20,
+  "ledger": "failures.jsonl",
+  "principle": "Each open historical row remains visible. Proposed append-only classifications distinguish invalid/aborted experiments, expected negative tests, and later verified fixes. No proposal retroactively changes a run result.",
+  "proposal_count": 20,
+  "proposals": [
+    {
+      "cross_reference_ids": [
+        "RUN-core-stress-primitives-v1"
+      ],
+      "evidence": [
+        "core-stress-primitives-v1.json",
+        "core-stress-primitives-v1.log",
+        "stress-core-binding-summary-v4.json"
+      ],
+      "id": "CORE-STRESS-V1-IMMUTABILITY",
+      "latest_status": "open",
+      "ledger_line": 4,
+      "limit": "Do not count v1 as a pass or a collector failure; later v4 tests use a separately frozen source manifest.",
+      "proposed_status": "invalidated_source_freeze",
+      "reason": "The submitted Docker command had no immutable source snapshot: audit/sanity source changed before container start. Exit143 and empty log provide no test result.",
+      "run": "core-stress-primitives-v1",
+      "seed": null,
+      "source": [
+        "core-cm-staging/src/util/lxr_audit.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "STRESS-DOCKER-START-001",
+        "STRESS-DOCKER-START-002"
+      ],
+      "evidence": [
+        "core-stress-primitives-v1.json",
+        "core-stress-primitives-v1.log",
+        "core-stress-primitives-sanity-v2.json"
+      ],
+      "id": "RUN-core-stress-primitives-v1",
+      "latest_status": "open",
+      "ledger_line": 6,
+      "limit": "Later success is not a retroactive pass for this aborted attempt.",
+      "proposed_status": "aborted_infrastructure_attempt",
+      "reason": "Docker create/mount stall ended with exit143 and zero-byte run log; no test or native binary result can be inferred. Later receipts cover different attempts.",
+      "run": "core-stress-primitives-v1",
+      "seed": null,
+      "source": []
+    },
+    {
+      "cross_reference_ids": [
+        "STRESS-DOCKER-START-001",
+        "STRESS-DOCKER-START-002"
+      ],
+      "evidence": [
+        "final-only-debug-v1.json",
+        "final-only-debug-v1.log",
+        "control-matrix-v7-native/debug-references-interpreted-none/run.json"
+      ],
+      "id": "RUN-final-only-debug-v1",
+      "latest_status": "open",
+      "ledger_line": 7,
+      "limit": "Later success is not a retroactive pass for this aborted attempt.",
+      "proposed_status": "aborted_infrastructure_attempt",
+      "reason": "Docker create/mount stall ended with exit143 and zero-byte run log; no test or native binary result can be inferred. Later receipts cover different attempts.",
+      "run": "final-only-debug-v1",
+      "seed": null,
+      "source": []
+    },
+    {
+      "cross_reference_ids": [
+        "STRESS-DOCKER-START-001",
+        "STRESS-DOCKER-START-002"
+      ],
+      "evidence": [
+        "native-precompile-stress-v1.json",
+        "native-precompile-stress-v1.log",
+        "native-precompile-stress-v3-receipt.json"
+      ],
+      "id": "RUN-native-precompile-stress-v1",
+      "latest_status": "open",
+      "ledger_line": 15,
+      "limit": "Later success is not a retroactive pass for this aborted attempt.",
+      "proposed_status": "aborted_infrastructure_attempt",
+      "reason": "Docker create/mount stall ended with exit143 and zero-byte run log; no test or native binary result can be inferred. Later receipts cover different attempts.",
+      "run": "native-precompile-stress-v1",
+      "seed": null,
+      "source": []
+    },
+    {
+      "cross_reference_ids": [
+        "STRESS-DOCKER-START-001",
+        "STRESS-DOCKER-START-002"
+      ],
+      "evidence": [
+        "core-stress-snapshot-v4.json",
+        "core-stress-snapshot-v4.log",
+        "core-stress-snapshot-v4r-validated.json"
+      ],
+      "id": "RUN-core-stress-snapshot-v4",
+      "latest_status": "open",
+      "ledger_line": 16,
+      "limit": "Later success is not a retroactive pass for this aborted attempt.",
+      "proposed_status": "aborted_infrastructure_attempt",
+      "reason": "Docker create/mount stall ended with exit143 and zero-byte run log; no test or native binary result can be inferred. Later receipts cover different attempts.",
+      "run": "core-stress-snapshot-v4",
+      "seed": null,
+      "source": []
+    },
+    {
+      "cross_reference_ids": [],
+      "evidence": [
+        "rust-stress-binding-sanity-v2.log",
+        "stress-core-binding-summary-v4.json",
+        "rust-stress-binding-sanity-v4.log",
+        "rust-build-receipt-stress-v7.json"
+      ],
+      "id": "RUN-rust-stress-binding-sanity-v2",
+      "latest_status": "open",
+      "ledger_line": 8,
+      "limit": "The v2 compile failed; v4/v7 are separate corrected source versions.",
+      "proposed_status": "fixed_binding_compile_defect_verified",
+      "reason": "The v2 binding test failed to compile (E0133: Address::from_usize required unsafe). Frozen v4 binding tests selected and passed 55/55; v7 Rust build receipt exists.",
+      "run": "rust-stress-binding-sanity-v2",
+      "seed": null,
+      "source": [
+        "rust-cm-staging/binding-src/headless_requests.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "STRESS-INCREMENTAL-001"
+      ],
+      "evidence": [
+        "native-precompile-stress-v2.json",
+        "native-precompile-stress-v2.log",
+        "native-precompile-stress-v3-receipt.json",
+        "failures.jsonl:18-19"
+      ],
+      "id": "RUN-native-precompile-stress-v2",
+      "latest_status": "open",
+      "ledger_line": 17,
+      "limit": "Exit2 is an interrupted build, not a successful v2 artifact or a tested collector.",
+      "proposed_status": "aborted_incremental_build_replaced",
+      "reason": "The 645-action static build was interrupted after broad header dependencies were narrowed; v3 static native precompile passed 164/164 under its own manifest.",
+      "run": "native-precompile-stress-v2",
+      "seed": null,
+      "source": [
+        "art/runtime/mmtk/host_barrier.h",
+        "art/runtime/mmtk/host_audit.h"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "SANITY-NATIVE-SEED113110-FINAL-SWEEP"
+      ],
+      "evidence": [
+        "sanity-smoke-cycle-debug-v1-native/stderr.log",
+        "sanity-smoke-cycle-debug-v2-native/run.json",
+        "core-stress-sanity-poison-focused-v5.log",
+        "core-cm-test-summary-stress-v7.json",
+        "failures.jsonl:22-24"
+      ],
+      "id": "NATIVE-sanity-smoke-cycle-debug-v1-native",
+      "latest_status": "open",
+      "ledger_line": 20,
+      "limit": "The original v1 native crash remains a genuine collector failure; the fix is established by later distinct runs.",
+      "proposed_status": "fixed_collector_defect_reproduced",
+      "reason": "Seed113110 crashed at FinalMark because header poisoning preceded a later ObjectSize query. The ordering fix passed the same seed in v2 and focused core regression; v7 strict core suite passed.",
+      "run": "sanity-smoke-cycle-debug-v1-native",
+      "seed": 113110,
+      "source": [
+        "core-cm-staging/src/plan/lxr/gc_work/mature_sweeping.rs",
+        "core-cm-staging/src/mock_test_lxr_rc_checkpoint.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "SANITY-NATIVE-SEED113110-FINAL-SWEEP"
+      ],
+      "evidence": [
+        "sanity-smoke-cycle-debug-v1-native/stderr.log",
+        "sanity-smoke-cycle-debug-v2-native/run.json",
+        "core-stress-sanity-poison-focused-v5.log",
+        "core-cm-test-summary-stress-v7.json",
+        "failures.jsonl:22-24"
+      ],
+      "id": "RUN-sanity-smoke-cycle-debug-v1",
+      "latest_status": "open",
+      "ledger_line": 21,
+      "limit": "The original v1 native crash remains a genuine collector failure; the fix is established by later distinct runs.",
+      "proposed_status": "fixed_collector_defect_reproduced",
+      "reason": "Seed113110 crashed at FinalMark because header poisoning preceded a later ObjectSize query. The ordering fix passed the same seed in v2 and focused core regression; v7 strict core suite passed.",
+      "run": "sanity-smoke-cycle-debug-v1",
+      "seed": 113110,
+      "source": [
+        "core-cm-staging/src/plan/lxr/gc_work/mature_sweeping.rs",
+        "core-cm-staging/src/mock_test_lxr_rc_checkpoint.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "SANITY-NATIVE-SEED113110-FINAL-SWEEP"
+      ],
+      "evidence": [
+        "core-sanity-poison-negative-v5.log",
+        "core-stress-sanity-poison-focused-v5.log",
+        "core-stress-sanity-poison-focused-v5.json"
+      ],
+      "id": "RUN-core-sanity-poison-negative-v5",
+      "latest_status": "open",
+      "ledger_line": 23,
+      "limit": "Classify as expected negative sensitivity, not a passing test or an unresolved production collector failure.",
+      "proposed_status": "expected_negative_regression_failure",
+      "reason": "This targeted negative run deliberately retained the old poison-before-size ordering and failed at the explicit poisoned-header assertion. The corrected focused selector passed 1/1.",
+      "run": "core-sanity-poison-negative-v5",
+      "seed": null,
+      "source": [
+        "core-cm-staging/src/mock_test_lxr_rc_checkpoint.rs",
+        "core-cm-staging/src/plan/lxr/gc_work/mature_sweeping.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "CONTROL-SETUP-SEED113200-FULL"
+      ],
+      "evidence": [
+        "control-first-pair-v1-native/debug-satb-conservative-none/stderr.log",
+        "control-first-pair-v1-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+        "control-matrix-v7-native/summary.json",
+        "failures.jsonl:27,33"
+      ],
+      "id": "NATIVE-control-first-pair-v1-native/debug-satb-conservative-none",
+      "latest_status": "open",
+      "ledger_line": 25,
+      "limit": "v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+      "proposed_status": "invalidated_controlled_fixture_setup",
+      "reason": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected.",
+      "run": "control-first-pair-v1-native/debug-satb-conservative-none",
+      "seed": 113200,
+      "source": [
+        "fixtures-candidate-v5/sources/ConcurrentMutationFixture.java",
+        "core-cm-staging/src/plan/lxr/global.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "CONTROL-SETUP-SEED113200-FULL"
+      ],
+      "evidence": [
+        "control-first-pair-v1-native/debug-satb-conservative-none/stderr.log",
+        "control-first-pair-v1-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+        "control-matrix-v7-native/summary.json",
+        "failures.jsonl:27,33"
+      ],
+      "id": "RUN-control-first-pair-v1",
+      "latest_status": "open",
+      "ledger_line": 26,
+      "limit": "v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+      "proposed_status": "invalidated_controlled_fixture_setup",
+      "reason": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected.",
+      "run": "control-first-pair-v1",
+      "seed": 113200,
+      "source": [
+        "fixtures-candidate-v5/sources/ConcurrentMutationFixture.java",
+        "core-cm-staging/src/plan/lxr/global.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "CONTROL-SETUP-SEED113200-FULL"
+      ],
+      "evidence": [
+        "control-first-pair-v2-native/debug-satb-conservative-none/stderr.log",
+        "control-first-pair-v2-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+        "control-matrix-v7-native/summary.json",
+        "failures.jsonl:27,33"
+      ],
+      "id": "NATIVE-control-first-pair-v2-native/debug-satb-conservative-none",
+      "latest_status": "open",
+      "ledger_line": 28,
+      "limit": "v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+      "proposed_status": "invalidated_controlled_fixture_setup",
+      "reason": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected.",
+      "run": "control-first-pair-v2-native/debug-satb-conservative-none",
+      "seed": 113200,
+      "source": [
+        "fixtures-candidate-v5/sources/ConcurrentMutationFixture.java",
+        "core-cm-staging/src/plan/lxr/global.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "CONTROL-SETUP-SEED113200-FULL"
+      ],
+      "evidence": [
+        "control-first-pair-v2-native/debug-satb-conservative-none/stderr.log",
+        "control-first-pair-v2-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+        "control-matrix-v7-native/summary.json",
+        "failures.jsonl:27,33"
+      ],
+      "id": "RUN-control-first-pair-v2",
+      "latest_status": "open",
+      "ledger_line": 29,
+      "limit": "v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+      "proposed_status": "invalidated_controlled_fixture_setup",
+      "reason": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected.",
+      "run": "control-first-pair-v2",
+      "seed": 113200,
+      "source": [
+        "fixtures-candidate-v5/sources/ConcurrentMutationFixture.java",
+        "core-cm-staging/src/plan/lxr/global.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "CONTROL-SETUP-SEED113200-FULL"
+      ],
+      "evidence": [
+        "policy-profile-isolation-v2-release-satb/stderr.log",
+        "policy-profile-isolation-v2-release-satb/run.json",
+        "control-matrix-v7-native/release-satb-conservative-none/run.json",
+        "control-matrix-v7-native/release-satb-conservative-compiled-satb/run.json",
+        "control-matrix-v7-native/summary.json",
+        "failures.jsonl:27,33"
+      ],
+      "id": "NATIVE-policy-profile-isolation-v2-release-satb",
+      "latest_status": "open",
+      "ledger_line": 31,
+      "limit": "v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+      "proposed_status": "invalidated_controlled_fixture_setup",
+      "reason": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected.",
+      "run": "policy-profile-isolation-v2-release-satb",
+      "seed": 113200,
+      "source": [
+        "fixtures-candidate-v5/sources/ConcurrentMutationFixture.java",
+        "core-cm-staging/src/plan/lxr/global.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "CONTROL-SETUP-SEED113200-FULL"
+      ],
+      "evidence": [
+        "policy-profile-isolation-v2-release-satb/stderr.log",
+        "policy-profile-isolation-v2-release-satb/run.json",
+        "control-matrix-v7-native/release-satb-conservative-none/run.json",
+        "control-matrix-v7-native/release-satb-conservative-compiled-satb/run.json",
+        "control-matrix-v7-native/summary.json",
+        "failures.jsonl:27,33"
+      ],
+      "id": "RUN-policy-profile-isolation-v2",
+      "latest_status": "open",
+      "ledger_line": 32,
+      "limit": "v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+      "proposed_status": "invalidated_controlled_fixture_setup",
+      "reason": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected.",
+      "run": "policy-profile-isolation-v2",
+      "seed": 113200,
+      "source": [
+        "fixtures-candidate-v5/sources/ConcurrentMutationFixture.java",
+        "core-cm-staging/src/plan/lxr/global.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "CONTROL-SETUP-SEED113200-FULL"
+      ],
+      "evidence": [
+        "policy-counter-satb-v6-native/stderr.log",
+        "policy-counter-satb-v6-native/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+        "control-matrix-v7-native/summary.json",
+        "failures.jsonl:27,33"
+      ],
+      "id": "NATIVE-policy-counter-satb-v6-native",
+      "latest_status": "open",
+      "ledger_line": 35,
+      "limit": "v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+      "proposed_status": "invalidated_controlled_fixture_setup",
+      "reason": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected.",
+      "run": "policy-counter-satb-v6-native",
+      "seed": 113200,
+      "source": [
+        "fixtures-candidate-v5/sources/ConcurrentMutationFixture.java",
+        "core-cm-staging/src/plan/lxr/global.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "CONTROL-SETUP-SEED113200-FULL"
+      ],
+      "evidence": [
+        "policy-counter-satb-v6-native/stderr.log",
+        "policy-counter-satb-v6-native/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+        "control-matrix-v7-native/summary.json",
+        "failures.jsonl:27,33"
+      ],
+      "id": "RUN-policy-counter-satb-v6",
+      "latest_status": "open",
+      "ledger_line": 36,
+      "limit": "v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+      "proposed_status": "invalidated_controlled_fixture_setup",
+      "reason": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected.",
+      "run": "policy-counter-satb-v6",
+      "seed": 113200,
+      "source": [
+        "fixtures-candidate-v5/sources/ConcurrentMutationFixture.java",
+        "core-cm-staging/src/plan/lxr/global.rs"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "AUDIT-GATE-DESCENDANT-DRAIN"
+      ],
+      "evidence": [
+        "satb-sensitivity-v6-v5-native/stderr.log",
+        "control-first-pair-v7-native/summary.json",
+        "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+        "failures.jsonl:42,46"
+      ],
+      "id": "NATIVE-satb-sensitivity-v6-v5-native",
+      "latest_status": "open",
+      "ledger_line": 39,
+      "limit": "The v6 process remains a failed ordering test; the production non-audit tracing path was not changed by this gate fix.",
+      "proposed_status": "fixed_audit_gate_instrumentation",
+      "reason": "The v6 collector reached Initial, but watched source S was scanned before the gate parked after B; Java rejected the ordering and no SATB omission was exercised. V7 audit-only descendant-drain break preserved pending work and the same seed clean/omission pair reached the intended gate.",
+      "run": "satb-sensitivity-v6-v5-native",
+      "seed": 113200,
+      "source": [
+        "core-cm-staging/src/plan/lxr/gc_work/tracing.rs",
+        "fixtures-candidate-v5/sources/ConcurrentMutationFixture.java"
+      ]
+    },
+    {
+      "cross_reference_ids": [
+        "AUDIT-GATE-DESCENDANT-DRAIN"
+      ],
+      "evidence": [
+        "satb-sensitivity-v6-v5-native/stderr.log",
+        "control-first-pair-v7-native/summary.json",
+        "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+        "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+        "failures.jsonl:42,46"
+      ],
+      "id": "RUN-satb-sensitivity-v6-v5",
+      "latest_status": "open",
+      "ledger_line": 40,
+      "limit": "The v6 process remains a failed ordering test; the production non-audit tracing path was not changed by this gate fix.",
+      "proposed_status": "fixed_audit_gate_instrumentation",
+      "reason": "The v6 collector reached Initial, but watched source S was scanned before the gate parked after B; Java rejected the ordering and no SATB omission was exercised. V7 audit-only descendant-drain break preserved pending work and the same seed clean/omission pair reached the intended gate.",
+      "run": "satb-sensitivity-v6-v5",
+      "seed": 113200,
+      "source": [
+        "core-cm-staging/src/plan/lxr/gc_work/tracing.rs",
+        "fixtures-candidate-v5/sources/ConcurrentMutationFixture.java"
+      ]
+    }
+  ],
+  "scope": "read_only_append_only_ledger_history_review"
+}

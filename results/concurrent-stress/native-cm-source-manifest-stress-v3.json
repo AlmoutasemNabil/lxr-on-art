@@ -1,0 +1,27 @@
+{
+  "root": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/art",
+  "files": {
+    "runtime/gc/reference_processor.cc": "7105872ee281af644dd36a4882395fb66dac89cf74152969894e2dedf078ca26",
+    "runtime/intern_table.cc": "28e6f83334305b1113fbd4419b2c142eb4e5e3c3427e5e071031ad78759e8569",
+    "runtime/jni/java_vm_ext.cc": "aee9b79f4a32132696906c33e2085667306c503a68ee7b42b04c31dad503863c",
+    "runtime/mmtk/host_audit.h": "b3a0c5a4fce91910ae2a7ea604a0f41d9110a3c61443434498508f5efd32ac82",
+    "runtime/mmtk/host_barrier.cc": "f38e6bc08009ac6e51a1c012fc0b380fa005d59702b46913ec76e445022867d5",
+    "runtime/mmtk/host_barrier.h": "bbaa5a3a9c02bd914c13c354f486a19c0aa1a9f32f5a315826be1c2dd8abbe71",
+    "runtime/mmtk/host_collection.cc": "a2a35ff88d35cc32e93c4baedf50d1e957d529f5d448b85ce7fc0e1afb7c0db1",
+    "runtime/mmtk/host_collection.h": "bcfcfcb204dbee42ca1147751fb19556266bf51a45fea13fe805a0031900a619",
+    "runtime/mmtk/host_heap.cc": "44b910d054c0730dfbaa84f44758f4ada73c6665e4429d68037ad1ec784c73fe",
+    "runtime/mmtk/host_references.cc": "52af05989594e70bf3990a7a0c31e5c0b2db895255dd4f0ec8fc3e182bf5a24e",
+    "runtime/mmtk/host_references.h": "bcecac0c703226adaefe57be8b8def04841f04c8298d553e27ee49c28519d102",
+    "runtime/mmtk/host_scanning.cc": "58081f3181770001c63c3d2132c222ae4d74efda673d228e6d66d549038bbcdc",
+    "runtime/mmtk/host_scanning.h": "3a9b60c93ad3518b2a25f3ccdf54ab4879afe9d4ab8f7de3b76bedfcab947615",
+    "runtime/mmtk/host_upcalls.cc": "16174c880dc2ef29142f33086af0bf6b4fff8a01a7cf62058ebb299f1d5e085c",
+    "runtime/mmtk/host_upcalls.h": "1028e4d6d3f59947ae9d5107eb66aa2c3d4ba77ddc40d5872b0011fa70686895",
+    "runtime/native/java_lang_ref_Reference.cc": "01d27981f4cb7cbc07809e0bccf644f837b05b8f9c0a03fb377f7c79e03fd4c6",
+    "runtime/runtime.cc": "a65e287d9cc736f713dbc586657503774f943442afa8acf0d92fd6f157732a46",
+    "runtime/thread.cc": "7bb1c6360febadd5647e6feb24183ff8874436f0580fd35698b865d3a0fdf850",
+    "runtime/thread.h": "efa4a5cba6639f11b2dd9f515f9003c4d6be985b3b7f0ad1f6ec271b7a5f6d4d",
+    "tools/headless-java-smoke/CompiledOwnershipFixture.java": "c2cee42576f20b056b75bf24b5c601907cf749fe195cee12e43720334b8e03f0",
+    "tools/headless-java-smoke/headless_reference_smoke_jni.cc": "8d0aebf52c39239ee08767e3922ce06b71b2b3d2aa25d100d1bbb03db4c5a604",
+    "tools/mmtk-headless-prebuilt/include/mmtk.h": "ace50320714c8e88991f062dd1dd726555ceebe9906a71078c0891e21f34a022"
+  }
+}

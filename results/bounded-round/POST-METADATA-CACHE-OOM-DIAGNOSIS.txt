@@ -1,0 +1,20 @@
+POST-METADATA CACHE OOM DIAGNOSIS
+One authorized diagnostic process; existing final metadata-True audited/sanity/OOM DSO. No native/Rust changes or build.
+Fixed original cap 8,634,368 bytes; live 32768 / payload 64 / 1M ops / 100k warmup / seed 579556872186.
+
+First failed request: seq 115717, Linux TID 25, AllocationSignal$Node (LAllocationSignal$Node;), native 36 bytes -> aligned 40 bytes, Default allocator, heap OOM.
+Only setup stdout event and no measurement begin: before measured window; exact setup/warmup subphase unknown.
+
+4096-byte pages: budget 2108; used 2016; reserved 2101; collection reserve 85; available 7; free 92.
+Bytes: used 8,257,536; reserved 8,605,696; reserve 348,160; available 28,672.
+Spaces (data+metadata=total charged pages): Immix 1712+262=1974; LOS 33+9=42; immortal/nonmoving 0.
+VM-space 401+48=449 is reported separately and excluded from plan-used 2016.
+
+Immediate supported explanation: 7 available pages cannot refill a 32 KiB / 8-page Immix data block, even before remaining metadata. Free 92 includes 85 reserved pages. Small 40-byte allocation can fail at refill despite nonzero free-page counters.
+This does not prove fragmentation, leak, or exact live retention. Live-byte counters still report 0 despite enabled/nonempty maps and are uninformative for actual live bytes.
+
+ART exit 1 was classified as Java OOM using shared interleaving-aware classifier, with successful ANDROID_DATA cleanup; seq/type/size evidence validated. Diagnostic controller exit 0; owned pool removed; no active owned container.
+No optimization resumed. Original measurement-profile 2x cache gate failure remains a failure.
+
+Raw evidence: runs/oom-post-metadata-v1-cache/{stderr.log,stdout.jsonl,oom-evidence.json,run.json}.
+Controller: oom-post-metadata-v1-cache-diagnosis.json.

@@ -1,0 +1,16 @@
+MINIMUM TESTED COMPLETING HEAPS
+
+Fixed basis4,317,184bytes;32768live nodes,payload64,100k warmup,1M measured operations. Three accepted seeds per cap; same final measurement artifact; completion probes are separate from the120-process timing table.
+
+Workload | Smallest3/3-completing bytes | Ratio | Adjacent noncompleting bytes | Ratio
+churn | 5181440 | 1.200189753x | 5177344 | 1.199240987x
+list | 5009408 | 1.160341556x | 5005312 | 1.159392789x
+cache | 15605760 | 3.614800759x | 15601664 | 3.613851992x
+
+111 actual fresh-process attempts across37caps:104v2new+7explicitly reused original outcomes. 62 completed; 49 uncaught JavaOOM. No unexpected failure or timeout in the completed dataset. Original harness-interleaving rejection is preserved separately and was reclassified using the same raw log, never replaced.
+
+Resolution4096bytes; every tested cap has exactly3outcomes. These are empirical three-seed completion brackets, not a mathematical minimum or a promise for unseen seeds. Lower bounds mean fewer than3/3 completed. Reported ratio uses the unchanged original basis, not a newly recalibrated minimum-live value. Upper-bracket completion probes may have no GC; their performance is excluded from the final120. Small-heap completion can involve many Full collections and poor throughput.
+
+Evidence:minimum-heap-sweep-v2-state.json,minimum-heap-sweep-v2-migration.json,minimum-heap-sweep-v2-controller.log,runs/minheap*/{run.json,stdout.jsonl,stderr.log}. Original six-hour deadline preserved; controller finished and owned pool removed successfully.
+
+Adjacent lower-cap completion counts: churn1264pages0/3; list1222pages0/3; cache3809pages2/3(cache seed579556872186 OOM, the other two pass). The reported3810-page cache minimum therefore means smallest tested cap completing all three seeds.

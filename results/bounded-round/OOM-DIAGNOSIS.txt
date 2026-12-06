@@ -1,0 +1,24 @@
+PRE-METADATA OOM DIAGNOSIS — three validated diagnostic processes
+Variant: remembered-set native/Rust ABI10-11, audit+sanity+OOM diagnostics; not the historical DSO.
+Original cap: 8,634,368 bytes (2,108 pages); fixed basis remains 4,317,184 bytes.
+All fail during setup, before warmup/measurement. Each original failure is byte[] ([B), native 76 -> aligned 80 bytes, Default allocator, heap OOM.
+
+shape  seq    tid  used/reserved/total  reserve  available  Immix data+meta  LOS data+meta  pointer-only charge reduction
+churn  62755   25  2062/2108/2108       46          0  936+1084  33+9  936 pages = 3,833,856 bytes
+list   63846   50  2052/2099/2108       47          9  952+1100  0+0  952 pages = 3,899,392 bytes
+cache  62756   75  2062/2108/2108       46          0  936+1084  33+9  936 pages = 3,833,856 bytes
+
+All counts above are pages of 4,096 bytes unless stated otherwise.
+
+Churn/cache: reserved 2108 equals total 2108; available 0. Free 46 pages equal collection reserve 46, so those free pages are not available allocation headroom.
+List: used 2052 plus collection reserve 47 gives reserved 2099, available 9/free 56. An 80-byte object can still fail on block refill: default Immix 32 KiB block is 8 data pages, and the pointer table alone adds 8 metadata pages. At least 16 new charged pages exceed 9 available, before any other metadata/reserve change.
+Plan used pages equal Immix+LOS charges. VM-space 449 reported pages are excluded from these plan-used totals; do not sum all space rows into the fixed cap. Page-resource available_physical_pages is not OS free RAM.
+Forwarding pointer spec is 64 bits per 8-byte minimum-object region, so charge equals data pages. Remove only that pointer table; retain forwarding bits and all other metadata. Address-domain reservation remains, and no RSS reduction is measured here.
+Live-byte reports are 0 despite optionenabled/nonempty maps. Mark actual object-live evidence unavailable/uninformative; do not call actual live heap 0 or recalibrate the fixed basis.
+Native class descriptor and seq/TID/alignment correlation identify original failure without managed stack traces. Native PCs/maps retained; additional symbolization unnecessary for this diagnosis.
+V1 fixture-JNI-only audit-row harness failure is preserved separately. Root-reviewed V2 collector proof uses unique executable mapping of selected diagnostic DSO.
+
+At unchanged data/reserve state, removing only the pointer table leaves Immix metadata 148 pages in every case. Predicted plan used/reserved/available: churn 1126/1172/936, list 1100/1147/961, cache 1126/1172/936. These are accounting counterfactuals, not observed post-fix outcomes or RSS.
+
+Raw evidence: runs/oom-pre-metadata-v2-{churn,list,cache}/{stderr.log,oom-evidence.json,run.json}.
+No additional runtime, builds, or native-PC symbolization were performed for this analysis.

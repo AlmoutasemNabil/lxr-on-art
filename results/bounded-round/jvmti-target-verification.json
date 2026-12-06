@@ -1,0 +1,44 @@
+{
+  "compile_rules": [
+    {
+      "file": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/soong/build.module_x86_64.6.ninja",
+      "line": 199192,
+      "object_compile_rule": "build $\n        /src/out/mmtk-headless-v2/soong/.intermediates/art/openjdkjvmti/libopenjdkjvmti/linux_glibc_x86_64_static/obj/art/openjdkjvmti/ti_redefine.o: $\n        g.cc.cc art/openjdkjvmti/ti_redefine.cc | ${ccCmd} || $\n        dedup-b1ef397bc8b6f3e9\n    description = ${m.libopenjdkjvmti_linux_glibc_x86_64_static.moduleDesc}clang++ ti_redefine.cc${m.libopenjdkjvmti_linux_glibc_x86_64_static.moduleDescSuffix}\n    tags = module_name=libopenjdkjvmti;module_type=art_cc_library;rule_name=cc\n    cFlags = ${m.libopenjdkjvmti_linux_glibc_x86_64_static.cFlags1}\n    ccCmd = ${g.android.soong.cc.config.ClangBin}/clang++\n    postCmd = "
+    },
+    {
+      "file": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/soong/build.module_x86_64.6.ninja",
+      "line": 204671,
+      "object_compile_rule": "build $\n        /src/out/mmtk-headless-v2/soong/.intermediates/art/openjdkjvmti/libopenjdkjvmtid/linux_glibc_x86_64_static/obj/art/openjdkjvmti/ti_redefine.o: $\n        g.cc.cc art/openjdkjvmti/ti_redefine.cc | ${ccCmd} || $\n        dedup-b1ef397bc8b6f3e9\n    description = ${m.libopenjdkjvmtid_linux_glibc_x86_64_static.moduleDesc}clang++ ti_redefine.cc${m.libopenjdkjvmtid_linux_glibc_x86_64_static.moduleDescSuffix}\n    tags = module_name=libopenjdkjvmtid;module_type=art_cc_library;rule_name=cc\n    cFlags = ${m.libopenjdkjvmtid_linux_glibc_x86_64_static.cFlags1}\n    ccCmd = ${g.android.soong.cc.config.ClangBin}/clang++\n    postCmd = "
+    },
+    {
+      "file": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/soong/build.module_x86_64.6.ninja",
+      "line": 199288,
+      "object_compile_rule": "build $\n        /src/out/mmtk-headless-v2/soong/.intermediates/art/openjdkjvmti/libopenjdkjvmti/linux_glibc_x86_64_static/obj/art/openjdkjvmti/transform.o: $\n        g.cc.cc art/openjdkjvmti/transform.cc | ${ccCmd} || $\n        dedup-b1ef397bc8b6f3e9\n    description = ${m.libopenjdkjvmti_linux_glibc_x86_64_static.moduleDesc}clang++ transform.cc${m.libopenjdkjvmti_linux_glibc_x86_64_static.moduleDescSuffix}\n    tags = module_name=libopenjdkjvmti;module_type=art_cc_library;rule_name=cc\n    cFlags = ${m.libopenjdkjvmti_linux_glibc_x86_64_static.cFlags1}\n    ccCmd = ${g.android.soong.cc.config.ClangBin}/clang++\n    postCmd = "
+    },
+    {
+      "file": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/soong/build.module_x86_64.6.ninja",
+      "line": 204767,
+      "object_compile_rule": "build $\n        /src/out/mmtk-headless-v2/soong/.intermediates/art/openjdkjvmti/libopenjdkjvmtid/linux_glibc_x86_64_static/obj/art/openjdkjvmti/transform.o: $\n        g.cc.cc art/openjdkjvmti/transform.cc | ${ccCmd} || $\n        dedup-b1ef397bc8b6f3e9\n    description = ${m.libopenjdkjvmtid_linux_glibc_x86_64_static.moduleDesc}clang++ transform.cc${m.libopenjdkjvmtid_linux_glibc_x86_64_static.moduleDescSuffix}\n    tags = module_name=libopenjdkjvmtid;module_type=art_cc_library;rule_name=cc\n    cFlags = ${m.libopenjdkjvmtid_linux_glibc_x86_64_static.cFlags1}\n    ccCmd = ${g.android.soong.cc.config.ClangBin}/clang++\n    postCmd = "
+    }
+  ],
+  "installed_targets": {
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmti.so": {
+      "file": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/build-module_x86_64-build-art-host.ninja",
+      "line": 1125,
+      "install_rule": "build /src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmti.so: rule238 /src/out/mmtk-headless-v2/soong/.intermediates/art/openjdkjvmti/libopenjdkjvmti/linux_glibc_x86_64_shared/libopenjdkjvmti.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/liblz4.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libnativeloader.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libnativebridge.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libsigchain.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libunwindstack.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/liblzma.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libprofile.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libart-disassembler.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libjavacore.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libnativehelper.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libandroidio.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libicu.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libexpat-host.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libdexfile.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libartbase.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libziparchive.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libz-host.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libartpalette.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libbase.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/liblog.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libc++.so /src/out/mmtk-headless-v2/host/linux-x86/obj/SHARED_LIBRARIES/libopenjdkjvmti_intermediates/libopenjdkjvmti.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libbase.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libdexfile.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libartbase.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libc++.so"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmtid.so": {
+      "file": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/build-module_x86_64-build-art-host.ninja",
+      "line": 1233,
+      "install_rule": "build /src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmtid.so: rule262 /src/out/mmtk-headless-v2/soong/.intermediates/art/openjdkjvmti/libopenjdkjvmtid/linux_glibc_x86_64_shared/libopenjdkjvmtid.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/liblz4.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libnativeloader.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libnativebridge.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libsigchain.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libunwindstack.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/liblzma.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libdexfile.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libartbase.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libprofiled.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd-disassembler.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libjavacore.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libnativehelper.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libandroidio.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libicu.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libexpat-host.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libdexfiled.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libartbased.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libziparchive.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libz-host.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libartpalette.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libbase.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/liblog.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libc++.so /src/out/mmtk-headless-v2/host/linux-x86/obj/SHARED_LIBRARIES/libopenjdkjvmtid_intermediates/libopenjdkjvmtid.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libbase.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libdexfiled.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libartbased.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so /src/out/mmtk-headless-v2/host/linux-x86/lib64/libc++.so"
+    }
+  },
+  "configuration_change_needed": false,
+  "headless_macro_proof": "jvmti-existing-compile-flags.json",
+  "note": "Sources compile via static module cFlags1 then link installed shared library; both flags include headless define and no-RB/MS override sequence.",
+  "actual_guard_source_locations": [
+    "art/openjdkjvmti/transform.cc:164",
+    "art/openjdkjvmti/ti_redefine.cc:575",
+    "art/openjdkjvmti/ti_redefine.cc:653"
+  ]
+}

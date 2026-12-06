@@ -1,0 +1,86 @@
+{
+  "source_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-cm-source-manifest-stress-v5.json",
+  "source_manifest_sha256": "b4f3b181c83d3db4e6a919ca5c5f7da868ebfa4588b79c39aa5bda061d7df039",
+  "source_files_verified": 473,
+  "strict_selectors": 10,
+  "tests_selected": 12,
+  "tests_passed": 12,
+  "results": [
+    {
+      "name": "core-stress-snapshot-v5",
+      "profile": "cm",
+      "selected": 3,
+      "passed": 3,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-snapshot-v5-validated.json"
+    },
+    {
+      "name": "core-stress-cycle-v5",
+      "profile": "cm",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-cycle-v5-validated.json"
+    },
+    {
+      "name": "core-stress-stw-rc-v5",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-stw-rc-v5-validated.json"
+    },
+    {
+      "name": "core-stress-stw-full-v5",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-stw-full-v5-validated.json"
+    },
+    {
+      "name": "core-stress-stw-image-rc-v5",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-stw-image-rc-v5-validated.json"
+    },
+    {
+      "name": "core-stress-stw-image-full-v5",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-stw-image-full-v5-validated.json"
+    },
+    {
+      "name": "core-stress-stw-atomic-v5",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-stw-atomic-v5-validated.json"
+    },
+    {
+      "name": "core-stress-image-startup-cm-v5",
+      "profile": "cm",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-image-startup-cm-v5-validated.json"
+    },
+    {
+      "name": "core-stress-image-startup-stw-v5",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-image-startup-stw-v5-validated.json"
+    },
+    {
+      "name": "core-stress-image-cycle-cm-v5",
+      "profile": "cm",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-image-cycle-cm-v5-validated.json"
+    }
+  ],
+  "audit_sanity_tests": {
+    "core-stress-clean-mutant-sanity-v5": 1,
+    "core-stress-sanity-poison-focused-v5": 1
+  },
+  "negative_control": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-sanity-poison-negative-result-v5.json",
+  "native_integration": "pending v5 archive and native smoke"
+}

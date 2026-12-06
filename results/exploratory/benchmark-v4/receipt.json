@@ -1,0 +1,39 @@
+{
+  "status": "built",
+  "sources": {
+    "AllocationSignal.java": "0e27b386783dca03f896647b82a3d6b8e03c5f14d2a12c3c8605f13bc7c270f7",
+    "SignalMetrics.java": "8705bbf2245b4afe234d44fec92b1bbdba6e2288d247d7cade0bd61e1aff8b4e"
+  },
+  "commands": [
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+      "--release",
+      "11",
+      "-Xlint:all",
+      "-d",
+      "<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4/classes",
+      "<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4/sources/AllocationSignal.java",
+      "<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4/sources/SignalMetrics.java"
+    ],
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+      "-Xmx512m",
+      "-cp",
+      "/tmp/lxr-signal-d8-20261120.jar",
+      "com.android.tools.r8.D8",
+      "--min-api",
+      "28",
+      "--output",
+      "<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4/dex",
+      "<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4/classes/AllocationSignal$JsonOutput.class",
+      "<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4/classes/AllocationSignal$Node.class",
+      "<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4/classes/AllocationSignal$State.class",
+      "<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4/classes/AllocationSignal.class",
+      "<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4/classes/SignalMetrics.class"
+    ]
+  ],
+  "dex_sha256": "be890e24057dfc17d4ab3d5cb4bbcec045889ba8b7d0b7fc0e92aca67fcbeaa6",
+  "dex_checksum": 2893211933,
+  "d8_sha256": "0d8bcd775f8c91a04694803ee952fb664d98d9e2489f5d2199feaf92ff10d190",
+  "scope": "interpreted workload; native metric boundaries"
+}

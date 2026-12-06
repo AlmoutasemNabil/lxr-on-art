@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "docker",
+    "desktop",
+    "restart",
+    "--timeout",
+    "180"
+  ],
+  "started_ns": 1794714702459551000,
+  "exit_code": 0,
+  "stdout": "\u2713 Starting Docker Desktop\n",
+  "stderr": "",
+  "ended_ns": 1794714710182285000
+}

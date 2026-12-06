@@ -1,0 +1,15 @@
+{
+  "profile": "release",
+  "archive_path": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/closeout/rust-target-reuse-release-v2/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "dc8d2d3f7fe641382cb5f814cef634c678c377b0da99218f74155f24c24405db",
+  "source_manifest_sha256": "69704ecd0547a4d81c87f61ef36a49a4aa77b77d5b3c28e4e2c21ff905ec968c",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity"
+  ],
+  "sanity_enabled": true,
+  "source_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/closeout/reuse-release-v2-sources.json",
+  "parent_native_receipt_sha256": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878"
+}

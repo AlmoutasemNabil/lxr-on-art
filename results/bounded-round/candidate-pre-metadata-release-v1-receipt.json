@@ -1,0 +1,63 @@
+{
+  "status": "built_archive_only",
+  "profile": "release",
+  "archive_path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-candidate-pre-metadata-release-v1/release/libmmtk_art_headless_host.a",
+  "archive_container_path": "/round/rust-target-candidate-pre-metadata-release-v1/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "e1827b08014d7122b9edd4467e068e0e98608e52104e5dc653ea4b9b2012c871",
+  "source_snapshot": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-snapshots/pre-metadata-release-v1",
+  "source_manifest": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-pre-metadata-release-v1-sources.json",
+  "source_manifest_sha256": "4763b746f7cf1df24bcfbf0fd6a2169990e042519ea37af6ff2fdc3ee92ad402",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity",
+    "headless_oom_diagnostics"
+  ],
+  "audit_enabled": true,
+  "sanity_enabled": true,
+  "oom_diagnostics_compiled": true,
+  "detail_compiled": false,
+  "metadata_change_applied": false,
+  "abi_upcalls_size": 200,
+  "abi_native_owner_kind_offset": 192,
+  "native_linked": false,
+  "cargo_fingerprints": [
+    {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-candidate-pre-metadata-release-v1/release/.fingerprint/mmtk-art-headless-host-150be0fd78d39351/lib-mmtk_art_headless_host.json",
+      "sha256": "86aaaef3aa888254fd419f2a681791f1b2df230e95e659b02e7a7733bf153a44",
+      "features": [
+        "headless_audit",
+        "headless_concurrent",
+        "headless_host_trial",
+        "headless_immix_non_moving",
+        "headless_metadata_32bit",
+        "headless_no_evac",
+        "headless_oom_diagnostics",
+        "headless_sanity",
+        "headless_vo_bit",
+        "simple_scan_object"
+      ]
+    },
+    {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-candidate-pre-metadata-release-v1/release/.fingerprint/mmtk-2cc7526433a535ac/lib-mmtk.json",
+      "sha256": "040702b3113eec4173880c6152e01f94567dd3a1320bdd7fb87531ebff124d2f",
+      "features": [
+        "eager_sweeping",
+        "immix_non_moving",
+        "lxr_audit",
+        "lxr_no_evac",
+        "lxr_no_lazy",
+        "lxr_no_mature_evac",
+        "lxr_no_nursery_evac",
+        "non_moving_root",
+        "object_pinning",
+        "sanity",
+        "side_metadata_32bit",
+        "single_worker",
+        "vm_space",
+        "vo_bit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+RELATED WORK — bounded primary-source audit, requested verification date 2026-12-06
+
+Closest prior work
+
+1. k-sareen/mmtk-art is an existing MMTk binding for ART. Its opened README reports headless x86_64/aarch64 execution, allocation fast paths, and booting AOSP on Cuttlefish and an arm64 device. It lists NoGC, SemiSpace, Immix, StickyImmix, GenImmix and GenCopy, not LXR. This is repository evidence, not an independently repeated evaluation.
+https://github.com/k-sareen/mmtk-art
+
+2. Sareen and Blackburn, Reclaiming Energy: Quantifying the Energy Overheads of Garbage Collection on Mobile Devices (ISPASS 2026), is verified PUBLISHED MMTk-on-ART evaluation. It uses ART fork 451cfcf9d09515ef60d76bd8551fc68c6e3bf621, MMTk 0.30.0 with PGO, MMTk Immix/SemiSpace versus native ART CC/CMC, physical phones, Android apps and Java workloads. The paper carefully handles compilation, core topology and heap accounting. It does not name LXR in its full-text search. A claim that this case study first integrates or evaluates MMTk on ART is untenable.
+https://www.steveblackburn.org/pubs/papers/artenergy-ispass-2026.pdf
+DOI 10.1109/ISPASS69572.2026.00058
+
+3. Sareen, Blackburn, Hamouda and Gidra, Memory Management on Mobile Devices (ISMM 2024), supplies preceding ART evaluation methodology and mobile workloads. Its production-collector description is explicitly scoped to Android 14 QPR1. Our interpreted synthetic Docker-VM runs cannot substitute for this mobile evaluation.
+https://www.steveblackburn.org/pubs/papers/android-ismm-2024.pdf
+DOI 10.1145/3652024.3665510
+
+LXR attribution and correct comparison
+
+Zhao, Blackburn and McKinley introduced LXR in PLDI 2022. The original combines deferred/coalescing reference counting, Immix storage, occasional concurrent SATB tracing, lazy decrements and judicious copying, evaluated in OpenJDK. The original paper and archived MMTk/OpenJDK artifact are primary evidence. Attribute the collector and its design to them. A nonmoving one-worker restriction is a changed integration configuration, not a new algorithm and not a reproduction of published LXR performance.
+https://www.steveblackburn.org/pubs/papers/lxr-pldi-2022.pdf
+https://zenodo.org/records/6501899
+
+Zhao et al., Advancing Performance via a Systematic Application of Research and Industrial Best Practice (OOPSLA 2025), is a close genre precedent: an LXR productization experience paper in an industrial OpenJDK setting. It already documents the gap between a research collector and runtime-specific production obligations. Our report can add a narrowly evidenced ART failure analysis, but should not imply it is the first account of LXR engineering challenges or transfer its success claims.
+https://www.steveblackburn.org/pubs/papers/prod-oopsla-2025.pdf
+
+Background: Immix PLDI 2008 and Levanoni/Petrank OOPSLA 2001 establish inherited storage/coalescing ideas. LXR cites Yuasa 1990 for SATB and Deutsch/Bobrow 1976 for deferral. Yuasa's publisher/DOI opens failed in this audit; bibliographic attribution is recoverable from the verified LXR references but direct full-text verification is still pending. Do not present these techniques as new.
+
+ART-specific correctness discussion
+
+Official MMTk porting documentation already records ART-specific boot-image inflated-lock handling and warns that runtime-specific details require understanding the failure. This supports an experience-paper framing. Our native-owner remembered set, native Reference exposure, SATB failure diagnoses, reserve/metadata accounting and OOM distinctions need local revision/log/test evidence. The literature alone does not prove those fixes sound or establish that the exact bugs are previously unknown.
+https://docs.mmtk.io/portingguide/howto/nogc.html
+
+Official AOSP gc-debug documentation describes heap<ROOT_HOME> verification and CC/CMS but does not fully reflect modern CMC history. The opened ART collector_type.h includes CMC and build-dependent default selection. Name the native baseline from the exact experimental revision and flags; do not assert CC is universally the contemporary default.
+https://source.android.com/docs/core/runtime/gc-debug
+https://android.googlesource.com/platform/art/+/master/runtime/gc/collector_type.h
+
+Suggested claim boundary
+
+Safe: We report a restricted integration/correctness case study of an existing MMTk LXR implementation in ART, identifying concrete runtime-boundary failure modes and explaining negative exploratory performance in the measured environment. Local evidence must support each named failure and outcome.
+
+Unsafe: first MMTk collector for ART; first MMTk evaluation on Android; novel hybrid collector; ARC for Android; production-ready ART GC; lower latency or energy on phones; disproof of published LXR results; general LXR performance conclusions.
+
+Search coverage and unresolved question
+
+Searched variants of LXR/ART/Android Runtime/MMTk, mmtk-art, thesis, and Kunal Sareen, and opened primary papers, author-hosted PDFs, repository README, MMTk docs and AOSP source. No specific LXR-on-ART paper or thesis was verified. That bounded result is NOT proof of absence and supports no first/novel claim. Private or unindexed work, theses, old branches and repository histories were not exhaustively audited. README omission is not proof of LXR absence. Keep any such novelty statement out of the draft unless stronger evidence is later established.
+
+No source, runtime or build files were modified. Only this note and related-work.json were authored for the paper.

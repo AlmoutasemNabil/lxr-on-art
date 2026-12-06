@@ -1,0 +1,204 @@
+{
+  "status": "passed",
+  "core_manifest": "core-cm-source-manifest-v15.json",
+  "core_manifest_sha256": "92e823d6b887523a3c4a872f0c693f76d8dc31ab72a09063e7dd02cc6da243e8",
+  "run_count": 10,
+  "selected_test_executions": 12,
+  "results": [
+    {
+      "run": "core-cm-snapshot-v15",
+      "profile": "cm",
+      "selector": "plan::lxr::full_references::native_snapshot_tests",
+      "expected": 3,
+      "selected": [
+        3
+      ],
+      "results": [
+        [
+          3,
+          0
+        ]
+      ],
+      "names": [
+        "plan::lxr::full_references::native_snapshot_tests::counted_referent_is_not_a_strong_mark_edge_and_duplicates_survive",
+        "plan::lxr::full_references::native_snapshot_tests::full_rejects_counted_only_referent",
+        "plan::lxr::full_references::native_snapshot_tests::rejects_strong_duplicate_missing_from_counted_edges"
+      ],
+      "valid": true
+    },
+    {
+      "run": "core-cm-cycle-v15",
+      "profile": "cm",
+      "selector": "plan::lxr::mock_test_lxr_rc_checkpoint::mock_test_lxr_initial_interrupted_rc_final_native_and_weak_order",
+      "expected": 1,
+      "selected": [
+        1
+      ],
+      "results": [
+        [
+          1,
+          0
+        ]
+      ],
+      "names": [
+        "plan::lxr::mock_test_lxr_rc_checkpoint::mock_test_lxr_initial_interrupted_rc_final_native_and_weak_order"
+      ],
+      "valid": true
+    },
+    {
+      "run": "core-cm-stw-rc-v15",
+      "profile": "stw",
+      "selector": "plan::lxr::mock_test_lxr_rc_checkpoint::mock_test_lxr_rc_acyclic_cycle_native_and_deferred_referent",
+      "expected": 1,
+      "selected": [
+        1
+      ],
+      "results": [
+        [
+          1,
+          0
+        ]
+      ],
+      "names": [
+        "plan::lxr::mock_test_lxr_rc_checkpoint::mock_test_lxr_rc_acyclic_cycle_native_and_deferred_referent"
+      ],
+      "valid": true
+    },
+    {
+      "run": "core-cm-stw-full-v15",
+      "profile": "stw",
+      "selector": "plan::lxr::mock_test_lxr_full_references::mock_test_lxr_full_reference_retention_and_native_owners",
+      "expected": 1,
+      "selected": [
+        1
+      ],
+      "results": [
+        [
+          1,
+          0
+        ]
+      ],
+      "names": [
+        "plan::lxr::mock_test_lxr_full_references::mock_test_lxr_full_reference_retention_and_native_owners"
+      ],
+      "valid": true
+    },
+    {
+      "run": "core-cm-stw-image-rc-v15",
+      "profile": "stw",
+      "selector": "plan::lxr::mock_test_lxr_image_roots::mock_test_lxr_image_root_accounting",
+      "expected": 1,
+      "selected": [
+        1
+      ],
+      "results": [
+        [
+          1,
+          0
+        ]
+      ],
+      "names": [
+        "plan::lxr::mock_test_lxr_image_roots::mock_test_lxr_image_root_accounting"
+      ],
+      "valid": true
+    },
+    {
+      "run": "core-cm-stw-image-full-v15",
+      "profile": "stw",
+      "selector": "plan::lxr::mock_test_lxr_image_roots::mock_test_lxr_image_root_accounting",
+      "expected": 1,
+      "selected": [
+        1
+      ],
+      "results": [
+        [
+          1,
+          0
+        ]
+      ],
+      "names": [
+        "plan::lxr::mock_test_lxr_image_roots::mock_test_lxr_image_root_accounting"
+      ],
+      "valid": true
+    },
+    {
+      "run": "core-cm-stw-atomic-v15",
+      "profile": "stw",
+      "selector": "plan::lxr::barrier::atomic_log_tests::mock_test_lxr_atomic_log_contention_and_adjacent_rearm",
+      "expected": 1,
+      "selected": [
+        1
+      ],
+      "results": [
+        [
+          1,
+          0
+        ]
+      ],
+      "names": [
+        "plan::lxr::barrier::atomic_log_tests::mock_test_lxr_atomic_log_contention_and_adjacent_rearm"
+      ],
+      "valid": true
+    },
+    {
+      "run": "core-cm-image-startup-cm-v15",
+      "profile": "cm",
+      "selector": "mmtk::mock_test_always_live_vm_space::mock_test_concurrent_image_root_startup_policy",
+      "expected": 1,
+      "selected": [
+        1
+      ],
+      "results": [
+        [
+          1,
+          0
+        ]
+      ],
+      "names": [
+        "mmtk::mock_test_always_live_vm_space::mock_test_concurrent_image_root_startup_policy"
+      ],
+      "valid": true
+    },
+    {
+      "run": "core-cm-image-startup-stw-v15",
+      "profile": "stw",
+      "selector": "mmtk::mock_test_always_live_vm_space::mock_test_stopped_image_root_startup_policy",
+      "expected": 1,
+      "selected": [
+        1
+      ],
+      "results": [
+        [
+          1,
+          0
+        ]
+      ],
+      "names": [
+        "mmtk::mock_test_always_live_vm_space::mock_test_stopped_image_root_startup_policy"
+      ],
+      "valid": true
+    },
+    {
+      "run": "core-cm-image-cycle-cm-v15",
+      "profile": "cm",
+      "selector": "plan::lxr::mock_test_lxr_image_roots::mock_test_lxr_concurrent_image_strong_and_counted_only_edges",
+      "expected": 1,
+      "selected": [
+        1
+      ],
+      "results": [
+        [
+          1,
+          0
+        ]
+      ],
+      "names": [
+        "plan::lxr::mock_test_lxr_image_roots::mock_test_lxr_concurrent_image_strong_and_counted_only_edges"
+      ],
+      "valid": true
+    }
+  ],
+  "derived_from": "core-cm-test-summary-v15.json",
+  "derived_from_sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba",
+  "root_check": "Reparsed exact test names/counts/exit codes and verified all473sourcefiles. Original summary preserved."
+}

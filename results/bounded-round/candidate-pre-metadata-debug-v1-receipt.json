@@ -1,0 +1,63 @@
+{
+  "status": "built_archive_only",
+  "profile": "debug",
+  "archive_path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-candidate-pre-metadata-debug-v1/debug/libmmtk_art_headless_host.a",
+  "archive_container_path": "/round/rust-target-candidate-pre-metadata-debug-v1/debug/libmmtk_art_headless_host.a",
+  "archive_sha256": "1baeedf222abed54c9d66a64461eb8101b4a9e803839df6f3bbb0103bf3f7e49",
+  "source_snapshot": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-snapshots/pre-metadata-debug-v1",
+  "source_manifest": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-pre-metadata-debug-v1-sources.json",
+  "source_manifest_sha256": "4763b746f7cf1df24bcfbf0fd6a2169990e042519ea37af6ff2fdc3ee92ad402",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity",
+    "headless_oom_diagnostics"
+  ],
+  "audit_enabled": true,
+  "sanity_enabled": true,
+  "oom_diagnostics_compiled": true,
+  "detail_compiled": false,
+  "metadata_change_applied": false,
+  "abi_upcalls_size": 200,
+  "abi_native_owner_kind_offset": 192,
+  "native_linked": false,
+  "cargo_fingerprints": [
+    {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-candidate-pre-metadata-debug-v1/debug/.fingerprint/mmtk-3c296a6e03237327/lib-mmtk.json",
+      "sha256": "98c983537a2d47c089adb59f9b3409a55e3ea98d122a32f19103aee0caabefcb",
+      "features": [
+        "eager_sweeping",
+        "immix_non_moving",
+        "lxr_audit",
+        "lxr_no_evac",
+        "lxr_no_lazy",
+        "lxr_no_mature_evac",
+        "lxr_no_nursery_evac",
+        "non_moving_root",
+        "object_pinning",
+        "sanity",
+        "side_metadata_32bit",
+        "single_worker",
+        "vm_space",
+        "vo_bit"
+      ]
+    },
+    {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-candidate-pre-metadata-debug-v1/debug/.fingerprint/mmtk-art-headless-host-36feb90ddc4464d2/lib-mmtk_art_headless_host.json",
+      "sha256": "d23e797c4b5fe1604309931ccef0925d6c26bacb1cfe3e6bae8d112acc8929ee",
+      "features": [
+        "headless_audit",
+        "headless_concurrent",
+        "headless_host_trial",
+        "headless_immix_non_moving",
+        "headless_metadata_32bit",
+        "headless_no_evac",
+        "headless_oom_diagnostics",
+        "headless_sanity",
+        "headless_vo_bit",
+        "simple_scan_object"
+      ]
+    }
+  ]
+}

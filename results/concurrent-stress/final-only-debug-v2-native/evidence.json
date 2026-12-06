@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "first_counts": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "full_counts": [
+    1,
+    1,
+    1,
+    2
+  ],
+  "final_emergency": false,
+  "concurrent_overlaps": [
+    {
+      "scope_id": 1,
+      "packet": 1,
+      "scanned": 135,
+      "heartbeat_delta": 134
+    },
+    {
+      "scope_id": 2,
+      "packet": 2,
+      "scanned": 31,
+      "heartbeat_delta": 144
+    },
+    {
+      "scope_id": 3,
+      "packet": 3,
+      "scanned": 54,
+      "heartbeat_delta": 126
+    },
+    {
+      "scope_id": 4,
+      "packet": 4,
+      "scanned": 297,
+      "heartbeat_delta": 53
+    },
+    {
+      "scope_id": 6,
+      "packet": 6,
+      "scanned": 2,
+      "heartbeat_delta": 16
+    },
+    {
+      "scope_id": 7,
+      "packet": 7,
+      "scanned": 39,
+      "heartbeat_delta": 14
+    },
+    {
+      "scope_id": 11,
+      "packet": 11,
+      "scanned": 6,
+      "heartbeat_delta": 22
+    },
+    {
+      "scope_id": 16,
+      "packet": 16,
+      "scanned": 8143,
+      "heartbeat_delta": 53
+    },
+    {
+      "scope_id": 17,
+      "packet": 17,
+      "scanned": 8193,
+      "heartbeat_delta": 52
+    },
+    {
+      "scope_id": 28,
+      "packet": 28,
+      "scanned": 8,
+      "heartbeat_delta": 14
+    },
+    {
+      "scope_id": 34,
+      "packet": 34,
+      "scanned": 8193,
+      "heartbeat_delta": 53
+    }
+  ],
+  "explicit_final_only_endpoint": {
+    "event": "references_final_only_endpoint",
+    "rc": 1,
+    "initial": 1,
+    "final": 1,
+    "full": 0,
+    "weak_present": false,
+    "soft_present": true,
+    "ordinary_phantom_enqueued": true,
+    "finalized": 1,
+    "child_seen": 20903
+  }
+}

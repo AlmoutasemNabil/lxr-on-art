@@ -1,0 +1,37 @@
+{
+  "started_utc": "2026-11-14T19:00:02.525811+00:00",
+  "scope": "Phase1 concurrent closure; container correctness only; no Phase2",
+  "baseline": "<WORKSPACE>/results/lxr-concurrent-7wfxhngl",
+  "hypothesis": "Restricted compiler-integrated LXR preserves reachable objects when compiled stores and Java/JNI weak exposure occur during actual concurrent marking, and its tests detect omission of the relevant marking barriers. FinalMark processes reference closure without requiring Full.",
+  "falsifiers": [
+    "A controlled mid-mark barrier omission does not produce observable premature reclamation while the clean paired test survives",
+    "Live target is retired after weak exposure into a proven already-scanned owner",
+    "FinalMark cannot clear/enqueue references and discover finalizers without Full",
+    "Any clean seeded stress run fails, deadlocks, lacks required overlap/ordering proof, or lacks actual selected test execution"
+  ],
+  "required_cases": [
+    "compiled SATB conservative/optimized/inline",
+    "Java Reference.get weak exposure",
+    "JNI weak-global exposure",
+    "compiled weak exposure if existing gate permits it",
+    "existing promoted-cycle concurrent fixture",
+    "existing concurrent reference fixture with explicit Final-only endpoint"
+  ],
+  "stress": {
+    "minimum_runs_per_case_per_build": 1000,
+    "builds": [
+      "debug",
+      "release"
+    ],
+    "timing": "seeded randomized pre-mark and in-mark yield/spin/delay choices recorded per run",
+    "seeds": "deterministic generated manifest before campaign; reproduction preserves seed and binary/source hashes",
+    "sanity": "inspect upstream MMTk sanity feature; enable after every completed cycle if supported; explicitly document any incompatibility rather than silently bypassing",
+    "failures": "record numerator/1000 per case/build, failing seeds and full raw logs; mutation failures expected and counted separately"
+  },
+  "sequence": [
+    "implement and validate ordering and mutation sensitivity",
+    "verify FinalMark reference/finalizer behavior with raw logs",
+    "freeze candidate, run >=1000 clean repetitions of every concurrent case in debug/release",
+    "report feature matrix, complete failure ledger, gaps and performance requirements"
+  ]
+}

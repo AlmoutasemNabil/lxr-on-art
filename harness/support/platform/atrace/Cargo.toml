@@ -1,0 +1,17 @@
+[package]
+name = "aosp-atrace-source"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+
+[lib]
+name = "atrace"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[dependencies]
+cutils_trace_bindgen = { package = "aosp-cutils-trace-bindgen", path = "../cutils-trace-bindgen" }
+bitflags = "2.13.2"
+static_assertions = "1.1.0"

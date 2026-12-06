@@ -1,0 +1,43 @@
+{
+  "updated_utc": "2026-11-15T02:00:04.557520+00:00",
+  "task": "Phase1 concurrent closure; no Phase2/performance",
+  "native_label": "stress-v4",
+  "native_tree": "45ba78fc01a01a45423c1ffcbc2dc82df4137861",
+  "native_manifest": "native-cm-source-manifest-stress-v3.json",
+  "rust_version": "stress-v7",
+  "profiles": "collector-profiles-stress-v7: matching debug DSO linked, release DSO from native build",
+  "java": "fixtures-candidate-v5",
+  "verified": [
+    "Native cycle with genuine nonempty sanity: 45,215 visited objects",
+    "Conservative compiled SATB clean + omitted pair: clean survives; omitted exact published target retired and sanity aborts"
+  ],
+  "pending_run": "Campaign stopped25380/48000 after one diagnosed validator logging-order failure; v5 causal-order fix and revalidation pending",
+  "planned_stress_runs": 48000,
+  "invariants": [
+    "Earlier receipts/logs immutable",
+    "Container correctness only",
+    "No Phase2 before report",
+    "26,000 clean stress cases and22,000 deliberate faults recorded separately"
+  ],
+  "control_matrix": "control-matrix-v7-native",
+  "control_results": {
+    "clean": 26,
+    "expected_omission_detected": 22,
+    "unexpected": 0
+  },
+  "validator": "harness-candidate-v4/validate_stress_case.py",
+  "validator_revalidation": "validator-v4-evidence-check/revalidation.json",
+  "stress_manifest": "planned-stress-seeds-v2.json",
+  "stress_manifest_audit": "seed-manifest-audit-v2.json",
+  "pilot": "seed-pilot-v7-jobs8-native",
+  "pilot_results": {
+    "clean": 26,
+    "expected_omission_detected": 22,
+    "unexpected": 0
+  },
+  "diagnostics": "diagnostics-v7-summary.json",
+  "campaign": "seed-stress-v7-native",
+  "legacy": "legacy-v7-verified.json",
+  "progress_file": "seed-stress-v7-native/summary.json",
+  "original_campaign_failure": "gate-order-investigation-v1.json"
+}

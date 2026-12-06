@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "offline_only": true,
+  "records": 25380,
+  "validated_clean": 13748,
+  "detected_omissions": 11632,
+  "original_validator_failures": 1,
+  "reclassified_instrumentation_failures": 1,
+  "original_campaign_status": "failed_partial",
+  "known_failure": "seed-stress-v7-native/0528-weak-jni-conservative-release-none-s7331744187912558326",
+  "native_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+  "java_receipt_sha256": "432c53d6d96dc97201b1f722ada979b88019517f49d8564c4472ab3b59bb6ea7",
+  "validator_sha256": "f43f596ac7165358e2bf082bc2e6e431af22e24424cdf596e931cdf5390529b7",
+  "records_sha256": "d3da59345eb40e8e581a7d6c49a12a509c17951992270e8647304c923d936b24",
+  "original_results_sha256": "b7b02d4559cf63c7d3b81c55bafbc5692fb0fc8bef4ee9fcaaf0ae1c309a938c"
+}

@@ -1,0 +1,274 @@
+{
+  "schema_version": 2,
+  "status": "phase1_closed_for_declared_research_configuration",
+  "scope": "Corrected native reference v2 + core reuse v2 passed required ungated 8h release/2h debug correctness runs. GAP-REF-001 is a documented tracing-time reference-processing limitation. No performance or production-readiness claim.",
+  "baseline_matrix": "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/feature-matrix-concurrent.json",
+  "current_protocol": "protocol.json",
+  "artifacts": {
+    "art_build": "build-receipt.json (label stress-v4; LXR audit, concurrent and sanity enabled)",
+    "rust_build_and_tests": "rust-build-receipt-stress-v7.json, rust-build-receipt-stress-v7-debug.json, rust-test-receipt-stress-v7.json",
+    "core_test_summary": "core-cm-test-summary-stress-v7.json",
+    "native_control_matrix": "control-matrix-v7-native/summary.json",
+    "control_evidence_validation": "validator-v4-evidence-check/revalidation.json",
+    "native_campaign": "legacy-v7-verified.json (complete)",
+    "seeded_pilot": "seed-pilot-v7-native/summary.json and seed-pilot-v7-jobs8-native/summary.json (complete)",
+    "seeded_original": "seed-stress-v7-native/summary.json (failed_partial; original validator failure retained)",
+    "seeded_revalidation": "partial-v7-revalidation-v6/summary.json (33893 passed, two original validator failures retained)",
+    "seeded_remainder": "seed-remainder-v7-v5-native/summary.json (failed_partial, 8513 runs; second original validator failure retained)",
+    "seeded_tail": "seed-tail-v7-v6-native/summary.json (complete, 14107 unused original seeds)",
+    "validator_provenance": "v6-validator-integrity-after-replay.json and harness-candidate-v7/manifest.json",
+    "combined_audit": "campaign-combined-audit-v3/summary.json (48000 unique seeds revalidated, two documented validator corrections)",
+    "final_integrity": "integrity-v7-final.json"
+  },
+  "features": [
+    {
+      "feature": "Normal RC collections",
+      "status": "Enabled and independently demonstrated without tracing",
+      "evidence": [
+        "../diagnostics-v7-summary.json",
+        "../diagnostics-v7-debug-trace_young/stdout.jsonl",
+        "../diagnostics-v7-debug-trace_young/stderr.log"
+      ],
+      "details": "Acyclic young garbage is retired by the first allocation-triggered RC pause after its final reference is dropped: RC1 Initial0 Final0 Full0, pause_selected user=false emergency=false. Mature/LOS and original-schedule diagnostics also pass. This is distinct from the documented RC-only reference/finalizer delay."
+    },
+    {
+      "feature": "Concurrent tracing backup",
+      "status": "Enabled; cycle/reference groups each validated at1000 seeds per debug/release profile",
+      "evidence": [
+        "../control-matrix-v7-native/debug-cycle-interpreted-none/stdout.jsonl",
+        "../control-matrix-v7-native/release-cycle-interpreted-none/stdout.jsonl",
+        "../campaign-combined-audit-v3/summary.json"
+      ],
+      "details": "Cyclic garbage survives RC-only pauses and its exact watched identities retire in a completed Final without Full. Every completed Final has nonempty sanity evidence. Java endpoint counter reads can precede a later cycle completion; v6 validates their program-order observations against the full native completion timeline."
+    },
+    {
+      "feature": "Compiled execution scope",
+      "status": "Restricted fixture methods only",
+      "evidence": [
+        "../fixtures-candidate-v5/sources/CompiledOwnershipFixture.java",
+        "../protocol.json"
+      ],
+      "details": "Concurrent compiled tests exercise single and clearSource array-store fixture methods in conservative, optimized and inline modes. Allocation-heavy general application code, general field stores/calls and compiled Reference.get are outside this validated subset."
+    },
+    {
+      "feature": "ART build candidate",
+      "status": "Built as stress-v4",
+      "evidence": [
+        "../build-receipt.json",
+        "../native-build-stress-v4.json"
+      ],
+      "details": "Six ART/dex2oat artifacts plus collector are receipt-hashed; lxr_audit, concurrent, and sanity enabled. Receipt labels the execution profile interpreter_and_restricted_compiled."
+    },
+    {
+      "feature": "Rust core tests",
+      "status": "Complete at core-test layer",
+      "evidence": [
+        "../core-cm-test-summary-stress-v7.json"
+      ],
+      "details": "12/12 selected stress core tests passed; summary includes two sanity-related tests. These are not native ART stress repetitions."
+    },
+    {
+      "feature": "Rust binding contracts and sanity",
+      "status": "Complete at staged Rust test/build layer",
+      "evidence": [
+        "../rust-build-receipt-stress-v7.json",
+        "../rust-build-receipt-stress-v7-debug.json",
+        "../rust-test-receipt-stress-v7.json",
+        "../collector-profiles-stress-v7/debug/receipt.json"
+      ],
+      "details": "Current v7 release and debug Rust profiles link into their matching ART stress runs. Supplemental v7 receipts record 20 contracts, 55 concurrent binding tests and 1 stopped-gate test. Native per-process resolved library paths and artifact hashes are checked."
+    },
+    {
+      "feature": "Native controlled schedule sensitivity matrix",
+      "status": "COMPLETE: 48/48 validated outcomes",
+      "evidence": [
+        "../control-matrix-v7-native/summary.json",
+        "../validator-v4-evidence-check/revalidation.json"
+      ],
+      "details": "26 clean debug/release executions passed and 22 deliberate omission controls produced expected premature reclamation. Offline evidence validation passed all 48. Clean controls include SATB modes, Java weak and JNI weak exposure, cycle and reference cases. Validation demonstrates behavior under the exercised audit-gate schedules, not arbitrary scheduling."
+    },
+    {
+      "feature": "Nonempty native MMTk sanity traversal",
+      "status": "Validated after every completed Final/Full cycle in the declared clean stress runs",
+      "evidence": [
+        "../validator-v4-evidence-check/revalidation.json",
+        "../campaign-combined-audit-v3/summary.json",
+        "../campaign-combined-audit-v3/records.jsonl"
+      ],
+      "details": "Offline replay requires nonempty native-root and object-graph traversal after each completed Final/Full in every clean test. Intentional omissions may abort inside Final, so selected collection counts are kept separate from completed counts. Earlier empty-root sanity checks remain recorded as invalidated evidence in the failure ledger."
+    },
+    {
+      "feature": "Compiled SATB and Java/JNI weak exposure",
+      "status": "Controlled native tests and 1000 seeds per declared case/mode/profile/omission group validated",
+      "evidence": [
+        "../control-matrix-v7-native/summary.json",
+        "../validator-v4-evidence-check/revalidation.json",
+        "../campaign-combined-audit-v3/summary.json"
+      ],
+      "details": "Clean cases retained the exposed target; omission controls showed premature retirement of the exact strongly published target. All three compiled SATB modes and Java/JNI weak exposure publication modes are included. The marked gate constrains the schedule; Reference.get itself remains interpreted. One unsupported validator log-order assertion was corrected and disclosed."
+    },
+    {
+      "feature": "Seeded campaign pilot",
+      "status": "PASSED: 48/48 at six processes and48/48 at eight",
+      "evidence": [
+        "../seed-pilot-v7-native/summary.json",
+        "../seed-pilot-v7-jobs8-native/summary.json"
+      ],
+      "details": "Each pilot has26 clean passes and22 detected deliberate omissions; pilots do not establish1000 seeds per group."
+    },
+    {
+      "feature": "Legacy compatibility matrix and diagnostics",
+      "status": "PASSED: 38 positive,7 expected rejection,10 RC diagnostics",
+      "evidence": [
+        "../legacy-v7-verified.json",
+        "../diagnostics-v7-summary.json"
+      ],
+      "details": "Legacy ART debug/release used the release Rust collector. Two diagnostic passes reproduce the documented RC-only reference delay, not correct reference processing."
+    },
+    {
+      "feature": "Bulk seeded stress",
+      "status": "COMPLETE under corrected validator: 48000 unique runs, 1000 per group",
+      "evidence": [
+        "../seed-stress-v7-native/summary.json",
+        "../partial-v7-revalidation-v5/summary.json",
+        "../gate-order-investigation-v1.json",
+        "../validator-v5-order-selfcheck/summary.json",
+        "../gate-order-v5-pair-native/summary.json",
+        "../seed-remainder-v7-v5-native/summary.json",
+        "../cycle-endpoint-investigation-v1.json",
+        "../partial-v7-revalidation-v6/summary.json",
+        "../validator-v6-cycle-selfcheck-v3/summary.json",
+        "../cycle-endpoint-v6-pair-native/summary.json",
+        "../seed-tail-v7-v6-native/summary.json",
+        "../campaign-combined-audit-v3/summary.json",
+        "../campaign-combined-audit-v3/records.jsonl"
+      ],
+      "details": "The first segment stopped at 25380 on a validator log-order false positive; the second stopped at 8513 on an unsupported Java-endpoint quiescence assumption. Both failed_partial summaries and failed runs remain intact. All 33893 saved outcomes were revalidated under v6, then only the 14107 unused seeds ran. The offline combined audit confirms 26000 clean passes and 22000 detected omissions across 48 groups, 1000 per group. No collector correctness failure was observed in these runs; two original harness failures are reported. This is restricted fixture evidence, not arbitrary concurrent-interleaving coverage."
+    },
+    {
+      "feature": "Full/FinalMark reference processing",
+      "status": "Current candidate Final-only endpoints proven; pressure clearing is separate",
+      "evidence": [
+        "../control-matrix-v7-native/debug-references-interpreted-none/stdout.jsonl",
+        "../control-matrix-v7-native/release-references-interpreted-none/stdout.jsonl",
+        "../legacy-v7-verified.json"
+      ],
+      "details": "Accepted baseline debug/release Final-only endpoint: RC1 Initial1 Final1 Full0, weak cleared, nonemergency soft retained, ordinary phantom enqueued and finalizer ran with child visible. Later Full controls are distinct. This does not prove soft clearing under allocation pressure or all finalizer/resurrection cases."
+    },
+    {
+      "feature": "RC-only Java reference semantics",
+      "status": "DOCUMENTED DESIGN LIMITATION (GAP-REF-001 reclassified by user)",
+      "evidence": [
+        "../diagnostics-v7-summary.json",
+        "protocol.json",
+        "reference-design-limitation.md"
+      ],
+      "details": "Reference processing takes place at tracing cycles (FinalMark or Full). RC retains referents until tracing processing; no RC-time reference processor planned. Weak clearing, queues and finalizers can therefore be delayed through RC pauses. One soft-before-OOME fixture passed both final native v2 + core reuse v2 profiles: 64 initially present, 0 uncleared at first OOME. See reference-design-limitation.md."
+    },
+    {
+      "feature": "Compiled Reference.get",
+      "status": "Not compiled in these fixtures",
+      "evidence": [
+        "../protocol.json",
+        "../fixtures-candidate-v5/receipt.json"
+      ],
+      "details": "Reference.get itself executes interpreted; publication into the target owner uses restricted compiled methods. Avoid saying weak get is compiled."
+    },
+    {
+      "feature": "Audit gate scheduling",
+      "status": "Validated only under constrained controlled schedules",
+      "evidence": [
+        "../control-matrix-v7-native/summary.json",
+        "../validator-v4-evidence-check/revalidation.json",
+        "../gate-order-investigation-v1.json",
+        "../validator-v5-order-selfcheck/summary.json"
+      ],
+      "details": "The worker gate controls the mutation-sensitive sequence. Atomic gate snapshots establish post-unlock parked state; the parked log can appear after those snapshots because flag publication precedes logging. V5 enforces causal ordering and retains all required gate, active-mark, white-target, publication, mutation-selection and retirement checks. It does not establish arbitrary interleavings."
+    },
+    {
+      "feature": "Evacuation",
+      "status": "Disabled; REQUIRED before performance evaluation or an explicitly handicapped result",
+      "evidence": [
+        "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/feature-matrix-concurrent.json"
+      ],
+      "details": "Moving compressed references/native writeback remain unvalidated."
+    },
+    {
+      "feature": "Parallel GC workers",
+      "status": "Disabled; REQUIRED before performance evaluation or an explicitly handicapped result",
+      "evidence": [
+        "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/feature-matrix-concurrent.json"
+      ],
+      "details": "Current bridge and campaign use a single worker."
+    },
+    {
+      "feature": "Collector configuration",
+      "status": "One-worker nonmoving x86_64 Linux container only",
+      "evidence": [
+        "../build-receipt.json",
+        "../protocol.json"
+      ],
+      "details": "Lazy decrements and nursery lazy sweeping remain disabled while the eager single-worker bridge and retirement ordering are validated. Evacuation and parallel workers need moving-reference/native-writeback and worker synchronization validation. No ARM64, CMC or bare-metal result."
+    },
+    {
+      "feature": "FinalMark discovery cost",
+      "status": "Enabled with O(all allocated objects) stopped enumeration",
+      "evidence": [
+        "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/feature-matrix-concurrent.json"
+      ],
+      "details": "Must be optimized or explicitly disclosed before performance evaluation."
+    },
+    {
+      "feature": "Performance readiness",
+      "status": "NOT READY",
+      "evidence": [
+        "../protocol.json",
+        "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/feature-matrix-concurrent.json"
+      ],
+      "details": "Evacuation and parallel workers are required before evaluation; any earlier comparison must be explicitly labeled handicapped."
+    },
+    {
+      "feature": "Ungated multi-mutator correctness stress",
+      "status": "PASSED: release 28808.713045 seconds/54141 cycles; debug 7202.025171 seconds/2939 cycles; zero failures",
+      "evidence": [
+        "long-run-inputs.json",
+        "ungated-reuse-v2-long-pair.json",
+        "pilot-summary.json",
+        "LONG-STRESS.md"
+      ],
+      "details": "Four application threads per process mutate shared arrays, read weak referents, publish/drop strong references and allocate. No scheduling gate or explicit GC. Sanity traversal is required after every completed Final/Full tracing cycle; RC pauses are counted separately. Current candidate corrects kept-referent leases and recycled-hole VO metadata. Existing source retains the assertions and diagnostic evidence."
+    },
+    {
+      "feature": "Correctness instrumentation",
+      "status": "Enabled; not a performance configuration",
+      "evidence": [
+        "core-reuse-fix-v2.patch",
+        "long-run-inputs.json"
+      ],
+      "details": "Sanity traversals, collection/audit logs and temporary RC-dead-hole identity checks remain enabled. The stale-range diagnostic logs at most eight ranges per process. Performance evaluation must use an explicitly specified instrumentation configuration and meet the existing evacuation/parallel-worker prerequisites."
+    }
+  ],
+  "not_claimed": [
+    "Reference processing during RC-only pauses is intentionally absent; retention and delayed reference/finalizer processing are design limitations.",
+    "No exhaustive interleaving coverage, full upstream ART/MMTk suite, Android application or production-readiness claim.",
+    "No evacuation, parallel-GC-worker, ARM64, bare-metal, CMC comparison or performance result.",
+    "Both original native segments remain failed_partial; two original harness failures are reported separately from collector outcomes.",
+    "The original48000 gated runs were not rerun on the corrected native/core candidate; current-candidate validation is separately reported."
+  ],
+  "checkpoint": "Phase1 CLOSED for the declared research configuration; both required ungated duration runs passed.",
+  "evidence_scope": "Historical entries below describe the accepted stress-v4/stress-v7 baseline unless a closeout artifact is cited. The baseline failed ungated pilots. New native reference-fix-v2 validation is separate; old 48000 runs are not rerun claims for that candidate.",
+  "current_candidate": {
+    "native": "native-fix-v2-receipt.json",
+    "core": "core-reuse-fix-v2",
+    "collectors": "collector-profiles-reuse-v2",
+    "fixture": "build-v1",
+    "long_campaign": "ungated-reuse-v2-long-pair.json",
+    "prerequisite_report": "CORRECTIONS.md",
+    "long_result": "long-stress-summary.json"
+  },
+  "artifact_scope": "The artifacts field and historical feature entries describe the accepted earlier baseline. Use current_candidate and its closeout reports for the final corrected binary.",
+  "phase2": {
+    "status": "started_target_required",
+    "report": "<WORKSPACE>/results/lxr-phase2-baselines-20261117/STATUS.md"
+  }
+}

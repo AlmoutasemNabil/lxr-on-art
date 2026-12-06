@@ -1,0 +1,27 @@
+{
+  "commands": [
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+      "--release",
+      "11",
+      "-Xlint:all",
+      "-d",
+      "<WORKSPACE>/results/lxr-rc-audit-k7z4z8bi/rc-classes-v5",
+      "<AOSP_ROOT>/out/lxr-rc-audit-k7z4z8bi/art/tools/headless-java-smoke/RcBringupFixture.java"
+    ],
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+      "-cp",
+      "<USER_HOME><ANDROID_SDK>/sdk/build-tools/36.0.0/lib/d8.jar",
+      "com.android.tools.r8.D8",
+      "--min-api",
+      "28",
+      "--output",
+      "<WORKSPACE>/results/lxr-rc-audit-k7z4z8bi/rc-dex-v5",
+      "<WORKSPACE>/results/lxr-rc-audit-k7z4z8bi/rc-classes-v5/RcBringupFixture$GapFinalizable.class",
+      "<WORKSPACE>/results/lxr-rc-audit-k7z4z8bi/rc-classes-v5/RcBringupFixture.class"
+    ]
+  ],
+  "source_sha256": "8d9c548affd73cdb79aa0f4bb1060c0cc05a6c2351195a01df0d1cf0256d4790",
+  "dex_sha256": "b73176672ed5a9ecaf885f26e8db552bbb6871adcbfe0bdbf15e76a9959f95d4"
+}

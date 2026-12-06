@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "expected": 2,
+  "completed": 2,
+  "results": [
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113200,
+      "run": "control-first-pair-v7-native/debug-satb-conservative-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "compiled-satb",
+      "seed": 113200,
+      "run": "control-first-pair-v7-native/debug-satb-conservative-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "error": null
+    }
+  ]
+}

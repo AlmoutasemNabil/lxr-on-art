@@ -1,0 +1,33 @@
+{
+  "tree": "53f92280d4631248ccfc5c9c7e84abfd5ddaffe9",
+  "artifacts": [
+    {
+      "path": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/binaries-stress-v1/host/linux-x86/lib64/libart.so",
+      "sha256": "0fca568a8237be05f0b4125ffe066d18e62ae2f065bb60c173e78478e3907dc6"
+    },
+    {
+      "path": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/binaries-stress-v1/host/linux-x86/lib64/libartd.so",
+      "sha256": "10807fff67249ed5697db4a282726eefe62975729a3b30c706b8da17bdf266eb"
+    },
+    {
+      "path": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/binaries-stress-v1/host/linux-x86/lib64/libart_headless_smoke.so",
+      "sha256": "c9f3d09fccb6b8e12ba5b2467a262919eac79d15a4d79240b54bf4aacf391515"
+    },
+    {
+      "path": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/binaries-stress-v1/host/linux-x86/lib64/libart_headless_smoked.so",
+      "sha256": "7c8b0a6d7f8baa144443b04f8b495502d7ada6c3a8fd04b38271e8ddebbbcc53"
+    },
+    {
+      "path": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/binaries-stress-v1/host/linux-x86/bin/dex2oat64",
+      "sha256": "2aeb5bc98aa22ea0d1a95c082a62d76413e925c5fdaf55d3723d28e778fc02c5"
+    },
+    {
+      "path": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/binaries-stress-v1/host/linux-x86/bin/dex2oatd64",
+      "sha256": "8a9e07a9ca7ac05073280a2e09924f12777a420673d27616b037150163e61988"
+    },
+    {
+      "path": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/binaries-stress-v1/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+      "sha256": "a731a6aa75eb3905838c165b194c13806eb2b12cd224842ce8ee45c5a1cb9ce4"
+    }
+  ]
+}

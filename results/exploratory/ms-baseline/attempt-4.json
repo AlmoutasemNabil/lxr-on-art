@@ -1,0 +1,6 @@
+{
+  "time_utc": "2026-11-20T21:31:31.613416+00:00",
+  "attempt": 4,
+  "status": "superseded_after_successful_graph_and_236_tasks",
+  "detail": "Main graph3391 targets; interrupted Ninja with SIGINT while no linker process active, to raise build concurrency from2 to4 under root instruction. Completed objects/bootstrap/finder/Ninja graph retained."
+}

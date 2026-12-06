@@ -1,0 +1,308 @@
+{
+  "status": "passed",
+  "scope": "diagnostic_profile_only",
+  "timed_rc_pauses": 68,
+  "total_rc_cpu_ns": 12312207246,
+  "top5": [
+    {
+      "scope": "native_owner_rescan",
+      "cpu_ns": 4971766933,
+      "wall_ns": 4972004445,
+      "calls": 68,
+      "units": 4481884,
+      "mean_cpu_ns_per_rc": 73114219.60294117,
+      "cpu_fraction": 0.40380793091468076
+    },
+    {
+      "scope": "mmtk::plan::lxr::gc_work::rc::ProcessIncs<mmtk_art_headless_host::Art, 2>",
+      "cpu_ns": 2381670348,
+      "wall_ns": 2381538826,
+      "calls": 508,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 35024563.941176474,
+      "cpu_fraction": 0.19343975457964768
+    },
+    {
+      "scope": "mmtk::plan::lxr::gc_work::rc::ProcessIncs<mmtk_art_headless_host::Art, 1>",
+      "cpu_ns": 2178407134,
+      "wall_ns": 2179945704,
+      "calls": 3552,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 32035399.029411763,
+      "cpu_fraction": 0.17693067461220024
+    },
+    {
+      "scope": "mmtk::policy::vmspace::ScanVmSpaceRootObjects<mmtk::plan::lxr::gc_work::LXRGCWorkContext<mmtk_art_headless_host::Art>>",
+      "cpu_ns": 1817354509,
+      "wall_ns": 1817296447,
+      "calls": 340,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 26725801.602941178,
+      "cpu_fraction": 0.14760590629193832
+    },
+    {
+      "scope": "mmtk::plan::lxr::gc_work::rc::ProcessDecs<mmtk_art_headless_host::Art>",
+      "cpu_ns": 832952883,
+      "wall_ns": 832192657,
+      "calls": 1607,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 12249307.102941176,
+      "cpu_fraction": 0.06765260414785582
+    }
+  ],
+  "all_contributors": [
+    {
+      "scope": "native_owner_rescan",
+      "cpu_ns": 4971766933,
+      "wall_ns": 4972004445,
+      "calls": 68,
+      "units": 4481884,
+      "mean_cpu_ns_per_rc": 73114219.60294117,
+      "cpu_fraction": 0.40380793091468076
+    },
+    {
+      "scope": "mmtk::plan::lxr::gc_work::rc::ProcessIncs<mmtk_art_headless_host::Art, 2>",
+      "cpu_ns": 2381670348,
+      "wall_ns": 2381538826,
+      "calls": 508,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 35024563.941176474,
+      "cpu_fraction": 0.19343975457964768
+    },
+    {
+      "scope": "mmtk::plan::lxr::gc_work::rc::ProcessIncs<mmtk_art_headless_host::Art, 1>",
+      "cpu_ns": 2178407134,
+      "wall_ns": 2179945704,
+      "calls": 3552,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 32035399.029411763,
+      "cpu_fraction": 0.17693067461220024
+    },
+    {
+      "scope": "mmtk::policy::vmspace::ScanVmSpaceRootObjects<mmtk::plan::lxr::gc_work::LXRGCWorkContext<mmtk_art_headless_host::Art>>",
+      "cpu_ns": 1817354509,
+      "wall_ns": 1817296447,
+      "calls": 340,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 26725801.602941178,
+      "cpu_fraction": 0.14760590629193832
+    },
+    {
+      "scope": "mmtk::plan::lxr::gc_work::rc::ProcessDecs<mmtk_art_headless_host::Art>",
+      "cpu_ns": 832952883,
+      "wall_ns": 832192657,
+      "calls": 1607,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 12249307.102941176,
+      "cpu_fraction": 0.06765260414785582
+    },
+    {
+      "scope": "mmtk::plan::lxr::gc_work::rc::CollectNodeRoots<mmtk_art_headless_host::Art>",
+      "cpu_ns": 39553619,
+      "wall_ns": 39467808,
+      "calls": 2040,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 581670.8676470588,
+      "cpu_fraction": 0.0032125530548432093
+    },
+    {
+      "scope": "mmtk::plan::lxr::full_references::FinishRC",
+      "cpu_ns": 39365053,
+      "wall_ns": 39339004,
+      "calls": 68,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 578897.8382352941,
+      "cpu_fraction": 0.003197237685613922
+    },
+    {
+      "scope": "scheduler_or_unscoped",
+      "cpu_ns": 15278834,
+      "wall_ns": 17530483,
+      "calls": 0,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 224688.73529411765,
+      "cpu_fraction": 0.001240950033956243
+    },
+    {
+      "scope": "scan_all_roots",
+      "cpu_ns": 7844502,
+      "wall_ns": 7846088,
+      "calls": 68,
+      "units": 68,
+      "mean_cpu_ns_per_rc": 115360.32352941176,
+      "cpu_fraction": 0.0006371320627784696
+    },
+    {
+      "scope": "mmtk::policy::vmspace::ScanVmSpaceRoots<mmtk::plan::lxr::gc_work::LXRGCWorkContext<mmtk_art_headless_host::Art>>",
+      "cpu_ns": 7437551,
+      "wall_ns": 7401922,
+      "calls": 68,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 109375.75,
+      "cpu_fraction": 0.0006040794190185775
+    },
+    {
+      "scope": "mmtk::scheduler::gc_work::StopMutators<mmtk::plan::lxr::gc_work::LXRGCWorkContext<mmtk_art_headless_host::Art>>",
+      "cpu_ns": 5280694,
+      "wall_ns": 87352864,
+      "calls": 68,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 77657.26470588235,
+      "cpu_fraction": 0.00042889905071372126
+    },
+    {
+      "scope": "mmtk::plan::lxr::full_references::RefreshNative",
+      "cpu_ns": 4787210,
+      "wall_ns": 83181908,
+      "calls": 68,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 70400.14705882352,
+      "cpu_fraction": 0.0003888181789301242
+    },
+    {
+      "scope": "mmtk::plan::lxr::gc_work::nursery_sweeping::SweepBlocksAfterDecs",
+      "cpu_ns": 2841830,
+      "wall_ns": 2836349,
+      "calls": 68,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 41791.617647058825,
+      "cpu_fraction": 0.0002308140159777814
+    },
+    {
+      "scope": "mmtk::plan::lxr::full_references::RefreshSystemWeaks",
+      "cpu_ns": 2504909,
+      "wall_ns": 2531616,
+      "calls": 68,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 36836.89705882353,
+      "cpu_fraction": 0.00020344922319381821
+    },
+    {
+      "scope": "mmtk::scheduler::gc_work::Release<mmtk::plan::lxr::gc_work::LXRGCWorkContext<mmtk_art_headless_host::Art>>",
+      "cpu_ns": 2493578,
+      "wall_ns": 2486618,
+      "calls": 68,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 36670.26470588235,
+      "cpu_fraction": 0.00020252891704776295
+    },
+    {
+      "scope": "native_suspend_mutators",
+      "cpu_ns": 876949,
+      "wall_ns": 874229,
+      "calls": 68,
+      "units": 68,
+      "mean_cpu_ns_per_rc": 12896.308823529413,
+      "cpu_fraction": 7.122597780222582e-05
+    },
+    {
+      "scope": "mmtk::scheduler::gc_work::ScanMutatorRoots<mmtk::plan::lxr::gc_work::LXRGCWorkContext<mmtk_art_headless_host::Art>>",
+      "cpu_ns": 870354,
+      "wall_ns": 900025,
+      "calls": 408,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 12799.323529411764,
+      "cpu_fraction": 7.069033054838817e-05
+    },
+    {
+      "scope": "mmtk::scheduler::gc_work::ReleaseMutator<mmtk_art_headless_host::Art>",
+      "cpu_ns": 358485,
+      "wall_ns": 350657,
+      "calls": 408,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 5271.838235294118,
+      "cpu_fraction": 2.9116225290673602e-05
+    },
+    {
+      "scope": "flush_mutators",
+      "cpu_ns": 301779,
+      "wall_ns": 300524,
+      "calls": 68,
+      "units": 68,
+      "mean_cpu_ns_per_rc": 4437.926470588235,
+      "cpu_fraction": 2.451055232992786e-05
+    },
+    {
+      "scope": "mmtk::plan::lxr::gc_work::prepare::FastRCPrepare",
+      "cpu_ns": 161979,
+      "wall_ns": 162163,
+      "calls": 68,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 2382.044117647059,
+      "cpu_fraction": 1.3155967631443491e-05
+    },
+    {
+      "scope": "mmtk::scheduler::gc_work::ReleaseCollector",
+      "cpu_ns": 98113,
+      "wall_ns": 97693,
+      "calls": 68,
+      "units": 0,
+      "mean_cpu_ns_per_rc": 1442.8382352941176,
+      "cpu_fraction": 7.968758000875516e-06
+    }
+  ],
+  "runs": [
+    {
+      "log": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/profile-20261123-churn-4x-r0/stderr.log",
+      "timed_rc_pauses": 34,
+      "rc_cpu_p50_ns": 183231888.5,
+      "top5_exclusive_cpu_ns": [
+        [
+          "native_owner_rescan",
+          2492090146
+        ],
+        [
+          "mmtk::plan::lxr::gc_work::rc::ProcessIncs<mmtk_art_headless_host::Art, 2>",
+          1198064916
+        ],
+        [
+          "mmtk::plan::lxr::gc_work::rc::ProcessIncs<mmtk_art_headless_host::Art, 1>",
+          1094945836
+        ],
+        [
+          "mmtk::policy::vmspace::ScanVmSpaceRootObjects<mmtk::plan::lxr::gc_work::LXRGCWorkContext<mmtk_art_headless_host::Art>>",
+          886738409
+        ],
+        [
+          "mmtk::plan::lxr::gc_work::rc::ProcessDecs<mmtk_art_headless_host::Art>",
+          425085428
+        ]
+      ],
+      "all_pauses_balanced": true
+    },
+    {
+      "log": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/profile-20261123-churn-4x-r1/stderr.log",
+      "timed_rc_pauses": 34,
+      "rc_cpu_p50_ns": 182721886.0,
+      "top5_exclusive_cpu_ns": [
+        [
+          "native_owner_rescan",
+          2479676787
+        ],
+        [
+          "mmtk::plan::lxr::gc_work::rc::ProcessIncs<mmtk_art_headless_host::Art, 2>",
+          1183605432
+        ],
+        [
+          "mmtk::plan::lxr::gc_work::rc::ProcessIncs<mmtk_art_headless_host::Art, 1>",
+          1083461298
+        ],
+        [
+          "mmtk::policy::vmspace::ScanVmSpaceRootObjects<mmtk::plan::lxr::gc_work::LXRGCWorkContext<mmtk_art_headless_host::Art>>",
+          930616100
+        ],
+        [
+          "mmtk::plan::lxr::gc_work::rc::ProcessDecs<mmtk_art_headless_host::Art>",
+          407867455
+        ]
+      ],
+      "all_pauses_balanced": true
+    }
+  ],
+  "caveats": [
+    "Current worker CPU only, not mutator or all-thread CPU.",
+    "Exclusive scopes sum exactly to saved pause CPU and wall timestamps.",
+    "Profiler bookkeeping is included; this is attribution, not an accepted performance result.",
+    "Scope units have scope-specific meanings; packet units default to zero."
+  ]
+}

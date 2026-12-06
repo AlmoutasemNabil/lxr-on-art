@@ -1,0 +1,110 @@
+{
+  "status": "provisional_v1_raw_runtime_evidence_harness_collector_row_check_failed",
+  "variant": "pre-metadata remembered-set/native ABI10-11 diagnostic variant, not historical baseline DSO",
+  "first_failure": {
+    "sequence": 62755,
+    "tid": 25,
+    "type": "[B",
+    "native_requested_bytes": 76,
+    "mmtk_aligned_bytes": 80,
+    "alignment": 8,
+    "allocator": "Default",
+    "error_kind": "heap"
+  },
+  "phase": "Only setup stdout event; no warmup/measurement begin event. Failure during setup construction, not a timed sample.",
+  "heap": {
+    "seq": "62755",
+    "total_pages": "2108",
+    "charged_used_pages": "2062",
+    "reserved_pages": "2108",
+    "collection_reserved_pages": "46",
+    "available_pages": "0",
+    "free_pages": "46",
+    "page_bytes": "4096",
+    "last_gc_report_live_available": "true",
+    "last_gc_report_live_bytes": "0",
+    "live_capture_count": "4",
+    "live_snapshot_may_lag": "true",
+    "live_scope": "all_reported_spaces_not_exact_oom",
+    "count_live_bytes_enabled": "true",
+    "event": "LXR_OOM_HEAP",
+    "log_line": 47
+  },
+  "per_space": [
+    {
+      "seq": "62755",
+      "name": "immix",
+      "data_reserved_pages": "936",
+      "data_committed_pages": "936",
+      "metadata_charged_pages": "1084",
+      "total_charged_pages": "2020",
+      "available_physical_pages": "3072",
+      "event": "LXR_OOM_SPACE",
+      "log_line": 48
+    },
+    {
+      "seq": "62755",
+      "name": "immortal",
+      "data_reserved_pages": "0",
+      "data_committed_pages": "0",
+      "metadata_charged_pages": "0",
+      "total_charged_pages": "0",
+      "available_physical_pages": "6144",
+      "event": "LXR_OOM_SPACE",
+      "log_line": 49
+    },
+    {
+      "seq": "62755",
+      "name": "los",
+      "data_reserved_pages": "33",
+      "data_committed_pages": "33",
+      "metadata_charged_pages": "9",
+      "total_charged_pages": "42",
+      "available_physical_pages": "4063",
+      "event": "LXR_OOM_SPACE",
+      "log_line": 50
+    },
+    {
+      "seq": "62755",
+      "name": "nonmoving",
+      "data_reserved_pages": "0",
+      "data_committed_pages": "0",
+      "metadata_charged_pages": "0",
+      "total_charged_pages": "0",
+      "available_physical_pages": "3072",
+      "event": "LXR_OOM_SPACE",
+      "log_line": 51
+    },
+    {
+      "seq": "62755",
+      "name": "vm_space",
+      "data_reserved_pages": "401",
+      "data_committed_pages": "401",
+      "metadata_charged_pages": "48",
+      "total_charged_pages": "449",
+      "available_physical_pages": "0",
+      "event": "LXR_OOM_SPACE",
+      "log_line": 52
+    }
+  ],
+  "interpretation": [
+    "Heap budget reserve exhausted: reserved_pages equals total_pages2108, available_pages0. Free46pages are all covered by collection reserve46 and are not available allocation headroom.",
+    "Plan charged_used2062 equals Immix2020 plus LOS42. VM-space449 reported pages are not added to this plan used-page budget; do not sum all per-space rows blindly.",
+    "Failure is a small80-byte Default allocation for byte[]; not a LOS request or reported OS mmap failure. Resource available_physical_pages is a page-resource capacity counter, not OS free RAM.",
+    "All live-byte captures are0 despite enabled counting and map availability. This is uninformative/unavailable object-live evidence for LXR; does not show an empty live heap. Use fixed workload basis unchanged."
+  ],
+  "pointer_charge_counterfactual_at_same_snapshot": {
+    "forwarding_pointer_ratio": "64 metadata bits per8-byte data region =1 metadata byte per data byte",
+    "removable_immix_pointer_pages": 936,
+    "removable_charged_bytes": 3833856,
+    "immix_metadata_pages_before": 1084,
+    "immix_metadata_pages_after_pointer_only": 148,
+    "immix_total_charged_pages_after": 1084,
+    "plan_charged_used_pages_after": 1126,
+    "plan_reserved_pages_after_if_other_reserves_unchanged": 1172,
+    "plan_available_pages_after_if_other_reserves_unchanged": 936,
+    "scope": "Counterfactual budget charge/mapping at observed data-page count only. Not an RSS saving prediction, measured post-fix outcome, or proof full workload completes."
+  },
+  "raw_source": "runs/oom-pre-metadata-v1-churn/stderr.log",
+  "pending": "Await complete validated v2 churn/list/cache evidence before final3-case diagnosis."
+}

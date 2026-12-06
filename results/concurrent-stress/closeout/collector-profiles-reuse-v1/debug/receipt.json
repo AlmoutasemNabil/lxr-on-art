@@ -1,0 +1,19 @@
+{
+  "profile": "debug",
+  "path": "/record/closeout/collector-profiles-reuse-v1/debug/libmmtk_art_headless_host.so",
+  "sha256": "0705be27d3b0d1e3b80847c82e7993683097e6bc020c6f511ccc77a04c0b8713",
+  "wrapper": "/record/closeout/collector-profiles-reuse-v1/debug/launch.sh",
+  "wrapper_sha256": "c0eab26869285fbf1f9bec25355cef251c3200fc65328f3bd969890afe61af4f",
+  "archive_sha256": "d2ed2cc10d5db63a183718fad05bdbf1702f4befdb507dae38c1ec9a7696c077",
+  "rust_receipt_sha256": "dab65dba07049f59193c0d2ae6696e3b4033ad6d33c275220ed6682ca811023e",
+  "rust_features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity"
+  ],
+  "sanity_enabled": true,
+  "source_manifest_sha256": "b54e606a6295d206dec1bd61482f5a29a7e146a78d3b386c0b652a290bfe54c4",
+  "base_native_receipt_sha256": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878",
+  "link_protocol_sha256": "fa6dfde369899265a9c87f1ef71e4554806e754d1c2129c38b53560d883e2e6a"
+}

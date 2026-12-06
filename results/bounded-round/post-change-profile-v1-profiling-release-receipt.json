@@ -1,0 +1,99 @@
+{
+  "label": "post-change-profile-v1-profiling-release",
+  "profile": "release",
+  "source_snapshot": "<WORKSPACE>/results/lxr-bounded-round-20261123/source-final-profile",
+  "build_snapshot": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-snapshots/post-change-profile-v1-profiling-release",
+  "target": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-post-change-profile-v1-profiling-release",
+  "requested_features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_measurement_detail"
+  ],
+  "exact_expected_binding_features": [
+    "headless_concurrent",
+    "headless_host_trial",
+    "headless_immix_non_moving",
+    "headless_measurement_detail",
+    "headless_metadata_32bit",
+    "headless_no_evac",
+    "headless_vo_bit",
+    "simple_scan_object"
+  ],
+  "exact_expected_core_features": [
+    "eager_sweeping",
+    "immix_non_moving",
+    "lxr_no_evac",
+    "lxr_no_lazy",
+    "lxr_no_mature_evac",
+    "lxr_no_nursery_evac",
+    "measurement_detail",
+    "non_moving_root",
+    "object_pinning",
+    "side_metadata_32bit",
+    "single_worker",
+    "vm_space",
+    "vo_bit"
+  ],
+  "archive_only": true,
+  "metadata_expected_applied": true,
+  "status": "built_archive_only",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_measurement_detail"
+  ],
+  "abi_upcalls_size": 200,
+  "abi_native_owner_kind_offset": 192,
+  "abi_struct_sha256": "ddd8aa152940bf502068010651d66b49581bc9ee168c0ba3c7b2c85bedad235c",
+  "abi_validation": "exact snapshot repr(C) definition and assertions match executed pinned-target layout test",
+  "abi_layout_test_receipt_sha256": "2494f2c8bc08b6ae0b8fd302266b5f0763c901c31fbc5f5e11647b8499703469",
+  "abi_reference_rust_receipt_sha256": "d3355b7366a54881fc601175549a7a589a0dd71804d75c584fde73aafc79fbbf",
+  "archive_path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-post-change-profile-v1-profiling-release/release/libmmtk_art_headless_host.a",
+  "archive_container_path": "/round/rust-target-post-change-profile-v1-profiling-release/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "6b8f48b6266c73a03dffa8a9d1c0748ebd742ce0bb53467b0cb332f848c78324",
+  "source_manifest": "<WORKSPACE>/results/lxr-bounded-round-20261123/post-change-profile-v1-profiling-release-sources.json",
+  "source_manifest_sha256": "63db6a06421a87e618ea3d34705fb2bbfddf7e086f183fc309c8e151e59cd6b8",
+  "audit_enabled": false,
+  "sanity_enabled": false,
+  "oom_diagnostics_compiled": false,
+  "detail_compiled": true,
+  "metadata_change_applied": true,
+  "native_linked": false,
+  "cargo_fingerprints": [
+    {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-post-change-profile-v1-profiling-release/release/.fingerprint/mmtk-art-headless-host-d2b8040037a74296/lib-mmtk_art_headless_host.json",
+      "sha256": "2b7f9c6794c1363f489a04ab39271be4fa34e74eff503dcbbb2fb495c2943806",
+      "features": [
+        "headless_concurrent",
+        "headless_host_trial",
+        "headless_immix_non_moving",
+        "headless_measurement_detail",
+        "headless_metadata_32bit",
+        "headless_no_evac",
+        "headless_vo_bit",
+        "simple_scan_object"
+      ]
+    },
+    {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-post-change-profile-v1-profiling-release/release/.fingerprint/mmtk-75c8571e6d0ff661/lib-mmtk.json",
+      "sha256": "73305ee033719e54b9d6a9f771b03b0b07b0b82c3d298baa058332cb6e27db7f",
+      "features": [
+        "eager_sweeping",
+        "immix_non_moving",
+        "lxr_no_evac",
+        "lxr_no_lazy",
+        "lxr_no_mature_evac",
+        "lxr_no_nursery_evac",
+        "measurement_detail",
+        "non_moving_root",
+        "object_pinning",
+        "side_metadata_32bit",
+        "single_worker",
+        "vm_space",
+        "vo_bit"
+      ]
+    }
+  ],
+  "core_dependency_fingerprint": 1822840235353422012,
+  "feature_verification": "exact sets; archive inode -> binding fingerprint -> direct core dependency hash"
+}

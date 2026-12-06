@@ -1,0 +1,25 @@
+{
+  "source": "<AOSP_ROOT>",
+  "old_record": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93",
+  "tools": "<WORKSPACE>/tools",
+  "image": "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+  "cpus": "0,1",
+  "benchmark": "benchmark-v4",
+  "collectors": {
+    "LXR": {
+      "art_host": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/art",
+      "output_host": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build",
+      "output_container": "/src/out/mmtk-headless-v2",
+      "boot_overlay": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/boot-images-v4/generated/javalib",
+      "collector_receipt": "candidate-measurement-final-v1-release/receipt.json",
+      "metrics_library": "native-metrics/lxr/libsignal_metrics.so"
+    },
+    "MS": {
+      "art_host": "<AOSP_ROOT>/out/lxr-phase2-stock-20261117/art",
+      "output_host": "<AOSP_ROOT>/out/lxr-signal-ms-20261120",
+      "output_container": "/src/out/lxr-signal-ms-20261120",
+      "metrics_library": "native-metrics/stock/libsignal_metrics.so"
+    }
+  },
+  "scope": "bounded exploratory handicapped round; final remembered-set+metadata candidate; no CMC comparison"
+}

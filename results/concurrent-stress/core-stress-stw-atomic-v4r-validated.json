@@ -1,0 +1,19 @@
+{
+  "run": "core-stress-stw-atomic-v4r",
+  "profile": "stw",
+  "selector": "plan::lxr::barrier::atomic_log_tests::mock_test_lxr_atomic_log_contention_and_adjacent_rearm",
+  "expected": 1,
+  "selected": [
+    1
+  ],
+  "results": [
+    [
+      1,
+      0
+    ]
+  ],
+  "names": [
+    "plan::lxr::barrier::atomic_log_tests::mock_test_lxr_atomic_log_contention_and_adjacent_rearm"
+  ],
+  "valid": true
+}

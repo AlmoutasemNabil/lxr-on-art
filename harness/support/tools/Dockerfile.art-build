@@ -1,0 +1,73 @@
+# syntax=docker/dockerfile:1
+# Ubuntu 22.04 image index verified 2026-11-10. Save the built image ID too:
+# distro package repositories remain mutable even with a pinned base image.
+FROM ubuntu:22.04@sha256:076e7bf82319619f28dd0aa9c02ab34b055ad37100395b4f49a2ffba04fb5e11
+
+ARG DEBIAN_FRONTEND=noninteractive
+ARG ART_ARC_UID=1000
+ARG ART_ARC_GID=1000
+ARG REPO_REVISION=020767b9d3de11088bf678e87784075d20751b04
+
+# These prerequisites use main/universe; omit unrelated component/backport indexes.
+# Keep Ubuntu's normal signed-index/package verification over its official mirrors.
+# Prefer smaller xz indexes and bound idle waits without disabling verification.
+RUN printf '%s\n' \
+      'deb http://archive.ubuntu.com/ubuntu/ jammy main universe' \
+      'deb http://archive.ubuntu.com/ubuntu/ jammy-updates main universe' \
+      'deb http://security.ubuntu.com/ubuntu/ jammy-security main universe' \
+      > /etc/apt/sources.list \
+ && printf '%s\n' \
+      'Acquire::GzipIndexes "true";' \
+      'Acquire::CompressionTypes::Order { "xz"; "gz"; };' \
+      > /etc/apt/apt.conf.d/docker-gzip-indexes \
+ && printf '%s\n' \
+      'Acquire::Retries "3";' \
+      'Acquire::http::Timeout "30";' \
+      'Acquire::https::Timeout "30";' \
+      'APT::Update::Error-Mode "any";' \
+      > /etc/apt/apt.conf.d/99androidarc-network \
+ && rm -f /etc/apt/apt.conf.d/docker-clean
+
+# Preserve indexes and downloaded .debs across failed/restarted builds. These
+# project-specific caches stay outside the image; locked sharing serializes apt.
+# Removing docker-clean above prevents its post-invoke hook deleting the cache.
+# AOSP prerequisites: https://source.android.com/docs/setup/start/requirements
+RUN --mount=type=cache,id=androidarc-jammy-amd64-apt-lists,target=/var/lib/apt/lists,sharing=locked \
+    --mount=type=cache,id=androidarc-jammy-amd64-apt-archives,target=/var/cache/apt/archives,sharing=locked \
+    apt-get update \
+ && apt-get install -y --no-install-recommends \
+      git ca-certificates gnupg flex bison build-essential zip curl \
+      zlib1g-dev libc6-dev-i386 x11proto-core-dev libx11-dev \
+      lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip fontconfig \
+      python3 python3-venv python3-pip rsync file locales bc time \
+      libncurses5 libncurses5-dev libssl-dev liblz4-tool lzop \
+ && locale-gen en_US.UTF-8
+
+# Pin both the launcher and the repo implementation used during init.
+RUN git init /opt/git-repo \
+ && git -C /opt/git-repo remote add origin https://gerrit.googlesource.com/git-repo \
+ && git -C /opt/git-repo fetch --depth=1 origin "${REPO_REVISION}" \
+ && git -C /opt/git-repo checkout --detach FETCH_HEAD \
+ && test "$(git -C /opt/git-repo rev-parse HEAD)" = "${REPO_REVISION}" \
+ && install -m 0755 /opt/git-repo/repo /usr/local/bin/repo \
+ && printf '%s\n' "${REPO_REVISION}" > /opt/git-repo-revision \
+ && dpkg-query -W -f='${Package}\t${Version}\n' > /opt/art-build-packages.tsv
+
+# Matching the macOS UID/GID avoids ownership mismatches on bind mounts.
+# No author identity or credentials are copied into this image.
+RUN if ! getent group "${ART_ARC_GID}" >/dev/null; then groupadd --gid "${ART_ARC_GID}" builder; fi \
+ && useradd --create-home --uid "${ART_ARC_UID}" --gid "${ART_ARC_GID}" --shell /bin/bash builder
+
+# The 32-bit host ART binaries need GCC's unwind runtime at execution time.
+# Keep this small layer separate so an existing compiler image remains cached.
+RUN --mount=type=cache,id=androidarc-jammy-amd64-apt-lists,target=/var/lib/apt/lists,sharing=locked \
+    --mount=type=cache,id=androidarc-jammy-amd64-apt-archives,target=/var/cache/apt/archives,sharing=locked \
+    apt-get update \
+ && apt-get install -y --no-install-recommends lib32gcc-s1 \
+ && test -s /usr/lib32/libgcc_s.so.1 \
+ && dpkg-query -W -f='${Package}\t${Version}\n' > /opt/art-build-packages.tsv
+
+ENV LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
+USER builder
+WORKDIR /src
+CMD ["/bin/bash"]

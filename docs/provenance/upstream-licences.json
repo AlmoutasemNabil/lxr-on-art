@@ -1,0 +1,44 @@
+[
+  {
+    "file": "ART-NOTICE",
+    "url": "https://android.googlesource.com/platform/art/+/6484611fd45e69db9f33f98bfd6864014b030ecf/NOTICE?format=TEXT",
+    "sha256": "613c3a67424d8f9f32da434d1b98a610f98a7df6c2350c3429d9da975f0405fd",
+    "bytes": 10695
+  },
+  {
+    "file": "mmtk-core-LICENSE-APACHE",
+    "url": "https://raw.githubusercontent.com/mmtk/mmtk-core/d154f4f0dcca27439b920165ce5c948ca18aef24/LICENSE-APACHE",
+    "sha256": "b6ead6b7a74ec7c86df7bfb3723e6fb053fa007d1fd39a6c88fb5b8790c4a9d9",
+    "bytes": 9860
+  },
+  {
+    "file": "mmtk-core-LICENSE-MIT",
+    "url": "https://raw.githubusercontent.com/mmtk/mmtk-core/d154f4f0dcca27439b920165ce5c948ca18aef24/LICENSE-MIT",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "bytes": 1023
+  },
+  {
+    "file": "mmtk-core-COPYRIGHT",
+    "url": "https://raw.githubusercontent.com/mmtk/mmtk-core/d154f4f0dcca27439b920165ce5c948ca18aef24/COPYRIGHT",
+    "sha256": "19f7e89fe20b33565c4e7e99bf4eda9b07dabfd3446f219ab0bdec88a2f82487",
+    "bytes": 552
+  },
+  {
+    "file": "mmtk-core-Cargo.toml",
+    "url": "https://raw.githubusercontent.com/mmtk/mmtk-core/d154f4f0dcca27439b920165ce5c948ca18aef24/Cargo.toml",
+    "sha256": "110ed6cda422a7571e0d000e15052ecfe3f6252495d5c3b35716f07c47070b65",
+    "bytes": 13130
+  },
+  {
+    "file": "mmtk-art-LICENSE-APACHE",
+    "url": "https://raw.githubusercontent.com/k-sareen/mmtk-art/1e5c0e0804222d59bf43e41235a2d0c5edc1d312/LICENSE-APACHE",
+    "sha256": "b6ead6b7a74ec7c86df7bfb3723e6fb053fa007d1fd39a6c88fb5b8790c4a9d9",
+    "bytes": 9860
+  },
+  {
+    "file": "mmtk-art-LICENSE-MIT",
+    "url": "https://raw.githubusercontent.com/k-sareen/mmtk-art/1e5c0e0804222d59bf43e41235a2d0c5edc1d312/LICENSE-MIT",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "bytes": 1023
+  }
+]

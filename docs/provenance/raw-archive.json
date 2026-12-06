@@ -1,0 +1,10 @@
+{
+  "status": "verified-local-archive-not-uploaded",
+  "archive": "lxr-on-art-raw-results.tar.gz",
+  "bytes": 119241147,
+  "sha256": "f3fb4b05fed8c62a9fe5896a26f5b5a863dd91b5141615d8f7101ffb10740caf",
+  "files": 1789,
+  "uncompressed_bytes": 1429764704,
+  "manifest_sha256": "a9586ffe17bda861393c77c9b3f6cba0073bb479b7618d6c633dd9b85bc18ca6",
+  "verification": "Every archived file hashed and compared; safe relative names; normalized ownership/timestamps; no extraction or upload."
+}

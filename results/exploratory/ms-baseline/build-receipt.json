@@ -1,0 +1,74 @@
+{
+  "status": "ready",
+  "updated_utc": "2026-11-20T23:11:26.499174+00:00",
+  "attempt": 6,
+  "container": "lxr-signal-ms-build-attempt6",
+  "source": "<AOSP_ROOT>/out/lxr-phase2-stock-20261117/art",
+  "source_revision": "6484611fd45e69db9f33f98bfd6864014b030ecf",
+  "source_verification": "Prepared clean stock ART archive/revision record reused; fresh full file sweep cancelled as unnecessary for scope",
+  "dependencies": "Prior pinned manifest reused as prior-pinned-dependency-manifest.xml; non-ART working tree not freshly swept; mounted read-only",
+  "output": "<AOSP_ROOT>/out/lxr-signal-ms-20261120",
+  "image_id": "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+  "environment": {
+    "ART_DEFAULT_GC_TYPE": "MS",
+    "ART_USE_READ_BARRIER": "false",
+    "SOONG_ALLOW_MISSING_DEPENDENCIES": "true",
+    "TARGET_BUILD_UNBUNDLED": "true",
+    "TARGET_BUILD_APPS": "unset",
+    "OUT_DIR": "/src/out/lxr-signal-ms-20261120"
+  },
+  "jobs": 4,
+  "target": "explicit release64 installed paths in build-targets.txt",
+  "artifact_ready": true,
+  "stage": "complete",
+  "output_isolation": "tmpfs /src/out with .out-dir prune marker, only new MS output bind mounted; stock ART overlay read-only",
+  "cache": "external /record/go-cache; /tmp tmpfs2GiB; GOMAXPROCS=4",
+  "build_exit_code": 0,
+  "build_completed": "3146/3146; successful 01:29:33",
+  "runtime_host_out": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86",
+  "runtime_container_host_out": "/src/out/lxr-signal-ms-20261120/host/linux-x86",
+  "boot_configuration": "boot-configuration.json",
+  "boot_packaging": "boot-companion-installation.json",
+  "smoke": {
+    "exit_code": 0,
+    "output": {
+      "schema": 1,
+      "suite": "arc-java-semantics",
+      "passed": 8,
+      "vm": "Dalvik"
+    },
+    "startup_collector": "CollectorTypeMS",
+    "actual_collection_names": [
+      "mark sweep"
+    ],
+    "logged_collections": 10,
+    "imageless_fallback": false,
+    "launcher_warning": "Nonfatal attempted mkdir /src/android-data6 on read-only source; external ANDROID_DATA recommended for campaign",
+    "source_records": "Prepared clean ART stock-source.json plus prior pinned dependency manifest; non-ART working tree not freshly swept"
+  },
+  "runtime_files_sha256": {
+    "bin/art": "15b14087920fa376d99dbddbe2385321e03ae850b0d9b525073ad0db8dc15c41",
+    "bin/dalvikvm64": "d7dcbcb07c90729797f3febaadb9e0678471ce7ea057941e6fbf7e4410d22a34",
+    "lib64/libart.so": "2643654e17b9fc48e901ce09e82f19d617f0ce8df2f4a41bdb8040bafd50ced5"
+  },
+  "collector_configuration_proof": "stock-runtime-ninja-flags.txt confirms ART_DEFAULT_GC_TYPE_IS_MS, no ART_USE_READ_BARRIER/TLAB/generational/MMTK",
+  "owned_containers_running": false,
+  "cmc_behavior_probe": {
+    "started_utc": "2026-11-20T23:10:03.594337+00:00",
+    "command": [
+      "bash",
+      "<WORKSPACE>/results/lxr-exploratory-20261120/ms-baseline/launch-cmc-probe.sh"
+    ],
+    "intent": "Single CMC foreground+background initialization/behavior probe, not performance",
+    "exit_code": 139,
+    "finished_utc": "2026-11-20T23:10:40.818145+00:00",
+    "requested_foreground": "CMC",
+    "requested_background": "CMC",
+    "startup_collector": "CollectorTypeCMC",
+    "actual_logged_collection_names": [],
+    "userfaultfd_warning": "Userfaultfd isn't supported (reason: Operation not permitted)",
+    "fallback": "stop-the-world compaction",
+    "outcome": "SIGSEGV after explicit unsupported-userfaultfd stop-the-world fallback; no successful CMC collection/performance evidence",
+    "performance_sample": false
+  }
+}

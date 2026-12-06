@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Matches the source inspected and used to develop the experimental patch. -->
+  <extend-project name="platform/art"
+                  revision="6484611fd45e69db9f33f98bfd6864014b030ecf"
+                  upstream="refs/heads/main" />
+  <!-- The upstream master-art manifest includes this for RISC-V QEMU tests.
+       Native x86_64 host builds/tests do not launch that VM. -->
+  <remove-project name="device/google/cuttlefish_vmm" optional="true" />
+</manifest>

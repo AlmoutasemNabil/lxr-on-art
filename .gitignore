@@ -1,0 +1,21 @@
+# Local build and data products are never part of this source artifact.
+.DS_Store
+__pycache__/
+*.py[cod]
+target/
+build/
+out/
+*.o
+*.a
+*.so
+*.dylib
+*.class
+*.dex
+*.oat
+*.art
+*.img
+*.tar
+*.tar.gz
+*.zip
+.env
+.env.*

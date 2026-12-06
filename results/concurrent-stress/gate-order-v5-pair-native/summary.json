@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "expected": 2,
+  "completed": 2,
+  "results": [
+    {
+      "status": "passed",
+      "mutation": "none",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "status": "expected_premature_reclamation",
+      "mutation": "jni-weak",
+      "exit_code": 134,
+      "error": null
+    }
+  ]
+}

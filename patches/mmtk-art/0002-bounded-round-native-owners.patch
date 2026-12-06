@@ -1,0 +1,303 @@
+diff --git a/mmtk/src/api.rs b/mmtk/src/api.rs
+index c761a2a..c25e9cd 100644
+--- a/mmtk/src/api.rs
++++ b/mmtk/src/api.rs
+@@ -427 +427,4 @@ pub extern "C" fn mmtk_alloc(
+-    mmtk::memory_manager::alloc::<Art>(
++    #[cfg(feature = "headless_host_trial")]
++    #[cfg(feature = "headless_oom_diagnostics")]
++    let _request = crate::oom_diagnostics::request(size, align, offset, allocator);
++    let address = mmtk::memory_manager::alloc::<Art>(
+@@ -434 +437,5 @@ pub extern "C" fn mmtk_alloc(
+-    )
++    );
++    #[cfg(feature = "headless_host_trial")]
++    #[cfg(feature = "headless_oom_diagnostics")]
++    crate::oom_diagnostics::returned_null(address.is_zero());
++    address
+diff --git a/mmtk/src/collection.rs b/mmtk/src/collection.rs
+index a93482a..b0643f1 100644
+--- a/mmtk/src/collection.rs
++++ b/mmtk/src/collection.rs
+@@ -51,0 +52,3 @@ impl Collection<Art> for ArtCollection {
++        #[cfg(feature = "headless_host_trial")]
++        #[cfg(feature = "headless_oom_diagnostics")]
++        crate::oom_diagnostics::capture_completed_live_bytes();
+@@ -75,0 +79,3 @@ impl Collection<Art> for ArtCollection {
++        #[cfg(feature = "headless_host_trial")]
++        #[cfg(feature = "headless_oom_diagnostics")]
++        let _diagnostic = crate::oom_diagnostics::before_throw(&err_kind);
+diff --git a/mmtk/src/headless_bridge.rs b/mmtk/src/headless_bridge.rs
+index 2752386..c72d7a0 100644
+--- a/mmtk/src/headless_bridge.rs
++++ b/mmtk/src/headless_bridge.rs
+@@ -244,0 +245,13 @@ static COLLECTOR_WRITES: AtomicUsize = AtomicUsize::new(0);
++/// Record a native-owner mutation under ART mutator exclusion. The identity
++/// remains non-rooting; the core retires it before owner memory can be reused.
++///
++/// # Safety
++/// ART must supply a live native-capable owner and must not suspend between
++/// changing its native values and this notification. Collector calls require STW.
++#[no_mangle]
++pub unsafe extern "C" fn mmtk_headless_native_owner_dirty(owner: ObjectReference) {
++    crate::headless_host::require_hot_process();
++    low32_object(owner);
++    unsafe { mmtk::memory_manager::lxr_native_owner_dirty(&crate::SINGLETON, owner) };
++}
++
+@@ -332 +345 @@ mod tests {
+-        assert_eq!(std::mem::size_of::<crate::ArtUpcalls>(), 192);
++        assert_eq!(std::mem::size_of::<crate::ArtUpcalls>(), 200);
+@@ -356,0 +370 @@ mod tests {
++        assert_eq!(std::mem::offset_of!(crate::ArtUpcalls, native_owner_kind), 192);
+diff --git a/mmtk/src/headless_host.rs b/mmtk/src/headless_host.rs
+index ffb6b75..83ad50f 100644
+--- a/mmtk/src/headless_host.rs
++++ b/mmtk/src/headless_host.rs
+@@ -16,2 +16,2 @@ mod process_guard;
+-pub const ABI_VERSION: u32 = 8;
+-pub const RESTRICTED_JIT_ABI_VERSION: u32 = 9;
++pub const ABI_VERSION: u32 = 10;
++pub const RESTRICTED_JIT_ABI_VERSION: u32 = 11;
+diff --git a/mmtk/src/lib.rs b/mmtk/src/lib.rs
+index df41188..0eade8e 100644
+--- a/mmtk/src/lib.rs
++++ b/mmtk/src/lib.rs
+@@ -52,0 +53,2 @@ pub mod metadata;
++pub mod oom_diagnostics;
++#[cfg(feature = "headless_host_trial")]
+@@ -394,0 +397,3 @@ pub struct ArtUpcalls {
++    /// Stable native-owner capability under stopped mutators: none/strong/weak lease.
++    #[cfg(feature = "headless_host_trial")]
++    pub native_owner_kind: extern "C" fn(tls: VMWorkerThread, owner: ObjectReference) -> u32,
+diff --git a/mmtk/src/oom_diagnostics.rs b/mmtk/src/oom_diagnostics.rs
+new file mode 100644
+index 0000000..3c547c6
+--- /dev/null
++++ b/mmtk/src/oom_diagnostics.rs
+@@ -0,0 +1,204 @@
++//! Opt-in failure evidence. No Java allocation, stack walk, or per-object tracking.
++//! Disabled for measurement; enable before process start with LXR_OOM_DIAGNOSTICS=1.
++use crate::SINGLETON;
++use mmtk::{util::alloc::AllocationError, AllocationSemantics};
++use std::cell::Cell;
++use std::fmt::{self, Write};
++use std::sync::{OnceLock, atomic::{AtomicBool, AtomicU64, Ordering}};
++
++static ENABLED: OnceLock<bool> = OnceLock::new();
++static NEXT_REQUEST: AtomicU64 = AtomicU64::new(1);
++static OOM_EVENTS: AtomicU64 = AtomicU64::new(0);
++static NULL_RETURNS: AtomicU64 = AtomicU64::new(0);
++static LAST_LIVE_BYTES: AtomicU64 = AtomicU64::new(0);
++static LAST_LIVE_VALID: AtomicBool = AtomicBool::new(false);
++static LIVE_CAPTURES: AtomicU64 = AtomicU64::new(0);
++
++#[derive(Clone, Copy, Default)]
++struct Request { id: u64, bytes: usize, align: usize, offset: usize, semantics: u32 }
++thread_local! {
++    static REQUEST: Cell<Request> = const { Cell::new(Request { id: 0, bytes: 0, align: 0, offset: 0, semantics: 0 }) };
++    static OOM_DEPTH: Cell<u32> = const { Cell::new(0) };
++    static LAST_FAILED: Cell<u64> = const { Cell::new(0) };
++}
++
++#[no_mangle]
++pub extern "C" fn mmtk_headless_oom_diagnostics_enabled() -> bool {
++    #[cfg(feature = "headless_oom_diagnostics")]
++    { *ENABLED.get_or_init(|| std::env::var("LXR_OOM_DIAGNOSTICS").as_deref() == Ok("1")) }
++    #[cfg(not(feature = "headless_oom_diagnostics"))]
++    { false }
++}
++
++#[no_mangle]
++pub extern "C" fn mmtk_headless_last_failed_allocation_id() -> u64 {
++    if !mmtk_headless_oom_diagnostics_enabled() { return 0; }
++    // Consume once in the native failure branch so unrelated shutdown failures
++    // cannot inherit an earlier request's identity.
++    LAST_FAILED.with(|last| last.replace(0))
++}
++
++/// Scoped scalar-only request state survives GC and restores nested OOME allocations.
++pub struct RequestGuard(Request);
++impl Drop for RequestGuard {
++    fn drop(&mut self) { REQUEST.with(|r| r.set(self.0)); }
++}
++#[inline]
++pub fn request(bytes: usize, align: usize, offset: usize, semantics: AllocationSemantics)
++    -> Option<RequestGuard>
++{
++    if !mmtk_headless_oom_diagnostics_enabled() { return None; }
++    LAST_FAILED.with(|last| last.set(0));
++    let current = Request { id: NEXT_REQUEST.fetch_add(1, Ordering::Relaxed),
++        bytes, align, offset, semantics: semantics as u32 };
++    Some(RequestGuard(REQUEST.with(|r| r.replace(current))))
++}
++
++#[inline]
++pub fn returned_null(is_null: bool) {
++    if !is_null || !mmtk_headless_oom_diagnostics_enabled() { return; }
++    let request = REQUEST.with(Cell::get);
++    LAST_FAILED.with(|last| last.set(request.id));
++    let count = NULL_RETURNS.fetch_add(1, Ordering::Relaxed) + 1;
++    let mut line = Line::new();
++    let _ = writeln!(line, "LXR_OOM_RETURN seq={} tid={} bytes={} semantics={} allocator={} null_returns={}",
++        request.id, tid(), request.bytes, request.semantics, semantics_name(request.semantics), count);
++    line.emit();
++}
++
++pub struct OomGuard;
++impl Drop for OomGuard {
++    fn drop(&mut self) { OOM_DEPTH.with(|d| d.set(d.get().saturating_sub(1))); }
++}
++
++/// Diagnostic-only copy of already collected live-byte statistics. The map may
++/// describe the previous completed tracing GC: never label this exact OOM liveness.
++pub fn capture_completed_live_bytes() {
++    if !mmtk_headless_oom_diagnostics_enabled() { return; }
++    if !*SINGLETON.get_options().count_live_bytes_in_gc { return; }
++    let stats = mmtk::memory_manager::live_bytes_in_last_gc(&SINGLETON);
++    let bytes = stats.values().fold(0usize, |sum, s| sum.saturating_add(s.live_bytes));
++    LAST_LIVE_BYTES.store(bytes as u64, Ordering::Relaxed);
++    LAST_LIVE_VALID.store(!stats.is_empty(), Ordering::Release);
++    let capture = LIVE_CAPTURES.fetch_add(1, Ordering::Release) + 1;
++    for (name, stats) in &stats {
++        let mut line = Line::new();
++        let _ = writeln!(line, "LXR_OOM_LIVE_CAPTURE capture={} space={} live_bytes={} used_pages={} used_bytes={} scope=previous_completed_gc_report_not_current_oom",
++            capture, name, stats.live_bytes, stats.used_pages, stats.used_bytes);
++        line.emit();
++    }
++}
++
++/// Runs before ART's exception-construction upcall, never after an exception stack walk.
++pub fn before_throw(error: &AllocationError) -> Option<OomGuard> {
++    if !mmtk_headless_oom_diagnostics_enabled() { return None; }
++    let depth = OOM_DEPTH.with(|d| { let n = d.get() + 1; d.set(n); n });
++    let r = REQUEST.with(Cell::get);
++    let count = OOM_EVENTS.fetch_add(1, Ordering::Relaxed) + 1;
++    let error = match error { AllocationError::HeapOutOfMemory => "heap", AllocationError::MmapOutOfMemory => "mmap" };
++    let mut line = Line::new();
++    let _ = writeln!(line, "LXR_OOM_REQUEST seq={} tid={} depth={} error={} bytes={} align={} offset={} semantics={} allocator={} oom_events={} snapshot=best_effort_before_throw",
++        r.id, tid(), depth, error, r.bytes, r.align, r.offset, r.semantics, semantics_name(r.semantics), count);
++    line.emit(); // Retain the original request even if later diagnostics fail.
++    // A mapper failure can occur while space locks are held. Preserve the header
++    // and avoid lock-taking heap queries in that distinct OS-memory failure path.
++    if depth != 1 || error == "mmap" { return Some(OomGuard); }
++
++    let plan = SINGLETON.get_plan();
++    let mut line = Line::new();
++    let _ = writeln!(line, "LXR_OOM_HEAP seq={} total_pages={} charged_used_pages={} reserved_pages={} collection_reserved_pages={} available_pages={} free_pages={} page_bytes={} last_gc_report_live_available={} last_gc_report_live_bytes={} live_capture_count={} live_snapshot_may_lag=true live_scope=all_reported_spaces_not_exact_oom count_live_bytes_enabled={}",
++        r.id, plan.get_total_pages(), plan.get_used_pages(), plan.get_reserved_pages(),
++        plan.get_collection_reserved_pages(), plan.get_available_pages(), plan.get_free_pages(),
++        mmtk::util::constants::BYTES_IN_PAGE, LAST_LIVE_VALID.load(Ordering::Acquire),
++        LAST_LIVE_BYTES.load(Ordering::Relaxed), LIVE_CAPTURES.load(Ordering::Acquire),
++        *SINGLETON.get_options().count_live_bytes_in_gc);
++    line.emit();
++    plan.for_each_space(&mut |space| {
++        let pr = space.get_page_resource();
++        let data = pr.reserved_pages();
++        let mut line = Line::new();
++        let _ = writeln!(line, "LXR_OOM_SPACE seq={} name={} data_reserved_pages={} data_committed_pages={} metadata_charged_pages={} total_charged_pages={} available_physical_pages={}",
++            r.id, space.name(), data, pr.committed_pages(), space.estimate_side_meta_pages(data),
++            space.reserved_pages(), space.available_physical_pages());
++        line.emit();
++    });
++    // Native unwinding only. Preserve raw PCs and symbolize offline with runtime maps.
++    // glibc may initialize native unwind support; this never allocates a Java object.
++    unsafe extern "C" { fn backtrace(buffer: *mut *mut libc::c_void, size: libc::c_int) -> libc::c_int; }
++    let mut pcs = [std::ptr::null_mut(); 32];
++    let count = unsafe { backtrace(pcs.as_mut_ptr(), pcs.len() as libc::c_int) }.max(0) as usize;
++    let mut line = Line::new();
++    let _ = write!(line, "LXR_OOM_NATIVE_PCS seq={} tid={} count={} pcs=", r.id, tid(), count);
++    for pc in pcs.iter().take(count) { let _ = write!(line, "{:p},", *pc); }
++    let _ = writeln!(line);
++    line.emit();
++    emit_executable_maps(r.id);
++    Some(OomGuard)
++}
++
++fn tid() -> i64 { unsafe { libc::syscall(libc::SYS_gettid) as i64 } }
++fn semantics_name(value: u32) -> &'static str {
++    match value { 0 => "Default", 2 => "LOS", _ => "Other" }
++}
++
++/// Preserve ASLR mapping evidence needed to symbolize the PCs after process exit.
++/// Read at most4MiB, retain executable mappings only, use bounded stack buffers.
++fn emit_executable_maps(seq: u64) {
++    let fd = unsafe { libc::open(b"/proc/self/maps\0".as_ptr().cast(), libc::O_RDONLY | libc::O_CLOEXEC) };
++    if fd < 0 { return; }
++    let mut buffer = [0u8; 4096];
++    let mut row = Line::new();
++    let mut total = 0usize;
++    let mut count = 0usize;
++    loop {
++        let bytes = unsafe { libc::read(fd, buffer.as_mut_ptr().cast(), buffer.len()) };
++        if bytes <= 0 { break; }
++        total += bytes as usize;
++        for byte in &buffer[..bytes as usize] {
++            if *byte == b'\n' {
++                if row.bytes[..row.len].windows(4).any(|s| s == b"r-xp" || s == b"r-xs") {
++                    let mut prefix = Line::new();
++                    let _ = write!(prefix, "LXR_OOM_EXEC_MAP seq={} mapping=", seq);
++                    prefix.emit();
++                    let _ = writeln!(row);
++                    row.emit();
++                    count += 1;
++                }
++                row.len = 0;
++            } else if row.len < row.bytes.len() - 1 {
++                row.bytes[row.len] = *byte;
++                row.len += 1;
++            }
++        }
++        if total >= 4 * 1024 * 1024 { break; }
++    }
++    unsafe { libc::close(fd); }
++    let mut line = Line::new();
++    let _ = writeln!(line, "LXR_OOM_EXEC_MAP_END seq={} executable_mappings={} read_bytes={} truncated={}",
++        seq, count, total, total >= 4 * 1024 * 1024);
++    line.emit();
++}
++
++/// Bounded stack buffer. Formatting and output do not allocate a String/Vec.
++struct Line { bytes: [u8; 4096], len: usize }
++impl Line {
++    fn new() -> Self { Self { bytes: [0; 4096], len: 0 } }
++    fn emit(&self) {
++        let mut offset = 0;
++        while offset < self.len {
++            let written = unsafe { libc::write(libc::STDERR_FILENO,
++                self.bytes.as_ptr().add(offset).cast(), self.len - offset) };
++            if written > 0 { offset += written as usize; }
++            else if written < 0 && std::io::Error::last_os_error().raw_os_error() == Some(libc::EINTR) { continue; }
++            else { break; }
++        }
++    }
++}
++impl Write for Line {
++    fn write_str(&mut self, text: &str) -> fmt::Result {
++        let size = text.len().min(self.bytes.len() - self.len);
++        self.bytes[self.len..self.len + size].copy_from_slice(&text.as_bytes()[..size]);
++        self.len += size;
++        if size == text.len() { Ok(()) } else { Err(fmt::Error) }
++    }
++}
+diff --git a/mmtk/src/scanning.rs b/mmtk/src/scanning.rs
+index 699660e..0e61700 100644
+--- a/mmtk/src/scanning.rs
++++ b/mmtk/src/scanning.rs
+@@ -60,0 +61,9 @@ impl Scanning<Art> for ArtScanning {
++    #[cfg(feature = "headless_host_trial")]
++    const LXR_NATIVE_REMEMBERED_SET: bool = true;
++
++    #[cfg(feature = "headless_host_trial")]
++    fn native_owner_kind(tls: VMWorkerThread, owner: ObjectReference) -> u32 {
++        crate::headless_bridge::require_worker(tls);
++        unsafe { ((*UPCALLS).native_owner_kind)(tls, owner) }
++    }
++
+diff --git a/research/headless/binding/Cargo.toml b/research/headless/binding/Cargo.toml
+index fcd0285..c6713fa 100644
+--- a/research/headless/binding/Cargo.toml
++++ b/research/headless/binding/Cargo.toml
+@@ -36,0 +37,2 @@ headless_measurement_detail = ["mmtk/measurement_detail"]
++
++headless_oom_diagnostics = []

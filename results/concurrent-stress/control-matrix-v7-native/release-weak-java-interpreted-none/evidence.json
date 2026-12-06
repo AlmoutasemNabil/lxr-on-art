@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "target": 8260848,
+  "gate_snapshots": [
+    {
+      "stage": 0,
+      "gate": 7,
+      "target": 8260848,
+      "target_status": 7,
+      "destination": 0,
+      "temporary_source": 0,
+      "compiled_prewrites": 0,
+      "rc": 2,
+      "initial": 1,
+      "final": 0,
+      "full": 0
+    },
+    {
+      "stage": 1,
+      "gate": 7,
+      "target": 8260848,
+      "target_status": 7,
+      "destination": 8260848,
+      "temporary_source": 0,
+      "compiled_prewrites": 0,
+      "rc": 2,
+      "initial": 1,
+      "final": 0,
+      "full": 0
+    }
+  ],
+  "retirements": [],
+  "compiled_prewrites": 0,
+  "sanity": [
+    {
+      "pause": 4,
+      "kind": "FinalMark",
+      "events": [
+        [
+          135,
+          "sanity_traversal_begin"
+        ],
+        [
+          136,
+          "sanity_traversal_scanned"
+        ],
+        [
+          137,
+          "sanity_traversal_completed"
+        ]
+      ],
+      "counts": {
+        "root_slots": 0,
+        "root_nodes": 29188,
+        "visited_objects": 41155,
+        "native_edges": 48882
+      }
+    }
+  ],
+  "seed": 113203,
+  "case": "weak-java",
+  "mode": "interpreted",
+  "mutation": "none"
+}

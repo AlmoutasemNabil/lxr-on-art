@@ -1,0 +1,5 @@
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"trace_original_schedule-created","refcount":0,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":0}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"trace_original_schedule-before-drop","refcount":2,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":0}
+{"event":"lifecycle_endpoint","test":"trace_original_schedule","rc":3,"first_state":3,"second_state":3}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"trace_original_schedule-reclaimed-first-pause","refcount":3,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":48758784}
+{"event":"fixture_result","fixture":"lxr_rc_bringup","test":"trace_original_schedule","status":"passed"}

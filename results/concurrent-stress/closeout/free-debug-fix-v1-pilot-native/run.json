@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "case": "stress",
+  "profile": "debug",
+  "seconds_requested": 120,
+  "seed": 835029184671,
+  "started_utc": "2026-11-16T12:40:36.584382+00:00",
+  "argv": [
+    "bash",
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/art",
+    "--64",
+    "--no-compile",
+    "--debug",
+    "--invoke-with",
+    "/record/collector-profiles-stress-v7/debug/launch.sh",
+    "-Xbootclasspath:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Xbootclasspath-locations:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Ximage:/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/boot.art",
+    "-Xint",
+    "-Xusejit:true",
+    "-Xjitthreshold:65535",
+    "-Xgc:MS",
+    "-XX:BackgroundGC=MS",
+    "-Xms64m",
+    "-Xmx64m",
+    "-XX:MMTkHostTrial",
+    "-cp",
+    "/record/dex/classes.dex",
+    "FreeRunningStress",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so",
+    "120",
+    "835029184671",
+    "/record/closeout/free-debug-fix-v1-pilot-native/code",
+    "pilot"
+  ],
+  "environment": {
+    "ART_ARC_PROCESS_GUARD": "fork-token",
+    "ART_LXR_COLLECTION_LOG": "1",
+    "ART_LXR_CONCURRENT_AUDIT": "1",
+    "ART_LXR_AUDIT_MUTATION": "none",
+    "ART_ARC_COMPILED_OWNERSHIP": "optimized",
+    "ART_ARC_COMPILED_FAST_LOG": "1",
+    "ART_ARC_COMPILED_DEX_CHECKSUM": "3930088405"
+  },
+  "collector_sha256": "c157fa00a19656ee20a5b74d647385c9e58520c6dab6ee93c01fdef6490860b1",
+  "native_receipt_sha256": "e653120169be0662e8f8051b636476e4742cebd71f048b309174d1ce273af8df",
+  "native_receipt": "/record/closeout/native-fix-v1-receipt.json",
+  "dex_sha256": "64e6fe4359b90fb50e1abc259560e1cff5d62e8c716436ae80a6e8d4e0735697",
+  "runner_sha256": "344a8b386180943cb8f9d18faee02aaadd0ef4a66e28c21a1b089b5c555ff830",
+  "pid": 9,
+  "exit_code": 0,
+  "process_elapsed_seconds": 125.1608637800091,
+  "native": {
+    "completed_collections": {
+      "RefCount": 211,
+      "Initial": 39,
+      "Final": 39,
+      "Full": 6
+    },
+    "nonempty_sanity_cycles": 45,
+    "concurrent_packets": 1638,
+    "packets_overlapping_mutator_progress": 57,
+    "trigger_reasons": {
+      "allocation_policy_poll": 295
+    },
+    "resolved_libraries": [
+      "/record/collector-profiles-stress-v7/debug/libmmtk_art_headless_host.so"
+    ]
+  },
+  "endpoint": {
+    "event": "free_running_endpoint",
+    "elapsed_ns": 121657120286,
+    "ops": 948890,
+    "allocations": 1898770,
+    "allocated_payload_bytes": 2290278208,
+    "stores": 1033284,
+    "reads": 356742,
+    "weak_reads": 177580,
+    "drops": 531294,
+    "completed": [
+      211,
+      39,
+      39,
+      6
+    ],
+    "compiled_prewrites": 13963
+  },
+  "files": {
+    "stdout.jsonl": "6b0d492db6ca6c15e5425243be1a112ae48c05c414254c6c0a1ee598ae798c36",
+    "stderr.log": "4ce421eeaab442b433e739492f9141ef6b28dd95f266f13a917682462f7b97a9"
+  },
+  "ended_utc": "2026-11-16T12:42:47.593581+00:00"
+}

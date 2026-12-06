@@ -1,0 +1,47 @@
+{
+  "status": "implemented_not_built_or_run",
+  "updated_utc": "2026-11-23T14:28:18.459612+00:00",
+  "rust_files": [
+    "source-candidate/binding/binding-src/oom_diagnostics.rs",
+    "source-candidate/binding/binding-src/lib.rs (module declaration only)",
+    "source-candidate/binding/binding-src/api.rs (mmtk_alloc wrapper only)",
+    "source-candidate/binding/binding-src/collection.rs (prethrow and diagnostic pre-resume snapshot hooks)"
+  ],
+  "native_file": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/art/runtime/gc/heap-inl.h",
+  "native_copy_receipt": "native-copy.json",
+  "c_prototypes_required": [
+    "bool mmtk_headless_oom_diagnostics_enabled(void);",
+    "uint64_t mmtk_headless_last_failed_allocation_id(void);"
+  ],
+  "last_failed_id_semantics": "Consumes per-thread failed ID exactly once in native failure branch; seq0 is untracked. Native keeps returned ID in local variable for Class+descriptor rows.",
+  "diagnostic_environment": {
+    "LXR_OOM_DIAGNOSTICS": "1",
+    "MMTK_COUNT_LIVE_BYTES_IN_GC": "true"
+  },
+  "measurement_environment": "Unset both diagnostic switches for measurement; no diagnostic output/request counters when disabled.",
+  "native_failure_evidence": "Heap allocation still owns rooted_class after Rust null return. Numeric Class identity emitted first, then GetDescriptor with native std::string. No managed allocation or managed stacktrace. Existing OutOfMemory upcall installs preallocated exception.",
+  "live_snapshot_scope": "Uses core-reported per-space previous completed GC stats when option enabled. Explicitly may lag, may reflect partial/RC reporting, may include VM spaces, and is not exact current OOM liveness. Empty map remains unavailable rather than zero.",
+  "heap_failure_evidence": "Before native throw: request seq/TID/bytes/alignment/offset/Default-LOS, plan total/used/reserved/collection/free/available pages, each space data reserved/committed + metadata charge. Native PCs and bounded executable map records support offline callsite symbolization.",
+  "mmap_failure_scope": "Request header only; avoid lock-taking heap queries while mapper may hold resource locks.",
+  "build_preparation": {
+    "script": "prepare_native_incremental.py",
+    "preview": "native-incremental-prepared-v1-protocol.json",
+    "default": "protocol only; no source/archive/build mutation",
+    "execute": "Explicit --execute after profiling stops and new Rust archive is built; --rust-archive required, optional --rust-receipt and fresh --label."
+  },
+  "validation_tool": "validate_oom_evidence.py --output EVIDENCE.json RAW_STDERR",
+  "checks_done": [
+    "Native copy receipt status copied checked before header edit",
+    "Python build launcher and validator py_compile passed",
+    "Rust/C++ manual API/type review; Rust import path corrected before build"
+  ],
+  "checks_pending": [
+    "Rust compilation",
+    "Native compilation/linkage including new C declarations",
+    "Original2x OOM runtime reproduction",
+    "Original request seq/TID/size and exact Class descriptor correlation"
+  ],
+  "metadata_patch_applied_by_this_agent": false,
+  "performance_runs_launched": false,
+  "builds_launched": false
+}

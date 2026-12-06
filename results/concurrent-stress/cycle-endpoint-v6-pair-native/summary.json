@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "expected": 2,
+  "completed": 2,
+  "results": [
+    {
+      "variant": "debug",
+      "status": "passed",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "variant": "release",
+      "status": "passed",
+      "exit_code": 0,
+      "error": null
+    }
+  ]
+}

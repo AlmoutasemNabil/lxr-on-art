@@ -1,0 +1,551 @@
+{
+  "clean": 26000,
+  "clean_passes": 26000,
+  "collector_correctness_failures": 0,
+  "collector_profiles": {
+    "debug": {
+      "archive_sha256": "5e67e61d8ab850586d223d432ae42ee8074bda26fe67cd2320625a3c107c1c0f",
+      "base_native_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+      "link_protocol_sha256": "c72d1c2dd36bec0416b549a347977566d969e3b742b149b1b60c45f415966bba",
+      "path": "/record/collector-profiles-stress-v7/debug/libmmtk_art_headless_host.so",
+      "profile": "debug",
+      "rust_features": [
+        "headless_host_trial",
+        "headless_concurrent",
+        "headless_audit",
+        "headless_sanity"
+      ],
+      "rust_receipt_sha256": "56fd07de4fd85a517fa1bf962941ba9bced83a46b1a36fe8825a96a2726ef6c1",
+      "sanity_enabled": true,
+      "sha256": "c157fa00a19656ee20a5b74d647385c9e58520c6dab6ee93c01fdef6490860b1",
+      "source_manifest_sha256": "06d7d54a1286afd923b1e07c7ebb93167b30d2313d475f0cdf149cfec3fdeb83",
+      "wrapper": "/record/collector-profiles-stress-v7/debug/launch.sh",
+      "wrapper_sha256": "caccb2a1a1c517ed73abbc2d9cc93d8c7a15c0e48db1e509cee77019e429e45e"
+    },
+    "release": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+      "profile": "release",
+      "sha256": "276580f155f9e18125bea64c3fb86d30c622a552f236e9479d3091b6d57cbf40",
+      "wrapper": null
+    }
+  },
+  "completed": 48000,
+  "completed_utc": "2026-11-15T06:53:29.757391+00:00",
+  "detected_omissions": 22000,
+  "driver_sha256": "80979edae9d2f20abf8890337e769acb34f71c124609188f74b1e338064a0e59",
+  "expected": 48000,
+  "groups": {
+    "cycle/interpreted/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "cycle/interpreted/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 1,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "references/interpreted/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "references/interpreted/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/conservative/debug/compiled-satb": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/conservative/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/conservative/release/compiled-satb": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/conservative/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/inline/debug/compiled-satb": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/inline/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/inline/release/compiled-satb": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/inline/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/optimized/debug/compiled-satb": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/optimized/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/optimized/release/compiled-satb": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "satb/optimized/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/conservative/debug/java-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/conservative/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/conservative/release/java-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/conservative/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/inline/debug/java-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/inline/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/inline/release/java-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/inline/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/interpreted/debug/java-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/interpreted/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/interpreted/release/java-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/interpreted/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/optimized/debug/java-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/optimized/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/optimized/release/java-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-java/optimized/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/conservative/debug/jni-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/conservative/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/conservative/release/jni-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/conservative/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 1,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/inline/debug/jni-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/inline/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/inline/release/jni-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/inline/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/interpreted/debug/jni-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/interpreted/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/interpreted/release/jni-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/interpreted/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/optimized/debug/jni-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/optimized/debug/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/optimized/release/jni-weak": {
+      "clean_passes": 0,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 1000,
+      "expected_status": "expected_premature_reclamation",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    },
+    "weak-jni/optimized/release/none": {
+      "clean_passes": 1000,
+      "collector_failures": 0,
+      "completed": 1000,
+      "detected_omissions": 0,
+      "expected_status": "passed",
+      "original_harness_failures": 0,
+      "planned": 1000,
+      "validated_outcomes": 1000
+    }
+  },
+  "historical_validator_sha256": {
+    "seed-remainder-v7-v5-native": "f43f596ac7165358e2bf082bc2e6e431af22e24424cdf596e931cdf5390529b7",
+    "seed-stress-v7-native": "83ed811166d6fa9c1654e812830061ff35d0252a7e99af4e1ba6e796f0947f0a"
+  },
+  "intentional_failures_present_in_ledger": 22000,
+  "java_receipt_sha256": "432c53d6d96dc97201b1f722ada979b88019517f49d8564c4472ab3b59bb6ea7",
+  "known_original_harness_failures": [
+    "seed-stress-v7-native/0528-weak-jni-conservative-release-none-s7331744187912558326",
+    "seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093"
+  ],
+  "manifest_sha256": "19798950a23c1bf3a1e48fb88bc4f3f57f1eb8dba27aca72814cc8fbf42ffbc8",
+  "native_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+  "nonempty_sanity_cycles": 29948,
+  "original_campaign_status": "failed_partial",
+  "original_harness_failures": 2,
+  "records": 48000,
+  "records_sha256": "6f61af16fb4daf934bc34c7694fa942005402a40251546428f80f8ae9098fa7a",
+  "scope": "offline_replay_only_no_new_ART_runs",
+  "segment_statuses": {
+    "seed-remainder-v7-v5-native": "failed_partial",
+    "seed-stress-v7-native": "failed_partial",
+    "seed-tail-v7-v6-native": "passed"
+  },
+  "status": "passed_with_documented_validator_correction",
+  "validated_outcomes": 48000,
+  "validator_modules_sha256": {
+    "cm_reference_validator.py": "1658a5cd45ae9b618f12e12d8b34810df7b1f3df2b06440b54cb7eaaf72b7c7a",
+    "validate_cm_cycle_v6.py": "d1c85ad6b9969ca1e7c0c3cc91c1f03f0d29b6f73e607728c8afb98c107929bd",
+    "validate_stress_case.py": "2a7838da0ba318ecf9fdcfa56d7071d1bb1ea5c3e886c3ec93be35ded141febe",
+    "validate_stress_case_v6.py": "2a7838da0ba318ecf9fdcfa56d7071d1bb1ea5c3e886c3ec93be35ded141febe"
+  },
+  "validator_sha256": "2a7838da0ba318ecf9fdcfa56d7071d1bb1ea5c3e886c3ec93be35ded141febe"
+}

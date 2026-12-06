@@ -1,0 +1,29 @@
+{
+  "status": "prepared_not_executed",
+  "builds_run": 0,
+  "runtime_samples_run": 0,
+  "requires_root_authorization_after_stress": true,
+  "samples": 4,
+  "input_hashes": {
+    "instrument_final_profile.py": "530b2add9d1a8cd3afcf69e771d0c09e80660da4052bbc156b732df11486675a",
+    "build_post_profile_archive.py": "a8cd08d87157a28125d26e2d422bb3e5cdc70f89e397b5ec962194c19950009d",
+    "link_post_profile.py": "781a75e765e24a048623fbf95feb3e25324edfa54acf2d79bdd97889713efba2",
+    "launch_post_profile_link.py": "b71a39f1fdd189080f66f47e8363f50df535cd518838cada397f0f5718047e7e",
+    "final_profile_runner.py": "57255632df4f9ad1ea5d374b793e8b78811d6a709a70f441098816dad4e5b1b9",
+    "run_final_profile_samples.py": "10e810386c83cb83cadb810dba6b794e60b43a19c35a18681c13050e1d4d7eeb",
+    "analyze_profile.py": "b02b8e83205bf91f24cf0b3f3f7f4cab345f81b4e53c6daf735fd922ebcfca5e",
+    "final-profile-context.json": "0de0bbed7d00e3724454e2e9b97ad2f7cc9dd47559a991a5fbd1742deb8662b6",
+    "final-profile-samples.json": "03e694e0711d815e0f62a6e2489ae3f15b8dbdd5cbed8171600f44c9d4801dec",
+    "final-profile.patch": "e46d9819b769d5e81c637ddcd233bf91dd23525c044971e659e45b52427c905b",
+    "final-profile-source-manifest.json": "d6a35d7b379ef5dcc4c9ed81ee9d35f4b74d0143e4173ec0a3fcd768154b3458",
+    "final-profile-freeze.json": "9ad7a00a186a29a5dd422cbcef58e34c4ca6895c74cd0e7072106f35d793e585"
+  },
+  "profiler_byte_identical_to_baseline": true,
+  "fresh_native_receipt": "native-candidate-pre-metadata-receipt.json",
+  "required_native_abi_versions": [
+    10,
+    11
+  ],
+  "required_native_upcalls_size": 200,
+  "launch_recipe": "FINAL-PROFILE-LAUNCH-RECIPE.txt"
+}

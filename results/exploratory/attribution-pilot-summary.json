@@ -1,0 +1,115 @@
+{
+  "scope": "separate instrumented diagnostic runs, not the10-process measurement cells",
+  "notes": [
+    "RC pause CPU includes native-owner rescan and root callbacks; do not sum nested costs.",
+    "finalmark_all_object_enumeration is nested inside finalmark_discover_marked_references, itself inside Final pause.",
+    "No Final scope records means Final was not observed in that timed window, not that Final is free.",
+    "Cumulative counters are sampled after resume; exact timed counts unavailable. Approximate bounds use interior/exterior snapshots, with sequential clock/counter reads rather than an atomic boundary snapshot.",
+    "Core enqueue_node counts omit native/inline exits before reaching core; ABI counts are not slow-path counts.",
+    "Barrier CPU cost is unmeasured. Detail counters alter diagnostic mutator cost."
+  ],
+  "runs": [
+    {
+      "label": "lxr-churn-10m-attribution-pilot-v5",
+      "status": "passed",
+      "diagnostic_only": true,
+      "raw_logs": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/lxr-churn-10m-attribution-pilot-v5/stderr.log",
+      "timed_attribution_available": true,
+      "gc_worker_cpu_ns": 8135790346,
+      "process_cpu_ns": 12063782125,
+      "pause_cpu_ns_by_kind": {
+        "1": 5810299357,
+        "4": 2306476182
+      },
+      "pause_counts_by_kind": {
+        "1": 41,
+        "4": 11
+      },
+      "detail_scopes": {
+        "scan_all_roots": {
+          "calls": 52,
+          "cpu_ns": 8039820,
+          "wall_ns": 7991024,
+          "count_sum": 52,
+          "by_kind": {
+            "1": {
+              "cpu_ns": 6416184,
+              "calls": 41
+            },
+            "4": {
+              "cpu_ns": 1623636,
+              "calls": 11
+            }
+          },
+          "count_unit": "callback_invocations"
+        },
+        "native_owner_rescan": {
+          "calls": 52,
+          "cpu_ns": 4811369147,
+          "wall_ns": 4811816531,
+          "count_sum": 3435893,
+          "by_kind": {
+            "1": {
+              "cpu_ns": 3790280565,
+              "calls": 41
+            },
+            "4": {
+              "cpu_ns": 1021088582,
+              "calls": 11
+            }
+          },
+          "count_unit": "native_owners"
+        }
+      },
+      "worker_cpu_outside_contained_pauses_ns": 19014807,
+      "barrier_counters": {
+        "barrier_abi_cumulative": {
+          "scope": "partial entry coverage, counts only; no barrier CPU inference",
+          "process_lifetime_final": {
+            "write_pre_calls": 667335,
+            "array_copy_pre_calls": 15,
+            "weak_load_calls": 139
+          },
+          "approximate_timed_count_bounds_from_snapshots": {
+            "write_pre_calls": {
+              "lower": 386036,
+              "upper": 401052
+            },
+            "array_copy_pre_calls": {
+              "lower": 0,
+              "upper": 4
+            },
+            "weak_load_calls": {
+              "lower": 0,
+              "upper": 23
+            }
+          },
+          "snapshot_count": 78
+        },
+        "core_enqueue_node_cumulative": {
+          "scope": "partial entry coverage, counts only; no barrier CPU inference",
+          "process_lifetime_final": {
+            "image_root_skips": 101,
+            "logged_or_lost_claim_returns": 372632,
+            "slow_entered": 294612
+          },
+          "approximate_timed_count_bounds_from_snapshots": {
+            "image_root_skips": {
+              "lower": 0,
+              "upper": 22
+            },
+            "logged_or_lost_claim_returns": {
+              "lower": 192986,
+              "upper": 200922
+            },
+            "slow_entered": {
+              "lower": 193050,
+              "upper": 200176
+            }
+          },
+          "snapshot_count": 78
+        }
+      }
+    }
+  ]
+}

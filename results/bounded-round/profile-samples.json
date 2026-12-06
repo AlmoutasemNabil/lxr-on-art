@@ -1,0 +1,54 @@
+{
+  "status": "planned",
+  "scope": "diagnostic_attribution_only",
+  "samples": [
+    {
+      "label": "campaign-v4-lxr-list-4x-r00",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875,
+      "profile_label": "profile-20261123-list-4x-r0"
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r00",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875,
+      "profile_label": "profile-20261123-churn-4x-r0"
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r01",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875,
+      "profile_label": "profile-20261123-list-4x-r1"
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r01",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875,
+      "profile_label": "profile-20261123-churn-4x-r1"
+    }
+  ],
+  "warmup": 100000,
+  "operations": 1000000,
+  "live": 32768,
+  "payload": 64
+}

@@ -1,0 +1,1277 @@
+{
+  "order_seed": 20261121,
+  "live_nodes": 32768,
+  "payload_bytes": 64,
+  "warmup_operations": 100000,
+  "timed_operations": 1000000,
+  "fresh_processes_per_cell": 10,
+  "allocation_expected": {
+    "churn": 1000000,
+    "list": 1000000,
+    "cache": 500000
+  },
+  "samples": [
+    {
+      "label": "bounded-round-lxr-list-2x-r00",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r00",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r00",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r00",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r00",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r00",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r00",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r00",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r00",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r00",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r00",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r00",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r01",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r01",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r01",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r01",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r01",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r01",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r01",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r01",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r01",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r01",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r01",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r01",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r02",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r02",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r02",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r02",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r02",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r02",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r02",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r02",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r02",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r02",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r02",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r02",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r03",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r03",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r03",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r03",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r03",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r03",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r03",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r03",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r03",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r03",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r03",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r03",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r04",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r04",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r04",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r04",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r04",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r04",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r04",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r04",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r04",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r04",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r04",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r04",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r05",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r05",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r05",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r05",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r05",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r05",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r05",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r05",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r05",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r05",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r05",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r05",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r06",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r06",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r06",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r06",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r06",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r06",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r06",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r06",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r06",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r06",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r06",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r06",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r07",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r07",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r07",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r07",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r07",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r07",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r07",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r07",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r07",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r07",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r07",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r07",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r08",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r08",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r08",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r08",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r08",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r08",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r08",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r08",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r08",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r08",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r08",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r08",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r09",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r09",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r09",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r09",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r09",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r09",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r09",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r09",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r09",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r09",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r09",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8634368,
+      "heap_mib": 8.234375
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r09",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17268736,
+      "heap_mib": 16.46875
+    }
+  ],
+  "live_basis_bytes": 4317184,
+  "live_basis_components": {
+    "maximum_aligned_graph_bytes": 4063328,
+    "maximum_empty_post_full_charged_bootstrap_allowance": 249856,
+    "rounding_bytes": 4096
+  },
+  "live_basis_scope": "Common conservative live-heap estimate, not a proven minimal executable heap; excludes boot-image mappings. Charged bootstrap allowance includes collector accounting overhead.",
+  "heap_accounting_caveat": "Equal requested caps: LXR charges estimated side metadata; stock MS bounds managed allocation footprint. Not equal total footprint or available object capacity.",
+  "status": "frozen",
+  "baseline_manifest": "<WORKSPACE>/results/lxr-exploratory-20261120/campaign-v4/manifest.json",
+  "baseline_manifest_sha256": "f42737db1c1a9454b657b78a458add0c649094d8d732276242b5c2c1cb9678d9",
+  "frozen_utc": "2026-11-23T15:41:55.628052+00:00",
+  "execution_mode": "fresh_processes_in_two_persistent_collector_containers",
+  "pooled_source_sha256": {
+    "sample_runner_pooled_v4.py": "6366de281df3cfff38b0209a45e871ad1328c375423dcc54095f914fb677c32e",
+    "run_campaign_pooled_v4.py": "0daa1e5ae2ed7e5debe467b404b3876d0a81b4a2bae1ab9c5c944d0e1411e7a2",
+    "pooled_container.py": "8a86556a1a5da8869a7c8b36a7a1e5b6eadf1d66b85e8423278fcfebafe43737",
+    "sample_runner.py": "ec5317e1b3bf7ee35f4a9d0a4fbd5b0ef7f3ff912f03fe98ecf4335c2ad628ab",
+    "freeze_reused_campaign.py": "8ecadebcdd389532c618e026cde7844e5a67ddee7f8031693f5942cc51ebbcaf",
+    "summarize_campaign.py": "50cf8cea03f78ba64cfa3f6363661336928656dd232c1a9ebe722c277b452a90",
+    "capacity_failure.py": "5ccc26cec8528d952960579a68fe8763435ba2ccd7f5936413c69a6ccf65f1f8"
+  },
+  "runner_sha256": "6366de281df3cfff38b0209a45e871ad1328c375423dcc54095f914fb677c32e",
+  "context_sha256": "c85f8c3dfe00d4c38debcb375212b10ac3d8286b6fe69d2ecf01920e241ce0f5",
+  "measurement_collector_receipt": {
+    "status": "linked",
+    "profile": "release",
+    "path": "/round/candidate-measurement-final-v1-release/libmmtk_art_headless_host.so",
+    "sha256": "171ba3f38766772c401ddd24e89a35c8e298622ff0fffbc5cbd36a70c5c60080",
+    "wrapper": "/round/candidate-measurement-final-v1-release/launch.sh",
+    "wrapper_sha256": "e4e2fac26262f57ea9498d0c0da4245e0d848be3e155ea14ec21d34fa8062314",
+    "archive_sha256": "10c25850c2109705e29ea91fa7284d497603867d650c2f615f3162b350159409",
+    "rust_receipt_sha256": "38e0fa9e3242637bc02bb9dfdae3d1c64f260f74fc2baf3173bb6e8eb9a93c1e",
+    "rust_features": [
+      "headless_host_trial",
+      "headless_concurrent"
+    ],
+    "sanity_enabled": false,
+    "audit_enabled": false,
+    "oom_diagnostics_compiled": false,
+    "metadata_change_applied": true,
+    "source_manifest_sha256": "522b07d029805e32f43cd823fa2a6b08a6edd04ba7d23ceaf1a807bc0c4893ce",
+    "base_native_receipt_sha256": "3771e790d02beadac7ce2bc8c5454fe6862f19772f256a3bcd70c19063896c63",
+    "native_build_receipt_sha256": "f068b9f236e536bba93833fd626d823f8ce14775a504517eb5e1d447f3f38fcb",
+    "abi_versions": [
+      10,
+      11
+    ],
+    "abi_upcalls_size": 200,
+    "abi_native_owner_kind_offset": 192,
+    "purpose": "measurement"
+  },
+  "baseline_benchmark_receipt_sha256": "19eec4627944219c72c05832dffc4d012290a6c64f40ec899dc3fc23489b1a4a",
+  "heap_scope": "Exact original caps; no recalibration to ease the gate",
+  "capacity_classification_amendment": {
+    "reason": "Allow exact recognized measurement log records interleaved between uncaught main Java exception prefix and OutOfMemoryError; retain fatal, exit and cleanup rejection. No collector, benchmark, cap, seed, order or work change.",
+    "prior_manifest_path": "<WORKSPACE>/results/lxr-bounded-round-20261123/campaign/manifest-before-capacity-classifier-v1.json",
+    "prior_manifest_sha256": "8369c4ec5ca45811aebbf676ec4a5411d5572499d5a7a89be5a63b36cb0bafd2",
+    "counterexample": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-cache-p2108-r0/stderr.log",
+    "counterexample_sha256": "8359e934c33eba07bfbf5dbc538d3e7168af1e94d1f3ca80108942c507f946b3",
+    "review_status": "proposed_pending_root_review"
+  }
+}

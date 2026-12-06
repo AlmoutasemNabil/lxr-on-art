@@ -1,0 +1,19 @@
+{
+  "source_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/stress-source-manifest-v4.json",
+  "source_manifest_sha256": "13e010f50401501d08e6f4390ef9f52516511fd0ac8395d5771d24807ae74318",
+  "changed_from_v3": [
+    "core-cm-staging/src/plan/lxr/gc_work/tracing.rs",
+    "core-cm-staging/src/util/lxr_audit.rs",
+    "rust-cm-staging/binding-src/headless_requests.rs"
+  ],
+  "review_blocker_resolved": "separate explicit suppress_satb arm bit; clean mode observes compiled old value without filtering SATB",
+  "abi_proposal": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/audit-stress-abi.h",
+  "tests": [
+    "core clean/mutant exact selector with sanity",
+    "core CM lifecycle with sanity",
+    "binding headless_audit+headless_sanity 55 tests",
+    "binding non-audit compile"
+  ],
+  "timeout": "30s bounded gate; emits timeout then _exit(87); if pause begins while parked emits pause_started then _exit(88)",
+  "native_build": false
+}

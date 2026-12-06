@@ -1,0 +1,29 @@
+{
+  "commands": [
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+      "--release",
+      "11",
+      "-Xlint:all",
+      "-d",
+      "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/cm-classes-v2",
+      "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/cm-fixture-v2/RcConcurrentFixture.java"
+    ],
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+      "-cp",
+      "<USER_HOME><ANDROID_SDK>/sdk/build-tools/36.0.0/lib/d8.jar",
+      "com.android.tools.r8.D8",
+      "--min-api",
+      "28",
+      "--output",
+      "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/cm-dex-v2",
+      "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/cm-classes-v2/RcConcurrentFixture$AllocationMutator.class",
+      "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/cm-classes-v2/RcConcurrentFixture.class"
+    ]
+  ],
+  "source": "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/cm-fixture-v2/RcConcurrentFixture.java",
+  "source_sha256": "d6e13eda4dbc981cdce380a12929b7d19d90ae08a3a7c2bd9f4f73aa430594ff",
+  "dex_sha256": "d143f28bfe44a1c6d0d3059fbbe05083e208eae84327dab9b7245d5999df2e34",
+  "d8_sha256": "4097ff9c46c185c6e7214da7fe9b1befb5adeea5cc9ca349270e0249904f9240"
+}

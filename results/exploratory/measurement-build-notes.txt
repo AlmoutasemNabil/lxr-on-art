@@ -1,0 +1,36 @@
+Candidate source: isolated copy of closeout/core-reuse-fix-v2 + rust-cm-staging.
+Measurement release features: headless_host_trial,headless_concurrent only.
+No headless_audit or headless_sanity; no lxr_audit/sanity core instrumentation.
+Native original sources/artifacts are mounted read-only and rehashed before/after linking.
+Binding-only inert audit watch/note_drop/state ABI exports complete existing non-audit stubs.
+These stubs intentionally cannot arm scan gates, suppress marking, or satisfy diagnostic validators.
+No native rebuild is needed if relinking and functional loading succeed.
+
+Opt-in measurement env: LXR_MEASUREMENT_METRICS=1.
+LXR_MEAS_WORKER event=start/end: tid, CLOCK_MONOTONIC wall_ns, CLOCK_THREAD_CPUTIME_ID cpu_ns.
+LXR_MEAS_PAUSE: pause id, kind (1 RefCount, 2 InitialMark, 3 FinalMark, 4 Full), tid,
+start/end wall_ns + cpu_ns and deltas. Wall interval starts before suspend and ends after resume.
+CPU is current GC worker CPU across that interval, not all ART runtime threads.
+Concurrent worker CPU can be sampled with /proc/pid/task/tid/stat using the emitted worker TID.
+Worker lifetime endpoints include waiting; they are not an exact benchmark-window GC CPU delta.
+Native root scan / FinalMark subphase work counts are not implemented by this binding patch.
+
+Exact 48 diagnostic controls require real compile-time audit hooks: tracing gate/parking,
+barrier SATB mutation, target identity retirement observation, and audit pause records.
+No-op ABI stubs cannot pass their existing oracles. Enabling runtime-armed hooks in the
+measurement binary would change its code/hot path and violate the actual audit-off requirement.
+Approved fallback: separate diagnostic debug+release collectors from identical source,
+headless_host_trial,headless_concurrent,headless_audit enabled and headless_sanity absent.
+Run all48 with existing validate(...,require_sanity=False), preserving every other oracle.
+That evidence is separate and does not satisfy 48 controls on the measurement binary.
+
+Final measurement candidate: measurement-src-v2, collector-measurement-v2-release.
+Metrics records now use one buffered libc::write per line; a short/error write aborts.
+Measurement DSO SHA256: 56d221860a568e82aa829f5825b571605869e44b04fead5ab7c2b0ce279f9c1f.
+Actual cargo fingerprints checked against current-build timestamps and exact archive inode.
+Link host300s timeout was too short for cold native inputs; existing Docker link safely
+completed exit0 and all postlink integrity checks. Original failed receipt remains
+unchanged; measurement-v2-link-recovery.json records successful recovery.
+No native rebuild was needed for non-audit linkage. Parent owns functional runtime checks.
+Diagnostic debug candidate is audit enabled/sanity disabled with same source manifest
+sha256 ef9fb81919841ad44f0a1f52f35705fbecb6bb5543a028c1360573b950e131d7.

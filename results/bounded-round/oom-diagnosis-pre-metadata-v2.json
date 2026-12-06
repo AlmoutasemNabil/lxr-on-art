@@ -1,0 +1,299 @@
+{
+  "status": "complete_three_validated_oom_diagnoses",
+  "variant": "Pre-metadata remembered-set native/Rust ABI10-11 diagnostic release (audit+sanity+OOM); not identical historical DSO",
+  "requested_cap_bytes": 8634368,
+  "cap_pages": 2108,
+  "fixed_basis_bytes": 4317184,
+  "interpretation": "Small Default allocations fail during setup under charged-budget/refill-headroom constraints; forwarding pointer table charge is a large removable term. This is diagnostic evidence, not performance.",
+  "rows": [
+    {
+      "shape": "churn",
+      "run_status": "captured_oom",
+      "runtime_exit_code": 1,
+      "sequence": 62755,
+      "tid": 25,
+      "type": "byte[]",
+      "class_descriptor": "[B",
+      "native_requested_bytes": 76,
+      "rust_aligned_bytes": 80,
+      "alignment": 8,
+      "allocator": "Default",
+      "error_kind": "heap",
+      "stdout_events": [
+        "setup"
+      ],
+      "heap_pages": {
+        "total_pages": 2108,
+        "charged_used_pages": 2062,
+        "reserved_pages": 2108,
+        "collection_reserved_pages": 46,
+        "available_pages": 0,
+        "free_pages": 46
+      },
+      "page_bytes": 4096,
+      "spaces": [
+        {
+          "name": "immix",
+          "data_reserved_pages": 936,
+          "data_committed_pages": 936,
+          "metadata_charged_pages": 1084,
+          "total_charged_pages": 2020,
+          "available_physical_pages": 3072
+        },
+        {
+          "name": "immortal",
+          "data_reserved_pages": 0,
+          "data_committed_pages": 0,
+          "metadata_charged_pages": 0,
+          "total_charged_pages": 0,
+          "available_physical_pages": 6144
+        },
+        {
+          "name": "los",
+          "data_reserved_pages": 33,
+          "data_committed_pages": 33,
+          "metadata_charged_pages": 9,
+          "total_charged_pages": 42,
+          "available_physical_pages": 4063
+        },
+        {
+          "name": "nonmoving",
+          "data_reserved_pages": 0,
+          "data_committed_pages": 0,
+          "metadata_charged_pages": 0,
+          "total_charged_pages": 0,
+          "available_physical_pages": 3072
+        },
+        {
+          "name": "vm_space",
+          "data_reserved_pages": 401,
+          "data_committed_pages": 401,
+          "metadata_charged_pages": 48,
+          "total_charged_pages": 449,
+          "available_physical_pages": 0
+        }
+      ],
+      "live_evidence": {
+        "counting_enabled": true,
+        "map_nonempty": true,
+        "reported_live_bytes": 0,
+        "capture_count": 4,
+        "interpretation": "Unavailable/uninformative actual object-live evidence for this LXR run. Nonempty map is not counter validity. Zero reports do not mean actual live heap zero; scope may lag/reflect partial coverage."
+      },
+      "expected_pointer_only_charge_reduction_at_observed_state": {
+        "immix_data_pages": 936,
+        "removed_metadata_pages": 936,
+        "removed_charged_bytes": 3833856,
+        "remaining_immix_metadata_pages": 148,
+        "remaining_immix_total_charged_pages": 1084,
+        "plan_used_pages_if_data_state_unchanged": 1126,
+        "plan_reserved_pages_if_other_reserves_unchanged": 1172,
+        "plan_available_pages_if_other_reserves_unchanged": 936,
+        "scope": "Accounting counterfactual only; not measured post-fix completion/capacity or RSS savings."
+      },
+      "metadata_counters_add_up": true,
+      "evidence": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v2-churn/oom-evidence.json",
+      "stderr": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v2-churn/stderr.log",
+      "run_receipt": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v2-churn/run.json"
+    },
+    {
+      "shape": "list",
+      "run_status": "captured_oom",
+      "runtime_exit_code": 1,
+      "sequence": 63846,
+      "tid": 50,
+      "type": "byte[]",
+      "class_descriptor": "[B",
+      "native_requested_bytes": 76,
+      "rust_aligned_bytes": 80,
+      "alignment": 8,
+      "allocator": "Default",
+      "error_kind": "heap",
+      "stdout_events": [
+        "setup"
+      ],
+      "heap_pages": {
+        "total_pages": 2108,
+        "charged_used_pages": 2052,
+        "reserved_pages": 2099,
+        "collection_reserved_pages": 47,
+        "available_pages": 9,
+        "free_pages": 56
+      },
+      "page_bytes": 4096,
+      "spaces": [
+        {
+          "name": "immix",
+          "data_reserved_pages": 952,
+          "data_committed_pages": 952,
+          "metadata_charged_pages": 1100,
+          "total_charged_pages": 2052,
+          "available_physical_pages": 4096
+        },
+        {
+          "name": "immortal",
+          "data_reserved_pages": 0,
+          "data_committed_pages": 0,
+          "metadata_charged_pages": 0,
+          "total_charged_pages": 0,
+          "available_physical_pages": 7168
+        },
+        {
+          "name": "los",
+          "data_reserved_pages": 0,
+          "data_committed_pages": 0,
+          "metadata_charged_pages": 0,
+          "total_charged_pages": 0,
+          "available_physical_pages": 4096
+        },
+        {
+          "name": "nonmoving",
+          "data_reserved_pages": 0,
+          "data_committed_pages": 0,
+          "metadata_charged_pages": 0,
+          "total_charged_pages": 0,
+          "available_physical_pages": 4096
+        },
+        {
+          "name": "vm_space",
+          "data_reserved_pages": 401,
+          "data_committed_pages": 401,
+          "metadata_charged_pages": 48,
+          "total_charged_pages": 449,
+          "available_physical_pages": 0
+        }
+      ],
+      "live_evidence": {
+        "counting_enabled": true,
+        "map_nonempty": true,
+        "reported_live_bytes": 0,
+        "capture_count": 4,
+        "interpretation": "Unavailable/uninformative actual object-live evidence for this LXR run. Nonempty map is not counter validity. Zero reports do not mean actual live heap zero; scope may lag/reflect partial coverage."
+      },
+      "expected_pointer_only_charge_reduction_at_observed_state": {
+        "immix_data_pages": 952,
+        "removed_metadata_pages": 952,
+        "removed_charged_bytes": 3899392,
+        "remaining_immix_metadata_pages": 148,
+        "remaining_immix_total_charged_pages": 1100,
+        "plan_used_pages_if_data_state_unchanged": 1100,
+        "plan_reserved_pages_if_other_reserves_unchanged": 1147,
+        "plan_available_pages_if_other_reserves_unchanged": 961,
+        "scope": "Accounting counterfactual only; not measured post-fix completion/capacity or RSS savings."
+      },
+      "metadata_counters_add_up": true,
+      "evidence": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v2-list/oom-evidence.json",
+      "stderr": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v2-list/stderr.log",
+      "run_receipt": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v2-list/run.json"
+    },
+    {
+      "shape": "cache",
+      "run_status": "captured_oom",
+      "runtime_exit_code": 1,
+      "sequence": 62756,
+      "tid": 75,
+      "type": "byte[]",
+      "class_descriptor": "[B",
+      "native_requested_bytes": 76,
+      "rust_aligned_bytes": 80,
+      "alignment": 8,
+      "allocator": "Default",
+      "error_kind": "heap",
+      "stdout_events": [
+        "setup"
+      ],
+      "heap_pages": {
+        "total_pages": 2108,
+        "charged_used_pages": 2062,
+        "reserved_pages": 2108,
+        "collection_reserved_pages": 46,
+        "available_pages": 0,
+        "free_pages": 46
+      },
+      "page_bytes": 4096,
+      "spaces": [
+        {
+          "name": "immix",
+          "data_reserved_pages": 936,
+          "data_committed_pages": 936,
+          "metadata_charged_pages": 1084,
+          "total_charged_pages": 2020,
+          "available_physical_pages": 3072
+        },
+        {
+          "name": "immortal",
+          "data_reserved_pages": 0,
+          "data_committed_pages": 0,
+          "metadata_charged_pages": 0,
+          "total_charged_pages": 0,
+          "available_physical_pages": 6144
+        },
+        {
+          "name": "los",
+          "data_reserved_pages": 33,
+          "data_committed_pages": 33,
+          "metadata_charged_pages": 9,
+          "total_charged_pages": 42,
+          "available_physical_pages": 4063
+        },
+        {
+          "name": "nonmoving",
+          "data_reserved_pages": 0,
+          "data_committed_pages": 0,
+          "metadata_charged_pages": 0,
+          "total_charged_pages": 0,
+          "available_physical_pages": 3072
+        },
+        {
+          "name": "vm_space",
+          "data_reserved_pages": 401,
+          "data_committed_pages": 401,
+          "metadata_charged_pages": 48,
+          "total_charged_pages": 449,
+          "available_physical_pages": 0
+        }
+      ],
+      "live_evidence": {
+        "counting_enabled": true,
+        "map_nonempty": true,
+        "reported_live_bytes": 0,
+        "capture_count": 4,
+        "interpretation": "Unavailable/uninformative actual object-live evidence for this LXR run. Nonempty map is not counter validity. Zero reports do not mean actual live heap zero; scope may lag/reflect partial coverage."
+      },
+      "expected_pointer_only_charge_reduction_at_observed_state": {
+        "immix_data_pages": 936,
+        "removed_metadata_pages": 936,
+        "removed_charged_bytes": 3833856,
+        "remaining_immix_metadata_pages": 148,
+        "remaining_immix_total_charged_pages": 1084,
+        "plan_used_pages_if_data_state_unchanged": 1126,
+        "plan_reserved_pages_if_other_reserves_unchanged": 1172,
+        "plan_available_pages_if_other_reserves_unchanged": 936,
+        "scope": "Accounting counterfactual only; not measured post-fix completion/capacity or RSS savings."
+      },
+      "metadata_counters_add_up": true,
+      "evidence": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v2-cache/oom-evidence.json",
+      "stderr": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v2-cache/stderr.log",
+      "run_receipt": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v2-cache/run.json"
+    }
+  ],
+  "accounting_notes": [
+    "Churn/cache: reserved2108 equals total2108; available0. Free46pages equal collection reserve46, so those free pages are not available allocation headroom.",
+    "List: used2052 plus collection reserve47 gives reserved2099, available9/free56. An80-byte object can still fail on block refill: default Immix32KiB block is8data pages, and the pointer table alone adds8metadata pages. At least16new charged pages exceed9 available, before any other metadata/reserve change.",
+    "Plan used pages equal Immix+LOS charges. VM-space449 reported pages are excluded from these plan-used totals; do not sum all space rows into the fixed cap. Page-resource available_physical_pages is not OS free RAM.",
+    "Forwarding pointer spec is64bits per8-byte minimum-object region, so charge equals data pages. Remove only that pointer table; retain forwarding bits and all other metadata. Address-domain reservation remains, and no RSS reduction is measured here.",
+    "Live-byte reports are0 despite optionenabled/nonempty maps. Mark actual object-live evidence unavailable/uninformative; do not call actual live heap0 or recalibrate the fixed basis.",
+    "Native class descriptor and seq/TID/alignment correlation identify original failure without managed stack traces. Native PCs/maps retained; additional symbolization unnecessary for this diagnosis.",
+    "V1 fixture-JNI-only audit-row harness failure is preserved separately. Root-reviewed V2 collector proof uses unique executable mapping of selected diagnostic DSO."
+  ],
+  "granularity_source_refs": [
+    "source-base/core/src/policy/immix/block.rs:89-96 (default LOG_BYTES15; optional smaller block not enabled)",
+    "source-base/core/src/policy/immix/immixspace.rs:745-756 get_clean_block acquires Block::PAGES",
+    "source-base/core/src/policy/space.rs:62-108 reserve before polling;345-360 metadata contributes to space charge",
+    "source-base/core/src/policy/space.rs:278-283 pending allocation includes estimated metadata"
+  ],
+  "metadata_patch_applied_by_this_analysis": false,
+  "extra_runtime_or_builds_launched": false,
+  "native_pc_symbolization_launched": false,
+  "next_step": "Root review/authorization to apply metadata proposal, then validated final-artifact heap sweep; original basis and original2x gate remain unchanged."
+}

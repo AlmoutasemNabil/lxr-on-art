@@ -1,0 +1,14 @@
+{
+  "label": "stress-v7",
+  "source_manifest_sha256": "06d7d54a1286afd923b1e07c7ebb93167b30d2313d475f0cdf149cfec3fdeb83",
+  "binding_concurrent_sanity": 55,
+  "binding_stopped_gate": 1,
+  "contracts": 20,
+  "runs": [
+    "rust-sanity-binding-tests-v7",
+    "rust-sanity-stopped-gate-v7",
+    "rust-sanity-contracts-v7"
+  ],
+  "all_passed": true,
+  "release_receipt_sha256": "a0b01e628cad71ab664d5361f3475be93728394d4cd23b7b3bf23346a5c1fb81"
+}

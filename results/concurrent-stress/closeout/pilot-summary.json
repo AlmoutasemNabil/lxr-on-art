@@ -1,0 +1,30 @@
+[
+  {
+    "profile": "debug",
+    "duration_seconds": 124.262422446,
+    "tracing_cycles": 33,
+    "collections": {
+      "RefCount": 152,
+      "Initial": 30,
+      "Final": 30,
+      "Full": 3
+    },
+    "seed": 835029184671,
+    "status": "passed",
+    "evidence": "free-debug-reuse-v2-pilot-native/run.json"
+  },
+  {
+    "profile": "release",
+    "duration_seconds": 120.683407732,
+    "tracing_cycles": 182,
+    "collections": {
+      "RefCount": 745,
+      "Initial": 162,
+      "Final": 162,
+      "Full": 20
+    },
+    "seed": 1837649152041,
+    "status": "passed",
+    "evidence": "free-release-reuse-v2-pilot-native/run.json"
+  }
+]

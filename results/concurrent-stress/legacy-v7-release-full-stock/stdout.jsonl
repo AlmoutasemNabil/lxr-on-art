@@ -1,0 +1,11 @@
+{"event":"compiled","name":"single","bytes":184}
+{"event":"compiled","name":"nullStore","bytes":69}
+{"event":"compiled","name":"self","bytes":62}
+{"event":"compiled","name":"bounds","bytes":78}
+{"event":"compiled","name":"partialFail","bytes":236}
+{"event":"compiled","name":"typeStore","bytes":184}
+{"event":"compiled","name":"redundant","bytes":488}
+{"event":"compiled","name":"carry","bytes":519}
+{"event":"compiled","name":"clear","bytes":100}
+{"event":"compiled","name":"publish","bytes":632}
+{"event":"correctness","passed":true,"mode":"stock"}

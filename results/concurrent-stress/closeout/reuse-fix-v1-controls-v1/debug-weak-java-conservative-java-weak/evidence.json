@@ -1,0 +1,84 @@
+{
+  "status": "expected_premature_reclamation",
+  "target": 8268872,
+  "gate_snapshots": [
+    {
+      "stage": 0,
+      "gate": 7,
+      "target": 8268872,
+      "target_status": 7,
+      "destination": 0,
+      "temporary_source": 0,
+      "compiled_prewrites": 2,
+      "rc": 2,
+      "initial": 1,
+      "final": 0,
+      "full": 0
+    },
+    {
+      "stage": 1,
+      "gate": 7,
+      "target": 8268872,
+      "target_status": 7,
+      "destination": 8268872,
+      "temporary_source": 0,
+      "compiled_prewrites": 4,
+      "rc": 2,
+      "initial": 1,
+      "final": 0,
+      "full": 0
+    }
+  ],
+  "retirements": [
+    {
+      "pause": 4,
+      "event": "identity_retired",
+      "watch": 0,
+      "address": 8268872,
+      "before": 3,
+      "after": 0,
+      "first_at_address": true
+    },
+    {
+      "pause": 4,
+      "event": "identity_retired",
+      "watch": 1,
+      "address": 8268888,
+      "before": 1,
+      "after": 0,
+      "first_at_address": true
+    }
+  ],
+  "compiled_prewrites": 2,
+  "controlled_pauses": {
+    "selected": [
+      [
+        1,
+        "RefCount"
+      ],
+      [
+        2,
+        "RefCount"
+      ],
+      [
+        3,
+        "InitialMark"
+      ],
+      [
+        4,
+        "FinalMark"
+      ]
+    ],
+    "completed": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "final_aborted": true
+  },
+  "seed": 835029184671,
+  "case": "weak-java",
+  "mode": "conservative",
+  "mutation": "java-weak"
+}

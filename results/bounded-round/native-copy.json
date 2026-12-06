@@ -1,0 +1,20 @@
+{
+  "status": "copied",
+  "art_host": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/art",
+  "output_host": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build",
+  "commands": [
+    [
+      "cp",
+      "-cR",
+      "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/art",
+      "<AOSP_ROOT>/out/lxr-bounded-round-20261123/art"
+    ],
+    [
+      "cp",
+      "-cR",
+      "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build",
+      "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build"
+    ]
+  ],
+  "time_utc": "2026-11-23T14:17:23.713412+00:00"
+}

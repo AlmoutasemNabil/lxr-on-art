@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "profile": "profile-20261123-list-4x-r0",
+      "baseline_run": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/campaign-v4-lxr-list-4x-r00/run.json",
+      "profile_passed": true,
+      "baseline_available": true,
+      "baseline_status": "passed",
+      "checksum_match": true,
+      "logical_graph_match": true
+    },
+    {
+      "profile": "profile-20261123-churn-4x-r0",
+      "baseline_run": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/campaign-v4-lxr-churn-4x-r00/run.json",
+      "profile_passed": true,
+      "baseline_available": true,
+      "baseline_status": "passed",
+      "checksum_match": true,
+      "logical_graph_match": true
+    },
+    {
+      "profile": "profile-20261123-list-4x-r1",
+      "baseline_run": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/campaign-v4-lxr-list-4x-r01/run.json",
+      "profile_passed": true,
+      "baseline_available": true,
+      "baseline_status": "passed",
+      "checksum_match": true,
+      "logical_graph_match": true
+    },
+    {
+      "profile": "profile-20261123-churn-4x-r1",
+      "baseline_run": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/campaign-v4-lxr-churn-4x-r01/run.json",
+      "profile_passed": true,
+      "baseline_available": true,
+      "baseline_status": "passed",
+      "checksum_match": true,
+      "logical_graph_match": true
+    }
+  ]
+}

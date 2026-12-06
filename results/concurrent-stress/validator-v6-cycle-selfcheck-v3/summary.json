@@ -1,0 +1,760 @@
+{
+  "checks": 67,
+  "completed_utc": "2026-11-15T03:39:06.861033+00:00",
+  "controls": 48,
+  "intentional_invalid_evidence": 17,
+  "results": [
+    {
+      "name": "known_raw_v5_reject_v6_accept",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('missing completed Initial/Final pair or Full fallback')"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-cycle-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-references-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-satb-conservative-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-satb-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-satb-inline-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-satb-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-satb-optimized-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-satb-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-conservative-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-inline-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-interpreted-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-optimized-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-conservative-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-inline-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-interpreted-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-optimized-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-cycle-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-references-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-satb-conservative-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-satb-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-satb-inline-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-satb-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-satb-optimized-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-satb-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-java-conservative-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-java-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-java-inline-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-java-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-java-interpreted-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-java-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-java-optimized-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-java-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-conservative-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-inline-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-interpreted-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-optimized-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      },
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "classification": "positive_sequential_read",
+      "name": "ordered_torn_java_counts",
+      "passed": true,
+      "v6": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "missing_completion",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('trigger/selection/completion count mismatch')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "duplicate_completion",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('trigger/selection/completion count mismatch')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "mismatch_completion",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('selected pause lacks exact completion increment')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "final_selection_missing",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('trigger/selection/completion count mismatch')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "full_selection",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('explicit, emergency or Full pause')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "user_final_selection",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('explicit, emergency or Full pause')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "nonnatural_final_trigger",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('unexpected winning trigger')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "premature_retirement",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('watched cyclic identity retired before FinalMark')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "wrong_retired_address",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('watched cyclic identity retired before FinalMark')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "retirement_missing",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('missing or duplicate first retirement for watched cycle')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "missing_sanity",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('missing genuine completed Final sanity traversal')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "empty_sanity",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('empty Final sanity traversal')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "impossible_java_count",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('Java ordered counter reads cannot match native completion timeline')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "reversed_java_count",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('Java ordered counter reads cannot match native completion timeline')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "no_actual_packet_overlap",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('no real scanning packet overlapped mutator progress')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "overlapping_pause_order",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('missing/duplicate pause id or overlapping native pause order')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "retirement_after_java_final_observation",
+      "passed": true,
+      "v6": {
+        "accepted": false,
+        "error": "AssertionError('watched cyclic identity retired before FinalMark')"
+      }
+    }
+  ],
+  "status": "passed",
+  "unexpected": []
+}

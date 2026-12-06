@@ -1,0 +1,1 @@
+{"event":"calibration","workload":"churn","live_nodes":32768,"payload_bytes":64,"graph_bytes":3801180,"aligned_graph_bytes":4063328,"baseline_managed_bytes":184320,"post_full_managed_bytes":8863744,"runtime_max_memory":67108864,"consumed_checksum":2856244319373086320}

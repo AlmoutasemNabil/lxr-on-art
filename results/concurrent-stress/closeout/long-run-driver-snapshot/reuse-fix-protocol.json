@@ -1,0 +1,12 @@
+{
+  "hypothesis": "A previously reusable RC block can gain new dead holes containing never-promoted objects whose VO bits were never cleared. The allocator already owns and zeroes these RC-dead hole ranges; clearing their identity metadata there restores metadata to the same reclaimed extent.",
+  "falsifiers": [
+    "A reused-hole diagnostic finds a nonzero RC at a VO start.",
+    "VO-already-set recurs after dead-hole metadata clearing.",
+    "Any heap sanity, weak exposure, soft-before-OOME or live graph integrity check fails."
+  ],
+  "candidate_core": "closeout/core-reuse-fix-v1",
+  "native": "closeout/native-fix-v2-receipt.json",
+  "source_policy": "Accepted core/binding and previous binaries remain unchanged; isolated debug/release DSO wrappers.",
+  "validation": "Existing ungated 120-second pilot in debug/release, existing 48 controls, same soft-before-OOME test, then required 8h release and2h debug. No performance claim."
+}

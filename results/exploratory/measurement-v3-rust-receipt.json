@@ -1,0 +1,13 @@
+{
+  "profile": "release",
+  "archive_path": "<WORKSPACE>/results/lxr-exploratory-20261120/rust-target-measurement-v3/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "3beebfbc7428fd7d3ad439f6d3fde8c8e20d87a33d775e2a505178fa2154ac2e",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent"
+  ],
+  "sanity_enabled": false,
+  "audit_enabled": false,
+  "source_manifest_sha256": "c061391bef8d697c4fad622568878d6c4321d78ef1f83d94adeab2307099294a",
+  "source_manifest": "<WORKSPACE>/results/lxr-exploratory-20261120/measurement-v3-sources.json"
+}

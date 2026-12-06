@@ -1,0 +1,504 @@
+{
+  "two_x_completion_pass": false,
+  "measurement_gate_pass": false,
+  "scope": "RC-only gate supplement; raw metrics unchanged; no diagnostic samples included",
+  "threshold_ns_strictly_below": 10000000,
+  "minimum_rc_pauses_per_run": 1,
+  "quantile_method": "nearest rank",
+  "rc_gate_pass": false,
+  "cells": [
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "expected_runs": 10,
+      "completed_runs": 0,
+      "completion_pass": false,
+      "rc_pooled_count": 0,
+      "rc_pooled_p50_ns": null,
+      "pass": false,
+      "runs": [
+        {
+          "label": "bounded-round-lxr-cache-2x-r00",
+          "status": "failed",
+          "rc_count": 0,
+          "rc_pause_p50_ns": null,
+          "gate_pass": null
+        },
+        {
+          "label": "bounded-round-lxr-cache-2x-r01",
+          "status": "failed",
+          "rc_count": 0,
+          "rc_pause_p50_ns": null,
+          "gate_pass": null
+        },
+        {
+          "label": "bounded-round-lxr-cache-2x-r02",
+          "status": "failed",
+          "rc_count": 0,
+          "rc_pause_p50_ns": null,
+          "gate_pass": null
+        },
+        {
+          "label": "bounded-round-lxr-cache-2x-r03",
+          "status": "failed",
+          "rc_count": 0,
+          "rc_pause_p50_ns": null,
+          "gate_pass": null
+        },
+        {
+          "label": "bounded-round-lxr-cache-2x-r04",
+          "status": "failed",
+          "rc_count": 0,
+          "rc_pause_p50_ns": null,
+          "gate_pass": null
+        },
+        {
+          "label": "bounded-round-lxr-cache-2x-r05",
+          "status": "failed",
+          "rc_count": 0,
+          "rc_pause_p50_ns": null,
+          "gate_pass": null
+        },
+        {
+          "label": "bounded-round-lxr-cache-2x-r06",
+          "status": "failed",
+          "rc_count": 0,
+          "rc_pause_p50_ns": null,
+          "gate_pass": null
+        },
+        {
+          "label": "bounded-round-lxr-cache-2x-r07",
+          "status": "failed",
+          "rc_count": 0,
+          "rc_pause_p50_ns": null,
+          "gate_pass": null
+        },
+        {
+          "label": "bounded-round-lxr-cache-2x-r08",
+          "status": "failed",
+          "rc_count": 0,
+          "rc_pause_p50_ns": null,
+          "gate_pass": null
+        },
+        {
+          "label": "bounded-round-lxr-cache-2x-r09",
+          "status": "failed",
+          "rc_count": 0,
+          "rc_pause_p50_ns": null,
+          "gate_pass": null
+        }
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "expected_runs": 10,
+      "completed_runs": 10,
+      "completion_pass": true,
+      "rc_pooled_count": 80,
+      "rc_pooled_p50_ns": 48348226,
+      "pass": false,
+      "runs": [
+        {
+          "label": "bounded-round-lxr-cache-4x-r00",
+          "status": "passed",
+          "rc_count": 8,
+          "rc_pause_p50_ns": 47738888,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-cache-4x-r01",
+          "status": "passed",
+          "rc_count": 8,
+          "rc_pause_p50_ns": 48223922,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-cache-4x-r02",
+          "status": "passed",
+          "rc_count": 8,
+          "rc_pause_p50_ns": 49201047,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-cache-4x-r03",
+          "status": "passed",
+          "rc_count": 8,
+          "rc_pause_p50_ns": 48348226,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-cache-4x-r04",
+          "status": "passed",
+          "rc_count": 8,
+          "rc_pause_p50_ns": 48157895,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-cache-4x-r05",
+          "status": "passed",
+          "rc_count": 8,
+          "rc_pause_p50_ns": 47908158,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-cache-4x-r06",
+          "status": "passed",
+          "rc_count": 8,
+          "rc_pause_p50_ns": 48377946,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-cache-4x-r07",
+          "status": "passed",
+          "rc_count": 8,
+          "rc_pause_p50_ns": 52202641,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-cache-4x-r08",
+          "status": "passed",
+          "rc_count": 8,
+          "rc_pause_p50_ns": 50153018,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-cache-4x-r09",
+          "status": "passed",
+          "rc_count": 8,
+          "rc_pause_p50_ns": 47026700,
+          "gate_pass": false
+        }
+      ]
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "expected_runs": 10,
+      "completed_runs": 10,
+      "completion_pass": true,
+      "rc_pooled_count": 450,
+      "rc_pooled_p50_ns": 37957359,
+      "pass": false,
+      "runs": [
+        {
+          "label": "bounded-round-lxr-churn-2x-r00",
+          "status": "passed",
+          "rc_count": 45,
+          "rc_pause_p50_ns": 37532187,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-2x-r01",
+          "status": "passed",
+          "rc_count": 45,
+          "rc_pause_p50_ns": 38043511,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-2x-r02",
+          "status": "passed",
+          "rc_count": 45,
+          "rc_pause_p50_ns": 38532427,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-2x-r03",
+          "status": "passed",
+          "rc_count": 45,
+          "rc_pause_p50_ns": 37745744,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-2x-r04",
+          "status": "passed",
+          "rc_count": 45,
+          "rc_pause_p50_ns": 37463405,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-2x-r05",
+          "status": "passed",
+          "rc_count": 45,
+          "rc_pause_p50_ns": 37626675,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-2x-r06",
+          "status": "passed",
+          "rc_count": 45,
+          "rc_pause_p50_ns": 37912839,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-2x-r07",
+          "status": "passed",
+          "rc_count": 44,
+          "rc_pause_p50_ns": 39181607,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-2x-r08",
+          "status": "passed",
+          "rc_count": 46,
+          "rc_pause_p50_ns": 38216341,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-2x-r09",
+          "status": "passed",
+          "rc_count": 45,
+          "rc_pause_p50_ns": 38785279,
+          "gate_pass": false
+        }
+      ]
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "expected_runs": 10,
+      "completed_runs": 10,
+      "completion_pass": true,
+      "rc_pooled_count": 110,
+      "rc_pooled_p50_ns": 41685952,
+      "pass": false,
+      "runs": [
+        {
+          "label": "bounded-round-lxr-churn-4x-r00",
+          "status": "passed",
+          "rc_count": 11,
+          "rc_pause_p50_ns": 41479031,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-4x-r01",
+          "status": "passed",
+          "rc_count": 11,
+          "rc_pause_p50_ns": 41412799,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-4x-r02",
+          "status": "passed",
+          "rc_count": 11,
+          "rc_pause_p50_ns": 42005091,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-4x-r03",
+          "status": "passed",
+          "rc_count": 11,
+          "rc_pause_p50_ns": 41965349,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-4x-r04",
+          "status": "passed",
+          "rc_count": 11,
+          "rc_pause_p50_ns": 41606069,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-4x-r05",
+          "status": "passed",
+          "rc_count": 11,
+          "rc_pause_p50_ns": 41470011,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-4x-r06",
+          "status": "passed",
+          "rc_count": 11,
+          "rc_pause_p50_ns": 41500410,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-4x-r07",
+          "status": "passed",
+          "rc_count": 11,
+          "rc_pause_p50_ns": 41474912,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-4x-r08",
+          "status": "passed",
+          "rc_count": 11,
+          "rc_pause_p50_ns": 41792898,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-churn-4x-r09",
+          "status": "passed",
+          "rc_count": 11,
+          "rc_pause_p50_ns": 42746078,
+          "gate_pass": false
+        }
+      ]
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "expected_runs": 10,
+      "completed_runs": 10,
+      "completion_pass": true,
+      "rc_pooled_count": 427,
+      "rc_pooled_p50_ns": 38779414,
+      "pass": false,
+      "runs": [
+        {
+          "label": "bounded-round-lxr-list-2x-r00",
+          "status": "passed",
+          "rc_count": 42,
+          "rc_pause_p50_ns": 38378357,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-2x-r01",
+          "status": "passed",
+          "rc_count": 42,
+          "rc_pause_p50_ns": 38632883,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-2x-r02",
+          "status": "passed",
+          "rc_count": 43,
+          "rc_pause_p50_ns": 38282886,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-2x-r03",
+          "status": "passed",
+          "rc_count": 42,
+          "rc_pause_p50_ns": 38970803,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-2x-r04",
+          "status": "passed",
+          "rc_count": 44,
+          "rc_pause_p50_ns": 38880916,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-2x-r05",
+          "status": "passed",
+          "rc_count": 43,
+          "rc_pause_p50_ns": 38701267,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-2x-r06",
+          "status": "passed",
+          "rc_count": 42,
+          "rc_pause_p50_ns": 38637844,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-2x-r07",
+          "status": "passed",
+          "rc_count": 44,
+          "rc_pause_p50_ns": 39406011,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-2x-r08",
+          "status": "passed",
+          "rc_count": 43,
+          "rc_pause_p50_ns": 39609297,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-2x-r09",
+          "status": "passed",
+          "rc_count": 42,
+          "rc_pause_p50_ns": 39042126,
+          "gate_pass": false
+        }
+      ]
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "expected_runs": 10,
+      "completed_runs": 10,
+      "completion_pass": true,
+      "rc_pooled_count": 100,
+      "rc_pooled_p50_ns": 42914398,
+      "pass": false,
+      "runs": [
+        {
+          "label": "bounded-round-lxr-list-4x-r00",
+          "status": "passed",
+          "rc_count": 10,
+          "rc_pause_p50_ns": 42568561,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-4x-r01",
+          "status": "passed",
+          "rc_count": 10,
+          "rc_pause_p50_ns": 42883914,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-4x-r02",
+          "status": "passed",
+          "rc_count": 10,
+          "rc_pause_p50_ns": 42027698,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-4x-r03",
+          "status": "passed",
+          "rc_count": 10,
+          "rc_pause_p50_ns": 42438531,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-4x-r04",
+          "status": "passed",
+          "rc_count": 10,
+          "rc_pause_p50_ns": 43156504,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-4x-r05",
+          "status": "passed",
+          "rc_count": 10,
+          "rc_pause_p50_ns": 43044225,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-4x-r06",
+          "status": "passed",
+          "rc_count": 10,
+          "rc_pause_p50_ns": 45607553,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-4x-r07",
+          "status": "passed",
+          "rc_count": 10,
+          "rc_pause_p50_ns": 43254744,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-4x-r08",
+          "status": "passed",
+          "rc_count": 10,
+          "rc_pause_p50_ns": 42384113,
+          "gate_pass": false
+        },
+        {
+          "label": "bounded-round-lxr-list-4x-r09",
+          "status": "passed",
+          "rc_count": 10,
+          "rc_pause_p50_ns": 42635771,
+          "gate_pass": false
+        }
+      ]
+    }
+  ],
+  "overall_go_not_determined": "Correctness controls, two-hour stress and other protocol gates require independent review; this file cannot establish overall go."
+}

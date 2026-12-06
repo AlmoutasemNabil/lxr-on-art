@@ -1,0 +1,4 @@
+{"event":"setup","logging_preallocated":true}
+{"event":"begin","scope":"exploratory_handicapped_container","workload":"churn","live_nodes":32768,"payload_bytes":64,"seed":305692840302,"operations":1000000,"warmup_operations":100000,"before_live_count":32768,"after_live_count":32768,"elapsed_nanos":0,"allocations":0,"cache_hits":0,"evictions":0,"consumed_checksum":3966496972132740168}
+{"event":"end","scope":"exploratory_handicapped_container","workload":"churn","live_nodes":32768,"payload_bytes":64,"seed":305692840302,"operations":1000000,"warmup_operations":100000,"before_live_count":32768,"after_live_count":32768,"elapsed_nanos":16258467893,"allocations":1000000,"cache_hits":0,"evictions":0,"consumed_checksum":-2147582839027515360}
+{"event":"native_window","begin":[21552083636035,2153555746,63488,0,1,7020544,35735260],"end":[21568343000751,18420808016,66636,0,14,5615616,661976197],"graph_bytes":3801180,"aligned_graph_bytes":4063328,"runtime_max_memory":17268736}

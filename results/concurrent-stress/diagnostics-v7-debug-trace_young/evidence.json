@@ -1,0 +1,92 @@
+{
+  "completed_kinds": [
+    {
+      "Final": 0,
+      "Full": 0,
+      "Initial": 0,
+      "RefCount": 1
+    }
+  ],
+  "counts": [
+    {
+      "event": "counts",
+      "final_mark": 0,
+      "fixture": "lxr_rc_bringup",
+      "full": 0,
+      "initial_mark": 0,
+      "pressure_bytes": 0,
+      "refcount": 0,
+      "stage": "trace_young-created"
+    },
+    {
+      "event": "counts",
+      "final_mark": 0,
+      "fixture": "lxr_rc_bringup",
+      "full": 0,
+      "initial_mark": 0,
+      "pressure_bytes": 0,
+      "refcount": 0,
+      "stage": "trace_young-before-drop"
+    },
+    {
+      "event": "counts",
+      "final_mark": 0,
+      "fixture": "lxr_rc_bringup",
+      "full": 0,
+      "initial_mark": 0,
+      "pressure_bytes": 48758784,
+      "refcount": 1,
+      "stage": "trace_young-reclaimed-first-pause"
+    }
+  ],
+  "first_postdrop_pause": 1,
+  "first_retirements": [
+    {
+      "address": 4225984,
+      "after": 0,
+      "before": 0,
+      "event": "identity_retired",
+      "first_at_address": true,
+      "pause": 1,
+      "watch": 0
+    },
+    {
+      "address": 4226000,
+      "after": 0,
+      "before": 0,
+      "event": "identity_retired",
+      "first_at_address": true,
+      "pause": 1,
+      "watch": 1
+    }
+  ],
+  "lifecycle_endpoint": {
+    "event": "lifecycle_endpoint",
+    "first_state": 3,
+    "rc": 1,
+    "second_state": 3,
+    "test": "trace_young"
+  },
+  "selected_pauses": [
+    {
+      "emergency": false,
+      "event": "pause_selected",
+      "hint_cycle": false,
+      "hint_emergency": false,
+      "kind": "RefCount",
+      "pause": 1,
+      "user": false
+    }
+  ],
+  "winning_triggers": [
+    {
+      "event": "trigger",
+      "pause": 1,
+      "reason": "allocation_policy_poll",
+      "reserved_pages": 16387,
+      "space": "los",
+      "space_full": false,
+      "total_pages": 16384
+    }
+  ]
+}

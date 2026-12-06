@@ -1,0 +1,116 @@
+{
+  "completed_kinds": [
+    {
+      "Final": 0,
+      "Full": 0,
+      "Initial": 0,
+      "RefCount": 1
+    },
+    {
+      "Final": 0,
+      "Full": 0,
+      "Initial": 0,
+      "RefCount": 2
+    }
+  ],
+  "counts": [
+    {
+      "event": "counts",
+      "final_mark": 0,
+      "fixture": "lxr_rc_bringup",
+      "full": 0,
+      "initial_mark": 0,
+      "pressure_bytes": 0,
+      "refcount": 0,
+      "stage": "trace_los-created"
+    },
+    {
+      "event": "counts",
+      "final_mark": 0,
+      "fixture": "lxr_rc_bringup",
+      "full": 0,
+      "initial_mark": 0,
+      "pressure_bytes": 0,
+      "refcount": 1,
+      "stage": "trace_los-before-drop"
+    },
+    {
+      "event": "counts",
+      "final_mark": 0,
+      "fixture": "lxr_rc_bringup",
+      "full": 0,
+      "initial_mark": 0,
+      "pressure_bytes": 48758784,
+      "refcount": 2,
+      "stage": "trace_los-reclaimed-first-pause"
+    }
+  ],
+  "first_postdrop_pause": 2,
+  "first_retirements": [
+    {
+      "address": 8388608,
+      "after": 0,
+      "before": 0,
+      "event": "identity_retired",
+      "first_at_address": true,
+      "pause": 2,
+      "watch": 0
+    },
+    {
+      "address": 8425472,
+      "after": 0,
+      "before": 0,
+      "event": "identity_retired",
+      "first_at_address": true,
+      "pause": 2,
+      "watch": 1
+    }
+  ],
+  "lifecycle_endpoint": {
+    "event": "lifecycle_endpoint",
+    "first_state": 7,
+    "rc": 2,
+    "second_state": 7,
+    "test": "trace_los"
+  },
+  "selected_pauses": [
+    {
+      "emergency": false,
+      "event": "pause_selected",
+      "hint_cycle": false,
+      "hint_emergency": false,
+      "kind": "RefCount",
+      "pause": 1,
+      "user": false
+    },
+    {
+      "emergency": false,
+      "event": "pause_selected",
+      "hint_cycle": false,
+      "hint_emergency": false,
+      "kind": "RefCount",
+      "pause": 2,
+      "user": false
+    }
+  ],
+  "winning_triggers": [
+    {
+      "event": "trigger",
+      "pause": 1,
+      "reason": "allocation_policy_poll",
+      "reserved_pages": 16385,
+      "space": "los",
+      "space_full": false,
+      "total_pages": 16384
+    },
+    {
+      "event": "trigger",
+      "pause": 2,
+      "reason": "allocation_policy_poll",
+      "reserved_pages": 16389,
+      "space": "los",
+      "space_full": false,
+      "total_pages": 16384
+    }
+  ]
+}

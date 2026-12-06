@@ -1,0 +1,7 @@
+{
+  "CompiledOwnershipFixture.java": "c2cee42576f20b056b75bf24b5c601907cf749fe195cee12e43720334b8e03f0",
+  "ConcurrentMutationFixture.java": "09b4ca1a263ddc244a6ff1f1f32efd44a6d9d6fc3e39c90e99bea2acb9330b2f",
+  "ConcurrentTiming.java": "ca0c54e5a9d37c51f653cbc48514c298923921a43c7f911aa65d1b08e372d17b",
+  "RcConcurrentFixture.java": "e62b509a7dcc1e259e76ba5aee033b72b0b42758d0cd5ea96747e95e9e0bac96",
+  "ReferenceConcurrentFixture.java": "e6263080a02f0fb29741053fded19883cf41c30d471ed00d1f684af990c196e0"
+}

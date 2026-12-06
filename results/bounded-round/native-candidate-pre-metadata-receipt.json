@@ -1,0 +1,73 @@
+{
+  "status": "built",
+  "art_host": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/art",
+  "output_host": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build",
+  "artifacts": {
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libart.so",
+      "sha256": "e36a85e2bf75158968027b8bb745c3244cc9f34f246b8a4d1e92ceb251cf38b0"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libartd.so",
+      "sha256": "dd6bfe089538f69fbbbc6e1c3639da8949045454d65c96b6bba7b84c243e351f"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libart_headless_smoke.so",
+      "sha256": "79c0909021c54072b727e8b72ff17eaba35f0386c5205098bb897ba394d6bacc"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libart_headless_smoked.so",
+      "sha256": "226377a189147daf457d4d5478ba56a2f20aef9e508fb7472c7a3b73562bff8d"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/bin/dex2oat64",
+      "sha256": "a6cd426905bb6589bd5dd3157d812e449e8876a26ac93d1aea0a8f1c57534119"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/bin/dex2oatd64",
+      "sha256": "c46b59cb9fc4fc187d35121d50375191f2a413833bbd5dcb0350a837d88212dc"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmti.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmti.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libopenjdkjvmti.so",
+      "sha256": "2d560decf9a2e14e4f3fbf214f1f3a66115a3c5e3de87bc8ca67887737f4ffef"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmtid.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmtid.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libopenjdkjvmtid.so",
+      "sha256": "151ad72f89aba9f1e569c251ea37fa5e14d5f259ce6072ff68b55438c6b003c0"
+    }
+  },
+  "collector": {
+    "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+    "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+    "sha256": "9048098491613c5b7ad3159cc2abce7fc6baa2d61530166ac101edb76e845149"
+  },
+  "concurrent_enabled": true,
+  "sanity_enabled": true,
+  "lxr_audit": true,
+  "rust_features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity",
+    "headless_oom_diagnostics"
+  ],
+  "rust_source_manifest_sha256": "4763b746f7cf1df24bcfbf0fd6a2169990e042519ea37af6ff2fdc3ee92ad402",
+  "native_build_receipt": "<WORKSPACE>/results/lxr-bounded-round-20261123/native-incremental-candidate-pre-metadata-v2-receipt.json",
+  "native_build_receipt_sha256": "f068b9f236e536bba93833fd626d823f8ce14775a504517eb5e1d447f3f38fcb",
+  "release_rust_receipt_sha256": "cd8c6227e7c578472dee99f06ebf494a250f2a3cf3099d75855d8bd68074c18f",
+  "metadata_change_applied": false,
+  "abi_versions": [
+    10,
+    11
+  ],
+  "abi_upcalls_size": 200,
+  "abi_native_owner_kind_offset": 192
+}

@@ -1,0 +1,11 @@
+{
+  "written_before_execution_utc": "2026-11-23T16:23:11.464865+00:00",
+  "status": "preparation_only",
+  "purpose": "Measure which RC pause contributors remain after the two authorizedchanges; do not infer unchangedcost from baseline timing. No additionaloptimization.",
+  "source": "immutable final-metadata-v1 clone plus identical original scopedprofiling instrumentation",
+  "samples": "Same4churn/list4x profiles and seeds as baseline; distinct diagnosticlabels; nevercampaign samples",
+  "features": "detail/scopedprofiling enabled;audit/sanity/OOMdisabled",
+  "sequence": "No compile/runtime until active7200secondstresscompletes. Then build/link/run4diagnostic samples, followed byminimumheapsearch andfixed120campaign. No profile-derived input/policy changes.",
+  "hypothesis": "Native-owner rescan falls substantially; scoped evidence identifies remaining RCcost. Final unprofiled120campaign alone determines performance gate.",
+  "instrumentation_limit": "Profiling includes clock/bookkeepingoverhead; compare attribution withinthese profiles, not absolute timings against unprofiledmeasurement as ifequivalent."
+}

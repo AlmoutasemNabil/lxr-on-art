@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-20T23:10:03.594337+00:00",
+  "command": [
+    "bash",
+    "<WORKSPACE>/results/lxr-exploratory-20261120/ms-baseline/launch-cmc-probe.sh"
+  ],
+  "intent": "Single CMC foreground+background initialization/behavior probe, not performance",
+  "exit_code": 139,
+  "finished_utc": "2026-11-20T23:10:40.818145+00:00",
+  "requested_foreground": "CMC",
+  "requested_background": "CMC",
+  "startup_collector": "CollectorTypeCMC",
+  "actual_logged_collection_names": [],
+  "userfaultfd_warning": "Userfaultfd isn't supported (reason: Operation not permitted)",
+  "fallback": "stop-the-world compaction",
+  "outcome": "SIGSEGV after explicit unsupported-userfaultfd stop-the-world fallback; no successful CMC collection/performance evidence",
+  "performance_sample": false
+}

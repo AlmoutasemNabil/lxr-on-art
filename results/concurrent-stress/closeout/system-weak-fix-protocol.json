@@ -1,0 +1,8 @@
+{
+  "hypothesis": "At Final/Full, kept marked system weak values need a balanced current-epoch RC lease before old deferred weak leases are decremented, as Java reference referents do.",
+  "falsifier": "Any ungated crash, sanity failure, weak exposure regression, missed negative control, or nonnull soft reference at first OOME.",
+  "implementation": "Tracing-time marked-only identity retention pass with a drain round before stable actual weak sweep; RC pauses unchanged.",
+  "candidate_art": "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/art",
+  "candidate_output": "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build",
+  "validation": "Existing 48 controls once, existing soft-before-OOME test in both profiles, brief ungated pilot, then 8h release + 2h debug."
+}

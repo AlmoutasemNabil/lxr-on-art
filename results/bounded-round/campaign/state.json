@@ -1,0 +1,864 @@
+{
+  "status": "complete",
+  "started_utc": "2026-11-23T20:07:47.387015+00:00",
+  "manifest_sha256": "5bd78d141dffd52e267ad75e3c177afb479991e2463d872d2e03aa8ecf1fea0e",
+  "completed": [
+    {
+      "label": "bounded-round-lxr-list-2x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r00",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r01",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r02",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r03",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r04",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r05",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r05",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r06",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r06",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r07",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r07",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r08",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r08",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-2x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-4x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-2x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-churn-4x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-4x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-list-2x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-4x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-churn-2x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-cache-4x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r09",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "bounded-round-ms-cache-2x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "bounded-round-ms-list-4x-r09",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    }
+  ],
+  "active": null,
+  "pool_token": "d028210ab84b4bc48341bdf5cdf23b72",
+  "containers": {
+    "LXR": "lxr-signal-pool-d028210ab84b4bc48341bdf5cdf23b72-lxr",
+    "MS": "lxr-signal-pool-d028210ab84b4bc48341bdf5cdf23b72-ms"
+  },
+  "execution_mode": "fresh_processes_in_two_persistent_collector_containers",
+  "process_scope": "one fresh Python interpreter and ART process per sample; containers persist across samples",
+  "container_creation": [
+    {
+      "collector": "LXR",
+      "name": "lxr-signal-pool-d028210ab84b4bc48341bdf5cdf23b72-lxr",
+      "argv": [
+        "docker",
+        "run",
+        "--detach",
+        "--init",
+        "--pull=never",
+        "--network=none",
+        "--ulimit",
+        "core=0",
+        "--name",
+        "lxr-signal-pool-d028210ab84b4bc48341bdf5cdf23b72-lxr",
+        "--label",
+        "androidarc.signal.pool=d028210ab84b4bc48341bdf5cdf23b72",
+        "--label",
+        "androidarc.signal.collector=LXR",
+        "--cpuset-cpus",
+        "0,1",
+        "--memory=4g",
+        "--memory-swap=4g",
+        "--tmpfs",
+        "/tmp:rw,exec,size=512m",
+        "--workdir",
+        "/src",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>,dst=/src,readonly",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>/out/lxr-bounded-round-20261123/art,dst=/src/art,readonly",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>/out/lxr-bounded-round-20261123/build,dst=/src/out/mmtk-headless-v2,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93,dst=/record,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/measurement",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/tools,dst=/tools,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/boot-images-v4/generated/javalib,dst=/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/round",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4,dst=/measurement/benchmark-v4,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120/native-metrics/stock,dst=/measurement/native-metrics/stock,readonly",
+        "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+        "sleep",
+        "infinity"
+      ],
+      "status": "running",
+      "exit_code": 0,
+      "stdout": "156f771fad08c872fd0b4ca4cd29276210f0008e99aa2b222efa73250ca294e6\n",
+      "stderr": "",
+      "container_id": "<REDACTED_HOST>"
+    },
+    {
+      "collector": "MS",
+      "name": "lxr-signal-pool-d028210ab84b4bc48341bdf5cdf23b72-ms",
+      "argv": [
+        "docker",
+        "run",
+        "--detach",
+        "--init",
+        "--pull=never",
+        "--network=none",
+        "--ulimit",
+        "core=0",
+        "--name",
+        "lxr-signal-pool-d028210ab84b4bc48341bdf5cdf23b72-ms",
+        "--label",
+        "androidarc.signal.pool=d028210ab84b4bc48341bdf5cdf23b72",
+        "--label",
+        "androidarc.signal.collector=MS",
+        "--cpuset-cpus",
+        "0,1",
+        "--memory=4g",
+        "--memory-swap=4g",
+        "--tmpfs",
+        "/tmp:rw,exec,size=512m",
+        "--workdir",
+        "/src",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>,dst=/src,readonly",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>/out/lxr-phase2-stock-20261117/art,dst=/src/art,readonly",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>/out/lxr-signal-ms-20261120,dst=/src/out/lxr-signal-ms-20261120,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93,dst=/record,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/measurement",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/tools,dst=/tools,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/round",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4,dst=/measurement/benchmark-v4,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120/native-metrics/stock,dst=/measurement/native-metrics/stock,readonly",
+        "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+        "sleep",
+        "infinity"
+      ],
+      "status": "running",
+      "exit_code": 0,
+      "stdout": "17e94eba5cde6d57b769dc067ad83d6dcd90e2e18db48201ca6954de53cb26e6\n",
+      "stderr": "",
+      "container_id": "<REDACTED_HOST>"
+    }
+  ],
+  "container_cleanup": [
+    {
+      "name": "lxr-signal-pool-d028210ab84b4bc48341bdf5cdf23b72-ms",
+      "status": "removed",
+      "exit_code": 0,
+      "stdout": "lxr-signal-pool-d028210ab84b4bc48341bdf5cdf23b72-ms\n",
+      "stderr": ""
+    },
+    {
+      "name": "lxr-signal-pool-d028210ab84b4bc48341bdf5cdf23b72-lxr",
+      "status": "removed",
+      "exit_code": 0,
+      "stdout": "lxr-signal-pool-d028210ab84b4bc48341bdf5cdf23b72-lxr\n",
+      "stderr": ""
+    }
+  ],
+  "updated_utc": "2026-11-23T20:40:47.043854+00:00"
+}

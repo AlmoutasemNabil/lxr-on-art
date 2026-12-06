@@ -1,0 +1,992 @@
+{
+  "created_utc": "2026-11-20T21:15:18.759691+00:00",
+  "status": "order_and_work_preserved_from_superseded_campaign; waiting_for_v4_calibration",
+  "order_seed": 20261121,
+  "live_nodes": 32768,
+  "payload_bytes": 64,
+  "warmup_operations": 100000,
+  "timed_operations": 1000000,
+  "fresh_processes_per_cell": 10,
+  "allocation_expected": {
+    "churn": 1000000,
+    "list": 1000000,
+    "cache": 500000
+  },
+  "samples": [
+    {
+      "label": "campaign-v4-lxr-list-2x-r00",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-lxr-cache-2x-r00",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-ms-list-2x-r00",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-ms-list-4x-r00",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-ms-cache-4x-r00",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-lxr-churn-2x-r00",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-ms-churn-4x-r00",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r00",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r00",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-ms-cache-2x-r00",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-lxr-cache-4x-r00",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-ms-churn-2x-r00",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186
+    },
+    {
+      "label": "campaign-v4-ms-cache-4x-r01",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-ms-churn-2x-r01",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-ms-list-2x-r01",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-ms-churn-4x-r01",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-ms-list-4x-r01",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-lxr-cache-2x-r01",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-lxr-list-2x-r01",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-lxr-churn-2x-r01",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-lxr-cache-4x-r01",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-ms-cache-2x-r01",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r01",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r01",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302
+    },
+    {
+      "label": "campaign-v4-lxr-churn-2x-r02",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-ms-churn-2x-r02",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r02",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-ms-list-2x-r02",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-ms-churn-4x-r02",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r02",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-ms-cache-4x-r02",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-lxr-cache-4x-r02",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-lxr-cache-2x-r02",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-ms-cache-2x-r02",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-lxr-list-2x-r02",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-ms-list-4x-r02",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629
+    },
+    {
+      "label": "campaign-v4-ms-cache-2x-r03",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-lxr-list-2x-r03",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r03",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-ms-churn-2x-r03",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-ms-cache-4x-r03",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-lxr-cache-2x-r03",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-lxr-cache-4x-r03",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-ms-churn-4x-r03",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-ms-list-4x-r03",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r03",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-lxr-churn-2x-r03",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-ms-list-2x-r03",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978
+    },
+    {
+      "label": "campaign-v4-lxr-cache-2x-r04",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-ms-list-2x-r04",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-ms-list-4x-r04",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-lxr-list-2x-r04",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-ms-churn-2x-r04",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-lxr-churn-2x-r04",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r04",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-ms-cache-4x-r04",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-lxr-cache-4x-r04",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-ms-churn-4x-r04",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-ms-cache-2x-r04",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r04",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949
+    },
+    {
+      "label": "campaign-v4-ms-churn-4x-r05",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r05",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-ms-churn-2x-r05",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-lxr-cache-4x-r05",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-ms-cache-4x-r05",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-ms-list-4x-r05",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-ms-list-2x-r05",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-lxr-churn-2x-r05",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-ms-cache-2x-r05",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r05",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-lxr-cache-2x-r05",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-lxr-list-2x-r05",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934
+    },
+    {
+      "label": "campaign-v4-ms-cache-2x-r06",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-ms-churn-2x-r06",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-ms-list-4x-r06",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r06",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-ms-cache-4x-r06",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-lxr-cache-2x-r06",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r06",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-lxr-list-2x-r06",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-ms-list-2x-r06",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-ms-churn-4x-r06",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-lxr-churn-2x-r06",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-lxr-cache-4x-r06",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417
+    },
+    {
+      "label": "campaign-v4-lxr-cache-2x-r07",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-lxr-churn-2x-r07",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-ms-churn-2x-r07",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-ms-list-2x-r07",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-ms-cache-2x-r07",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-lxr-list-2x-r07",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-ms-cache-4x-r07",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-ms-list-4x-r07",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-lxr-cache-4x-r07",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r07",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-ms-churn-4x-r07",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r07",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321
+    },
+    {
+      "label": "campaign-v4-lxr-cache-4x-r08",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r08",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-ms-list-2x-r08",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-ms-cache-2x-r08",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-ms-cache-4x-r08",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-ms-churn-2x-r08",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-lxr-cache-2x-r08",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-ms-churn-4x-r08",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-lxr-list-2x-r08",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r08",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-ms-list-4x-r08",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-lxr-churn-2x-r08",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415
+    },
+    {
+      "label": "campaign-v4-ms-churn-2x-r09",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-lxr-churn-4x-r09",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-ms-list-2x-r09",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-ms-churn-4x-r09",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-lxr-list-4x-r09",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-lxr-list-2x-r09",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-lxr-cache-4x-r09",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-lxr-churn-2x-r09",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-ms-cache-4x-r09",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-lxr-cache-2x-r09",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-ms-cache-2x-r09",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592
+    },
+    {
+      "label": "campaign-v4-ms-list-4x-r09",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592
+    }
+  ],
+  "CMC": {
+    "status": "unavailable",
+    "reason": "CONFIG_USERFAULTFD disabled inexistingDockerVM kernel",
+    "planned_cells": 6,
+    "planned_processes": 60
+  },
+  "rules": [
+    "All120 LXR/MS attempts kept, including OOM; no replacement of failures.",
+    "Serialize runtime processes after all build containersstop.",
+    "Heap values appended from calibration before execution; no adjustment after viewing outcomes.",
+    "Paired seed, operations and payload/live sizes across collectors and ratios.",
+    "Accepted throughput requires completeprocess, exactendpoint invariants, and GC insidewindow.",
+    "No aggregate can claim CMC comparison; no compiled-store speed claim."
+  ],
+  "origin_planned_order": "<WORKSPACE>/results/lxr-exploratory-20261120/campaign/planned-order.json"
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "validator only, not new runtime execution",
+  "results": [
+    {
+      "case": "debug-real-baseline-log",
+      "passed": true
+    },
+    {
+      "case": "debug-reject-missing-sanity",
+      "passed": true,
+      "rejection": "missing genuine complete sanity traversal for pause 3"
+    },
+    {
+      "case": "release-real-baseline-log",
+      "passed": true
+    },
+    {
+      "case": "release-reject-missing-sanity",
+      "passed": true,
+      "rejection": "missing genuine complete sanity traversal for pause 3"
+    }
+  ]
+}

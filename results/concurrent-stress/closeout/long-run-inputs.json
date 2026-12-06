@@ -1,0 +1,25 @@
+{
+  "prepared_utc": "2026-11-16T13:36:46.903485+00:00",
+  "hypothesis": "Corrected tracing-time retention and RC-dead-hole VO clearing preserve live graph integrity and complete nonempty sanity traversals in ungated four-mutator allocation stress for8h release and2h debug.",
+  "falsifiers": "Any native/Java invariant failure, missing cycle sanity, malformed collection log, stalled mutator progress, unexpected OOME, early exit or armed scheduling gate.",
+  "native_receipt": "native-fix-v2-receipt.json",
+  "collectors": "collector-profiles-reuse-v2",
+  "fixtures": "build-v1",
+  "prerequisites": [
+    "free-debug-reuse-v2-pilot-native/run.json",
+    "free-release-reuse-v2-pilot-native/run.json",
+    "soft-debug-reuse-v2-native/run.json",
+    "soft-release-reuse-v2-native/run.json",
+    "reuse-fix-v2-controls-v1/summary.json"
+  ],
+  "snapshots": {
+    "run_fixture.py": "bd1f9b0464a57ccfe41d037d3c5bd90276b3749835e8307e7ad35710b668a061",
+    "launch.py": "d717dc521cb3013844bac25922f2a307e69b3a92b36699bbedc983cb49166bc2",
+    "run_pair.py": "1bd7d91bd9f2599bed4ae69ca7eb65ea4e99692f4d585ea6280162dc2c864f36",
+    "protocol.json": "213bd8d972c78ff652c72c57780d5a65e3f2f5dfc6505aaca664a8806db187ec",
+    "native-fix-v2-receipt.json": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878",
+    "reuse-fix-protocol.json": "45fd9b96e3b764578ccab84efdaa1c9f63378a636ddc6cc59cef1406fcf6db04",
+    "reuse-logging-protocol.json": "76ee7e3305551d504f7d969c49b0935ca0c8f30749c848a4ef2079d7573ee511"
+  },
+  "scope": "Correctness only; two processes run simultaneously, each4mutators and1GC worker. Completed tracing cycles=Final+Full; RC pauses separately counted."
+}

@@ -1,0 +1,241 @@
+{
+  "source": {
+    "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-phase1-stress-v7-final.tar.gz",
+    "member": "lxr-phase1-stress-v7/failures.jsonl",
+    "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-phase1-stress-v7-final/lxr-phase1-stress-v7/failures.jsonl",
+    "bytes": 17067904,
+    "sha256": "2cbe4e63bb95f53525dd543d0883f8395549be44ea6db3dbe23936e5355b1289"
+  },
+  "source_row_count": 22240,
+  "original_category_totals": {
+    "agent_execution": 1,
+    "artifact_packaging": 1,
+    "build_harness": 1,
+    "correctness_coverage": 1,
+    "execution": 19,
+    "fixture_defect": 1,
+    "historical_failure_classification": 20,
+    "infrastructure": 5,
+    "inspection_race": 1,
+    "intentional_marking_omission": 22069,
+    "native_collector_correctness": 2,
+    "offline_validator_mutation": 8,
+    "offline_validator_selfcheck": 62,
+    "open_correctness_gap": 1,
+    "read_only_lookup": 1,
+    "report_review": 4,
+    "review_correction": 5,
+    "review_defect": 1,
+    "sanity-coverage": 1,
+    "seeded_concurrent_correctness": 8,
+    "setup": 1,
+    "source-preflight": 1,
+    "source_lookup": 4,
+    "source_review": 1,
+    "test_coverage": 1,
+    "test_harness": 1,
+    "test_instrumentation": 1,
+    "test_validator": 7,
+    "test_validity": 1,
+    "tool_dispatch": 1,
+    "uncategorized": 7,
+    "validation": 1,
+    "validator_coverage": 1
+  },
+  "updated_category_totals": {
+    "agent_execution": 1,
+    "artifact_packaging": 1,
+    "build_harness": 1,
+    "correctness_coverage": 1,
+    "execution": 21,
+    "fixture_defect": 1,
+    "historical_failure_classification": 20,
+    "infrastructure": 5,
+    "inspection_race": 1,
+    "intentional_marking_omission": 22069,
+    "native_collector_correctness": 3,
+    "offline_validator_mutation": 8,
+    "offline_validator_selfcheck": 62,
+    "open_correctness_gap": 1,
+    "read_only_lookup": 1,
+    "report_review": 4,
+    "review_correction": 5,
+    "review_defect": 1,
+    "sanity-coverage": 1,
+    "seeded_concurrent_correctness": 8,
+    "setup": 1,
+    "source-preflight": 1,
+    "source_lookup": 4,
+    "source_review": 1,
+    "test_coverage": 1,
+    "test_harness": 3,
+    "test_instrumentation": 2,
+    "test_validator": 7,
+    "test_validity": 2,
+    "tool_dispatch": 1,
+    "validation": 1,
+    "validator_coverage": 1
+  },
+  "control_categories": [
+    "intentional_marking_omission",
+    "offline_validator_selfcheck",
+    "offline_validator_mutation"
+  ],
+  "collector_controls": 22069,
+  "offline_validator_controls": 70,
+  "noncontrols": 101,
+  "reclassifications": [
+    {
+      "line": 19,
+      "id": "STRESS-INCREMENTAL-001",
+      "original_fields": {
+        "id": "STRESS-INCREMENTAL-001",
+        "status": "resolved",
+        "time_utc": "2026-11-14T20:54:27.220043+00:00",
+        "summary": "Static native v3 completed exit0,164/164 actions. Valid source manifest b730906545a0b2b475234941c0fb056408c531b2f4bfa09c9033f99e9f2679c2. Earlier interrupted or Docker-stalled executions remain in ledger and are not test passes."
+      },
+      "new_category": "execution",
+      "reason": "Records completed execution and distinguishes interrupted or stalled runs from passes."
+    },
+    {
+      "line": 24,
+      "id": "SANITY-NATIVE-SEED113110-FINAL-SWEEP",
+      "original_fields": {
+        "id": "SANITY-NATIVE-SEED113110-FINAL-SWEEP",
+        "status": "resolved_native_reproduction",
+        "time_utc": "2026-11-14T21:12:33.984884+00:00",
+        "seed": 113110,
+        "before": "sanity-smoke-cycle-debug-v1-native",
+        "after": "sanity-smoke-cycle-debug-v2-native",
+        "summary": "Same ART debug seed now passes with Rust release+sanity v5; complete genuine sanity traversal at FinalMark, counts RC4 Initial1 Final1 Full0. Header-sensitive core regression passes new ordering and fails old ordering. Full debug collector and stress campaign remain pending."
+      },
+      "new_category": "native_collector_correctness",
+      "reason": "Documents a native reproduction and ordering fix in final-mark sanity traversal, with regression behavior."
+    },
+    {
+      "line": 27,
+      "id": "CONTROL-SETUP-SEED113200-FULL",
+      "original_fields": {
+        "id": "CONTROL-SETUP-SEED113200-FULL",
+        "status": "investigating_fixture",
+        "time_utc": "2026-11-14T21:16:00.368049+00:00",
+        "seed": 113200,
+        "run": "control-first-pair-v1-native/debug-satb-conservative-none",
+        "summary": "Clean controlled case failed before marking: RC1 promotion, RC2 then Full3 with hint_cycle and hint_emergency true. No gate snapshots, no marking mutation ran. Hypothesis: two additional natural RC drains before retained ballast avoid emergency threshold, matching existing cycle setup. Testing Java candidatev4 at same seed; no collector policy changes."
+      },
+      "new_category": "test_harness",
+      "reason": "Controlled fixture setup selects emergency Full before marking; no marking mutation ran."
+    },
+    {
+      "line": 33,
+      "id": "CONTROL-SETUP-SEED113200-FULL",
+      "original_fields": {
+        "id": "CONTROL-SETUP-SEED113200-FULL",
+        "status": "drain_hypothesis_falsified",
+        "seed": 113200,
+        "runs": [
+          "control-first-pair-v2-native/debug-satb-conservative-none",
+          "policy-profile-isolation-v2-release-satb"
+        ],
+        "summary": "Two additional RC drains did not avoid Full. Both ART/Rust debug and release controlled setup select emergency-hinted Full before Initial. Independent originalcycle passes with full Rustdebug at seed113110; debug profile alone is not cause. Need policy accounting counters; no marking mutation executed in failed controlled tests.",
+        "time_utc": "2026-11-14T21:24:45.801606+00:00"
+      },
+      "new_category": "test_harness",
+      "reason": "Follow-up falsifies the fixture setup drain hypothesis; controlled setup still selects Full before Initial and no mutation executes."
+    },
+    {
+      "line": 34,
+      "id": "RUN-policy-profile-isolation-v1",
+      "original_fields": {
+        "id": "RUN-policy-profile-isolation-v1",
+        "status": "resolved_driver_import",
+        "summary": "Python -c lacked /record in sys.path, so no ART process ran. v2 adds path explicitly; executed both diagnostic processes and kept the controlled-test failure separate.",
+        "time_utc": "2026-11-14T21:24:45.802196+00:00"
+      },
+      "new_category": "execution",
+      "reason": "Driver import path prevented ART execution; corrected driver subsequently ran the diagnostic processes."
+    },
+    {
+      "line": 38,
+      "id": "SANITY-EMPTY-LXR-ROOTS",
+      "original_fields": {
+        "id": "SANITY-EMPTY-LXR-ROOTS",
+        "status": "open",
+        "time_utc": "2026-11-14T21:37:41.045453+00:00",
+        "summary": "Weak Java exposure omission retired strongly published T and fixture caught it, while old sanity logged completion. Source audit proves LXR custom roots factory did not feed SanityClosure root cache; old begin/scanned/completed events can represent zero visited objects. Earlier native logs are NOT valid nonempty sanity evidence; fixture identity results remain independently recorded. v7 will refresh stopped strong roots and traverse managed/native strong edges, logging counts; validator now rejects missing/zero counts."
+      },
+      "new_category": "test_validity",
+      "reason": "Earlier sanity completion logs could represent zero visited objects, invalidating their claimed nonempty sanity evidence."
+    },
+    {
+      "line": 42,
+      "id": "AUDIT-GATE-DESCENDANT-DRAIN",
+      "original_fields": {
+        "id": "AUDIT-GATE-DESCENDANT-DRAIN",
+        "status": "fixed_pending_native",
+        "time_utc": "2026-11-14T21:39:17.365048+00:00",
+        "run": "satb-sensitivity-v6-v5-native",
+        "seed": 113200,
+        "summary": "With20MiBballast, naturalInitial succeeds but Bscan thenSscan occursbeforeworkerpark. Auditgate earlyyieldintrace_objects was defeatedby outerdescendantwhile using stale drain_pending. Addedaudit-onlybreak afterdescendanttracewhenwatchedownerfound; pendingworkisstillflushedforresume. Productionnon-auditbehaviorunchanged. Finalv7manifestmustincludechange."
+      },
+      "new_category": "test_instrumentation",
+      "reason": "Audit-only gate instrumentation used stale drain state; a descendant-trace break fixes the observation gate."
+    }
+  ],
+  "older_separate_ledger": {
+    "source": {
+      "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-concurrent-phase1-20261114-7wfxhngl.tar.gz",
+      "member": "lxr-concurrent-phase1/evidence/failures.jsonl",
+      "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-concurrent-phase1-20261114-7wfxhngl/lxr-concurrent-phase1/evidence/failures.jsonl",
+      "bytes": 25246,
+      "sha256": "3e4e2c02417d67507e6ebafac489c523183856113a5b479aa7cd542b25813ab7"
+    },
+    "row_count": 70,
+    "category_totals": {
+      "artifact_integrity": 1,
+      "artifact_lookup": 1,
+      "artifact_verification": 1,
+      "build_harness": 1,
+      "concurrent_bringup_blocker": 1,
+      "controlled_abort": 2,
+      "edit_context": 1,
+      "execution": 26,
+      "harness_design_review": 1,
+      "harness_review": 3,
+      "harness_scope": 1,
+      "ledger_correction": 1,
+      "native_concurrent_correctness": 5,
+      "native_concurrent_reference_correctness": 1,
+      "native_precompile": 1,
+      "open_correctness_gap": 1,
+      "open_coverage_gap": 1,
+      "read_only_tooling": 3,
+      "receipt_validation": 1,
+      "resolution": 5,
+      "review_defect": 6,
+      "source_lookup": 2,
+      "test_selection": 1,
+      "tool_exit_classification": 1,
+      "verification_harness": 1,
+      "verification_scope": 1
+    }
+  },
+  "later_totals_status": "Arithmetic reconstructed from previously reported totals; final 127 closeout rows are inaccessible on a disconnected drive and have not been independently reverified.",
+  "reconstructed_later_totals": {
+    "closeout": {
+      "rows": 127,
+      "planned_controls": 88,
+      "noncontrols": 39
+    },
+    "later_current": {
+      "rows": 22367,
+      "controls": 22227,
+      "noncontrols": 140
+    },
+    "separate_baseline_plus_later_current": {
+      "rows": 22437,
+      "controls": 22227,
+      "noncontrols": 210
+    }
+  }
+}

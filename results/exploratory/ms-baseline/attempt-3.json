@@ -1,0 +1,7 @@
+{
+  "time_utc": "2026-11-20T21:12:46.765136+00:00",
+  "component": "stock-ms-build",
+  "attempt": 3,
+  "status": "superseded_after_successful_finder",
+  "detail": "Source finder completed and cache saved; stopped prior to ART compile to narrow target list to release64 runtime, required JNI/core libraries and fresh boot inputs. nsjail usernamespace probe failed and Soong automatically disabled build sandboxing; no build fatal error."
+}

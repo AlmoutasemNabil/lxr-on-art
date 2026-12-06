@@ -1,0 +1,115 @@
+{
+  "scope": "Bounded exploratory round complete: correctness passed; performance/capacity gates failed; optimization stopped.",
+  "features": [
+    {
+      "feature": "Normal RC pauses",
+      "state": "enabled",
+      "evidence": "final-controls-v2; 45,684RC pauses in completed7208.69s release stress",
+      "limitation": "Eager/non-lazy restricted profile"
+    },
+    {
+      "feature": "Concurrent tracing backup",
+      "state": "enabled",
+      "evidence": "48 controls; completed ungated stress16,765Final cycles, all16,765nonempty sanity traversals; overlap checks passed"
+    },
+    {
+      "feature": "Native-owner remembered set",
+      "state": "enabled",
+      "evidence": "8 pre-metadata focused checks; 10 post-metadata checks; final48controls",
+      "limitation": "RC scans dirty native-capable owners; first retaining pause after Final/Full also restores unchanged Reference leases. Initial/Final/Full still refresh all tracked native owners."
+    },
+    {
+      "feature": "Unused forwarding-pointer mapping and charge",
+      "state": "removed for narrow nonmoving LXR profile",
+      "evidence": "metadata-validation-tests-summary.json; minimum-heap-sweep-v2-state.json; campaign/summary/summary.json",
+      "limitation": "Forwarding bits and all other metadata retained; virtual-address layout unchanged. RSS figures reflect combined changes, not an isolated metadata effect."
+    },
+    {
+      "feature": "Nursery and mature evacuation",
+      "state": "disabled",
+      "requirement": "Required before an unhandicapped performance evaluation"
+    },
+    {
+      "feature": "Parallel GC workers",
+      "state": "disabled; one worker",
+      "requirement": "Required before an unhandicapped performance evaluation"
+    },
+    {
+      "feature": "Image-root scanning",
+      "state": "unchanged; per-pause scanning retained",
+      "evidence": "profile-ranking.json and final-profile-ranking.json; post-change26.033ms exclusive workerCPU/RC, diagnostic instrumentation included"
+    },
+    {
+      "feature": "FinalMark heap enumeration",
+      "state": "unchanged; retained",
+      "limitation": "Known integration cost; no optimization in this round"
+    },
+    {
+      "feature": "Soft/weak/phantom references and finalizers",
+      "state": "processed at tracing Final/Full; referents retained through RC",
+      "evidence": "48 controls; final-soft-release-v1 passed",
+      "limitation": "Documented design limitation, not RC-time reference processing"
+    },
+    {
+      "feature": "Compiled store fixtures",
+      "state": "conservative/optimized/inline controls passed",
+      "evidence": "final-controls-v2",
+      "limitation": "Does not establish realistic compiled-allocation/call workload performance"
+    },
+    {
+      "feature": "Measured workloads",
+      "state": "Completed same fixed120-process campaign: 110pass,10LXR cache2xOOM; interpreted allocation-heavy churn/list/cache",
+      "limitation": "Exploratory and handicapped; compilation widening remains outside this round.",
+      "evidence": "campaign/summary/summary.json; campaign/rc-gate.json"
+    },
+    {
+      "feature": "JVMTI redefinition/retransformation",
+      "state": "explicitly unsupported in this experimental profile",
+      "reason": "Obsolete-method native-root aliases lack complete remembered-set coverage"
+    },
+    {
+      "feature": "Managed fork/zygote",
+      "state": "unsupported in host trial"
+    },
+    {
+      "feature": "Debug/release correctness instrumentation",
+      "state": "audit and sanity on; OOM diagnostics compiled but normally unarmed"
+    },
+    {
+      "feature": "Measurement instrumentation",
+      "state": "audit, sanity, detailed scopes and OOM diagnostics compiled out",
+      "evidence": "final-metadata-v1-measurement-release-receipt.json; actual archive fingerprint feature sets",
+      "limitation": "Measurement timing/counter hooks remain. The48 fault controls use diagnostic builds, not this audit-off artifact."
+    },
+    {
+      "feature": "ART CMC baseline",
+      "state": "unavailable in existing Docker VM",
+      "reason": "CONFIG_USERFAULTFD disabled; accepted prior exploratory limitation"
+    },
+    {
+      "feature": "ART mark-sweep baseline",
+      "state": "available; same accepted stock binary with fresh processes"
+    },
+    {
+      "feature": "Execution platform",
+      "state": "existing Docker Desktop Linux VM, x86_64",
+      "limitation": "Exploratory and handicapped; not bare metal, not ARM64, not an Android-device result"
+    },
+    {
+      "feature": "Measurement CPU control",
+      "state": "VM CPU affinity0,1",
+      "limitation": "No host CPU-frequency pinning; host/VM scheduling remains a confounder"
+    },
+    {
+      "feature": "Heap comparison",
+      "state": "same requested caps8634368/17268736bytes and fixedbasis4317184bytes",
+      "limitation": "LXR still charges remaining side metadata; equal caps are not equal total resident footprint or available object capacity"
+    },
+    {
+      "feature": "Exact object-live OOM counter",
+      "state": "unavailable/uninformative in observed reports",
+      "reason": "Enabled reports are allzero despite live objects; retained raw, never interpreted as zero actual live heap"
+    }
+  ],
+  "closed_utc": "2026-11-23T20:43:08.056176+00:00"
+}

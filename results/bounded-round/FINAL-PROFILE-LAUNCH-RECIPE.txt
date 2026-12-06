@@ -1,0 +1,55 @@
+PREPARED ONLY. No build/link/runtime command below has been executed.
+Execute only AFTER the active two-hour stress finishes and root authorizes.
+Build/link/controller refuse active Docker containers. No compiler tuning or extra
+samples are proposed. Frozen campaign runner/layout/context files were not changed.
+
+Source: source-final-profile, isolated clone of frozen final-metadata-v1.
+Instrumentation: instrument_final_profile.py explicitly adapts instrument_profile.py;
+the exclusive stack profiler Rust implementation is byte-identical to baseline.
+Other instrumentation sites are unchanged. final-profile.patch shows only the
+workspace-path adaptation and the same scoped instrumentation over final source.
+
+Archive features requested: headless_host_trial,headless_concurrent,
+headless_measurement_detail. Audit/sanity/OOM features absent. Actual full binding
+and direct-core feature sets must pass archive-inode/dependency-fingerprint proof.
+Fresh ABI10/11 native source/output mounts are taken from
+native-candidate-pre-metadata-receipt.json (the newly compiled candidate native
+build; metadata omission itself is Rust-only). Old phase1-closeout native inputs
+are explicitly replaced in the build argv and rejected by the standalone linker.
+No native rebuild is required.
+
+Launch recipe after explicit root authorization:
+
+round_dir=<WORKSPACE>/results/lxr-bounded-round-20261123
+
+python3 "$round_dir/build_post_profile_archive.py" \
+  --source-snapshot "$round_dir/source-final-profile" \
+  --label post-change-profile-v1 --variant profiling-release --execute
+
+python3 "$round_dir/launch_post_profile_link.py" \
+  --native-receipt "$round_dir/native-candidate-pre-metadata-receipt.json" \
+  --rust-receipt "$round_dir/post-change-profile-v1-profiling-release-receipt.json" \
+  --output-dir "$round_dir/collector-final-profile-v1-release" --purpose profiling
+
+python3 "$round_dir/run_final_profile_samples.py"
+
+Only FOUR fresh runtime processes: original benchmark-v4 list/churn4x r00/r01
+seeds579556872186 and305692840302; live32768,payload64,warmup100k,timed1M,
+heap17,268,736bytes. New labels post-profile-20261123-{list,churn}-4x-r{0,1}.
+Runtime uses final-profile-context.json: fresh candidate ART/output, fresh candidate
+metrics helper under /round/native-metrics, immutable original benchmark-v4 via
+/measurement. The old baseline ART is not used. Explicit LXR_PAUSE_PROFILE=1,
+LXR_MEASUREMENT_DETAIL=1,LXR_MEASUREMENT_METRICS=1 are retained by the new runner.
+All runs are diagnostic attribution only, never accepted performance samples.
+
+Analysis reuses unchanged analyze_profile.py, requires exact CPU/wall conservation
+for every pause, and ranks only fully contained timed RC pauses. Outputs:
+final-profile-ranking.json, final-profile-ranking-{churn,list}.json,
+final-profile-functional-comparison.json, plus per-process raw logs/receipts.
+The controller compares checksums/logical graph sizes to the same baseline runs.
+Remaining fixed cost/top-five conclusions must be taken from these NEW results;
+the old26ms image scan is not presumed to persist. Instrumentation overhead remains
+included and must be disclosed; no overlapping scopes are summed.
+
+No source-candidate, frozen measurement source/binary, campaign runner or campaign
+context was modified. No build/runtime will be started before root authorization.

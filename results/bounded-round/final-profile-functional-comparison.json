@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "post": "post-profile-20261123-list-4x-r0",
+      "baseline": "campaign-v4-lxr-list-4x-r00",
+      "checksum_match": true,
+      "logical_graph_match": true
+    },
+    {
+      "post": "post-profile-20261123-churn-4x-r0",
+      "baseline": "campaign-v4-lxr-churn-4x-r00",
+      "checksum_match": true,
+      "logical_graph_match": true
+    },
+    {
+      "post": "post-profile-20261123-list-4x-r1",
+      "baseline": "campaign-v4-lxr-list-4x-r01",
+      "checksum_match": true,
+      "logical_graph_match": true
+    },
+    {
+      "post": "post-profile-20261123-churn-4x-r1",
+      "baseline": "campaign-v4-lxr-churn-4x-r01",
+      "checksum_match": true,
+      "logical_graph_match": true
+    }
+  ]
+}

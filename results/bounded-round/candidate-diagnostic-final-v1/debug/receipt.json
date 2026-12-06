@@ -1,0 +1,31 @@
+{
+  "status": "linked",
+  "profile": "debug",
+  "path": "/round/candidate-diagnostic-final-v1/debug/libmmtk_art_headless_host.so",
+  "sha256": "a8d5dad8bf8c7b760f3e1da5b0a46b98e066de1e80a74b2841ebb33feb687de5",
+  "wrapper": "/round/candidate-diagnostic-final-v1/debug/launch.sh",
+  "wrapper_sha256": "0684b581c2554e3c6146b7041c70e1f3cb0f5da44409e7eb79dc5d5ebcfad7e8",
+  "archive_sha256": "3cce04df234ccac764b8af85f4906fbad8e3ad859fd2167f480089a3a299a449",
+  "rust_receipt_sha256": "7e9a4e57ab9c3bf0ccbca6aff1d629396b8b966a5ea0fd2ce3776809535e022e",
+  "rust_features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity",
+    "headless_oom_diagnostics"
+  ],
+  "sanity_enabled": true,
+  "audit_enabled": true,
+  "oom_diagnostics_compiled": true,
+  "metadata_change_applied": true,
+  "source_manifest_sha256": "522b07d029805e32f43cd823fa2a6b08a6edd04ba7d23ceaf1a807bc0c4893ce",
+  "base_native_receipt_sha256": "3771e790d02beadac7ce2bc8c5454fe6862f19772f256a3bcd70c19063896c63",
+  "native_build_receipt_sha256": "f068b9f236e536bba93833fd626d823f8ce14775a504517eb5e1d447f3f38fcb",
+  "abi_versions": [
+    10,
+    11
+  ],
+  "abi_upcalls_size": 200,
+  "abi_native_owner_kind_offset": 192,
+  "purpose": "diagnostic"
+}

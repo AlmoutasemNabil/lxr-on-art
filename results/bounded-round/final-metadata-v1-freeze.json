@@ -1,0 +1,9 @@
+{
+  "status": "frozen",
+  "source_snapshot": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-snapshots/final-metadata-v1",
+  "source_manifest": "<WORKSPACE>/results/lxr-bounded-round-20261123/final-metadata-v1-source-manifest.json",
+  "source_manifest_sha256": "522b07d029805e32f43cd823fa2a6b08a6edd04ba7d23ceaf1a807bc0c4893ce",
+  "metadata_proposal_sha256": "23c23a4354301db3e306223789ca8cd8978dca2cc1d73272182234669a9a5325",
+  "validation_summary_sha256": "71a1c17c37e771afa7ea18b139fbfca38840f44b98263a85188506d0cfb689c3",
+  "frozen_ns": 1795448200533913000
+}

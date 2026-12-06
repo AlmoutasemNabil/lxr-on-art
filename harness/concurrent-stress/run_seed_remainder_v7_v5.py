@@ -1,0 +1,214 @@
+"""Run only the unexecuted rows of seed-stress-v7 after validator-v5 revalidation.
+
+This is a remainder checkpoint. Passing it does not by itself certify the combined
+48,000-row campaign; prefix and remainder must be audited together.
+"""
+import argparse
+import concurrent.futures
+import datetime
+import json
+import time
+from pathlib import Path
+
+from run_stress_case import O, preflight, run_case, save, sha
+
+DEFAULT_PLAN = 'remainder-plan-v7-validator-v5.json'
+ORIGINAL_MANIFEST = 'planned-stress-seeds-v2.json'
+ORIGINAL_CAMPAIGN = 'seed-stress-v7-native'
+REVALIDATION_SUMMARY = 'partial-v7-revalidation-v5/summary.json'
+PREFIX_COUNT = 25380
+TOTAL_ROWS = 48000
+GROUP_COUNT = 48
+
+
+def row_key(row):
+    return (row['case'], row['mode'], row['variant'], row['mutation'],
+            row['iteration'], row['seed'])
+
+
+def group_key(row):
+    return row['case'] + '/' + row['mode'] + '/' + row['variant'] + '/' + row['mutation']
+
+
+p = argparse.ArgumentParser()
+p.add_argument('prefix')
+p.add_argument('--profiles', required=True)
+p.add_argument('--jobs', type=int, default=8)
+p.add_argument('--plan', default=DEFAULT_PLAN)
+p.add_argument('--java', default='fixtures-candidate-v5')
+a = p.parse_args()
+assert 1 <= a.jobs <= 8
+
+D = O / a.prefix
+assert not D.exists(), f'refusing to overwrite {D}'
+plan_path = Path(a.plan)
+if not plan_path.is_absolute():
+    plan_path = O / plan_path
+plan = json.loads(plan_path.read_text())
+plan_sha256 = sha(plan_path)
+assert plan['groups'] == GROUP_COUNT
+assert plan['remaining'] == TOTAL_ROWS - PREFIX_COUNT == 22620
+assert plan['completed_prefix'] == PREFIX_COUNT
+
+manifest = O / ORIGINAL_MANIFEST
+assert sha(manifest) == plan['original_manifest_sha256']
+original = json.loads(manifest.read_text())
+assert original['groups'] == GROUP_COUNT and len(original['rows']) == TOTAL_ROWS
+original_rows = {row_key(r): r for r in original['rows']}
+assert len(original_rows) == TOTAL_ROWS
+
+revalidation_path = O / REVALIDATION_SUMMARY
+assert sha(revalidation_path) == plan['revalidation_summary_sha256']
+revalidation = json.loads(revalidation_path.read_text())
+assert revalidation.get('status') == 'passed'
+assert revalidation['records'] == PREFIX_COUNT
+assert revalidation['reclassified_instrumentation_failures'] == 1
+assert revalidation['original_validator_failures'] == 1
+assert sha(O / 'partial-v7-revalidation-v5/records.jsonl') == revalidation['records_sha256']
+for field in ('native_receipt_sha256', 'java_receipt_sha256', 'validator_sha256'):
+    assert revalidation[field] == plan[field]
+
+prior_path = O / ORIGINAL_CAMPAIGN / 'results.jsonl'
+assert sha(prior_path) == revalidation['original_results_sha256']
+prior_rows = []
+with prior_path.open() as source:
+    for line_number, line in enumerate(source, 1):
+        if not line.strip():
+            continue
+        prior = json.loads(line)
+        key = row_key(prior)
+        assert key in original_rows, ('prior result absent from original manifest', line_number, key)
+        prior_rows.append(key)
+assert len(prior_rows) == PREFIX_COUNT
+assert len(set(prior_rows)) == PREFIX_COUNT, 'duplicate prior campaign result'
+
+planned_rows = plan['rows']
+assert len(planned_rows) == TOTAL_ROWS - PREFIX_COUNT
+planned_keys = [row_key(r) for r in planned_rows]
+assert len(set(planned_keys)) == len(planned_keys), 'duplicate remainder plan row'
+assert all(key in original_rows for key in planned_keys), 'remainder row absent from manifest'
+assert all(row == original_rows[row_key(row)] for row in planned_rows), 'remainder row changed'
+assert set(planned_keys) == set(original_rows) - set(prior_rows), 'plan is not exact prior-result complement'
+rows = [original_rows[key] for key in planned_keys]
+rows.sort(key=lambda r: (r['iteration'], r['case'], r['mode'], r['variant'], r['mutation']))
+
+context = preflight(a.java, a.profiles)
+assert context['native_receipt_sha256'] == plan['native_receipt_sha256']
+assert context['java_receipt_sha256'] == plan['java_receipt_sha256']
+assert context['validator_sha256'] == plan['validator_sha256']
+assert a.java == 'fixtures-candidate-v5'
+assert a.profiles == 'collector-profiles-stress-v7'
+
+prior_ref = str(prior_path.relative_to(O))
+revalidation_ref = str(revalidation_path.relative_to(O))
+D.mkdir()
+save(D / 'protocol.json', {
+    'scope': 'correctness_only_seed_campaign_remainder',
+    'jobs': a.jobs,
+    'expected': len(rows),
+    'groups': GROUP_COUNT,
+    'planned_remainder_rows_per_group': 'actual plan count (471 or 472)',
+    'completed_prefix_rows': PREFIX_COUNT,
+    'original_manifest': str(manifest.relative_to(O)),
+    'original_manifest_sha256': plan['original_manifest_sha256'],
+    'prior_campaign_results': prior_ref,
+    'revalidation_summary': revalidation_ref,
+    'revalidation_summary_sha256': plan['revalidation_summary_sha256'],
+    'plan': str(plan_path.relative_to(O)),
+    'remainder_plan_sha256': plan_sha256,
+    'native_receipt_sha256': plan['native_receipt_sha256'],
+    'java_receipt_sha256': plan['java_receipt_sha256'],
+    'validator_sha256': plan['validator_sha256'],
+    'candidate': context,
+    'stop_on_first_unexpected_failure': True,
+    'no_automatic_retries': True,
+    'aggregate_48000_row_campaign_claim': 'pending combined audit of revalidated prefix and remainder',
+    'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+})
+
+groups = {}
+for row in rows:
+    key = group_key(row)
+    value = groups.setdefault(key, {'planned': 0, 'completed': 0, 'matched_expected': 0,
+        'expected_status': row['expected_status'], 'clean_passes': 0,
+        'detected_omissions': 0, 'failures': []})
+    assert value['expected_status'] == row['expected_status']
+    value['planned'] += 1
+assert len(groups) == GROUP_COUNT
+assert all(group['planned'] in (471, 472) for group in groups.values())
+
+results = []
+failed = False
+
+def checkpoint(status):
+    value = {'status': status, 'scope': 'remainder_only', 'expected': len(rows),
+        'completed': len(results),
+        'matched_expected': sum(x['matched_expected'] for x in groups.values()),
+        'clean_passes': sum(x['clean_passes'] for x in groups.values()),
+        'detected_omissions': sum(x['detected_omissions'] for x in groups.values()),
+        'groups': groups,
+        'completed_prefix_rows': PREFIX_COUNT,
+        'remainder_plan_sha256': plan_sha256,
+        'original_manifest_sha256': plan['original_manifest_sha256'],
+        'revalidation_summary_sha256': plan['revalidation_summary_sha256'],
+        'native_receipt_sha256': context['native_receipt_sha256'],
+        'java_receipt_sha256': context['java_receipt_sha256'],
+        'validator_sha256': context['validator_sha256']}
+    temporary = D / 'summary.pending.json'
+    save(temporary, value)
+    temporary.replace(D / 'summary.json')
+
+
+def execute(row):
+    name = (f'{a.prefix}/{row["iteration"]:04d}-{row["case"]}-{row["mode"]}-'
+            f'{row["variant"]}-{row["mutation"]}-s{row["seed"]}')
+    result = run_case(row['variant'], row['case'], row['mode'], row['seed'],
+                      row['mutation'], name, context)
+    return row, name, result
+
+
+remaining = iter(rows)
+pending = {}
+checkpoint('running')
+with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
+    for _ in range(a.jobs):
+        row = next(remaining, None)
+        if row is not None:
+            pending[pool.submit(execute, row)] = row
+    while pending:
+        done, _ = concurrent.futures.wait(pending, return_when=concurrent.futures.FIRST_COMPLETED)
+        for future in done:
+            pending.pop(future)
+            row, name, result = future.result()
+            group = groups[group_key(row)]
+            group['completed'] += 1
+            compact = {**row, 'run': name, 'status': result['status'], 'error': result.get('error')}
+            results.append(compact)
+            with (D / 'results.jsonl').open('a') as output:
+                output.write(json.dumps(compact) + '\n')
+            if result['status'] == row['expected_status']:
+                group['matched_expected'] += 1
+                group['clean_passes' if row['mutation'] == 'none' else 'detected_omissions'] += 1
+            else:
+                group['failures'].append(compact)
+                failed = True
+        checkpoint('draining_after_failure' if failed else 'running')
+        if failed or len(results) % 48 == 0:
+            print(json.dumps({'completed': len(results), 'expected': len(rows),
+                              'failed': sum(len(g['failures']) for g in groups.values())}), flush=True)
+        if not failed:
+            while len(pending) < a.jobs:
+                row = next(remaining, None)
+                if row is None:
+                    break
+                pending[pool.submit(execute, row)] = row
+
+assert preflight(a.java, a.profiles) == context, 'candidate changed across remainder campaign'
+assert sha(plan_path) == plan_sha256, 'remainder plan changed during execution'
+status = 'failed_partial' if failed else 'passed'
+if not failed:
+    assert len(results) == len(rows)
+    assert all(g['completed'] == g['matched_expected'] == g['planned'] for g in groups.values())
+checkpoint(status)
+print(status, len(results), 'of', len(rows), '(remainder rows only)', flush=True)
+raise SystemExit(1 if failed else 0)

@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "variant": "release",
+  "case": "references",
+  "seed": 113015,
+  "scope": "correctness_only_baseline_no_sanity_not_counted_in_campaign",
+  "argv": [
+    "bash",
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/art",
+    "--64",
+    "--no-compile",
+    "-Xbootclasspath:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Xbootclasspath-locations:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Ximage:/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/boot.art",
+    "-Xint",
+    "-Xusejit:false",
+    "-Xgc:MS",
+    "-XX:BackgroundGC=MS",
+    "-Xms64m",
+    "-Xmx64m",
+    "-XX:MMTkHostTrial",
+    "-cp",
+    "/record/fixtures-baseline-v1/dex/classes.dex",
+    "ReferenceConcurrentFixture",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+    "references",
+    "113015"
+  ],
+  "build_receipt_sha256": "56e8eca0c38195b15ce83a3f90c279c12abd2e394b73cb0831dd2e5a799e3680",
+  "java_receipt_sha256": "49d7f98e202bc362ce8ad950b7aeb61a36d8049b4c2a708d506ea8ab42c8ea6f",
+  "exit_code": 0
+}

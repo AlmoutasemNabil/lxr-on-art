@@ -1,0 +1,11 @@
+{"event":"compiled","method":"single","bytes":349}
+{"event":"compiled","method":"clearSource","bytes":253}
+{"event":"start","profile":"pilot","duration_seconds":120,"seed":835029184671,"derived_seeds":[-7244202131164145358,8485009562637504716,-2708157298291625881,3234368588064259283],"workers":4,"ballast_bytes":16777216,"completed":[0,0,0,0]}
+{"event":"progress","elapsed_ns":2396600,"ops":0,"allocations":0,"allocated_payload_bytes":0,"stores":0,"reads":0,"weak_reads":0,"drops":0,"completed":[0,0,0,0],"compiled_prewrites":0}
+{"event":"progress","elapsed_ns":10055769896,"ops":87312,"allocations":174872,"allocated_payload_bytes":210388160,"stores":95098,"reads":32943,"weak_reads":16193,"drops":48870,"completed":[20,3,2,0],"compiled_prewrites":1150}
+{"event":"progress","elapsed_ns":20058179718,"ops":164304,"allocations":328796,"allocated_payload_bytes":395986208,"stores":179190,"reads":61856,"weak_reads":30636,"drops":92079,"completed":[35,6,5,0],"compiled_prewrites":2197}
+{"event":"progress","elapsed_ns":31546588966,"ops":240424,"allocations":480132,"allocated_payload_bytes":579663008,"stores":261630,"reads":90549,"weak_reads":44931,"drops":135060,"completed":[52,8,8,2],"compiled_prewrites":3284}
+{"event":"progress","elapsed_ns":41549616213,"ops":315032,"allocations":629584,"allocated_payload_bytes":759418176,"stores":342678,"reads":118379,"weak_reads":58929,"drops":177261,"completed":[67,12,11,2],"compiled_prewrites":4383}
+{"event":"progress","elapsed_ns":51735884191,"ops":374107,"allocations":747635,"allocated_payload_bytes":901797440,"stores":406856,"reads":140493,"weak_reads":70039,"drops":210591,"completed":[80,15,15,2],"compiled_prewrites":5281}
+{"event":"progress","elapsed_ns":62152577429,"ops":443870,"allocations":887414,"allocated_payload_bytes":1070725696,"stores":482824,"reads":166668,"weak_reads":83167,"drops":249453,"completed":[94,19,19,2],"compiled_prewrites":6342}
+{"event":"progress","elapsed_ns":72212313090,"ops":514291,"allocations":1028247,"allocated_payload_bytes":1240955744,"stores":560160,"reads":193326,"weak_reads":96397,"drops":288243,"completed":[110,23,22,2],"compiled_prewrites":7468}

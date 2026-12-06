@@ -1,0 +1,8 @@
+{
+  "sha256": "1873788ab512cef12947e4157c7ae44d4a3a3298800db9199e8c515117a4a3b6",
+  "frozen_ns": 1795207426419568000,
+  "api": "snapshot()[7], capture(long[>=7],stage), sizeOf(Object)",
+  "first_lxr_build": "superseded_source_changed",
+  "getter_sha256": "6c0685a97a11b0bc200e53d574e5cab919964f4731b2733d0854d295a7fbe39b",
+  "getter_reason": "Exact hidden Heap getters plus CumulativeLogger::GetIterations (with original mutex) copied into helper; no ART edits."
+}

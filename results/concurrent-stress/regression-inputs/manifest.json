@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "inputs": [
+    {
+      "name": "interpreter-main.dex",
+      "original_path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/dex/classes.dex",
+      "sha256": "bbb72c47b333b69fe5d230a41b5530f2f8f6b5f7ce2e1fca8ec68834e0eedd19",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/interpreter-main.dex",
+      "copied_sha256": "bbb72c47b333b69fe5d230a41b5530f2f8f6b5f7ce2e1fca8ec68834e0eedd19"
+    },
+    {
+      "name": "payload.dex",
+      "original_path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/dex/classes.dex",
+      "sha256": "6c570b0206aefac12e3e444da69e5c00b9d15cd43b6ec7e94e23649b61c78c34",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/payload.dex",
+      "copied_sha256": "6c570b0206aefac12e3e444da69e5c00b9d15cd43b6ec7e94e23649b61c78c34"
+    },
+    {
+      "name": "concurrency.dex",
+      "original_path": "<WORKSPACE>/results/headless-java-concurrency-compile-20261111T145120Z/dex/classes.dex",
+      "sha256": "a91abaaf6b3555ba92a6c8d57d8349f9e854eafe75c3d500082fd0eaf049ed77",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/concurrency.dex",
+      "copied_sha256": "a91abaaf6b3555ba92a6c8d57d8349f9e854eafe75c3d500082fd0eaf049ed77"
+    },
+    {
+      "name": "ArcSemantics.java",
+      "original_path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/ArcSemantics.java",
+      "sha256": "730fad551a2585694878469bd433f9e2d1250ca1a7c0e9bc5375dfca5bdbde06",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/ArcSemantics.java",
+      "copied_sha256": "730fad551a2585694878469bd433f9e2d1250ca1a7c0e9bc5375dfca5bdbde06"
+    },
+    {
+      "name": "HeadlessReferenceSmoke.java",
+      "original_path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/HeadlessReferenceSmoke.java",
+      "sha256": "14870bcd5adbc2d7eb1b94f213729c0df730e79dc7f199f2a5d64649689da743",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/HeadlessReferenceSmoke.java",
+      "copied_sha256": "14870bcd5adbc2d7eb1b94f213729c0df730e79dc7f199f2a5d64649689da743"
+    },
+    {
+      "name": "HeadlessBench.java",
+      "original_path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/HeadlessBench.java",
+      "sha256": "69062be1204d83ff42ad9bf13da2237537c8208a48d82e7f01c4bfa345572852",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/HeadlessBench.java",
+      "copied_sha256": "69062be1204d83ff42ad9bf13da2237537c8208a48d82e7f01c4bfa345572852"
+    },
+    {
+      "name": "HeadlessLoaderPayload.java",
+      "original_path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/HeadlessLoaderPayload.java",
+      "sha256": "c0dfc0542188e2a6e6f38dda600f8388d7febd48509658341fc6a81aa9c51fdf",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/HeadlessLoaderPayload.java",
+      "copied_sha256": "c0dfc0542188e2a6e6f38dda600f8388d7febd48509658341fc6a81aa9c51fdf"
+    },
+    {
+      "name": "HeadlessConcurrentSmoke.java",
+      "original_path": "<WORKSPACE>/results/headless-java-concurrency-compile-20261111T145120Z/HeadlessConcurrentSmoke.java",
+      "sha256": "61c53c9ba4e788263ff260c9d79e922c8cfc7b7448119464309aa669982876df",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/HeadlessConcurrentSmoke.java",
+      "copied_sha256": "61c53c9ba4e788263ff260c9d79e922c8cfc7b7448119464309aa669982876df"
+    },
+    {
+      "name": "reference_verify.py",
+      "original_path": "<WORKSPACE>/experimental/lxr-art/java-smoke/verify.py",
+      "sha256": "6333a6ab768f3409389ff5eddcacac34b6ce8dc347863fe6af6e848f73ba5808",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/reference_verify.py",
+      "copied_sha256": "6333a6ab768f3409389ff5eddcacac34b6ce8dc347863fe6af6e848f73ba5808"
+    },
+    {
+      "name": "paired_compilation.json",
+      "original_path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/compilation.json",
+      "sha256": "fa8f9fce9d7cb973a533b4da0bd0d397bd9a31b930123ff3a23ab5a160a586c8",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/paired_compilation.json",
+      "copied_sha256": "fa8f9fce9d7cb973a533b4da0bd0d397bd9a31b930123ff3a23ab5a160a586c8"
+    },
+    {
+      "name": "concurrency_compilation.json",
+      "original_path": "<WORKSPACE>/results/headless-java-concurrency-compile-20261111T145120Z/compilation.json",
+      "sha256": "4991f5055c0e0b561ef987d66dc45173ab694708ccf9b3917ce7fc0f027b997f",
+      "copied_path": "<WORKSPACE>/results/compiled-ownership-4w9edv64/regression-inputs/concurrency_compilation.json",
+      "copied_sha256": "4991f5055c0e0b561ef987d66dc45173ab694708ccf9b3917ce7fc0f027b997f"
+    }
+  ]
+}

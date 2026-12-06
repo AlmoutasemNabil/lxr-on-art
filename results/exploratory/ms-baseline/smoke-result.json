@@ -1,0 +1,9 @@
+{
+  "started_utc": "2026-11-20T23:07:24.433741+00:00",
+  "command": [
+    "bash",
+    "<WORKSPACE>/results/lxr-exploratory-20261120/ms-baseline/launch-smoke.sh"
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-20T23:09:19.434617+00:00"
+}

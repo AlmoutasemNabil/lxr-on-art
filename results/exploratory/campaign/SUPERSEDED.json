@@ -1,0 +1,37 @@
+{
+  "status": "superseded_harness_defect",
+  "time_utc": "2026-11-20T23:31:55.152882+00:00",
+  "reason": "Root identified MS cache 2x r00 OOM at PrintStream/StreamEncoder 8204-byte output buffer allocation before timing in AllocationSignal.emit, rather than workload Node/payload allocation. Measurement output must be initialized before allocation pressure; other capacity outcomes may share this defect.",
+  "controller_status": "stopped",
+  "completed_samples": 57,
+  "active_at_stop": {
+    "label": "campaign-ms-churn-4x-r04",
+    "collector": "MS",
+    "workload": "churn",
+    "heap_ratio": 4,
+    "replicate": 4,
+    "seed": 78759004949,
+    "heap_bytes": 17006592,
+    "heap_mib": 16.21875
+  },
+  "manifest_preserved": true,
+  "sources_preserved": true,
+  "records_preserved": true,
+  "rerun_authorized": false,
+  "cleanup": [
+    {
+      "name": "lxr-signal-pool-053115499c78439aacca87accc456bac-ms",
+      "status": "removed",
+      "exit_code": 0,
+      "stdout": "lxr-signal-pool-053115499c78439aacca87accc456bac-ms\n",
+      "stderr": ""
+    },
+    {
+      "name": "lxr-signal-pool-053115499c78439aacca87accc456bac-lxr",
+      "status": "removed",
+      "exit_code": 0,
+      "stdout": "lxr-signal-pool-053115499c78439aacca87accc456bac-lxr\n",
+      "stderr": ""
+    }
+  ]
+}

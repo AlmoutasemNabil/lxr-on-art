@@ -1,0 +1,59 @@
+{
+  "rust_source_manifest_sha256": "06d7d54a1286afd923b1e07c7ebb93167b30d2313d475f0cdf149cfec3fdeb83",
+  "core_test_summary_sha256": "9854f2c38599dace06849770e22d087d22f6185c8a0cc21a58c4ecac4e01003d",
+  "driver_sha256": "8b4331d47513ca4a118479573f94517d259ce5453349ad61637007097e493df5",
+  "compiler_tools_pending": false,
+  "label": "closeout-reference-fix-v1",
+  "lxr_audit": true,
+  "concurrent_enabled": true,
+  "sanity_enabled": true,
+  "rust_features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity"
+  ],
+  "execution_profile": "interpreter_and_restricted_compiled",
+  "artifacts": {
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so",
+      "sha256": "c20665383d9d3bbc446efbcdd18d1a246c102b706c5f6beeb725a5cd5f11160b"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so",
+      "sha256": "48f899386536428ed8707432b73cf3eb6297e3c2926f5ee10ce59cfa33019171"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+      "sha256": "1e27e002801602e7430ed87586f5969515dfaa177efa366c911afdc634e64772"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so",
+      "sha256": "b74848c0db8c0ffbe3c4524941fc8d4e1904ac0561dd0c1e453bf9a25e86f8b6"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64",
+      "sha256": "fd3a8175d85af3bd7746fd207dd3a783649151bed0f86aa4ce3c1182f1f5af7e"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64",
+      "sha256": "e224d6ea6d95569743f71ac70621c992982dfcde12c21310a6f58e99e46b363f"
+    }
+  },
+  "collector": {
+    "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+    "sha256": "276580f155f9e18125bea64c3fb86d30c622a552f236e9479d3091b6d57cbf40"
+  },
+  "rust_archive_sha256": "63e9c64225df26b1135f3edaf5fa68bc2816a532cfed8b501935994cc8612c4e",
+  "art_host": "<AOSP_ROOT>/out/lxr-phase1-closeout-v1/art",
+  "output_host": "<AOSP_ROOT>/out/lxr-phase1-closeout-v1/build",
+  "baseline_native_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+  "changed_sources": {
+    "runtime/gc/reference_queue.cc": "9ffaefb5906f026e8692413db3d40840ebf3b56ece6ca94ae31a9e95d9fd776c",
+    "runtime/gc/reference_processor.cc": "eb768f8b16f1f983ecf24cac931b9b91f7e4e34d770f5a465dac44fd58e7e595",
+    "runtime/gc/reference_queue.h": "49e6aa811bfc1a38ad41fbde54439a24a058724f82f0a8c6e1108eb33b18c565"
+  },
+  "patch_sha256": "c94968b9421d5a189bb05f97342143ffcaa33da36c2d99be5c64fd36bcb41ce6",
+  "baseline_tree": "45ba78fc01a01a45423c1ffcbc2dc82df4137861",
+  "baseline_native_manifest_sha256": "f3b97144518986b538e8bcca31707ee64988e37e98d0d0457b84a2cd1b87d5fd"
+}

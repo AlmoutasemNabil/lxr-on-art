@@ -1,0 +1,21 @@
+{
+  "run": "core-stress-snapshot-v7",
+  "profile": "cm",
+  "selector": "plan::lxr::full_references::native_snapshot_tests",
+  "expected": 3,
+  "selected": [
+    3
+  ],
+  "results": [
+    [
+      3,
+      0
+    ]
+  ],
+  "names": [
+    "plan::lxr::full_references::native_snapshot_tests::counted_referent_is_not_a_strong_mark_edge_and_duplicates_survive",
+    "plan::lxr::full_references::native_snapshot_tests::full_rejects_counted_only_referent",
+    "plan::lxr::full_references::native_snapshot_tests::rejects_strong_duplicate_missing_from_counted_edges"
+  ],
+  "valid": true
+}

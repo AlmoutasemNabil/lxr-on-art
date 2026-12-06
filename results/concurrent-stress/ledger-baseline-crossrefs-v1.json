@@ -1,0 +1,1315 @@
+{
+  "schema_version": 1,
+  "purpose": "Evidence cross-references for baseline ledger IDs whose latest source entries remain open; does not edit or retroactively close the source ledger.",
+  "baseline": {
+    "ledger": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+    "ledger_sha256": "3e4e2c02417d67507e6ebafac489c523183856113a5b479aa7cd542b25813ab7",
+    "ledger_rows": 70,
+    "latest_open_id_count": 33,
+    "report": "../lxr-concurrent-7wfxhngl/REPORT.md",
+    "report_sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a",
+    "existing_resolution_proposal": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json"
+  },
+  "current_evidence_root": "<WORKSPACE>/results/lxr-concurrent-7wfxhngl",
+  "mapping": [
+    {
+      "baseline_line": 12,
+      "id": "RUN-rust-contracts-cm-stage-v1",
+      "original_status": "open",
+      "relation": "later_scoped_rust_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-contracts-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "0153a37d6832fbe76a9e4c1143fc0b8c960f09975dcd7b7c0ba25ab2310be8c1"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-build-receipt-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "d6e200495f2e2cfce222a6a621b5daefb7451773aef9947bc27553c125b76b3f"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-binding-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "a5cc917b4d7de090c8e9cacb7e0e6cf84a9fc5b8e4413c1f190a4d0a1344be2b"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-binding-stopped-gate-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "54252ef8b9586693fabd3b085afa5cd6e7d81e1e4faff109a1b7371143537a44"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Final v7 contract/binding/build receipts pass in their declared Rust scope; the old failed/interrupted command remains a historical failure and is not claimed to rerun successfully.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 13,
+      "id": "RUN-rust-cm-stage-v1-driver",
+      "original_status": "open",
+      "relation": "later_scoped_rust_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-contracts-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "0153a37d6832fbe76a9e4c1143fc0b8c960f09975dcd7b7c0ba25ab2310be8c1"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-build-receipt-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "d6e200495f2e2cfce222a6a621b5daefb7451773aef9947bc27553c125b76b3f"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-binding-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "a5cc917b4d7de090c8e9cacb7e0e6cf84a9fc5b8e4413c1f190a4d0a1344be2b"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-binding-stopped-gate-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "54252ef8b9586693fabd3b085afa5cd6e7d81e1e4faff109a1b7371143537a44"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Final v7 contract/binding/build receipts pass in their declared Rust scope; the old failed/interrupted command remains a historical failure and is not claimed to rerun successfully.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 17,
+      "id": "RUN-rust-contracts-cm-stage-v2",
+      "original_status": "open",
+      "relation": "later_scoped_rust_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-contracts-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "0153a37d6832fbe76a9e4c1143fc0b8c960f09975dcd7b7c0ba25ab2310be8c1"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-build-receipt-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "d6e200495f2e2cfce222a6a621b5daefb7451773aef9947bc27553c125b76b3f"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-binding-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "a5cc917b4d7de090c8e9cacb7e0e6cf84a9fc5b8e4413c1f190a4d0a1344be2b"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-binding-stopped-gate-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "54252ef8b9586693fabd3b085afa5cd6e7d81e1e4faff109a1b7371143537a44"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Final v7 contract/binding/build receipts pass in their declared Rust scope; the old failed/interrupted command remains a historical failure and is not claimed to rerun successfully.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 18,
+      "id": "RUN-rust-cm-stage-v2-driver",
+      "original_status": "open",
+      "relation": "later_scoped_rust_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-contracts-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "0153a37d6832fbe76a9e4c1143fc0b8c960f09975dcd7b7c0ba25ab2310be8c1"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-build-receipt-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "d6e200495f2e2cfce222a6a621b5daefb7451773aef9947bc27553c125b76b3f"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-binding-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "a5cc917b4d7de090c8e9cacb7e0e6cf84a9fc5b8e4413c1f190a4d0a1344be2b"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/rust-binding-stopped-gate-cm-stage-v7.json",
+          "exists": true,
+          "sha256": "54252ef8b9586693fabd3b085afa5cd6e7d81e1e4faff109a1b7371143537a44"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Final v7 contract/binding/build receipts pass in their declared Rust scope; the old failed/interrupted command remains a historical failure and is not claimed to rerun successfully.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 14,
+      "id": "RUN-core-cm-snapshot-v1",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 16,
+      "id": "RUN-core-cm-snapshot-v2",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 21,
+      "id": "RUN-core-cm-cycle-v3",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 24,
+      "id": "RUN-core-cm-cycle-v4",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 25,
+      "id": "RUN-core-cm-cycle-v5",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 29,
+      "id": "RUN-core-cm-cycle-v6",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 30,
+      "id": "RUN-core-cm-cycle-v7",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 33,
+      "id": "RUN-core-cm-cycle-v8",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 34,
+      "id": "RUN-core-cm-cycle-v9",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 35,
+      "id": "RUN-core-cm-cycle-v10",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 44,
+      "id": "RUN-core-cm-image-cycle-v13",
+      "original_status": "open",
+      "relation": "later_scoped_core_validation",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v15 core receipt passes 12 strictly selected tests; this supersedes the attempts only within that selected suite, not as a claim that each old invocation succeeded.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 23,
+      "id": "TEST-SELECTION-core-cm-atomic-v3",
+      "original_status": "open",
+      "relation": "invalidated_zero_test_claim",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-summary-v15.json",
+          "exists": true,
+          "sha256": "47af1f8a38372ab1593c50a575060fe96464530ad80c675f876e1c46825b80ba"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-test-protocol-v15.json",
+          "exists": true,
+          "sha256": "c98ff928defae241b97da64b7a2dd854c0da4ebf279e9b5aec71dbfaf50b9a81"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/core-cm-stw-atomic-v15.json",
+          "exists": true,
+          "sha256": "75fead4804396bb5a0093d3b25b776370d1f9ea5816c494ab41627ab8f862ca3"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The original exit-zero selected no tests and its pass claim was retracted. The v15 summary/protocol records actual selected core tests, including the stopped atomic selector; only that later run is evidence.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 32,
+      "id": "RUN-native-precompile-cm-v1",
+      "original_status": "open",
+      "relation": "later_scoped_native_build",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/native-build-cm-v5.json",
+          "exists": true,
+          "sha256": "d27b942d15959d2917098da2ffd7466e88534051bcebe0b2f6ad55a0e428c97e"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/build-receipt-cm-v5.json",
+          "exists": true,
+          "sha256": "56e8eca0c38195b15ce83a3f90c279c12abd2e394b73cb0831dd2e5a799e3680"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/final-source-integrity.json",
+          "exists": true,
+          "sha256": "2d6f21fbfe81a0a45a11cf8e7fee02cabca9b0d3dbbfee47d7135c833e624301"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "The v5 native build receipt records exit 0 for the declared ART/native build outputs. This supersedes the failed precompile attempt only as evidence that the later candidate built.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 36,
+      "id": "RUN-compiler-precompile-cm-v1",
+      "original_status": "open",
+      "relation": "interrupted_incomplete_experiment",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "exists": true,
+          "sha256": "3e4e2c02417d67507e6ebafac489c523183856113a5b479aa7cd542b25813ab7"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 38,
+          "note": "SIGINT after 60/232 actions; no compiler defect observed"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "A later ledger entry records SIGINT after 60/232 compiler-precompile actions and says no compiler defect was observed. This does not prove the complete compiler-precompile job passed; leave this old run open.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 39,
+      "id": "CM-NATIVE-cm-cycle-debug-v1-native",
+      "original_status": "open",
+      "relation": "superseded_scoped_native_cycle",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/run.json",
+          "exists": true,
+          "sha256": "49b0e44c587e54674c34e6585ddea1b1aea6007bf2644a135baa103e839bc6eb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "6dd48d8fc36e6f5ceeb3adae16beef699ad09964cec458cac19b6ebbec647dfe"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/run.json",
+          "exists": true,
+          "sha256": "0910fab099c35db3ff2d7871a92d527a7798f8d4b04446e1d61b3c9aa3504abb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "4dd1a50e279a87537449eabb70ccb087a58738f1f1509ebecc2d3bae67634860"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Later watched-cycle debug and release runs pass exact cycle-retirement and overlap assertions. This closes only the cycle-test scope; the original failed runs remain in history.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 40,
+      "id": "RUN-cm-cycle-debug-v1",
+      "original_status": "open",
+      "relation": "superseded_scoped_native_cycle",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/run.json",
+          "exists": true,
+          "sha256": "49b0e44c587e54674c34e6585ddea1b1aea6007bf2644a135baa103e839bc6eb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "6dd48d8fc36e6f5ceeb3adae16beef699ad09964cec458cac19b6ebbec647dfe"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/run.json",
+          "exists": true,
+          "sha256": "0910fab099c35db3ff2d7871a92d527a7798f8d4b04446e1d61b3c9aa3504abb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "4dd1a50e279a87537449eabb70ccb087a58738f1f1509ebecc2d3bae67634860"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Later watched-cycle debug and release runs pass exact cycle-retirement and overlap assertions. This closes only the cycle-test scope; the original failed runs remain in history.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 47,
+      "id": "CM-NATIVE-cm-cycle-debug-v2-native",
+      "original_status": "open",
+      "relation": "superseded_scoped_native_cycle",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/run.json",
+          "exists": true,
+          "sha256": "49b0e44c587e54674c34e6585ddea1b1aea6007bf2644a135baa103e839bc6eb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "6dd48d8fc36e6f5ceeb3adae16beef699ad09964cec458cac19b6ebbec647dfe"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/run.json",
+          "exists": true,
+          "sha256": "0910fab099c35db3ff2d7871a92d527a7798f8d4b04446e1d61b3c9aa3504abb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "4dd1a50e279a87537449eabb70ccb087a58738f1f1509ebecc2d3bae67634860"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Later watched-cycle debug and release runs pass exact cycle-retirement and overlap assertions. This closes only the cycle-test scope; the original failed runs remain in history.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 48,
+      "id": "RUN-cm-cycle-debug-v2",
+      "original_status": "open",
+      "relation": "superseded_scoped_native_cycle",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/run.json",
+          "exists": true,
+          "sha256": "49b0e44c587e54674c34e6585ddea1b1aea6007bf2644a135baa103e839bc6eb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "6dd48d8fc36e6f5ceeb3adae16beef699ad09964cec458cac19b6ebbec647dfe"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/run.json",
+          "exists": true,
+          "sha256": "0910fab099c35db3ff2d7871a92d527a7798f8d4b04446e1d61b3c9aa3504abb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "4dd1a50e279a87537449eabb70ccb087a58738f1f1509ebecc2d3bae67634860"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Later watched-cycle debug and release runs pass exact cycle-retirement and overlap assertions. This closes only the cycle-test scope; the original failed runs remain in history.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 50,
+      "id": "CM-NATIVE-cm-cycle-debug-v3-native",
+      "original_status": "open",
+      "relation": "superseded_scoped_native_cycle",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/run.json",
+          "exists": true,
+          "sha256": "49b0e44c587e54674c34e6585ddea1b1aea6007bf2644a135baa103e839bc6eb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "6dd48d8fc36e6f5ceeb3adae16beef699ad09964cec458cac19b6ebbec647dfe"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/run.json",
+          "exists": true,
+          "sha256": "0910fab099c35db3ff2d7871a92d527a7798f8d4b04446e1d61b3c9aa3504abb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "4dd1a50e279a87537449eabb70ccb087a58738f1f1509ebecc2d3bae67634860"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Later watched-cycle debug and release runs pass exact cycle-retirement and overlap assertions. This closes only the cycle-test scope; the original failed runs remain in history.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 51,
+      "id": "RUN-cm-cycle-debug-v3",
+      "original_status": "open",
+      "relation": "superseded_scoped_native_cycle",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/run.json",
+          "exists": true,
+          "sha256": "49b0e44c587e54674c34e6585ddea1b1aea6007bf2644a135baa103e839bc6eb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "6dd48d8fc36e6f5ceeb3adae16beef699ad09964cec458cac19b6ebbec647dfe"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/run.json",
+          "exists": true,
+          "sha256": "0910fab099c35db3ff2d7871a92d527a7798f8d4b04446e1d61b3c9aa3504abb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "4dd1a50e279a87537449eabb70ccb087a58738f1f1509ebecc2d3bae67634860"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Later watched-cycle debug and release runs pass exact cycle-retirement and overlap assertions. This closes only the cycle-test scope; the original failed runs remain in history.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 57,
+      "id": "CM-NATIVE-cm-cycle-debug-v4-native",
+      "original_status": "open",
+      "relation": "superseded_scoped_native_cycle",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/run.json",
+          "exists": true,
+          "sha256": "49b0e44c587e54674c34e6585ddea1b1aea6007bf2644a135baa103e839bc6eb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "6dd48d8fc36e6f5ceeb3adae16beef699ad09964cec458cac19b6ebbec647dfe"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/run.json",
+          "exists": true,
+          "sha256": "0910fab099c35db3ff2d7871a92d527a7798f8d4b04446e1d61b3c9aa3504abb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "4dd1a50e279a87537449eabb70ccb087a58738f1f1509ebecc2d3bae67634860"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Later watched-cycle debug and release runs pass exact cycle-retirement and overlap assertions. This closes only the cycle-test scope; the original failed runs remain in history.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 58,
+      "id": "RUN-cm-cycle-debug-v4",
+      "original_status": "open",
+      "relation": "superseded_scoped_native_cycle",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/run.json",
+          "exists": true,
+          "sha256": "49b0e44c587e54674c34e6585ddea1b1aea6007bf2644a135baa103e839bc6eb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "6dd48d8fc36e6f5ceeb3adae16beef699ad09964cec458cac19b6ebbec647dfe"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/run.json",
+          "exists": true,
+          "sha256": "0910fab099c35db3ff2d7871a92d527a7798f8d4b04446e1d61b3c9aa3504abb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "4dd1a50e279a87537449eabb70ccb087a58738f1f1509ebecc2d3bae67634860"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Later watched-cycle debug and release runs pass exact cycle-retirement and overlap assertions. This closes only the cycle-test scope; the original failed runs remain in history.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 59,
+      "id": "CM-NATIVE-cm-cycle-debug-v4-diagnostic-native",
+      "original_status": "open",
+      "relation": "superseded_scoped_native_cycle",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/run.json",
+          "exists": true,
+          "sha256": "49b0e44c587e54674c34e6585ddea1b1aea6007bf2644a135baa103e839bc6eb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "6dd48d8fc36e6f5ceeb3adae16beef699ad09964cec458cac19b6ebbec647dfe"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/run.json",
+          "exists": true,
+          "sha256": "0910fab099c35db3ff2d7871a92d527a7798f8d4b04446e1d61b3c9aa3504abb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "4dd1a50e279a87537449eabb70ccb087a58738f1f1509ebecc2d3bae67634860"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Later watched-cycle debug and release runs pass exact cycle-retirement and overlap assertions. This closes only the cycle-test scope; the original failed runs remain in history.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 60,
+      "id": "RUN-cm-cycle-debug-v4-diagnostic",
+      "original_status": "open",
+      "relation": "superseded_scoped_native_cycle",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/run.json",
+          "exists": true,
+          "sha256": "49b0e44c587e54674c34e6585ddea1b1aea6007bf2644a135baa103e839bc6eb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-debug-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "6dd48d8fc36e6f5ceeb3adae16beef699ad09964cec458cac19b6ebbec647dfe"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/run.json",
+          "exists": true,
+          "sha256": "0910fab099c35db3ff2d7871a92d527a7798f8d4b04446e1d61b3c9aa3504abb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-cycle-release-v5-native/evidence.json",
+          "exists": true,
+          "sha256": "4dd1a50e279a87537449eabb70ccb087a58738f1f1509ebecc2d3bae67634860"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Later watched-cycle debug and release runs pass exact cycle-retirement and overlap assertions. This closes only the cycle-test scope; the original failed runs remain in history.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 52,
+      "id": "RUN-native-dry-explain-v1",
+      "original_status": "open",
+      "relation": "resolved_build_harness_diagnostic",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "exists": true,
+          "sha256": "3e4e2c02417d67507e6ebafac489c523183856113a5b479aa7cd542b25813ab7"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/native-build-cm-v4.json",
+          "exists": true,
+          "sha256": "9de608051d933155c7e1d1b52fdb563e4b2030397b903d9249dbef35daed826c"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/native-dry-explain-v2.json",
+          "exists": true,
+          "sha256": "dbd5f18b7ffee4c7c99d6ea5beb3234f85efce22d2db8d9c78c04645b1b67a42"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/native-dry-explain-v2.log",
+          "exists": true,
+          "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 61,
+          "note": "explicit build-harness resolution"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Ledger row 61 ties this dry-run diagnostic to the retained-depfile fix and a later identical-target dry run reporting no work. No collector behavior is established by this.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 54,
+      "id": "RUN-ninja-debug-options-v1",
+      "original_status": "open",
+      "relation": "documented_expected_help_exit",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "exists": true,
+          "sha256": "3e4e2c02417d67507e6ebafac489c523183856113a5b479aa7cd542b25813ab7"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/ninja-debug-options-v1.json",
+          "exists": true,
+          "sha256": "75a718708f01e32e8bec03451b64f1a367c02c9b709d1b4fbe7d6193f41759e3"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/ninja-debug-options-v1.log",
+          "exists": true,
+          "sha256": "ae2b1da29b3aaa30c7ad78528fc2fd560cd3928564b7f6c470dbc02bcbc52beb"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 55,
+          "note": "documented expected help exit"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Ledger row 55 explicitly identifies `ninja -d list` exit 1 as expected help behavior and records keepdepfile in its output; this was not a failed build.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 62,
+      "id": "CM-NATIVE-cm-reference-debug-v1-native",
+      "original_status": "open",
+      "relation": "superseded_reference_artifact_pipeline",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-staging/reference-java-v3/build-receipt.json",
+          "exists": true,
+          "sha256": "c57e15df0b6f263b321f0c4ec174fc0dcfbacb22e75a19677a1efb2bc2321573"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-staging/reference-java-v3/toolchain.json",
+          "exists": true,
+          "sha256": "9031129e200b217a3748a61132b6abe25fc5f9626fbdf00df9a558455496e28a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-debug-v2-native/run.json",
+          "exists": true,
+          "sha256": "4538a6476b3f0aaf547b9e274ff2b9bde75703bbc78a30ab5307ac97bfdbb021"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-debug-v2-native/evidence.json",
+          "exists": true,
+          "sha256": "d9e2e2129a1d6afe7a8b0230a0dc84ec81724934667e714970f232fabad0d4b0"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-release-v2-native/run.json",
+          "exists": true,
+          "sha256": "dc1e680943e98b9b45ce1900aec7f10fe43f60f05ee5f8e8b0fc060d76a3d99b"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-release-v2-native/evidence.json",
+          "exists": true,
+          "sha256": "0fe891137dcb60dba03b77224764f2ca1dbc3176c3652b6f788f079aa2f38d2c"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Fresh v3 DEX/toolchain receipts plus passing v2 debug and release native reference runs supersede the old validator/DEX preflight attempts. They do not claim the old invocations passed or cover CM weak materialization into an already black owner.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 63,
+      "id": "RUN-cm-reference-debug-v1",
+      "original_status": "open",
+      "relation": "superseded_reference_artifact_pipeline",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-staging/reference-java-v3/build-receipt.json",
+          "exists": true,
+          "sha256": "c57e15df0b6f263b321f0c4ec174fc0dcfbacb22e75a19677a1efb2bc2321573"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-staging/reference-java-v3/toolchain.json",
+          "exists": true,
+          "sha256": "9031129e200b217a3748a61132b6abe25fc5f9626fbdf00df9a558455496e28a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-debug-v2-native/run.json",
+          "exists": true,
+          "sha256": "4538a6476b3f0aaf547b9e274ff2b9bde75703bbc78a30ab5307ac97bfdbb021"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-debug-v2-native/evidence.json",
+          "exists": true,
+          "sha256": "d9e2e2129a1d6afe7a8b0230a0dc84ec81724934667e714970f232fabad0d4b0"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-release-v2-native/run.json",
+          "exists": true,
+          "sha256": "dc1e680943e98b9b45ce1900aec7f10fe43f60f05ee5f8e8b0fc060d76a3d99b"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-release-v2-native/evidence.json",
+          "exists": true,
+          "sha256": "0fe891137dcb60dba03b77224764f2ca1dbc3176c3652b6f788f079aa2f38d2c"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Fresh v3 DEX/toolchain receipts plus passing v2 debug and release native reference runs supersede the old validator/DEX preflight attempts. They do not claim the old invocations passed or cover CM weak materialization into an already black owner.",
+      "ledger_status_change": false
+    },
+    {
+      "baseline_line": 64,
+      "id": "RUN-reference-java-v2",
+      "original_status": "open",
+      "relation": "superseded_reference_artifact_pipeline",
+      "evidence": [
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-staging/reference-java-v3/build-receipt.json",
+          "exists": true,
+          "sha256": "c57e15df0b6f263b321f0c4ec174fc0dcfbacb22e75a19677a1efb2bc2321573"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-staging/reference-java-v3/toolchain.json",
+          "exists": true,
+          "sha256": "9031129e200b217a3748a61132b6abe25fc5f9626fbdf00df9a558455496e28a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-debug-v2-native/run.json",
+          "exists": true,
+          "sha256": "4538a6476b3f0aaf547b9e274ff2b9bde75703bbc78a30ab5307ac97bfdbb021"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-debug-v2-native/evidence.json",
+          "exists": true,
+          "sha256": "d9e2e2129a1d6afe7a8b0230a0dc84ec81724934667e714970f232fabad0d4b0"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-release-v2-native/run.json",
+          "exists": true,
+          "sha256": "dc1e680943e98b9b45ce1900aec7f10fe43f60f05ee5f8e8b0fc060d76a3d99b"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/cm-reference-release-v2-native/evidence.json",
+          "exists": true,
+          "sha256": "0fe891137dcb60dba03b77224764f2ca1dbc3176c3652b6f788f079aa2f38d2c"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failure-resolution-final.json",
+          "exists": true,
+          "sha256": "2e29fb5454c4ebc1813e410badeff53dcc16c6c71a38c68c029e1f56141057a9"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/REPORT.md",
+          "exists": true,
+          "sha256": "84178c3c71922f5ff6010400c72780b01dfc9ffa912325f480028135d7cac15a"
+        },
+        {
+          "path": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+          "line": 68,
+          "note": "reviewed scoped resolutions preserve original ledger outcomes"
+        }
+      ],
+      "scope_note": "Fresh v3 DEX/toolchain receipts plus passing v2 debug and release native reference runs supersede the old validator/DEX preflight attempts. They do not claim the old invocations passed or cover CM weak materialization into an already black owner.",
+      "ledger_status_change": false
+    }
+  ],
+  "open_unknowns": [
+    {
+      "baseline_line": 36,
+      "id": "RUN-compiler-precompile-cm-v1",
+      "reason": "The recorded interrupted compiler-precompile job has no evidence of completion; leave its status open."
+    }
+  ],
+  "counts": {
+    "historical_open_ids_mapped": 33,
+    "later_scoped_validation_or_resolution_links": 31,
+    "invalidated_or_interrupted_experiment_links": 2,
+    "baseline_statuses_changed": 0
+  },
+  "scope_note": "Later receipts are scoped evidence. They do not erase original outcomes, imply identical old commands passed, close GAP-REF-001, or prove CM-DESIGN-002 weak-exposure coverage."
+}

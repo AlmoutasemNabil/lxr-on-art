@@ -1,0 +1,9 @@
+{"event":"timing_seed","seed":113202}
+{"event":"compiled","name":"single","bytes":352}
+{"event":"compiled","name":"clearSource","bytes":256}
+{"event":"mutation_graph_promoted","case":"satb","mode":"inline","counts":[1,0,0,0],"black_owner":8267760,"source":8267776,"target":8267832,"cycle_peer":8267848}
+{"event":"controlled_store_completed","case":"satb","mode":"inline","compiled_prewrites":2}
+{"event":"mutation_final_endpoint","case":"satb","mode":"inline","first_state":1,"second_state":1,"first_status":2,"second_status":2,"destination":8267832,"target":8267832,"gate_state":287,"counts":[2,1,1,0]}
+{"event":"unexposed_weak_control","cleared":true}
+{"event":"timing_summary","seed":113202,"jitter_calls":50}
+{"event":"fixture_result","case":"satb","mode":"inline","status":"passed"}

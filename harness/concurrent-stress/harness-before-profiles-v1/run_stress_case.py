@@ -1,0 +1,81 @@
+"""One fresh-process seeded concurrent test, or reusable entry point for a batch."""
+import argparse,datetime,hashlib,json,os,subprocess,sys,time
+from pathlib import Path
+sys.path.insert(0,'/tools')
+import host_art_boot as boot
+from validate_stress_case import validate
+
+O=Path('/record');H=Path('/src/out/mmtk-headless-v2/host/linux-x86')
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def save(path,data):Path(path).write_text(json.dumps(data,indent=2)+'\n')
+
+def preflight(java_label):
+    native=json.loads((O/'build-receipt.json').read_text())
+    assert native['concurrent_enabled'] and native['lxr_audit'] and native['sanity_enabled']
+    for a in [*native['artifacts'].values(),native['collector']]:assert sha(a['path'])==a['sha256'],a['path']
+    java=O/java_label;j=json.loads((java/'receipt.json').read_text())
+    assert sha(java/'source-manifest.json')==j['manifest_sha256']
+    for name,want in json.loads((java/'source-manifest.json').read_text()).items():assert sha(java/'sources'/name)==want,name
+    assert sha(O/'dex/classes.dex')==j['dex_sha256']
+    image=json.loads((O/'boot-images-v4/images.json').read_text());assert image['complete']
+    for name,want in image['generated_images'].items():assert sha(H/'apex/art_boot_images/javalib'/name)==want,name
+    return {'native':native,'java':j,'java_label':java_label,'boot':boot.boot_configuration(H,64),
+        'native_receipt_sha256':sha(O/'build-receipt.json'),'java_receipt_sha256':sha(java/'receipt.json'),
+        'driver_sha256':sha(__file__),'validator_sha256':sha(O/'validate_stress_case.py')}
+
+def run_case(variant,case,mode,seed,mutation,label,context):
+    D=O/label;D.mkdir(parents=True);(D/'code').mkdir()
+    result={'status':'running','variant':variant,'case':case,'mode':mode,'seed':seed,
+        'mutation':mutation,'scope':'correctness_only','sanity_required':True,
+        'started_ns':time.time_ns(),'native_receipt_sha256':context['native_receipt_sha256'],
+        'java_receipt_sha256':context['java_receipt_sha256'],
+        'driver_sha256':context['driver_sha256'],'validator_sha256':context['validator_sha256']}
+    save(D/'run.json',result)
+    try:
+        jni=H/'lib64'/('libart_headless_smoked.so' if variant=='debug' else 'libart_headless_smoke.so')
+        controlled=case not in ('cycle','references')
+        klass={'cycle':'RcConcurrentFixture','references':'ReferenceConcurrentFixture'}.get(case,'ConcurrentMutationFixture')
+        argv=['bash',str(H/'bin/art'),'--64','--no-compile']+(['--debug'] if variant=='debug' else [])
+        argv+=context['boot']['runtime_flags']+['-Xint']
+        argv+=(['-Xusejit:true','-Xjitthreshold:65535'] if controlled else ['-Xusejit:false'])
+        argv+=['-Xgc:MS','-XX:BackgroundGC=MS','-Xms64m','-Xmx64m','-XX:MMTkHostTrial','-cp',str(O/'dex/classes.dex'),klass,str(jni),case]
+        argv+=([mode,str(seed),str(D/'code')] if controlled else [str(seed)])
+        env={k:v for k,v in os.environ.items() if not k.startswith(('MMTK_','ART_ARC_','ART_LXR_'))
+             and k not in ('JAVA_TOOL_OPTIONS','_JAVA_OPTIONS','JDK_JAVA_OPTIONS','ANDROID_DATA','ART_TEST_DATA','LD_PRELOAD','LD_AUDIT','LD_LIBRARY_PATH')}
+        env.update(ANDROID_HOST_OUT=str(H),ANDROID_BUILD_TOP='/src',ANDROID_LOG_TAGS='*:w',
+            LC_ALL='C',ART_ARC_PROCESS_GUARD='fork-token',ART_LXR_COLLECTION_LOG='1',
+            ART_LXR_CONCURRENT_AUDIT='1',ART_LXR_AUDIT_MUTATION=mutation)
+        if controlled:
+            env.update(ART_ARC_COMPILED_OWNERSHIP='optimized' if mode=='inline' else ('conservative' if mode=='interpreted' else mode),
+                ART_ARC_COMPILED_DEX_CHECKSUM=str(context['java']['dex_checksum']),
+                ART_ARC_COMPILED_FAST_LOG='1' if mode=='inline' else '0')
+        result.update(argv=argv,environment={k:v for k,v in env.items() if k.startswith(('ART_','MMTK_'))})
+        save(D/'run.json',result)
+        with (D/'stdout.jsonl').open('x') as out,(D/'stderr.log').open('x') as err:
+            process=subprocess.run(argv,cwd=D,env=env,stdout=out,stderr=err,timeout=180)
+        result['exit_code']=process.returncode
+        boot.reject_imageless_fallback((D/'stderr.log').read_text())
+        evidence=validate(D,case,mode,seed,mutation,process.returncode)
+        save(D/'evidence.json',evidence)
+        result.update(status=evidence['status'],code={p.name:sha(p) for p in (D/'code').glob('*.bin')})
+    except BaseException as error:
+        result.update(status='failed',error=repr(error))
+        row={'id':'NATIVE-'+label,'status':'open','category':'seeded_concurrent_correctness',
+            'time_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'run':label,'seed':seed,'case':case,'mode':mode,'variant':variant,
+            'mutation':mutation,'summary':repr(error)}
+        with (O/'failures.jsonl').open('a') as ledger:ledger.write(json.dumps(row)+'\n')
+    finally:result['ended_ns']=time.time_ns();save(D/'run.json',result)
+    return result
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('variant',choices=('debug','release'))
+    p.add_argument('case',choices=('cycle','references','satb','weak-java','weak-jni'))
+    p.add_argument('mode',choices=('interpreted','conservative','optimized','inline'))
+    p.add_argument('seed',type=int);p.add_argument('label');p.add_argument('--mutation',default='none',choices=('none','compiled-satb','java-weak','jni-weak'))
+    p.add_argument('--java',default='fixtures-candidate-v3');a=p.parse_args()
+    ctx=preflight(a.java);row=run_case(a.variant,a.case,a.mode,a.seed,a.mutation,a.label,ctx)
+    # Bulk campaigns instead rehash around the entire read-only mount lifetime.
+    assert preflight(a.java)==ctx
+    print(json.dumps({k:row[k] for k in ('status','case','mode','variant','seed','mutation')}),flush=True)
+    raise SystemExit(0 if row['status'] in ('passed','expected_premature_reclamation') else 1)

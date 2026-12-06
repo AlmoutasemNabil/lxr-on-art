@@ -1,0 +1,1 @@
+{"event":"begin","scope":"workload_smoke","workload":"churn","live_nodes":32768,"payload_bytes":64,"seed":78759004949,"operations":1000000,"warmup_operations":100000,"before_live_count":32768,"after_live_count":32768,"elapsed_nanos":0,"allocations":0,"cache_hits":0,"evictions":0,"consumed_checksum":7657685833816410104}

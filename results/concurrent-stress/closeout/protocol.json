@@ -1,0 +1,32 @@
+{
+  "written_utc": "2026-11-16T11:54:29.868993+00:00",
+  "hypothesis": "The accepted LXR candidate preserves live graph contents and passes nonempty heap sanity traversal after each completed tracing cycle during ungated multithreaded allocation, array mutation, weak exposure and drops; soft references are cleared before an allocation-pressure OutOfMemoryError.",
+  "falsifiers": [
+    "Any live-object invariant violation, native sanity failure, crash, deadlock or unexpected OOM during bounded-live-heap stress.",
+    "Any completed Final/Full without a nonempty sanity traversal, no sustained concurrent tracing, or any armed/parked stress gate.",
+    "A pressure-induced OutOfMemoryError occurs while any soft-only test referent remains uncleared."
+  ],
+  "stress": {
+    "release_seconds": 28800,
+    "debug_seconds": 7200,
+    "mutator_threads": 4,
+    "mode": "inline restricted compiled single/clearSource array stores; other Java interpreted",
+    "heap_mib": 64,
+    "gate": "never armed; no gate waits, no forced collection",
+    "seeds": {
+      "release": 1837649152041,
+      "debug": 835029184671
+    },
+    "sanity": "existing native MMTk sanity after each completed Final/Full; all raw stderr retained",
+    "timing": "actual monotonic duration after worker start; short pilot runs do not count toward duration",
+    "scope": "finite free-running coverage, not proof of every possible schedule; container correctness only"
+  },
+  "reference_design": {
+    "id": "GAP-REF-001",
+    "status": "documented_design_limitation",
+    "policy": "Reference processing occurs at tracing cycles (Final or Full). RC retains referents until tracing processing; no RC-time reference processor will be implemented. Soft-before-OOM safety test remains required."
+  },
+  "stop_on_failure": true,
+  "failure_ledger": "../failures.jsonl; all new failures appended; original accepted checkpoint unchanged",
+  "next_phase": "After clean release/debug duration runs and soft-before-OOM test, one-page close-out and start Phase2; no performance data from Docker."
+}

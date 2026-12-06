@@ -1,0 +1,11 @@
+{
+  "source_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/stress-source-manifest-v3.json",
+  "source_manifest_sha256": "d86e90db4c29014b4704bbf0aa4114c8e049c0e9869c21b600a50ac31cfb195c",
+  "change_from_v2": [
+    "rust-cm-staging/binding-src/headless_requests.rs"
+  ],
+  "previous_failure": "rust-stress-binding-sanity-v2 E0133 unsafe Address::from_usize; retained in failures.jsonl",
+  "rerun": "binding tests with headless_concurrent, headless_audit, headless_sanity",
+  "core_v2_tests": "passed exact audit primitive and CM lifecycle with real sanity events; core source hashes unchanged",
+  "native_build": false
+}

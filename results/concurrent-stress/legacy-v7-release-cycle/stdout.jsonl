@@ -1,0 +1,6 @@
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"cycle-start","refcount":0,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":0}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"cycle-promoted","refcount":2,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":97517568}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"cycle-after-rc-drain","refcount":5,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":146276352}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"cycle-retained-after-rc","refcount":5,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":146276352}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"cycle-reclaimed-by-explicit-full","refcount":5,"initial_mark":0,"final_mark":0,"full":2,"pressure_bytes":0}
+{"event":"fixture_result","fixture":"lxr_rc_bringup","test":"cycle","status":"passed"}

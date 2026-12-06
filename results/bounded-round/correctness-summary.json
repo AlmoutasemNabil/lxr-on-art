@@ -1,0 +1,344 @@
+{
+  "status": "passed",
+  "generated_utc": "2026-11-23T17:48:15.679715+00:00",
+  "scope": "Finite diagnostic correctness evidence; no performance or measurement-hook coverage claim. Release two-hour stress retains the unchanged fixture legacy pilot label; not eight-hour acceptance.",
+  "controls": {
+    "status": "passed",
+    "completed": 48,
+    "clean": 26,
+    "expected_faults": 22,
+    "unexpected_failures": 0,
+    "summary": {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/summary.json",
+      "sha256": "ca943ed54410e1c90d2266a956d0b58f043d03ccb44f628ade347de1cc4cefb5"
+    },
+    "raw_runs": [
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-cycle-interpreted-none/run.json",
+        "sha256": "dc8783eda6281df606f9ee33000112413c756fde4ae12dc2e7991b9c075b5462"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-references-interpreted-none/run.json",
+        "sha256": "216ef25a4c10d29b7aa00831e115d6e2e9a0fcf0df9a6b6613fab315a5e60d64"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-satb-conservative-compiled-satb/run.json",
+        "sha256": "e0f2b6c780890f09b94b2c31c6fa75ef208b6c3eb201cb4da89610aaf9856060"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-satb-conservative-none/run.json",
+        "sha256": "8e9231427bb8b5050dbcf610101c43fc4437b2d40c20b804a8dc7407b6b6ebc2"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-satb-inline-compiled-satb/run.json",
+        "sha256": "822cfb77f330b465823e05d3d1fc50d3b3e3aeca3744b869288e87f447591002"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-satb-inline-none/run.json",
+        "sha256": "3a1f46ff2c263b57a8f4921a01c4c117cd49fb9a877fce848b107fa5dd366df9"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-satb-optimized-compiled-satb/run.json",
+        "sha256": "e9d749c3713b2f1bebc3aa7c8337d5ebd0ecf9d133145051c360117dcfa198b3"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-satb-optimized-none/run.json",
+        "sha256": "d1bfffa077d0f4b603790a5d0c43d2e6cf7c8d1b395364ecbdec92b4116b06df"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-java-conservative-java-weak/run.json",
+        "sha256": "eb46185907e6cc18b87debc44be007a4994b6be9698a13bf943320e9937c9b52"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-java-conservative-none/run.json",
+        "sha256": "8fe12598524a7764e083afa6f8c7b71624ec0c1c9ae68d2162eaf167998c62f7"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-java-inline-java-weak/run.json",
+        "sha256": "9652fd2baf17ac3f10bf8ad35e6c6eb9f194e72fb3b439bef18ae1ba91aeb3a0"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-java-inline-none/run.json",
+        "sha256": "3b71269574fefc0bdb4ef53c2fb12728fda200c728eb049cf1401cf558a32023"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-java-interpreted-java-weak/run.json",
+        "sha256": "3a047bb140f8898522659576c367ba4ba4aa48097911274143d320f1168630ac"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-java-interpreted-none/run.json",
+        "sha256": "68b8396318d29483a7ba898024392e783b4a65c6233a6dede8af7f3dfb1d483c"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-java-optimized-java-weak/run.json",
+        "sha256": "72d38b1465b516d832a8d093eb800b35882d446f2967aeabfcafebcca17d867f"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-java-optimized-none/run.json",
+        "sha256": "0cdb666f0de7337f0028ba488d19f5a9d5743ab785089ab3b2e5c3b84e0696f5"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-jni-conservative-jni-weak/run.json",
+        "sha256": "5d4e18efdf49e06270499dca3c9d683113dd28232fa650034073b42e7c1e7fa5"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-jni-conservative-none/run.json",
+        "sha256": "b46adcebaf6bdc0cb126557141bf988bcb0243c847b5a87c7ec0a9959b449833"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-jni-inline-jni-weak/run.json",
+        "sha256": "fdf0facdc36ad2758fd254a6236ec14170157ae7a35936eebb158807652bcac6"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-jni-inline-none/run.json",
+        "sha256": "28f0e809d23e5f6e66a2a6f8b1b31060a60e53ee0fa8ad6773d2cb94da2d3794"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-jni-interpreted-jni-weak/run.json",
+        "sha256": "146c97e58ae435d471dd4d5983c22a992d72952b6a4d2dd7b1cedd22073b8fec"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-jni-interpreted-none/run.json",
+        "sha256": "df27ce8bbfb4136d72d1f97d6c9db4c7499f4fdc9b8a54675db74b433e928288"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-jni-optimized-jni-weak/run.json",
+        "sha256": "3d01031d93d1e8790479aaafed26fead021e4d33f0d976a215643e87746b9010"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/debug-weak-jni-optimized-none/run.json",
+        "sha256": "878fb2528eaf0bb648e9d58cf2eeb0685ee7819a1501305d2c4d75ce693306cd"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-cycle-interpreted-none/run.json",
+        "sha256": "f0486bf129c93edcf6927de27070d19e75ba9f6abf9c095c07ab33344333d6e5"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-references-interpreted-none/run.json",
+        "sha256": "7f6873ef1f0e173c5e7fa1b6dd71875fa883eb9082e3c2e657aed46a183773a6"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-satb-conservative-compiled-satb/run.json",
+        "sha256": "0f23700807dc990a364bd1d54ac708cfec3ea0b2e3369ac6852d871d5bb87747"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-satb-conservative-none/run.json",
+        "sha256": "35f3529ba5c9ba23c47cc7786ca230ec76268001db14eb41c7bfc227693eb3f9"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-satb-inline-compiled-satb/run.json",
+        "sha256": "f5abd53cc29f7b94dbef4f2d9ad2fae23cc0f98181e3e0facdf074d96d25d4c9"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-satb-inline-none/run.json",
+        "sha256": "1145910a45f52b0d14e2dde044bea40e8b95e2c34ebfa5ba5d29f5bfa9c837fe"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-satb-optimized-compiled-satb/run.json",
+        "sha256": "f03e2d938132906a29ce3f54c18a5775e24f57db340cd36ee0ef085ab37075a2"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-satb-optimized-none/run.json",
+        "sha256": "a0195c987afecd8646179e8cc3b8baddbe49d523fa511971d0444888e835a80d"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-java-conservative-java-weak/run.json",
+        "sha256": "ed63273fad206b335a7e061c778a4657ab369e1f1ce384b43e1eccca85f36621"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-java-conservative-none/run.json",
+        "sha256": "0f330c0e61358ab94e2aac5f5680cba658c711686f8df104bd7ba652d497f614"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-java-inline-java-weak/run.json",
+        "sha256": "f897a56714bb991a8f882dcb74b6724dc5eee56dc46624efa0be0e6207e4cdfc"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-java-inline-none/run.json",
+        "sha256": "10703cbe811cbbc00792c0e83cb9de1edd5146d5d138cd4e031a684e4b4e6fe9"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-java-interpreted-java-weak/run.json",
+        "sha256": "3df169429df9afa7638b607b6f02166f1057c0d35a23fd45e5af9ebe25fe8342"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-java-interpreted-none/run.json",
+        "sha256": "4db5e37caad8a4cabb6675076c2d4236967fbcd712f032ee5a8abfda6c6934c2"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-java-optimized-java-weak/run.json",
+        "sha256": "f40d9cc5719743926f4d437b393f79d213e2d6bdf4714a3eb28b7a3f4f5b28ab"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-java-optimized-none/run.json",
+        "sha256": "f83915b20ab3c6e8bca38ea3457c9490326b2f30c7d1d0d5fd8a0750f5513666"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-jni-conservative-jni-weak/run.json",
+        "sha256": "309c6778201b6fb6410b4608c3cd051dfa888d945b3d0f0d709e3834bc2d42af"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-jni-conservative-none/run.json",
+        "sha256": "36e6ac2db48b332f6fcd31a02b4ff6d11b517c91f09e78861d750cb993dcfd2e"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-jni-inline-jni-weak/run.json",
+        "sha256": "304ab7a0682ec02f18e9b2b02fe4c4c0ede9ee45b0bfd60ff3105a2a21dbf3a8"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-jni-inline-none/run.json",
+        "sha256": "5fa6b1e742f41f3f71b460d5619752b08796e8a98428c1b7fcdf0c516b9da4ff"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-jni-interpreted-jni-weak/run.json",
+        "sha256": "8d55ab15e27c03cb0b502c91cc12b09f046fdf64c4a33ace24c15063098d8cf1"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-jni-interpreted-none/run.json",
+        "sha256": "35caf30965b038aa26c703b52b6577fce72ab050d66bd87719fe7eb8ec920c59"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-jni-optimized-jni-weak/run.json",
+        "sha256": "7a620313b50a221a8750d969d1f4d0762691428e262f02de856cd105bc890c84"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-controls-v2/release-weak-jni-optimized-none/run.json",
+        "sha256": "ebd4d6bc761c4abce69609400fc2d0fdb4cefa8b6d1c54b0bf68ac8d2b04ec0f"
+      }
+    ]
+  },
+  "soft_before_oom": {
+    "status": "passed",
+    "endpoint": {
+      "event": "soft_oom_endpoint",
+      "caught": true,
+      "uncleared_at_first_oom": 0,
+      "retained_allocations": 1658,
+      "rc": 2,
+      "initial": 0,
+      "final": 0,
+      "full": 5
+    },
+    "native": {
+      "completed_collections": {
+        "RefCount": 2,
+        "Initial": 0,
+        "Final": 0,
+        "Full": 6
+      },
+      "nonempty_sanity_cycles": 6,
+      "concurrent_packets": 0,
+      "packets_overlapping_mutator_progress": 0,
+      "trigger_reasons": {
+        "allocation_policy_poll": 8
+      },
+      "resolved_libraries": [
+        "/round/candidate-diagnostic-final-v1/release/libmmtk_art_headless_host.so"
+      ]
+    },
+    "run": {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-soft-release-v1-native/run.json",
+      "sha256": "50c8f72d290568d68a5700bd6c4900f036bbebe9ebf07018b425269f89d11cb0"
+    },
+    "raw_logs": [
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-soft-release-v1-native/stdout.jsonl",
+        "sha256": "88633b88ea56cfcfcc02b99c388d9d08b9ee0e518e66bc6e6db53c284d019a09"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-soft-release-v1-native/stderr.log",
+        "sha256": "038c3fa8b084ba666c74be94f126fc5fcc8eb606155ba9f4c51ef7937865be00"
+      }
+    ]
+  },
+  "stress": {
+    "status": "passed",
+    "requested_seconds": 7200,
+    "actual_endpoint_seconds": 7208.691727477,
+    "process_elapsed_seconds": 7212.220319634999,
+    "master_seed": 20261123001,
+    "derived_seeds": [
+      568641539737643978,
+      1620717917579772830,
+      3697302473936650808,
+      -1251312725764146152
+    ],
+    "workers": 4,
+    "legacy_fixture_profile": "pilot",
+    "completed_collections": {
+      "RefCount": 45684,
+      "Initial": 16765,
+      "Final": 16765,
+      "Full": 0
+    },
+    "completed_tracing_cycles": 16765,
+    "tracing_cycle_denominator": "completed Final + Full; Initial is not a completed tracing cycle",
+    "nonempty_sanity_cycles": 16765,
+    "concurrent_packets": 704129,
+    "packets_overlapping_mutator_progress": 56823,
+    "trigger_reasons": {
+      "allocation_policy_poll": 79214
+    },
+    "unexpected_failures": 0,
+    "failures_per_1000_completed_tracing_cycles": 0.0,
+    "endpoint": {
+      "event": "free_running_endpoint",
+      "elapsed_ns": 7208691727477,
+      "ops": 1082679084,
+      "allocations": 2165407820,
+      "allocated_payload_bytes": 2612881100544,
+      "stores": 1178483152,
+      "reads": 406001374,
+      "weak_reads": 202988534,
+      "drops": 609020976,
+      "completed": [
+        45684,
+        16765,
+        16765,
+        0
+      ],
+      "compiled_prewrites": 3770145
+    },
+    "run": {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-ungated-release-2h-v1-native/run.json",
+      "sha256": "f9b63fb77864eb856be5316c8c58a3750e5b375f30ec902a1a88408365678f25"
+    },
+    "launcher": {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/final-ungated-release-2h-v1-launch.json",
+      "sha256": "567c37943cb03d96c9cd5749fa08cf4fd6a5ed1f2993296328845cd76e55ebbb"
+    },
+    "raw_logs": [
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-ungated-release-2h-v1-native/stdout.jsonl",
+        "sha256": "1c743570742da0314a82a52bfafb8c0ba33e24eea046a720f5707016cbb2f385"
+      },
+      {
+        "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/harness-record/closeout/final-ungated-release-2h-v1-native/stderr.log",
+        "sha256": "38848ed4563a0b6ab10cbc3fb62801e2779fb9ff7deb942bc96bfb0ed45a0341"
+      }
+    ],
+    "owned_container_removed": true,
+    "active_containers_at_cleanup_check": []
+  },
+  "provenance": {
+    "selection": {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/selection-final-combined-v1.json",
+      "sha256": "b72b15d0ae003756852b13d2c3d95494780fbb1eb6fc8b6d715ec9b776d6587e"
+    },
+    "stress_protocol": {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/stress-protocol.json",
+      "sha256": "e222d098851ec25ff55b3182a6cc678dd0c4b64fdb23620ab0250b3e96147d2d"
+    },
+    "native_receipt_sha256": "3771e790d02beadac7ce2bc8c5454fe6862f19772f256a3bcd70c19063896c63",
+    "diagnostic_release_collector_sha256": "bd5afac4e3c383f17bc2450dfc7cc2fdd338174ea3578c948b87a4c5f64a78c7",
+    "diagnostic_debug_collector_sha256": "a8d5dad8bf8c7b760f3e1da5b0a46b98e066de1e80a74b2841ebb33feb687de5",
+    "collector_receipt_sha256": "f4113c28a385c8f825d3b8bc7a4b7194e4733aaf9dd1abfa5674240f051d3da6",
+    "dex_sha256": "64e6fe4359b90fb50e1abc259560e1cff5d62e8c716436ae80a6e8d4e0735697",
+    "fixture_runner_sha256": "bd1f9b0464a57ccfe41d037d3c5bd90276b3749835e8307e7ad35710b668a061"
+  },
+  "retained_harness_correction": "final-controls-v1 failed before native execution due missing checker dependencies; retained unchanged. Root-approved verbatim baseline dependency copies enabled final-controls-v2. Not counted as an unexpected native runtime failure.",
+  "limitations": [
+    "Stress completed zero Full cycles; Full coverage is supplied by Phase 1 controls and SoftBeforeOom.",
+    "Zero observed failures is limited to these executions, seeds, heap and diagnostic configuration."
+  ]
+}

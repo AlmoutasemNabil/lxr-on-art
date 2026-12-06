@@ -1,0 +1,19 @@
+{
+  "profile": "debug",
+  "path": "/record/collector-profiles-stress-v5/debug/libmmtk_art_headless_host.so",
+  "sha256": "277cb56674cd84eb2a814a403e14f234db0bba07cc8eb9ecd95dc4fa95c6c019",
+  "wrapper": "/record/collector-profiles-stress-v5/debug/launch.sh",
+  "wrapper_sha256": "1f69bfdb9928dc33bcec2c52b54d3582c7b8421d377fc52fb8d812c22d2712a1",
+  "archive_sha256": "14af217afcb3bc5a545e09c4c90973fcb89412c623b505f8adc8f43f26fdb75f",
+  "rust_receipt_sha256": "4d213f263f73fbe193efeaf250bd1c508d9316b51be3df3c23e19123dcc4ca85",
+  "rust_features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity"
+  ],
+  "sanity_enabled": true,
+  "source_manifest_sha256": "f87d9abe45a79a200b7a8ec76476c47bdbcccee55ef12a34da5c5dc8dc7cb6ce",
+  "base_native_receipt_sha256": "f31e84c0ab7b22136271e74b8ae7a39e9ee744648d7a8e2e88ed8be962fd5da8",
+  "link_protocol_sha256": "b542f775188b631ffaab886df75b559c81273b306d429370eda83dde22e31d83"
+}

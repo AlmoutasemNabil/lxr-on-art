@@ -1,0 +1,27 @@
+{
+  "source_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/stress-source-manifest-v4.json",
+  "source_manifest_sha256": "13e010f50401501d08e6f4390ef9f52516511fd0ac8395d5771d24807ae74318",
+  "files_verified": 507,
+  "tests": {
+    "core-stress-clean-mutant-sanity-v4": {
+      "selected": 1,
+      "passed": 1
+    },
+    "core-stress-cm-lifecycle-sanity-v4": {
+      "selected": 1,
+      "passed": 1
+    },
+    "rust-stress-binding-sanity-v4": {
+      "selected": 55,
+      "passed": 55
+    }
+  },
+  "noaudit_check": "rust-stress-noaudit-check-v4 exit0",
+  "clean_mutant_unit": "two isolated phases in one exact test; clean old-value observed, mutant old-value selected once and SATB packet omitted once",
+  "sanity": "real traversal begin/scanned/completed at Final pause4 and explicit Full pause5 in CM lifecycle mock",
+  "prior_failures": [
+    "core-stress-primitives-v1 invalid source freeze/exit143",
+    "rust-stress-binding-sanity-v2 E0133"
+  ],
+  "native_integration": "pending root review and archive/native build; no native stress claim"
+}

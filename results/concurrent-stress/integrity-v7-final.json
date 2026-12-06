@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "native_tree": "45ba78fc01a01a45423c1ffcbc2dc82df4137861",
+  "native_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+  "rust_core_source_files": 507,
+  "native_manifest_files": 22,
+  "source_snapshot_matches": true,
+  "tracked_art_matches_tree": true,
+  "native_artifact_hashes_match": true,
+  "debug_collector_hash_matches": true,
+  "frozen_harness_matches": true,
+  "harness": "harness-candidate-v7",
+  "scope": "identity_verification_only"
+}

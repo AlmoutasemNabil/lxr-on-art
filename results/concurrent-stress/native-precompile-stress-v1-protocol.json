@@ -1,0 +1,8 @@
+{
+  "scope": "native static compile only; archive not linked; no runtime claim",
+  "source_manifest_sha256": "e16e56ea02ca217a0c6a2610b073de91085dcabc11729402b4fc92c63f97d7ba",
+  "targets": [
+    "/src/out/mmtk-headless-v2/host/linux-x86/obj/STATIC_LIBRARIES/libart-runtime_intermediates/libart-runtime.a",
+    "/src/out/mmtk-headless-v2/host/linux-x86/obj/STATIC_LIBRARIES/libartd-runtime_intermediates/libartd-runtime.a"
+  ]
+}

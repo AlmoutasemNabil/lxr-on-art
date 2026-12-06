@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "passed_restricted_compiled_fixture",
+  "variant": "release",
+  "boot_image_record": "boot-images-v4",
+  "mode": "optimized",
+  "workload": null,
+  "inline_field_log": true,
+  "argv": [
+    "bash",
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/art",
+    "--64",
+    "--no-compile",
+    "-Xbootclasspath:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Xbootclasspath-locations:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Ximage:/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/boot.art",
+    "-Xint",
+    "-Xusejit:true",
+    "-Xjitthreshold:65535",
+    "-Xgc:MS",
+    "-XX:BackgroundGC=MS",
+    "-Xms64m",
+    "-Xmx64m",
+    "-XX:MMTkHostTrial",
+    "-cp",
+    "/record/dex/classes.dex",
+    "CompiledOwnershipFixture",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+    "optimized",
+    "/record/legacy-v7-release-rc-inline/code"
+  ],
+  "started_ns": 1794694369459047754,
+  "env": {
+    "ART_ARC_COMPILED_OWNERSHIP": "optimized",
+    "ART_ARC_COMPILED_DEX_CHECKSUM": "386632834",
+    "ART_ARC_PROCESS_GUARD": "fork-token",
+    "ART_ARC_COMPILED_FAST_LOG": "1",
+    "ART_LXR_COLLECTION_LOG": "1",
+    "ART_LXR_TEST_RC_PRESSURE": "1"
+  },
+  "dex_sha256": "aad113c217bae0b22208f3362df1098b8dc7263e83b707acfc19e702424678f8",
+  "build_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+  "exit_code": 0,
+  "collection_counts": {
+    "RefCount": 42,
+    "Initial": 0,
+    "Final": 0,
+    "Full": 0
+  },
+  "gc_root_overlap": [
+    {
+      "event": "gc_root_overlap",
+      "attempt": 0,
+      "both_null_completed_pauses": 5,
+      "collections_during_invoke": 5
+    }
+  ],
+  "timing": [],
+  "code": {
+    "bounds.bin": "01b76c6aa5191a2c0b22a459fdf2d4a054f0f9022a89e7a8163c6ef7ea92cf9e",
+    "carry.bin": "4bfea08934bfd558d2efd7983e79312fa55d775724a61bca9237cbd68e2e2f4d",
+    "clear.bin": "2acb38058ec6b140388a973cd58d573d3212045d2c8a9a4349e666254485aebd",
+    "nullStore.bin": "bc02621e8f797e030636dfa324cfdeb2c8a387754e33819ad646ac82ae83a40c",
+    "partialFail.bin": "3f12f79c2ebc0ae8acf4ed4827eadb6d3f4a054177e68724b2a14a0e4037fc72",
+    "publish.bin": "99e63014315885bd72f10eed7591aea466711ff41cf32687ef11a70b7810cfab",
+    "redundant.bin": "06043c083a61080f3cdf44f82e0fd746380fbdb3810958053c4d3b0cf92af668",
+    "self.bin": "61bdf48ec4d567805f039f1d2f266e66243757b4ce04fbc2bd4c74bd62138dee",
+    "single.bin": "de10e4ae329e628a519456ca91198292cb69367982bd5e36fe4672af0d34bc3e",
+    "typeStore.bin": "de10e4ae329e628a519456ca91198292cb69367982bd5e36fe4672af0d34bc3e"
+  },
+  "ended_ns": 1794694372692083997
+}

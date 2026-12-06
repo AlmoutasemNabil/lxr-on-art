@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "scope": "git",
+      "command": "rg --hidden --no-ignore -n --glob \"!.git/**\" -f harness/release/scrub-patterns.txt .",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "matches": 0
+    },
+    {
+      "scope": "git-private-identities",
+      "command": "rg --hidden --no-ignore -n -i --glob \"!.git/**\" -f \"$PRIVATE_ID_PATTERNS\" .",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "matches": 0
+    },
+    {
+      "scope": "archive-staging",
+      "command": "rg --hidden --no-ignore -n -f \"$ARTIFACT/harness/release/scrub-patterns.txt\" \"$RAW_STAGING\"",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "matches": 0
+    },
+    {
+      "scope": "archive-private-identities",
+      "command": "rg --hidden --no-ignore -n -i -f \"$PRIVATE_ID_PATTERNS\" \"$RAW_STAGING\"",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "matches": 0
+    }
+  ],
+  "filenames_checked": true,
+  "no_binary_payloads_or_full_upstream_trees": true,
+  "scope": "All working-tree files, including hidden and ignored files, excluding Git metadata; separately all scrubbed raw-archive staging files. Commit identity checked separately and uses noreply.",
+  "private_pattern_handling": "Observed workstation account/host identifiers and broader account-name variants were scanned from a local-only pattern file. Literal identifiers are not committed.",
+  "retained": "Portable container mount contracts, standard operating-system interfaces, public upstream URLs, original attribution names and experimental runtime configuration. No original workstation mount, home or tool-install paths or personal contacts remain under these scans.",
+  "limits": "Pattern-based scans are evidence of these checks, not a proof against every possible secret encoding."
+}

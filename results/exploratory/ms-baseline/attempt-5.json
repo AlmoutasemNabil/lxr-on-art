@@ -1,0 +1,8 @@
+{
+  "time_utc": "2026-11-20T21:34:42.648289+00:00",
+  "component": "stock-ms-build",
+  "attempt": 5,
+  "failure": "docker_start_path_stalled",
+  "detail": "MS attempt5 remained Created several minutes; independent /bin/true image-only probe with no source bind also remained Created. No running containers. Root explicitly authorized Docker Desktop restart, preserving all source/output/cache.",
+  "record_dir": "<WORKSPACE>/results/lxr-exploratory-20261120/ms-baseline"
+}

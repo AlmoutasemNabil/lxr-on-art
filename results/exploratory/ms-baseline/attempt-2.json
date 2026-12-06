@@ -1,0 +1,8 @@
+{
+  "time_utc": "2026-11-20T20:58:07.649721+00:00",
+  "component": "stock-ms-build",
+  "attempt": 2,
+  "failure": "stopped_source_finder_scope",
+  "detail": "Before any ART compilation, found /src/out lacked global finder prune marker. Numerous nested prepared source clones could be traversed/discovered as duplicate modules. Stopped own build and isolated /src/out with tmpfs plus new output bind for attempt3; retained completed fresh bootstrap binaries/output.",
+  "record_dir": "<WORKSPACE>/results/lxr-exploratory-20261120/ms-baseline"
+}

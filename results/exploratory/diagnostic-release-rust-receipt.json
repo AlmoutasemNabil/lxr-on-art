@@ -1,0 +1,14 @@
+{
+  "profile": "release",
+  "archive_path": "<WORKSPACE>/results/lxr-exploratory-20261120/rust-target-diagnostic-release/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "5df1f4fc4903a75ad194e6f1abeaf71a5c4598dabd1b00ee8da2a0518512943a",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit"
+  ],
+  "sanity_enabled": false,
+  "audit_enabled": true,
+  "source_manifest_sha256": "ef9fb81919841ad44f0a1f52f35705fbecb6bb5543a028c1360573b950e131d7",
+  "source_manifest": "<WORKSPACE>/results/lxr-exploratory-20261120/diagnostic-release-sources.json"
+}

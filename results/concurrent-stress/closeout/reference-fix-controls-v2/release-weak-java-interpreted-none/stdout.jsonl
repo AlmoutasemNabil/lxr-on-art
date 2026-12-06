@@ -1,0 +1,7 @@
+{"event":"timing_seed","seed":835029184671}
+{"event":"mutation_graph_promoted","case":"weak-java","mode":"interpreted","counts":[1,0,0,0],"black_owner":8260808,"source":8260824,"target":8260880,"cycle_peer":8260896}
+{"event":"controlled_store_completed","case":"weak-java","mode":"interpreted","compiled_prewrites":0}
+{"event":"mutation_final_endpoint","case":"weak-java","mode":"interpreted","first_state":1,"second_state":1,"first_status":2,"second_status":2,"destination":8260880,"target":8260880,"gate_state":23,"counts":[2,1,1,0]}
+{"event":"unexposed_weak_control","cleared":true}
+{"event":"timing_summary","seed":835029184671,"jitter_calls":51}
+{"event":"fixture_result","case":"weak-java","mode":"interpreted","status":"passed"}

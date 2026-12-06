@@ -1,0 +1,7 @@
+{
+  "variant": "stock",
+  "source_sha256": "1873788ab512cef12947e4157c7ae44d4a3a3298800db9199e8c515117a4a3b6",
+  "dso_sha256": "eb615b061dddaacd3fdbb9f788a32306934c86f1b0b29320a5140ac0429e3151",
+  "built_ns": 1795208064365560436,
+  "status": "superseded_inherited_cxx_interpreter_define"
+}

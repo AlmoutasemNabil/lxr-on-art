@@ -1,0 +1,85 @@
+{
+  "status": "complete",
+  "scope": "pre-metadata OOM capture; never performance",
+  "container": "lxr-oom-8805d35c8c174294bc89aeb71e37ce59",
+  "token": "8805d35c8c174294bc89aeb71e37ce59",
+  "runs": [
+    {
+      "label": "oom-pre-metadata-v2-churn",
+      "exit_code": 0,
+      "status": "captured_oom",
+      "evidence_path": "/measurement/runs/oom-pre-metadata-v2-churn/oom-evidence.json"
+    },
+    {
+      "label": "oom-pre-metadata-v2-list",
+      "exit_code": 0,
+      "status": "captured_oom",
+      "evidence_path": "/measurement/runs/oom-pre-metadata-v2-list/oom-evidence.json"
+    },
+    {
+      "label": "oom-pre-metadata-v2-cache",
+      "exit_code": 0,
+      "status": "captured_oom",
+      "evidence_path": "/measurement/runs/oom-pre-metadata-v2-cache/oom-evidence.json"
+    }
+  ],
+  "started_utc": "2026-11-23T15:31:26.441226+00:00",
+  "creation_command": [
+    "docker",
+    "run",
+    "--detach",
+    "--init",
+    "--pull=never",
+    "--network=none",
+    "--ulimit",
+    "core=0",
+    "--name",
+    "lxr-oom-8805d35c8c174294bc89aeb71e37ce59",
+    "--label",
+    "androidarc.signal.pool=8805d35c8c174294bc89aeb71e37ce59",
+    "--label",
+    "androidarc.signal.collector=LXR",
+    "--cpuset-cpus",
+    "0,1",
+    "--memory=4g",
+    "--memory-swap=4g",
+    "--tmpfs",
+    "/tmp:rw,exec,size=512m",
+    "--workdir",
+    "/src",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>,dst=/src,readonly",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>/out/lxr-bounded-round-20261123/art,dst=/src/art,readonly",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>/out/lxr-bounded-round-20261123/build,dst=/src/out/mmtk-headless-v2,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93,dst=/record,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/measurement",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/tools,dst=/tools,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/boot-images-v4/generated/javalib,dst=/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/round",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4,dst=/measurement/benchmark-v4,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120/native-metrics/stock,dst=/measurement/native-metrics/stock,readonly",
+    "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+    "sleep",
+    "infinity"
+  ],
+  "creation_result": {
+    "exit_code": 0,
+    "stdout": "6402a93ca978d02c9706b0cbb85bd556a636a8e43dca6a9c0263048927100753\n",
+    "stderr": ""
+  },
+  "active": null,
+  "cleanup": {
+    "exit_code": 0,
+    "stdout": "lxr-oom-8805d35c8c174294bc89aeb71e37ce59\n",
+    "stderr": ""
+  }
+}

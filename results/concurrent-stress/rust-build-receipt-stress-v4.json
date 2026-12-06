@@ -1,0 +1,40 @@
+{
+  "label": "stress-v4",
+  "source_manifest_sha256": "13e010f50401501d08e6f4390ef9f52516511fd0ac8395d5771d24807ae74318",
+  "core_manifest_sha256": "4fe86003be4d3078b52f62675d246a2d364f7a1e58320fb79736c51e7d902356",
+  "archive_path": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/rust-cm-target-binding-v5/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "9f91661ccc36cd3a3a5ce8d3494157d8d13a0aec2d9acf3c999e1b70a550e22d",
+  "archive_bytes": 36248284,
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity"
+  ],
+  "sanity_enabled": true,
+  "release_no_default_features": true,
+  "build": "rust-stress-release-v4r",
+  "release_clean": "rust-stress-release-clean-v4r",
+  "tests": [
+    "rust-stress-contracts-v4r",
+    "rust-stress-gate-contracts-v4r",
+    "rust-stress-binding-sanity-v4",
+    "rust-stress-stopped-gate-v4r"
+  ],
+  "test_counts": {
+    "contracts": 20,
+    "binding_concurrent_sanity": 55,
+    "binding_stopped_gate": 1
+  },
+  "exported_audit_symbols": [
+    "mmtk_headless_audit_arm_scan_gate",
+    "mmtk_headless_audit_scan_gate_state",
+    "mmtk_headless_audit_release_scan_gate",
+    "mmtk_headless_audit_target_status",
+    "mmtk_headless_audit_enter_compiled_store",
+    "mmtk_headless_audit_leave_compiled_store",
+    "mmtk_headless_audit_is_stress_target"
+  ],
+  "installed": false,
+  "source_snapshot": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/stress-v4-source-snapshot"
+}

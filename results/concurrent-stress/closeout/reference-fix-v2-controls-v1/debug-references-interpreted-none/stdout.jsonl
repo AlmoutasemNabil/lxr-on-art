@@ -1,0 +1,7 @@
+{"event":"timing_seed","seed":835029184671}
+{"event":"references_startup","rc":0,"initial":0,"final":0,"full":0}
+{"event":"references_first_final","rc":1,"initial":1,"final":1,"full":0,"queue_bits":3,"soft_present":true}
+{"event":"references_final_only_endpoint","rc":1,"initial":1,"final":1,"full":0,"weak_present":false,"soft_present":true,"ordinary_phantom_enqueued":true,"finalized":1,"child_seen":20903}
+{"event":"references_full_control","rc":1,"initial":1,"final":1,"full":2,"queue_bits":4,"finalized":1,"child_seen":20903}
+{"event":"timing_summary","seed":835029184671,"jitter_calls":14227}
+{"event":"fixture_result","case":"references","status":"passed"}

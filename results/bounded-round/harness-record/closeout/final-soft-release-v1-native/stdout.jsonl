@@ -1,0 +1,3 @@
+{"event":"soft_pressure_start","initial_present":64}
+{"event":"soft_oom_endpoint","caught":true,"uncleared_at_first_oom":0,"retained_allocations":1658,"rc":2,"initial":0,"final":0,"full":5}
+{"event":"fixture_result","case":"soft_before_oom","status":"passed"}

@@ -1,0 +1,371 @@
+{
+  "status": "passed",
+  "collection_counts": [
+    4,
+    1,
+    1,
+    0
+  ],
+  "promotion": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "rc_only_survival": [
+    3,
+    0,
+    0,
+    0
+  ],
+  "first_retirements": [
+    {
+      "pause": 6,
+      "event": "identity_retired",
+      "watch": 0,
+      "address": 8294528,
+      "before": 1,
+      "after": 0,
+      "first_at_address": true
+    },
+    {
+      "pause": 6,
+      "event": "identity_retired",
+      "watch": 1,
+      "address": 8294544,
+      "before": 1,
+      "after": 0,
+      "first_at_address": true
+    }
+  ],
+  "winning_triggers": [
+    {
+      "pause": 1,
+      "event": "trigger",
+      "reason": "allocation_policy_poll",
+      "space": "los",
+      "space_full": false,
+      "reserved_pages": 16387,
+      "total_pages": 16384
+    },
+    {
+      "pause": 2,
+      "event": "trigger",
+      "reason": "allocation_policy_poll",
+      "space": "los",
+      "space_full": false,
+      "reserved_pages": 16387,
+      "total_pages": 16384
+    },
+    {
+      "pause": 3,
+      "event": "trigger",
+      "reason": "allocation_policy_poll",
+      "space": "los",
+      "space_full": false,
+      "reserved_pages": 16387,
+      "total_pages": 16384
+    },
+    {
+      "pause": 4,
+      "event": "trigger",
+      "reason": "allocation_policy_poll",
+      "space": "los",
+      "space_full": false,
+      "reserved_pages": 16388,
+      "total_pages": 16384
+    },
+    {
+      "pause": 5,
+      "event": "trigger",
+      "reason": "allocation_policy_poll",
+      "space": "los",
+      "space_full": false,
+      "reserved_pages": 16388,
+      "total_pages": 16384
+    },
+    {
+      "pause": 6,
+      "event": "trigger",
+      "reason": "allocation_policy_poll",
+      "space": "los",
+      "space_full": false,
+      "reserved_pages": 16388,
+      "total_pages": 16384
+    }
+  ],
+  "concurrent_overlaps": [
+    {
+      "scope_id": 1,
+      "begin": {
+        "scope_id": 1,
+        "mutator_progress": 33234,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 5,
+        "event": "concurrent_packet",
+        "packet": 1,
+        "mutators_running": true,
+        "scanned": 136
+      },
+      "end": {
+        "scope_id": 1,
+        "mutator_progress": 34070,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    },
+    {
+      "scope_id": 2,
+      "begin": {
+        "scope_id": 2,
+        "mutator_progress": 34197,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 6,
+        "event": "concurrent_packet",
+        "packet": 2,
+        "mutators_running": true,
+        "scanned": 33
+      },
+      "end": {
+        "scope_id": 2,
+        "mutator_progress": 34581,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    },
+    {
+      "scope_id": 3,
+      "begin": {
+        "scope_id": 3,
+        "mutator_progress": 34719,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 6,
+        "event": "concurrent_packet",
+        "packet": 3,
+        "mutators_running": true,
+        "scanned": 54
+      },
+      "end": {
+        "scope_id": 3,
+        "mutator_progress": 35145,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    },
+    {
+      "scope_id": 4,
+      "begin": {
+        "scope_id": 4,
+        "mutator_progress": 35272,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 6,
+        "event": "concurrent_packet",
+        "packet": 4,
+        "mutators_running": true,
+        "scanned": 298
+      },
+      "end": {
+        "scope_id": 4,
+        "mutator_progress": 35545,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    },
+    {
+      "scope_id": 6,
+      "begin": {
+        "scope_id": 6,
+        "mutator_progress": 35952,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 6,
+        "event": "concurrent_packet",
+        "packet": 6,
+        "mutators_running": true,
+        "scanned": 2
+      },
+      "end": {
+        "scope_id": 6,
+        "mutator_progress": 36345,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    },
+    {
+      "scope_id": 7,
+      "begin": {
+        "scope_id": 7,
+        "mutator_progress": 36651,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 6,
+        "event": "concurrent_packet",
+        "packet": 7,
+        "mutators_running": true,
+        "scanned": 39
+      },
+      "end": {
+        "scope_id": 7,
+        "mutator_progress": 37014,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    },
+    {
+      "scope_id": 11,
+      "begin": {
+        "scope_id": 11,
+        "mutator_progress": 38543,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 6,
+        "event": "concurrent_packet",
+        "packet": 11,
+        "mutators_running": true,
+        "scanned": 6
+      },
+      "end": {
+        "scope_id": 11,
+        "mutator_progress": 38986,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    },
+    {
+      "scope_id": 16,
+      "begin": {
+        "scope_id": 16,
+        "mutator_progress": 40665,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 6,
+        "event": "concurrent_packet",
+        "packet": 16,
+        "mutators_running": true,
+        "scanned": 8143
+      },
+      "end": {
+        "scope_id": 16,
+        "mutator_progress": 41586,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    },
+    {
+      "scope_id": 17,
+      "begin": {
+        "scope_id": 17,
+        "mutator_progress": 41711,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 6,
+        "event": "concurrent_packet",
+        "packet": 17,
+        "mutators_running": true,
+        "scanned": 8193
+      },
+      "end": {
+        "scope_id": 17,
+        "mutator_progress": 42742,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    },
+    {
+      "scope_id": 28,
+      "begin": {
+        "scope_id": 28,
+        "mutator_progress": 47207,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 6,
+        "event": "concurrent_packet",
+        "packet": 28,
+        "mutators_running": true,
+        "scanned": 7
+      },
+      "end": {
+        "scope_id": 28,
+        "mutator_progress": 48092,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    },
+    {
+      "scope_id": 34,
+      "begin": {
+        "scope_id": 34,
+        "mutator_progress": 50035,
+        "initial_completed": 1,
+        "final_completed": 0
+      },
+      "packet": {
+        "pause": 6,
+        "event": "concurrent_packet",
+        "packet": 34,
+        "mutators_running": true,
+        "scanned": 8193
+      },
+      "end": {
+        "scope_id": 34,
+        "mutator_progress": 50877,
+        "initial_completed": 1,
+        "final_completed": 0
+      }
+    }
+  ],
+  "sanity": [
+    {
+      "pause": 6,
+      "kind": "FinalMark",
+      "events": [
+        [
+          138,
+          "sanity_traversal_begin"
+        ],
+        [
+          139,
+          "sanity_traversal_scanned"
+        ],
+        [
+          140,
+          "sanity_traversal_completed"
+        ]
+      ],
+      "counts": {
+        "root_slots": 0,
+        "root_nodes": 29168,
+        "visited_objects": 45223,
+        "native_edges": 48786
+      }
+    }
+  ],
+  "seed": 835029184671,
+  "case": "cycle",
+  "mode": "interpreted",
+  "mutation": "none"
+}

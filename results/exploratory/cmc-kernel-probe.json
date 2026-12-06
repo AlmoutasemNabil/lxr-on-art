@@ -1,0 +1,59 @@
+{
+  "scope": "Kernel feasibility only; actual CMC initialization and collections not tested",
+  "runs": [
+    {
+      "configuration": "default",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--cap-drop",
+        "ALL",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,exec,size=64m",
+        "--mount",
+        "type=bind,src=<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120,dst=/probe,readonly",
+        "--entrypoint",
+        "/bin/sh",
+        "android-arc-build:2026-11-11",
+        "-ec",
+        "cc -O2 -Wall -Wextra -Werror /probe/cmc_kernel_probe.c -o /tmp/cmc-kernel-probe; /tmp/cmc-kernel-probe"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"scope\":\"kernel_feasibility_only\",\"mremap_dontunmap\":true,\"mremap_errno\":0,\"userfaultfd_open\":false,\"open_errno\":1,\"uffdio_api\":false,\"api_errno\":0,\"sigbus_feature\":false,\"features\":0,\"required_features_available\":false}\n",
+      "stderr": "",
+      "utc": "2026-11-19T22:30:32.448126+00:00"
+    },
+    {
+      "configuration": "seccomp-unconfined",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--cap-drop",
+        "ALL",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,exec,size=64m",
+        "--mount",
+        "type=bind,src=<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120,dst=/probe,readonly",
+        "--entrypoint",
+        "/bin/sh",
+        "--security-opt",
+        "seccomp=unconfined",
+        "android-arc-build:2026-11-11",
+        "-ec",
+        "cc -O2 -Wall -Wextra -Werror /probe/cmc_kernel_probe.c -o /tmp/cmc-kernel-probe; /tmp/cmc-kernel-probe"
+      ],
+      "exit_code": 2,
+      "stdout": "{\"scope\":\"kernel_feasibility_only\",\"mremap_dontunmap\":true,\"mremap_errno\":0,\"userfaultfd_open\":false,\"open_errno\":38,\"uffdio_api\":false,\"api_errno\":0,\"sigbus_feature\":false,\"features\":0,\"required_features_available\":false}\n",
+      "stderr": "",
+      "utc": "2026-11-19T22:30:32.800071+00:00"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "prepared_frozen_no_build",
+  "source": "<WORKSPACE>/results/lxr-bounded-round-20261123/source-final-profile",
+  "source_manifest_sha256": "d6a35d7b379ef5dcc4c9ed81ee9d35f4b74d0143e4173ec0a3fcd768154b3458",
+  "baseline_profiler_implementation_sha256": "a7a58d7d5872a642f9fcfc2b667e01a4edfb8f72f192ce43521fb97dc4771cca",
+  "final_profiler_implementation_sha256": "a7a58d7d5872a642f9fcfc2b667e01a4edfb8f72f192ce43521fb97dc4771cca",
+  "native_abi_required": [
+    10,
+    11
+  ],
+  "native_upcalls_size_required": 200,
+  "no_runtime_authorized_yet": true
+}

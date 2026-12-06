@@ -1,0 +1,50 @@
+{
+  "tree": "f80ad027f2fadc004b67afc36e6768da1eff4d1d",
+  "rust_source_manifest_sha256": "f87d9abe45a79a200b7a8ec76476c47bdbcccee55ef12a34da5c5dc8dc7cb6ce",
+  "core_test_summary_sha256": "ba1148067639abbfaff8bd316809fc22749db4126239c72b80e49b8fb6f70b86",
+  "native_manifest_sha256": "f3b97144518986b538e8bcca31707ee64988e37e98d0d0457b84a2cd1b87d5fd",
+  "driver_sha256": "4053d1211cfe8ef10d82bb9c2a1f8ccb935b15632144ce78f02ea351c861c8a1",
+  "compiler_tools_pending": false,
+  "label": "stress-v2",
+  "lxr_audit": true,
+  "concurrent_enabled": true,
+  "sanity_enabled": true,
+  "rust_features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity"
+  ],
+  "execution_profile": "interpreter_and_restricted_compiled",
+  "artifacts": {
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so",
+      "sha256": "0fca568a8237be05f0b4125ffe066d18e62ae2f065bb60c173e78478e3907dc6"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so",
+      "sha256": "10807fff67249ed5697db4a282726eefe62975729a3b30c706b8da17bdf266eb"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+      "sha256": "1e27e002801602e7430ed87586f5969515dfaa177efa366c911afdc634e64772"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so",
+      "sha256": "b74848c0db8c0ffbe3c4524941fc8d4e1904ac0561dd0c1e453bf9a25e86f8b6"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64",
+      "sha256": "2aeb5bc98aa22ea0d1a95c082a62d76413e925c5fdaf55d3723d28e778fc02c5"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64",
+      "sha256": "8a9e07a9ca7ac05073280a2e09924f12777a420673d27616b037150163e61988"
+    }
+  },
+  "collector": {
+    "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+    "sha256": "31c5c76768e14a6f362efa3f45cbdda215aa530cfae1f12ae7075e98d97fe25a"
+  },
+  "rust_archive_sha256": "0fe4bf16c954c445eeb5ac1c1ce08a5f26baaf0fba5fa26f337b8597e559ce1e"
+}

@@ -1,0 +1,564 @@
+{
+  "checks": 67,
+  "completed_utc": "2026-11-15T02:01:56.722993+00:00",
+  "control_checks": 48,
+  "results": [
+    {
+      "name": "failed_raw_v4_reject_v5_accept",
+      "passed": true,
+      "v4": {
+        "accepted": false,
+        "error": "AssertionError('gate/native observation ordering')"
+      },
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-cycle-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-references-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-satb-conservative-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-satb-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-satb-inline-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-satb-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-satb-optimized-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-satb-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-conservative-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-inline-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-interpreted-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-optimized-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-java-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-conservative-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-inline-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-interpreted-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-optimized-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/debug-weak-jni-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-cycle-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-references-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-satb-conservative-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-satb-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-satb-inline-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-satb-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-satb-optimized-compiled-satb",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-satb-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-java-conservative-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-java-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-java-inline-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-java-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-java-interpreted-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-java-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-java-optimized-java-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-java-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-conservative-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-conservative-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-inline-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-inline-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-interpreted-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-interpreted-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-optimized-jni-weak",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "expected_premature_reclamation"
+      }
+    },
+    {
+      "name": "control/release-weak-jni-optimized-none",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "parked_after_stage0",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "parked_after_stage1",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "name": "parked_after_release_note",
+      "passed": true,
+      "v5": {
+        "accepted": true,
+        "status": "passed"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "stage0_parked_bit_missing",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('invalid scan order or released gate')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "stage0_source_scanned_bit_set",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('invalid scan order or released gate')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "stage0_gate_released_bit_set",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('invalid scan order or released gate')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "stage1_parked_bit_missing",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('invalid scan order or released gate')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "stage1_source_scanned_bit_set",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('invalid scan order or released gate')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "stage1_gate_released_bit_set",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('invalid scan order or released gate')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "owner_note_missing",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('gate event multiplicity')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "parked_note_missing",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('gate event multiplicity')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "release_note_missing",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('gate event multiplicity')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "owner_note_after_stage0",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('gate/native observation ordering')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "wrong_active_initial_count",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('store outside active marking')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "wrong_active_final_count",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('store outside active marking')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "target_not_white",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('target not white or destination already holds it')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "destination_not_published",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('target publication/source cleanup missing')"
+      }
+    },
+    {
+      "classification": "intentional_invalid_evidence_detection",
+      "name": "mutant_retirement_evidence_missing",
+      "passed": true,
+      "v5": {
+        "accepted": false,
+        "error": "AssertionError('failure was not observed premature target retirement at Final')"
+      }
+    }
+  ],
+  "status": "passed",
+  "unexpected": []
+}

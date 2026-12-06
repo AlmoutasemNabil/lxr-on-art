@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-11-14T20:53:19.417973+00:00",
+  "hypothesis": "Real ART preserves reachable target under compiled stores or weak exposure during marking, and targeted omission produces first-identity retirement after strong publication. Genuine MMTk sanity runs after Final and Full.",
+  "falsifiers": [
+    "clean run fails",
+    "omitted marking operation does not retire target",
+    "no native ordering or actual compiled-call proof",
+    "no completed sanity traversal"
+  ],
+  "java": "fixtures-candidate-v3",
+  "build": "stress-v1",
+  "first_sequence": [
+    "debug cycle",
+    "debug references",
+    "debug conservative SATB clean",
+    "debug conservative SATB omission",
+    "debug interpreted Java weak clean/omission",
+    "debug interpreted JNI weak clean/omission"
+  ],
+  "later": "all three compiled modes, both ART variants, then 26-case seed smoke, then 1000/group campaign",
+  "profiles_note": "First bring-up uses release Rust archive with both ART variants; full collector debug variant not yet built.",
+  "performance": false
+}

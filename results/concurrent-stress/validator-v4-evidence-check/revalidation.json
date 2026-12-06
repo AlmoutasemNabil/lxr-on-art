@@ -1,0 +1,5235 @@
+{
+  "status": "passed",
+  "offline_only": true,
+  "validator_sha256": "83ed811166d6fa9c1654e812830061ff35d0252a7e99af4e1ba6e796f0947f0a",
+  "cases": [
+    {
+      "run": "control-matrix-v7-native/debug-satb-conservative-none",
+      "status": "passed",
+      "stdout_sha256": "7e70aa3d1c29f573a57d855b8c58bbeb624fac1961c41adb5f75004d9b7443b0",
+      "stderr_sha256": "d2570ff07e40ed77f8f907b555ccf29dcd6eb45df2cbb83f02e043887aeccccb",
+      "evidence": {
+        "status": "passed",
+        "target": 8268064,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268064,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 263,
+            "target": 8268064,
+            "target_status": 7,
+            "destination": 8268064,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                136,
+                "sanity_traversal_begin"
+              ],
+              [
+                137,
+                "sanity_traversal_scanned"
+              ],
+              [
+                138,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29220,
+              "visited_objects": 57579,
+              "native_edges": 48951
+            }
+          }
+        ],
+        "seed": 113200,
+        "case": "satb",
+        "mode": "conservative",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-satb-conservative-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "be6d088abc437fa5046b6a50bbd35272b8614c367eae4a4ea0b803ff42f75684",
+      "stderr_sha256": "b3aefb9c757d7498de80617006a778e25d24ae11d28cb344e42ce1bd1e12a6a1",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8268224,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268224,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 327,
+            "target": 8268224,
+            "target_status": 7,
+            "destination": 8268224,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8268224,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8268240,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113200,
+        "case": "satb",
+        "mode": "conservative",
+        "mutation": "compiled-satb"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-satb-optimized-none",
+      "status": "passed",
+      "stdout_sha256": "1b0c3054f8439aff738045503d164497894ba0c5489787b32078085a62a51d7a",
+      "stderr_sha256": "7508255a6d69e3e744de71dcbc06c575a99f9df529e696786ce3149bfd91c660",
+      "evidence": {
+        "status": "passed",
+        "target": 8268024,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268024,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 263,
+            "target": 8268024,
+            "target_status": 7,
+            "destination": 8268024,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                136,
+                "sanity_traversal_begin"
+              ],
+              [
+                137,
+                "sanity_traversal_scanned"
+              ],
+              [
+                138,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29220,
+              "visited_objects": 57579,
+              "native_edges": 48951
+            }
+          }
+        ],
+        "seed": 113201,
+        "case": "satb",
+        "mode": "optimized",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-satb-optimized-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "9ddb048a36110df6943b8b89740d4fa687930d56411308d0065de359bfae7933",
+      "stderr_sha256": "96b2c7dc150100efb7a1459830e97b1c43a85fa2ae17f4598c4b3f40bbe231f0",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8268168,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268168,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 327,
+            "target": 8268168,
+            "target_status": 7,
+            "destination": 8268168,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8268168,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8268184,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113201,
+        "case": "satb",
+        "mode": "optimized",
+        "mutation": "compiled-satb"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-satb-inline-none",
+      "status": "passed",
+      "stdout_sha256": "79ee6b232d10ce00b543a9ea023c9cb66b0afd330356703032cb4ef64f7264ab",
+      "stderr_sha256": "eb3c7889e76910101eda9cd58ecc6ceebe4f897071c763d0efef7754f97a54a5",
+      "evidence": {
+        "status": "passed",
+        "target": 8270248,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8270248,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 263,
+            "target": 8270248,
+            "target_status": 7,
+            "destination": 8270248,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                136,
+                "sanity_traversal_begin"
+              ],
+              [
+                137,
+                "sanity_traversal_scanned"
+              ],
+              [
+                138,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29218,
+              "visited_objects": 57579,
+              "native_edges": 48951
+            }
+          }
+        ],
+        "seed": 113202,
+        "case": "satb",
+        "mode": "inline",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-satb-inline-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "2295692dcad5e3ca38948061bcfcf618802cd6f88f0c38669abf819ba3eb543f",
+      "stderr_sha256": "8a8a7dbefb245e549a775bb52cb8435342d00fe4063335ec9dfb124fdddcd6ba",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8268256,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268256,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 327,
+            "target": 8268256,
+            "target_status": 7,
+            "destination": 8268256,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8268256,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8268272,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113202,
+        "case": "satb",
+        "mode": "inline",
+        "mutation": "compiled-satb"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-java-interpreted-none",
+      "status": "passed",
+      "stdout_sha256": "ea7fcd79af86c6860027f6e33d6519f1a8cea16227e834159b3ed3e657d015f7",
+      "stderr_sha256": "d72f0d5a398e33042f28cdbb9fd8178628d0f4a4b96636445a39819880b39097",
+      "evidence": {
+        "status": "passed",
+        "target": 8261216,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8261216,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8261216,
+            "target_status": 7,
+            "destination": 8261216,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 0,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                136,
+                "sanity_traversal_begin"
+              ],
+              [
+                137,
+                "sanity_traversal_scanned"
+              ],
+              [
+                138,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29209,
+              "visited_objects": 41163,
+              "native_edges": 48892
+            }
+          }
+        ],
+        "seed": 113203,
+        "case": "weak-java",
+        "mode": "interpreted",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-java-interpreted-java-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "2cca7ce5cd81d8c93aab1f5a532dc91cda83a324a174d1b2e4863f842a57e98a",
+      "stderr_sha256": "336ca976bac981ac1c1bace01269382393fad6367bb686b4fb8ab93d4204f866",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8261232,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8261232,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8261232,
+            "target_status": 7,
+            "destination": 8261232,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8261232,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8261248,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 0,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113203,
+        "case": "weak-java",
+        "mode": "interpreted",
+        "mutation": "java-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-java-conservative-none",
+      "status": "passed",
+      "stdout_sha256": "3783fc9aa34d2ddc135881dddc1dc2e6366285ce19c271c7241b4dffef864c80",
+      "stderr_sha256": "ed1f013308a83f96e36bf45e51deac246d66398c7aa03dc0c63184e7651f95ad",
+      "evidence": {
+        "status": "passed",
+        "target": 8268168,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268168,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268168,
+            "target_status": 7,
+            "destination": 8268168,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                136,
+                "sanity_traversal_begin"
+              ],
+              [
+                137,
+                "sanity_traversal_scanned"
+              ],
+              [
+                138,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29218,
+              "visited_objects": 41195,
+              "native_edges": 48951
+            }
+          }
+        ],
+        "seed": 113204,
+        "case": "weak-java",
+        "mode": "conservative",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-java-conservative-java-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "4bb03bbb35c87e6dfc7bfe3dfe2c70df00cf4c7bd8dd75ec85cd7cd394a07223",
+      "stderr_sha256": "4fb0786add2265fa4a717481d6f5007d4f480746cb00e49030f380e043bb3dc6",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8268224,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268224,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268224,
+            "target_status": 7,
+            "destination": 8268224,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8268224,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8268240,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113204,
+        "case": "weak-java",
+        "mode": "conservative",
+        "mutation": "java-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-java-optimized-none",
+      "status": "passed",
+      "stdout_sha256": "920ab0966092da6d8bb47a90e37513467404a65f5071153fde5b59c274796bda",
+      "stderr_sha256": "f262f9f981e89a4448b58db17ffe9956df5031726998573a54a5ebe51a74cb86",
+      "evidence": {
+        "status": "passed",
+        "target": 8268080,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268080,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268080,
+            "target_status": 7,
+            "destination": 8268080,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                136,
+                "sanity_traversal_begin"
+              ],
+              [
+                137,
+                "sanity_traversal_scanned"
+              ],
+              [
+                138,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29218,
+              "visited_objects": 41195,
+              "native_edges": 48951
+            }
+          }
+        ],
+        "seed": 113205,
+        "case": "weak-java",
+        "mode": "optimized",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-java-optimized-java-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "d625bf7314ffae8b2ee386dfcb1c276d9275f9f2b0d422378ecc74d500e7b39f",
+      "stderr_sha256": "f9fe2447952c1ded20dbb642c7d0b67435ef20a619bdee1eeeb82ae7a1396423",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8268176,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268176,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268176,
+            "target_status": 7,
+            "destination": 8268176,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8268176,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8268192,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113205,
+        "case": "weak-java",
+        "mode": "optimized",
+        "mutation": "java-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-java-inline-none",
+      "status": "passed",
+      "stdout_sha256": "0609234eaef9766f8d9e49c5f1863256f12a5c29c289dbcc5a1a96eb7e592e20",
+      "stderr_sha256": "4d72a32fcafcde38d37ec5a628c662f5180fff9c38bfe7a41c66925504202425",
+      "evidence": {
+        "status": "passed",
+        "target": 8268192,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268192,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268192,
+            "target_status": 7,
+            "destination": 8268192,
+            "temporary_source": 0,
+            "compiled_prewrites": 1,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 1,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                136,
+                "sanity_traversal_begin"
+              ],
+              [
+                137,
+                "sanity_traversal_scanned"
+              ],
+              [
+                138,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29218,
+              "visited_objects": 41195,
+              "native_edges": 48951
+            }
+          }
+        ],
+        "seed": 113206,
+        "case": "weak-java",
+        "mode": "inline",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-java-inline-java-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "c0671bc6ead279c2b8d47db66738994d3935bbe8812b5675ce6953016e9b6bf5",
+      "stderr_sha256": "8b3f7d0fcccefb182c8fc9f7e99bbed4b862ba727e46544420c617b79928eeeb",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8268312,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268312,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268312,
+            "target_status": 7,
+            "destination": 8268312,
+            "temporary_source": 0,
+            "compiled_prewrites": 1,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8268312,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8268328,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 1,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113206,
+        "case": "weak-java",
+        "mode": "inline",
+        "mutation": "java-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-jni-interpreted-none",
+      "status": "passed",
+      "stdout_sha256": "ba761341e088bdfbea6f9cce022c37043b9cd46e20d57e90a8ab668017380429",
+      "stderr_sha256": "9d148001063a7a6942278a825bcf734114ae45fc5e344763e85a595789270b0c",
+      "evidence": {
+        "status": "passed",
+        "target": 8261208,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8261208,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8261208,
+            "target_status": 7,
+            "destination": 8261208,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 0,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                136,
+                "sanity_traversal_begin"
+              ],
+              [
+                137,
+                "sanity_traversal_scanned"
+              ],
+              [
+                138,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29212,
+              "visited_objects": 41164,
+              "native_edges": 48893
+            }
+          }
+        ],
+        "seed": 113207,
+        "case": "weak-jni",
+        "mode": "interpreted",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-jni-interpreted-jni-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "65ca610d97d3a7ad8c14f83c480210462a232e55ecbc3b4d58d5f5c11fbf6b30",
+      "stderr_sha256": "71bbe35138c5a91f0a93530e85d9936adfad2f47c12556522fadd9a027080dea",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8261240,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8261240,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8261240,
+            "target_status": 7,
+            "destination": 8261240,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8261240,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8261256,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 0,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113207,
+        "case": "weak-jni",
+        "mode": "interpreted",
+        "mutation": "jni-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-jni-conservative-none",
+      "status": "passed",
+      "stdout_sha256": "1f2e25c3b1d6be97a2a6383a909ac58dff74f3870169e94319c4eddaca6412c4",
+      "stderr_sha256": "f8180e1ee312ffb88b335538f4fe0742c62eebf554929358f0f8ae6833242384",
+      "evidence": {
+        "status": "passed",
+        "target": 8268176,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268176,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268176,
+            "target_status": 7,
+            "destination": 8268176,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                139,
+                "sanity_traversal_begin"
+              ],
+              [
+                140,
+                "sanity_traversal_scanned"
+              ],
+              [
+                141,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29219,
+              "visited_objects": 41196,
+              "native_edges": 48952
+            }
+          }
+        ],
+        "seed": 113208,
+        "case": "weak-jni",
+        "mode": "conservative",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-jni-conservative-jni-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "d4e7cbdc5d28688874f0e296e63c7fdd03b909dddf047095a2dfbd5d81cf506d",
+      "stderr_sha256": "42fac6b646f7ba3aa3c57aa24c46f2137778fb10f5b86aeaeebd7f422c9881f8",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8268232,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268232,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268232,
+            "target_status": 7,
+            "destination": 8268232,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8268232,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8268248,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113208,
+        "case": "weak-jni",
+        "mode": "conservative",
+        "mutation": "jni-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-jni-optimized-none",
+      "status": "passed",
+      "stdout_sha256": "f75280a124be4404c92e56b6288870aea143b388e9991d993af59fcb52f22c9c",
+      "stderr_sha256": "142ebbf9f6a74c45788992a7ee687b25d41ff998141f6dee5c9f8ed442b6e575",
+      "evidence": {
+        "status": "passed",
+        "target": 8268104,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268104,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268104,
+            "target_status": 7,
+            "destination": 8268104,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                139,
+                "sanity_traversal_begin"
+              ],
+              [
+                140,
+                "sanity_traversal_scanned"
+              ],
+              [
+                141,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29219,
+              "visited_objects": 41196,
+              "native_edges": 48952
+            }
+          }
+        ],
+        "seed": 113209,
+        "case": "weak-jni",
+        "mode": "optimized",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-jni-optimized-jni-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "7f89e39248dc156a3d3b82c878f3c98a53f2834bbb32874dc7fcee6a3034d190",
+      "stderr_sha256": "e9389c0069390e6f23ca7663cc5c97ac4e7fa50aa29a87e9a291115993eb825f",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8268192,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268192,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268192,
+            "target_status": 7,
+            "destination": 8268192,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8268192,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8268208,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113209,
+        "case": "weak-jni",
+        "mode": "optimized",
+        "mutation": "jni-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-jni-inline-none",
+      "status": "passed",
+      "stdout_sha256": "8ded31b771217036b6ac971b351eb4f85fc9ca900f42e1bc46c3157e97a89d1c",
+      "stderr_sha256": "34860b3f634b81ac878c70ea9b668e86b23606303bc0914e44589369ecac024e",
+      "evidence": {
+        "status": "passed",
+        "target": 8270328,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8270328,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8270328,
+            "target_status": 7,
+            "destination": 8270328,
+            "temporary_source": 0,
+            "compiled_prewrites": 1,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 1,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                139,
+                "sanity_traversal_begin"
+              ],
+              [
+                140,
+                "sanity_traversal_scanned"
+              ],
+              [
+                141,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29219,
+              "visited_objects": 41196,
+              "native_edges": 48952
+            }
+          }
+        ],
+        "seed": 113210,
+        "case": "weak-jni",
+        "mode": "inline",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-weak-jni-inline-jni-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "f70d031555dac6e57bcf7fd1221d1076b94221dfdba64a42a54d7fdb17ac5ae9",
+      "stderr_sha256": "6367343a697453f884bae6cc644304b5c93dfe068f1cee5be3b7ad953944b62f",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8268264,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8268264,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8268264,
+            "target_status": 7,
+            "destination": 8268264,
+            "temporary_source": 0,
+            "compiled_prewrites": 1,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8268264,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8268280,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 1,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113210,
+        "case": "weak-jni",
+        "mode": "inline",
+        "mutation": "jni-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-cycle-interpreted-none",
+      "status": "passed",
+      "stdout_sha256": "ad0382108314d845c8d18a15c10278dd534e6f92eac135509fddcd53ffc6fc3e",
+      "stderr_sha256": "2bb2da43aca47cbf20b10ef9741c4c643efb4daa4d126af16cf567944fae3665",
+      "evidence": {
+        "status": "passed",
+        "collection_counts": [
+          4,
+          1,
+          1,
+          0
+        ],
+        "promotion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "rc_only_survival": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "first_retirements": [
+          {
+            "pause": 6,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8294576,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 6,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8294592,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "winning_triggers": [
+          {
+            "pause": 1,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16387,
+            "total_pages": 16384
+          },
+          {
+            "pause": 2,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16387,
+            "total_pages": 16384
+          },
+          {
+            "pause": 3,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16387,
+            "total_pages": 16384
+          },
+          {
+            "pause": 4,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16388,
+            "total_pages": 16384
+          },
+          {
+            "pause": 5,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16388,
+            "total_pages": 16384
+          },
+          {
+            "pause": 6,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16388,
+            "total_pages": 16384
+          }
+        ],
+        "concurrent_overlaps": [
+          {
+            "scope_id": 1,
+            "begin": {
+              "scope_id": 1,
+              "mutator_progress": 25670,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 5,
+              "event": "concurrent_packet",
+              "packet": 1,
+              "mutators_running": true,
+              "scanned": 137
+            },
+            "end": {
+              "scope_id": 1,
+              "mutator_progress": 25877,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 2,
+            "begin": {
+              "scope_id": 2,
+              "mutator_progress": 25923,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 5,
+              "event": "concurrent_packet",
+              "packet": 2,
+              "mutators_running": true,
+              "scanned": 33
+            },
+            "end": {
+              "scope_id": 2,
+              "mutator_progress": 26006,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 3,
+            "begin": {
+              "scope_id": 3,
+              "mutator_progress": 26028,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 5,
+              "event": "concurrent_packet",
+              "packet": 3,
+              "mutators_running": true,
+              "scanned": 54
+            },
+            "end": {
+              "scope_id": 3,
+              "mutator_progress": 26094,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 4,
+            "begin": {
+              "scope_id": 4,
+              "mutator_progress": 26100,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 4,
+              "mutators_running": true,
+              "scanned": 298
+            },
+            "end": {
+              "scope_id": 4,
+              "mutator_progress": 26103,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 6,
+            "begin": {
+              "scope_id": 6,
+              "mutator_progress": 26107,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 6,
+              "mutators_running": true,
+              "scanned": 2
+            },
+            "end": {
+              "scope_id": 6,
+              "mutator_progress": 26110,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 7,
+            "begin": {
+              "scope_id": 7,
+              "mutator_progress": 26111,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 7,
+              "mutators_running": true,
+              "scanned": 39
+            },
+            "end": {
+              "scope_id": 7,
+              "mutator_progress": 26113,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 11,
+            "begin": {
+              "scope_id": 11,
+              "mutator_progress": 26122,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 11,
+              "mutators_running": true,
+              "scanned": 6
+            },
+            "end": {
+              "scope_id": 11,
+              "mutator_progress": 26125,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 16,
+            "begin": {
+              "scope_id": 16,
+              "mutator_progress": 26138,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 16,
+              "mutators_running": true,
+              "scanned": 8142
+            },
+            "end": {
+              "scope_id": 16,
+              "mutator_progress": 26158,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 17,
+            "begin": {
+              "scope_id": 17,
+              "mutator_progress": 26159,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 17,
+              "mutators_running": true,
+              "scanned": 8193
+            },
+            "end": {
+              "scope_id": 17,
+              "mutator_progress": 26179,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 28,
+            "begin": {
+              "scope_id": 28,
+              "mutator_progress": 26210,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 28,
+              "mutators_running": true,
+              "scanned": 7
+            },
+            "end": {
+              "scope_id": 28,
+              "mutator_progress": 26213,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 34,
+            "begin": {
+              "scope_id": 34,
+              "mutator_progress": 26226,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 34,
+              "mutators_running": true,
+              "scanned": 8193
+            },
+            "end": {
+              "scope_id": 34,
+              "mutator_progress": 26245,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          }
+        ],
+        "sanity": [
+          {
+            "pause": 6,
+            "kind": "FinalMark",
+            "events": [
+              [
+                139,
+                "sanity_traversal_begin"
+              ],
+              [
+                140,
+                "sanity_traversal_scanned"
+              ],
+              [
+                141,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29191,
+              "visited_objects": 45223,
+              "native_edges": 48796
+            }
+          }
+        ],
+        "seed": 113300,
+        "case": "cycle",
+        "mode": "interpreted",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/debug-references-interpreted-none",
+      "status": "passed",
+      "stdout_sha256": "e5c962190add45968d048edf3d74fb9dc813df3a59174954189b19e0a044469f",
+      "stderr_sha256": "8a637865bdc8a93b748b0f4088920629050d9e2d7b44a11dafb8664f481f156c",
+      "evidence": {
+        "status": "passed",
+        "first_counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "full_counts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "final_emergency": false,
+        "concurrent_overlaps": [
+          {
+            "scope_id": 1,
+            "packet": 1,
+            "scanned": 142,
+            "heartbeat_delta": 228
+          },
+          {
+            "scope_id": 2,
+            "packet": 2,
+            "scanned": 31,
+            "heartbeat_delta": 62
+          },
+          {
+            "scope_id": 3,
+            "packet": 3,
+            "scanned": 54,
+            "heartbeat_delta": 67
+          },
+          {
+            "scope_id": 4,
+            "packet": 4,
+            "scanned": 298,
+            "heartbeat_delta": 19
+          },
+          {
+            "scope_id": 6,
+            "packet": 6,
+            "scanned": 2,
+            "heartbeat_delta": 2
+          },
+          {
+            "scope_id": 7,
+            "packet": 7,
+            "scanned": 39,
+            "heartbeat_delta": 3
+          },
+          {
+            "scope_id": 11,
+            "packet": 11,
+            "scanned": 6,
+            "heartbeat_delta": 4
+          },
+          {
+            "scope_id": 16,
+            "packet": 16,
+            "scanned": 8143,
+            "heartbeat_delta": 23
+          },
+          {
+            "scope_id": 17,
+            "packet": 17,
+            "scanned": 8193,
+            "heartbeat_delta": 19
+          },
+          {
+            "scope_id": 28,
+            "packet": 28,
+            "scanned": 8,
+            "heartbeat_delta": 3
+          },
+          {
+            "scope_id": 34,
+            "packet": 34,
+            "scanned": 8193,
+            "heartbeat_delta": 19
+          }
+        ],
+        "explicit_final_only_endpoint": {
+          "event": "references_final_only_endpoint",
+          "rc": 1,
+          "initial": 1,
+          "final": 1,
+          "full": 0,
+          "weak_present": false,
+          "soft_present": true,
+          "ordinary_phantom_enqueued": true,
+          "finalized": 1,
+          "child_seen": 20903
+        },
+        "sanity": [
+          {
+            "pause": 3,
+            "kind": "FinalMark",
+            "events": [
+              [
+                121,
+                "sanity_traversal_begin"
+              ],
+              [
+                122,
+                "sanity_traversal_scanned"
+              ],
+              [
+                123,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29183,
+              "visited_objects": 45230,
+              "native_edges": 48816
+            }
+          },
+          {
+            "pause": 4,
+            "kind": "Full",
+            "events": [
+              [
+                128,
+                "sanity_traversal_begin"
+              ],
+              [
+                129,
+                "sanity_traversal_scanned"
+              ],
+              [
+                130,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29189,
+              "visited_objects": 45239,
+              "native_edges": 48833
+            }
+          },
+          {
+            "pause": 5,
+            "kind": "Full",
+            "events": [
+              [
+                135,
+                "sanity_traversal_begin"
+              ],
+              [
+                136,
+                "sanity_traversal_scanned"
+              ],
+              [
+                137,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29188,
+              "visited_objects": 45239,
+              "native_edges": 48833
+            }
+          }
+        ],
+        "seed": 113301,
+        "case": "references",
+        "mode": "interpreted",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-satb-conservative-none",
+      "status": "passed",
+      "stdout_sha256": "2f069dd698127175d1a71fbbcbffd85caa0f9895162aa6866e54ed110ec91fb8",
+      "stderr_sha256": "e1fadf65237d7c5db678dc0b8aaee72797118ccefd332adaaf8774aa8019ce41",
+      "evidence": {
+        "status": "passed",
+        "target": 8267744,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267744,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 263,
+            "target": 8267744,
+            "target_status": 7,
+            "destination": 8267744,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                135,
+                "sanity_traversal_begin"
+              ],
+              [
+                136,
+                "sanity_traversal_scanned"
+              ],
+              [
+                137,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29197,
+              "visited_objects": 57571,
+              "native_edges": 48942
+            }
+          }
+        ],
+        "seed": 113200,
+        "case": "satb",
+        "mode": "conservative",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-satb-conservative-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "99e66fa922f6726eedb4e419dd9b8a239e8ee7d5765b61361622cd0706c7efd4",
+      "stderr_sha256": "250e00548a44281c133206218b9e977db7dec860add216f93ec31a0361659422",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8267872,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267872,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 327,
+            "target": 8267872,
+            "target_status": 7,
+            "destination": 8267872,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8267872,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8267888,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113200,
+        "case": "satb",
+        "mode": "conservative",
+        "mutation": "compiled-satb"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-satb-optimized-none",
+      "status": "passed",
+      "stdout_sha256": "c41a7d8b89e641442331a4d84ac18d5917677aa499849cd68c9532d3d7edbb19",
+      "stderr_sha256": "d5014af0580935cfee3997510c74fd23682212db378f9a972033901eda3e0a51",
+      "evidence": {
+        "status": "passed",
+        "target": 8267696,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267696,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 263,
+            "target": 8267696,
+            "target_status": 7,
+            "destination": 8267696,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                135,
+                "sanity_traversal_begin"
+              ],
+              [
+                136,
+                "sanity_traversal_scanned"
+              ],
+              [
+                137,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29197,
+              "visited_objects": 57571,
+              "native_edges": 48942
+            }
+          }
+        ],
+        "seed": 113201,
+        "case": "satb",
+        "mode": "optimized",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-satb-optimized-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "dbccc84f7df0ff2c84b201b48169240d37e2bdeaa0a25fe63a7bbe9234324d4e",
+      "stderr_sha256": "974ef8c47ea0b12bc84d9351af6e131371bd2da2a00998bb8fd93cb934f8bdae",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8267840,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267840,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 327,
+            "target": 8267840,
+            "target_status": 7,
+            "destination": 8267840,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8267840,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8267856,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113201,
+        "case": "satb",
+        "mode": "optimized",
+        "mutation": "compiled-satb"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-satb-inline-none",
+      "status": "passed",
+      "stdout_sha256": "aeccc9f7571aa4434b5aa5ddfa4fb181d8f099990bc492611683802e142c64da",
+      "stderr_sha256": "6c4bded1ecf7ce39cd756f879c917d181163a28b0a2fbcf06f62d57842f0bad2",
+      "evidence": {
+        "status": "passed",
+        "target": 8267832,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267832,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 263,
+            "target": 8267832,
+            "target_status": 7,
+            "destination": 8267832,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                135,
+                "sanity_traversal_begin"
+              ],
+              [
+                136,
+                "sanity_traversal_scanned"
+              ],
+              [
+                137,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29197,
+              "visited_objects": 57571,
+              "native_edges": 48942
+            }
+          }
+        ],
+        "seed": 113202,
+        "case": "satb",
+        "mode": "inline",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-satb-inline-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "481887b7aaec91527269aab2d86f2aefd70a2181f153db9923da18821e48a469",
+      "stderr_sha256": "75790562797d8aff4ede1360cc9bc76b5134c115bb7d19d8b2234f1551dbf716",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8267960,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267960,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 327,
+            "target": 8267960,
+            "target_status": 7,
+            "destination": 8267960,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8267960,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8267976,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113202,
+        "case": "satb",
+        "mode": "inline",
+        "mutation": "compiled-satb"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-java-interpreted-none",
+      "status": "passed",
+      "stdout_sha256": "cc628a303f361c5194195ca30ba2a3ce26b206b3cd9bcfb0349a9d16d0b15ae8",
+      "stderr_sha256": "c683b670cee1e8f0a16fda309058d268fb592d71150b3e9e09ded77be5f847f0",
+      "evidence": {
+        "status": "passed",
+        "target": 8260848,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8260848,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8260848,
+            "target_status": 7,
+            "destination": 8260848,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 0,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                135,
+                "sanity_traversal_begin"
+              ],
+              [
+                136,
+                "sanity_traversal_scanned"
+              ],
+              [
+                137,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29188,
+              "visited_objects": 41155,
+              "native_edges": 48882
+            }
+          }
+        ],
+        "seed": 113203,
+        "case": "weak-java",
+        "mode": "interpreted",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-java-interpreted-java-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "5cd041832438d1bcf3607157a9593d103705cdec785e3f5c2e8b524e73a94271",
+      "stderr_sha256": "74c86a13ef3c53570b0ad806475f6d7d1ed58189cfada7cde9d77d487e1576d5",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8260864,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8260864,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8260864,
+            "target_status": 7,
+            "destination": 8260864,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8260864,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8260880,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 0,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113203,
+        "case": "weak-java",
+        "mode": "interpreted",
+        "mutation": "java-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-java-conservative-none",
+      "status": "passed",
+      "stdout_sha256": "18a0a51ae3e366b046763e7cbdd1ebe3a76c1b4355763c5d0cbb945582e6f555",
+      "stderr_sha256": "466a747f0579ecf981b78aba5a65dca75f6970648283c3804235d50866bc4311",
+      "evidence": {
+        "status": "passed",
+        "target": 8267808,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267808,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267808,
+            "target_status": 7,
+            "destination": 8267808,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                135,
+                "sanity_traversal_begin"
+              ],
+              [
+                136,
+                "sanity_traversal_scanned"
+              ],
+              [
+                137,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29197,
+              "visited_objects": 41187,
+              "native_edges": 48942
+            }
+          }
+        ],
+        "seed": 113204,
+        "case": "weak-java",
+        "mode": "conservative",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-java-conservative-java-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "68349a1b844611daa52e781ce6c025c2a2e36c2c0754f4ae09e1dbd5d547811a",
+      "stderr_sha256": "16defb9fc90f321a689e9310c1c53e50e2b6026b6904994407b009e8a21f46a9",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8267896,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267896,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267896,
+            "target_status": 7,
+            "destination": 8267896,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8267896,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8267912,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113204,
+        "case": "weak-java",
+        "mode": "conservative",
+        "mutation": "java-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-java-optimized-none",
+      "status": "passed",
+      "stdout_sha256": "cc2459e30f3dea7aa8bd8daf1f66f02692b7af13d43334836ecd565a4a251e47",
+      "stderr_sha256": "1142a4a091dea18bba512d4f755d8d6a539ebadb60c26f749e0b0c68c53294e0",
+      "evidence": {
+        "status": "passed",
+        "target": 8267784,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267784,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267784,
+            "target_status": 7,
+            "destination": 8267784,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                135,
+                "sanity_traversal_begin"
+              ],
+              [
+                136,
+                "sanity_traversal_scanned"
+              ],
+              [
+                137,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29199,
+              "visited_objects": 41187,
+              "native_edges": 48942
+            }
+          }
+        ],
+        "seed": 113205,
+        "case": "weak-java",
+        "mode": "optimized",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-java-optimized-java-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "a03d4b76efe510a84c5fb32b89b99a2c420f624b194aa113b5c43f2f63c644fa",
+      "stderr_sha256": "fb333f9d30b0ce96c14c19e21a2f058a4737cc6b0c499f256f7f0ce55eb2366c",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8267856,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267856,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267856,
+            "target_status": 7,
+            "destination": 8267856,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8267856,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8267872,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113205,
+        "case": "weak-java",
+        "mode": "optimized",
+        "mutation": "java-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-java-inline-none",
+      "status": "passed",
+      "stdout_sha256": "f807b161055993031de3ed38421d986b87de01a5bfee083e6668a30d805659be",
+      "stderr_sha256": "53bfdc9825760e758eceebc998ddb70c6a086d3fe7b8559721670b2083bd8c6f",
+      "evidence": {
+        "status": "passed",
+        "target": 8267904,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267904,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267904,
+            "target_status": 7,
+            "destination": 8267904,
+            "temporary_source": 0,
+            "compiled_prewrites": 1,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 1,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                135,
+                "sanity_traversal_begin"
+              ],
+              [
+                136,
+                "sanity_traversal_scanned"
+              ],
+              [
+                137,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29197,
+              "visited_objects": 41187,
+              "native_edges": 48942
+            }
+          }
+        ],
+        "seed": 113206,
+        "case": "weak-java",
+        "mode": "inline",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-java-inline-java-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "a9cd089b9a961f6288fcde73c2d4323d66198aa78703fcc715502b7c20b54fd8",
+      "stderr_sha256": "03c79108feab8478b7eb44752da830830d576f3b4b5f674198d1d6bc06102ca5",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8267960,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267960,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267960,
+            "target_status": 7,
+            "destination": 8267960,
+            "temporary_source": 0,
+            "compiled_prewrites": 1,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8267960,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8267976,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 1,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113206,
+        "case": "weak-java",
+        "mode": "inline",
+        "mutation": "java-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-jni-interpreted-none",
+      "status": "passed",
+      "stdout_sha256": "2583b59995c68699baa16bb2047602b8936201a195d88210d4861546c09c770b",
+      "stderr_sha256": "3a00eb00404f7da32c1ef7a014918de17b9e9697e8a104b4036fb662722ebf49",
+      "evidence": {
+        "status": "passed",
+        "target": 8260872,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8260872,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8260872,
+            "target_status": 7,
+            "destination": 8260872,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 0,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                134,
+                "sanity_traversal_begin"
+              ],
+              [
+                135,
+                "sanity_traversal_scanned"
+              ],
+              [
+                136,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29189,
+              "visited_objects": 41156,
+              "native_edges": 48883
+            }
+          }
+        ],
+        "seed": 113207,
+        "case": "weak-jni",
+        "mode": "interpreted",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-jni-interpreted-jni-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "2c32a1438c1447fae3f63d36b943e35dc4d76c8775bb6815e4b401a57830505c",
+      "stderr_sha256": "4834243629d8ff6a4f7db203eedfa8847e9340b2b44b9ad90c8d91c56f01e9b8",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8260888,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8260888,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8260888,
+            "target_status": 7,
+            "destination": 8260888,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8260888,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8260904,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 0,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113207,
+        "case": "weak-jni",
+        "mode": "interpreted",
+        "mutation": "jni-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-jni-conservative-none",
+      "status": "passed",
+      "stdout_sha256": "2b0ba1198ed3f0a015b67c58ce69815caad42e3a695a9cdab2677076818dcee9",
+      "stderr_sha256": "e1225f0618580185affc60d55a862f1cd2ba30e82d6121a4f4c3bbfe789816b2",
+      "evidence": {
+        "status": "passed",
+        "target": 8267824,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267824,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267824,
+            "target_status": 7,
+            "destination": 8267824,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                134,
+                "sanity_traversal_begin"
+              ],
+              [
+                135,
+                "sanity_traversal_scanned"
+              ],
+              [
+                136,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29198,
+              "visited_objects": 41188,
+              "native_edges": 48943
+            }
+          }
+        ],
+        "seed": 113208,
+        "case": "weak-jni",
+        "mode": "conservative",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-jni-conservative-jni-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "99fa4c020a04fe93607d6465ca6648658445b7618841642ba5160a2dca036bbb",
+      "stderr_sha256": "e9010af9d6cca368fcd014e62155cfac88ea005ad277afadeb7d2c58ccb5689c",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8267880,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267880,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267880,
+            "target_status": 7,
+            "destination": 8267880,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8267880,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8267896,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113208,
+        "case": "weak-jni",
+        "mode": "conservative",
+        "mutation": "jni-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-jni-optimized-none",
+      "status": "passed",
+      "stdout_sha256": "7608eff6a30b08ec881ae63fa04aed6dd1799efee0d0c7eb9454b1e932180b1e",
+      "stderr_sha256": "adec91109d64eb2f666fe465d1144362c0ca88cc39cc84ddf3c7b3e24a004a71",
+      "evidence": {
+        "status": "passed",
+        "target": 8267784,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267784,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267784,
+            "target_status": 7,
+            "destination": 8267784,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                134,
+                "sanity_traversal_begin"
+              ],
+              [
+                135,
+                "sanity_traversal_scanned"
+              ],
+              [
+                136,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29198,
+              "visited_objects": 41188,
+              "native_edges": 48943
+            }
+          }
+        ],
+        "seed": 113209,
+        "case": "weak-jni",
+        "mode": "optimized",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-jni-optimized-jni-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "25003517b5970c8f85089450390b973df661a5df8ab3c973f4bee784462f0dce",
+      "stderr_sha256": "b5c00dd088cb27845076721002b2178850d35a75c3fb81fa5f3f25678612ff30",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8267832,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267832,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 2,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267832,
+            "target_status": 7,
+            "destination": 8267832,
+            "temporary_source": 0,
+            "compiled_prewrites": 4,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8267832,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8267848,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 2,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113209,
+        "case": "weak-jni",
+        "mode": "optimized",
+        "mutation": "jni-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-jni-inline-none",
+      "status": "passed",
+      "stdout_sha256": "f32f651d071ca83bbf5d892cb932fd775a14ac67ae3687379b2b7346dd438eed",
+      "stderr_sha256": "cc118593ec7d67dd5b2917b72dc3ad98c1a3724b7e2d7ce23b80e98614cc901a",
+      "evidence": {
+        "status": "passed",
+        "target": 8267912,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267912,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267912,
+            "target_status": 7,
+            "destination": 8267912,
+            "temporary_source": 0,
+            "compiled_prewrites": 1,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [],
+        "compiled_prewrites": 1,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "final_aborted": false
+        },
+        "sanity": [
+          {
+            "pause": 4,
+            "kind": "FinalMark",
+            "events": [
+              [
+                134,
+                "sanity_traversal_begin"
+              ],
+              [
+                135,
+                "sanity_traversal_scanned"
+              ],
+              [
+                136,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29198,
+              "visited_objects": 41188,
+              "native_edges": 48943
+            }
+          }
+        ],
+        "seed": 113210,
+        "case": "weak-jni",
+        "mode": "inline",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-weak-jni-inline-jni-weak",
+      "status": "expected_premature_reclamation",
+      "stdout_sha256": "e01007c1a1a1a1ccbdd39ed2ff5df456798d847da464c79460a1c8167ae10f4b",
+      "stderr_sha256": "863c8000f794b8da4312c6e3f3882fcfb68b6661af10da46d8d47d796c7b4b4d",
+      "evidence": {
+        "status": "expected_premature_reclamation",
+        "target": 8267968,
+        "gate_snapshots": [
+          {
+            "stage": 0,
+            "gate": 7,
+            "target": 8267968,
+            "target_status": 7,
+            "destination": 0,
+            "temporary_source": 0,
+            "compiled_prewrites": 0,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          },
+          {
+            "stage": 1,
+            "gate": 7,
+            "target": 8267968,
+            "target_status": 7,
+            "destination": 8267968,
+            "temporary_source": 0,
+            "compiled_prewrites": 1,
+            "rc": 2,
+            "initial": 1,
+            "final": 0,
+            "full": 0
+          }
+        ],
+        "retirements": [
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8267968,
+            "before": 3,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 4,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8267984,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "compiled_prewrites": 1,
+        "controlled_pauses": {
+          "selected": [
+            [
+              1,
+              "RefCount"
+            ],
+            [
+              2,
+              "RefCount"
+            ],
+            [
+              3,
+              "InitialMark"
+            ],
+            [
+              4,
+              "FinalMark"
+            ]
+          ],
+          "completed": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "final_aborted": true
+        },
+        "seed": 113210,
+        "case": "weak-jni",
+        "mode": "inline",
+        "mutation": "jni-weak"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-cycle-interpreted-none",
+      "status": "passed",
+      "stdout_sha256": "ea52d184feb703a253243968c0a3fd7d191125012593ef5fb5de13f1600a88a5",
+      "stderr_sha256": "d24e3d82282a71f40769cd8dd9d375b81126814320ebc60fdab9eb37c61369df",
+      "evidence": {
+        "status": "passed",
+        "collection_counts": [
+          4,
+          1,
+          1,
+          0
+        ],
+        "promotion": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "rc_only_survival": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "first_retirements": [
+          {
+            "pause": 6,
+            "event": "identity_retired",
+            "watch": 0,
+            "address": 8294240,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          },
+          {
+            "pause": 6,
+            "event": "identity_retired",
+            "watch": 1,
+            "address": 8294256,
+            "before": 1,
+            "after": 0,
+            "first_at_address": true
+          }
+        ],
+        "winning_triggers": [
+          {
+            "pause": 1,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16387,
+            "total_pages": 16384
+          },
+          {
+            "pause": 2,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16387,
+            "total_pages": 16384
+          },
+          {
+            "pause": 3,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16387,
+            "total_pages": 16384
+          },
+          {
+            "pause": 4,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16388,
+            "total_pages": 16384
+          },
+          {
+            "pause": 5,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16388,
+            "total_pages": 16384
+          },
+          {
+            "pause": 6,
+            "event": "trigger",
+            "reason": "allocation_policy_poll",
+            "space": "los",
+            "space_full": false,
+            "reserved_pages": 16388,
+            "total_pages": 16384
+          }
+        ],
+        "concurrent_overlaps": [
+          {
+            "scope_id": 1,
+            "begin": {
+              "scope_id": 1,
+              "mutator_progress": 25457,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 5,
+              "event": "concurrent_packet",
+              "packet": 1,
+              "mutators_running": true,
+              "scanned": 129
+            },
+            "end": {
+              "scope_id": 1,
+              "mutator_progress": 25714,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 2,
+            "begin": {
+              "scope_id": 2,
+              "mutator_progress": 25861,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 2,
+              "mutators_running": true,
+              "scanned": 33
+            },
+            "end": {
+              "scope_id": 2,
+              "mutator_progress": 25879,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 3,
+            "begin": {
+              "scope_id": 3,
+              "mutator_progress": 25879,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 3,
+              "mutators_running": true,
+              "scanned": 54
+            },
+            "end": {
+              "scope_id": 3,
+              "mutator_progress": 25881,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 4,
+            "begin": {
+              "scope_id": 4,
+              "mutator_progress": 25882,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 4,
+              "mutators_running": true,
+              "scanned": 297
+            },
+            "end": {
+              "scope_id": 4,
+              "mutator_progress": 25883,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 6,
+            "begin": {
+              "scope_id": 6,
+              "mutator_progress": 25887,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 6,
+              "mutators_running": true,
+              "scanned": 2
+            },
+            "end": {
+              "scope_id": 6,
+              "mutator_progress": 25888,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 7,
+            "begin": {
+              "scope_id": 7,
+              "mutator_progress": 25888,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 7,
+              "mutators_running": true,
+              "scanned": 39
+            },
+            "end": {
+              "scope_id": 7,
+              "mutator_progress": 25889,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 11,
+            "begin": {
+              "scope_id": 11,
+              "mutator_progress": 25895,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 11,
+              "mutators_running": true,
+              "scanned": 6
+            },
+            "end": {
+              "scope_id": 11,
+              "mutator_progress": 25896,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 16,
+            "begin": {
+              "scope_id": 16,
+              "mutator_progress": 25904,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 16,
+              "mutators_running": true,
+              "scanned": 8143
+            },
+            "end": {
+              "scope_id": 16,
+              "mutator_progress": 25906,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 17,
+            "begin": {
+              "scope_id": 17,
+              "mutator_progress": 25907,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 17,
+              "mutators_running": true,
+              "scanned": 8193
+            },
+            "end": {
+              "scope_id": 17,
+              "mutator_progress": 25909,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 28,
+            "begin": {
+              "scope_id": 28,
+              "mutator_progress": 25925,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 28,
+              "mutators_running": true,
+              "scanned": 7
+            },
+            "end": {
+              "scope_id": 28,
+              "mutator_progress": 25927,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          },
+          {
+            "scope_id": 34,
+            "begin": {
+              "scope_id": 34,
+              "mutator_progress": 25935,
+              "initial_completed": 1,
+              "final_completed": 0
+            },
+            "packet": {
+              "pause": 6,
+              "event": "concurrent_packet",
+              "packet": 34,
+              "mutators_running": true,
+              "scanned": 8193
+            },
+            "end": {
+              "scope_id": 34,
+              "mutator_progress": 25938,
+              "initial_completed": 1,
+              "final_completed": 0
+            }
+          }
+        ],
+        "sanity": [
+          {
+            "pause": 6,
+            "kind": "FinalMark",
+            "events": [
+              [
+                138,
+                "sanity_traversal_begin"
+              ],
+              [
+                139,
+                "sanity_traversal_scanned"
+              ],
+              [
+                140,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29168,
+              "visited_objects": 45215,
+              "native_edges": 48786
+            }
+          }
+        ],
+        "seed": 113300,
+        "case": "cycle",
+        "mode": "interpreted",
+        "mutation": "none"
+      }
+    },
+    {
+      "run": "control-matrix-v7-native/release-references-interpreted-none",
+      "status": "passed",
+      "stdout_sha256": "42cd8e9398a84ea524c7456a31425f14c97e10c70f284464729da9cc15dfba62",
+      "stderr_sha256": "5aad9ab5b1bb510d98a160f60ba4e059fc2a2ca17439e3abdf3c160dcf3caa04",
+      "evidence": {
+        "status": "passed",
+        "first_counts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "full_counts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "final_emergency": false,
+        "concurrent_overlaps": [
+          {
+            "scope_id": 1,
+            "packet": 1,
+            "scanned": 135,
+            "heartbeat_delta": 307
+          },
+          {
+            "scope_id": 2,
+            "packet": 2,
+            "scanned": 31,
+            "heartbeat_delta": 3
+          },
+          {
+            "scope_id": 3,
+            "packet": 3,
+            "scanned": 54,
+            "heartbeat_delta": 1
+          },
+          {
+            "scope_id": 4,
+            "packet": 4,
+            "scanned": 297,
+            "heartbeat_delta": 1
+          },
+          {
+            "scope_id": 6,
+            "packet": 6,
+            "scanned": 2,
+            "heartbeat_delta": 1
+          },
+          {
+            "scope_id": 7,
+            "packet": 7,
+            "scanned": 39,
+            "heartbeat_delta": 1
+          },
+          {
+            "scope_id": 11,
+            "packet": 11,
+            "scanned": 6,
+            "heartbeat_delta": 1
+          },
+          {
+            "scope_id": 16,
+            "packet": 16,
+            "scanned": 8143,
+            "heartbeat_delta": 4
+          },
+          {
+            "scope_id": 17,
+            "packet": 17,
+            "scanned": 8193,
+            "heartbeat_delta": 3
+          },
+          {
+            "scope_id": 28,
+            "packet": 28,
+            "scanned": 8,
+            "heartbeat_delta": 1
+          },
+          {
+            "scope_id": 34,
+            "packet": 34,
+            "scanned": 8193,
+            "heartbeat_delta": 3
+          }
+        ],
+        "explicit_final_only_endpoint": {
+          "event": "references_final_only_endpoint",
+          "rc": 1,
+          "initial": 1,
+          "final": 1,
+          "full": 0,
+          "weak_present": false,
+          "soft_present": true,
+          "ordinary_phantom_enqueued": true,
+          "finalized": 1,
+          "child_seen": 20903
+        },
+        "sanity": [
+          {
+            "pause": 3,
+            "kind": "FinalMark",
+            "events": [
+              [
+                120,
+                "sanity_traversal_begin"
+              ],
+              [
+                121,
+                "sanity_traversal_scanned"
+              ],
+              [
+                122,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29162,
+              "visited_objects": 45222,
+              "native_edges": 48807
+            }
+          },
+          {
+            "pause": 4,
+            "kind": "Full",
+            "events": [
+              [
+                127,
+                "sanity_traversal_begin"
+              ],
+              [
+                128,
+                "sanity_traversal_scanned"
+              ],
+              [
+                129,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29168,
+              "visited_objects": 45231,
+              "native_edges": 48824
+            }
+          },
+          {
+            "pause": 5,
+            "kind": "Full",
+            "events": [
+              [
+                134,
+                "sanity_traversal_begin"
+              ],
+              [
+                135,
+                "sanity_traversal_scanned"
+              ],
+              [
+                136,
+                "sanity_traversal_completed"
+              ]
+            ],
+            "counts": {
+              "root_slots": 0,
+              "root_nodes": 29167,
+              "visited_objects": 45231,
+              "native_edges": 48824
+            }
+          }
+        ],
+        "seed": 113301,
+        "case": "references",
+        "mode": "interpreted",
+        "mutation": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "unchanged_files_hash_checked": 10264,
+  "changed_files": [
+    "runtime/gc/reference_processor.cc",
+    "runtime/jni/java_vm_ext.cc",
+    "runtime/mmtk/host_audit.h",
+    "runtime/mmtk/host_barrier.cc",
+    "runtime/runtime.cc",
+    "tools/headless-java-smoke/CompiledOwnershipFixture.java",
+    "tools/headless-java-smoke/headless_reference_smoke_jni.cc"
+  ],
+  "content_changes_to_unchanged_files": false,
+  "reason": "Fresh git checkout timestamps dirtied unchanged ART inputs in cloned build. Restore only byte-identical baseline timestamps; audit declarations also moved out of ubiquitous host_barrier.h."
+}

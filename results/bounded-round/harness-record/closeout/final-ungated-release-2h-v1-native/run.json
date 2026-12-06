@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "case": "stress",
+  "profile": "release",
+  "seconds_requested": 7200,
+  "seed": 20261123001,
+  "started_utc": "2026-11-23T15:47:06.819577+00:00",
+  "collector_receipt": "/round/candidate-diagnostic-final-v1/release/receipt.json",
+  "collector_receipt_sha256": "f4113c28a385c8f825d3b8bc7a4b7194e4733aaf9dd1abfa5674240f051d3da6",
+  "argv": [
+    "bash",
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/art",
+    "--64",
+    "--no-compile",
+    "--invoke-with",
+    "/round/candidate-diagnostic-final-v1/release/launch.sh",
+    "-Xbootclasspath:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Xbootclasspath-locations:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Ximage:/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/boot.art",
+    "-Xint",
+    "-Xusejit:true",
+    "-Xjitthreshold:65535",
+    "-Xgc:MS",
+    "-XX:BackgroundGC=MS",
+    "-Xms64m",
+    "-Xmx64m",
+    "-XX:MMTkHostTrial",
+    "-cp",
+    "/record/dex/classes.dex",
+    "FreeRunningStress",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+    "7200",
+    "20261123001",
+    "/record/closeout/final-ungated-release-2h-v1-native/code",
+    "pilot"
+  ],
+  "environment": {
+    "ART_ARC_PROCESS_GUARD": "fork-token",
+    "ART_LXR_COLLECTION_LOG": "1",
+    "ART_LXR_CONCURRENT_AUDIT": "1",
+    "ART_LXR_AUDIT_MUTATION": "none",
+    "ART_ARC_COMPILED_OWNERSHIP": "optimized",
+    "ART_ARC_COMPILED_FAST_LOG": "1",
+    "ART_ARC_COMPILED_DEX_CHECKSUM": "3930088405"
+  },
+  "collector_sha256": "bd5afac4e3c383f17bc2450dfc7cc2fdd338174ea3578c948b87a4c5f64a78c7",
+  "native_receipt_sha256": "3771e790d02beadac7ce2bc8c5454fe6862f19772f256a3bcd70c19063896c63",
+  "native_receipt": "/round/native-candidate-pre-metadata-receipt.json",
+  "dex_sha256": "64e6fe4359b90fb50e1abc259560e1cff5d62e8c716436ae80a6e8d4e0735697",
+  "runner_sha256": "bd1f9b0464a57ccfe41d037d3c5bd90276b3749835e8307e7ad35710b668a061",
+  "pid": 9,
+  "exit_code": 0,
+  "process_elapsed_seconds": 7212.220319634999,
+  "native": {
+    "completed_collections": {
+      "RefCount": 45684,
+      "Initial": 16765,
+      "Final": 16765,
+      "Full": 0
+    },
+    "nonempty_sanity_cycles": 16765,
+    "concurrent_packets": 704129,
+    "packets_overlapping_mutator_progress": 56823,
+    "trigger_reasons": {
+      "allocation_policy_poll": 79214
+    },
+    "resolved_libraries": [
+      "/round/candidate-diagnostic-final-v1/release/libmmtk_art_headless_host.so"
+    ]
+  },
+  "endpoint": {
+    "event": "free_running_endpoint",
+    "elapsed_ns": 7208691727477,
+    "ops": 1082679084,
+    "allocations": 2165407820,
+    "allocated_payload_bytes": 2612881100544,
+    "stores": 1178483152,
+    "reads": 406001374,
+    "weak_reads": 202988534,
+    "drops": 609020976,
+    "completed": [
+      45684,
+      16765,
+      16765,
+      0
+    ],
+    "compiled_prewrites": 3770145
+  },
+  "files": {
+    "stdout.jsonl": "1c743570742da0314a82a52bfafb8c0ba33e24eea046a720f5707016cbb2f385",
+    "stderr.log": "38848ed4563a0b6ab10cbc3fb62801e2779fb9ff7deb942bc96bfb0ed45a0341"
+  },
+  "ended_utc": "2026-11-23T17:47:30.421267+00:00"
+}

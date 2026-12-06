@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "profile": "debug",
+  "duration_seconds": 7202.025170762,
+  "seed": 835029184671,
+  "completed_collections": {
+    "RefCount": 11734,
+    "Initial": 2725,
+    "Final": 2725,
+    "Full": 214
+  },
+  "sanity_pass_cycles": 2939,
+  "failed_cycles": 0,
+  "passes_per_1000_completed_tracing_cycles": 1000,
+  "failures_per_1000_completed_tracing_cycles": 0,
+  "cycle_definition": "Completed Final+Full; RC pauses counted separately",
+  "remaining": "Release8h run still active. Phase1 remains open."
+}

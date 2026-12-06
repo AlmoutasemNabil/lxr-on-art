@@ -1,0 +1,63 @@
+{
+  "status": "proposal_only_candidate_and_baseline_not_modified",
+  "source_base": "<WORKSPACE>/results/lxr-bounded-round-20261123/source-base",
+  "proposal_patch": "metadata-proposal.patch",
+  "patch_dry_run": "patch --dry-run -p1 -d source-base: exit0",
+  "change": "Omit only forwarding POINTER spec from RC Immix per-space metadata context, under side_metadata_32bit + immix_non_moving + lxr_no_nursery_evac + lxr_no_mature_evac, actual never_move_objects and plan !moves_objects. Keep every other configuration and metadata layout unchanged.",
+  "why_not_bits": "Immix RC is_live/is_reachable and trace_mark_rc_mature_object still load forwarding bits; removing their mapping would fault. Keep bits zero and mapped.",
+  "charge": {
+    "pointer_geometry": "vm/object_model.rs:657-667: one64-bit word per8-byte min-object region =>100% of data pages, rounded to pages",
+    "charge_path": "policy/space.rs:345-360 data reserved pages + estimate_side_meta_pages; side_metadata/global.rs:1580-1594 sums every registered spec",
+    "expected_reduction": "Exactly Immix data reserved page count in charged metadata for this pointer spec; LOS and other side tables unchanged. Virtual address range still reserved by global metadata initialization; no claim of immediate equal RSS reduction."
+  },
+  "access_inventory": [
+    {
+      "source": "binding/binding-src/metadata.rs:20-27; object_model.rs:19-23; nonmoving_profile.rs:10-19",
+      "use": "Spec declaration/offset/domain assertions. Keep unchanged for layout and profile checks."
+    },
+    {
+      "source": "core/src/util/metadata/side_metadata/mod.rs:24-37",
+      "use": "VM metadata registry/address domain reservation. Keep declaration; does not itself require every space to map/charge pointer table."
+    },
+    {
+      "source": "core/src/policy/immix/immixspace.rs:375-409,425-460",
+      "use": "Actual per-space registration/mapping/charge targeted by patch; other non-RC branches unchanged."
+    },
+    {
+      "source": "core/src/policy/immix/immixspace.rs:111-176",
+      "use": "SFT get_forwarded_object returns None before reads when not movable. RC live/reachable pointer loads require forwarded bits; all writes excluded by no-evac constraints. Keep bits mapping."
+    },
+    {
+      "source": "core/src/policy/immix/immixspace.rs:911-982,1000-1075,1499-1516",
+      "use": "Copy/defrag paths and forwarding bits reset. RC trace selects trace_object_without_moving when mature evacuation disabled. Sweep bzero only on moving GC."
+    },
+    {
+      "source": "core/src/plan/lxr/gc_work/rc.rs:418-486,892-893; tracing.rs:487",
+      "use": "Nursery copy paths behind NURSERY_EVACUATION, mature pointer load behind MATURE_EVACUATION; generic get_forwarded_object dispatch nonmoving returns None."
+    },
+    {
+      "source": "core/src/util/object_forwarding.rs:52-62,76-96,124-144,189-230,264-274",
+      "use": "Generic read/write helpers, combined bits+pointer stores, debugging. Must remain unreachable for nonmoving LXR pointer access; generic other moving plans unchanged."
+    },
+    {
+      "source": "core/src/policy/copyspace.rs:191",
+      "use": "Other moving policy registration unchanged; proposal not a global pointer-spec deletion."
+    },
+    {
+      "source": "binding/binding-src/api.rs:600-627; nonmoving_profile.rs:20-35",
+      "use": "Headless forwarding queries assert !movable then SFT dispatch; runtime construction asserts LXR/no movable spaces."
+    }
+  ],
+  "required_validation_before_performance": [
+    "Compile existing exact nonmoving concurrent feature bundle; verify active spaces !movable and plan current_gc_may_move_object=false.",
+    "Metadata-layout smoke: pointer absent from RC Immix context, bits/mark/RC/global field/object-log specs retained. At a fixed positive data-page count reserved-page charge decreases by exactly that count; other profiles retain pointer.",
+    "Existing Full/RC/reference/native-owner functional controls and original2x OOM reproduction; check no forwarding pointer fault and no correctness change.",
+    "Final unprofiled build and required2h ungated stress before gate; no perf result from diagnostic build."
+  ],
+  "not_done": [
+    "No candidate source edited",
+    "No build or runtime launched",
+    "No assertion that2x now passes",
+    "No removal of forwarding bits or other needed metadata"
+  ]
+}

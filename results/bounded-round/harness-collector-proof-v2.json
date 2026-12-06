@@ -1,0 +1,11 @@
+{
+  "category": "harness_collector_path_proof",
+  "status": "corrected",
+  "time_utc": "2026-11-23T15:31:20.102171+00:00",
+  "preserved_failed_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v1-churn/run.json",
+  "source_sha256_before": "333e498e3affccf43dfde85798b17535161934950f598aaa336463223b94b458",
+  "source_sha256_after": "5af930058c3a9a49b578279b91b3d9f48d9594dedf83b82cde035574fcab0b58",
+  "cause": "LXR_COLLECTOR_LIBRARY is fixture-JNI-only, not core audit; AllocationSignal loads SignalMetrics. OOM executable mappings prove unique selected collector path.",
+  "correction": "Use unique executable DSO map for OOM; verify any audit rows; require separate loader proof for successful non-OOM. Native/Rust/helper artifacts unchanged.",
+  "authorized_new_prefix": "oom-pre-metadata-v2"
+}

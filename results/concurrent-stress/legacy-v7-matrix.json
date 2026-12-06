@@ -1,0 +1,176 @@
+{
+  "scope": "correctness_only",
+  "mutation": "none",
+  "build_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+  "jobs": [
+    {
+      "name": "legacy-v7-debug-allocation_pressure",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-small_allocation_pressure",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-acyclic",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-cycle",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-weak_reference",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-jni_weak",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-full-stock",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-full-conservative",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-full-optimized",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-full-inline",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-rc-conservative",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-rc-optimized",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-debug-rc-inline",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-allocation_pressure",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-small_allocation_pressure",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-acyclic",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-cycle",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-weak_reference",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-jni_weak",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-full-stock",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-full-conservative",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-full-optimized",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-full-inline",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-rc-conservative",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-rc-optimized",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-release-rc-inline",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-regression",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    },
+    {
+      "name": "legacy-v7-negative",
+      "exit_code": 0,
+      "error": null,
+      "mutation_markers": []
+    }
+  ],
+  "status": "passed"
+}

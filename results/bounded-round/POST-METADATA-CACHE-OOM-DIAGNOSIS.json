@@ -1,0 +1,129 @@
+{
+  "status": "captured_oom_diagnosis_complete",
+  "scope": "Single post-metadata final diagnostic collector; no optimization or performance conclusion",
+  "updated_utc": "2026-11-23T18:04:51.877475+00:00",
+  "label": "oom-post-metadata-v1-cache",
+  "reference_failed_run": "runs/minheap-cache-p2108-r0/run.json",
+  "fixed_case": {
+    "workload": "cache",
+    "heap_bytes": 8634368,
+    "live": 32768,
+    "payload": 64,
+    "iterations": 1000000,
+    "warmup": 100000,
+    "seed": 579556872186
+  },
+  "collector": {
+    "receipt": "candidate-diagnostic-final-v1/release/receipt.json",
+    "sha256": "bd5afac4e3c383f17bc2450dfc7cc2fdd338174ea3578c948b87a4c5f64a78c7",
+    "metadata_change_applied": true,
+    "audit": true,
+    "sanity": true,
+    "oom_diagnostics": true,
+    "proof": "unique executable collector mapping from OOM capture"
+  },
+  "first_failed_allocation": {
+    "seq": 115717,
+    "tid": 25,
+    "type_descriptor": "LAllocationSignal$Node;",
+    "native_requested_bytes": 36,
+    "mmtk_aligned_bytes": 40,
+    "alignment": 8,
+    "allocator": "Default",
+    "error_kind": "heap"
+  },
+  "phase": {
+    "stdout_events": [
+      "setup"
+    ],
+    "interpretation": "Before measurement begin; setup/warmup subphase cannot be distinguished from available stdout markers."
+  },
+  "page_bytes": 4096,
+  "heap_pages": {
+    "total_pages": 2108,
+    "charged_used_pages": 2016,
+    "reserved_pages": 2101,
+    "collection_reserved_pages": 85,
+    "available_pages": 7,
+    "free_pages": 92
+  },
+  "heap_bytes": {
+    "total_pages": 8634368,
+    "charged_used_pages": 8257536,
+    "reserved_pages": 8605696,
+    "collection_reserved_pages": 348160,
+    "available_pages": 28672,
+    "free_pages": 376832
+  },
+  "spaces": [
+    {
+      "name": "immix",
+      "data_reserved_pages": 1712,
+      "data_committed_pages": 1712,
+      "metadata_charged_pages": 262,
+      "total_charged_pages": 1974,
+      "available_physical_pages": 2048
+    },
+    {
+      "name": "immortal",
+      "data_reserved_pages": 0,
+      "data_committed_pages": 0,
+      "metadata_charged_pages": 0,
+      "total_charged_pages": 0,
+      "available_physical_pages": 5120
+    },
+    {
+      "name": "los",
+      "data_reserved_pages": 33,
+      "data_committed_pages": 33,
+      "metadata_charged_pages": 9,
+      "total_charged_pages": 42,
+      "available_physical_pages": 3039
+    },
+    {
+      "name": "nonmoving",
+      "data_reserved_pages": 0,
+      "data_committed_pages": 0,
+      "metadata_charged_pages": 0,
+      "total_charged_pages": 0,
+      "available_physical_pages": 2048
+    },
+    {
+      "name": "vm_space",
+      "data_reserved_pages": 401,
+      "data_committed_pages": 401,
+      "metadata_charged_pages": 48,
+      "total_charged_pages": 449,
+      "available_physical_pages": 0
+    }
+  ],
+  "live_stats": {
+    "enabled": true,
+    "map_nonempty": true,
+    "reported_bytes": 0,
+    "captures": 4,
+    "interpretation": "Actual live object bytes remain unavailable/uninformative. Reported0 is not actual live0; may lag/reflect partial or unsupported LXR counter coverage. Do not infer fragmentation, retention, or leak."
+  },
+  "supported_immediate_failure_interpretation": [
+    "Plan used2016pages equals Immix1974 plus LOS42; VM-space449 row excluded from plan-used charge.",
+    "Collection reserve85 plus used2016 gives reserved2101; only7pages/28,672bytes available. Free92pages includes85 reserved pages, not92pages allocation headroom.",
+    "Same configured Immix clean block is32KiB/8pages. Available7pages cannot supply even its data refill, before remaining metadata charge. A40-byte object may therefore fail when local block/hole allocation cannot continue.",
+    "Snapshot supports fixed charged-budget/refill headroom failure, not an OS mmap failure. It does not establish why the data pages are occupied, exact object utilization, fragmentation, or leak.",
+    "Forwarding pointer charge is no longer present per metadata-True frozen collector. Remaining Immix metadata262pages is still charged; do not remove or reinterpret other required metadata.",
+    "Diagnostic result does not repair or invalidate original measurement-profile2x gate failure; optimization remains stopped."
+  ],
+  "no_native_or_rust_change": true,
+  "new_builds_launched": false,
+  "runtime": {
+    "art_exit_code": 1,
+    "diagnostic_launcher_exit_code": 0,
+    "android_data_cleaned": true,
+    "owned_container_removed": true,
+    "container_cleanup_exit_code": 0
+  },
+  "evidence": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-post-metadata-v1-cache/oom-evidence.json",
+  "raw_stderr": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-post-metadata-v1-cache/stderr.log",
+  "run_receipt": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-post-metadata-v1-cache/run.json",
+  "controller_receipt": "<WORKSPACE>/results/lxr-bounded-round-20261123/oom-post-metadata-v1-cache-diagnosis.json",
+  "capacity_classifier_sha256": "5ccc26cec8528d952960579a68fe8763435ba2ccd7f5936413c69a6ccf65f1f8"
+}

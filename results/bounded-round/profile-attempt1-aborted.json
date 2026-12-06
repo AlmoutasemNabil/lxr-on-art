@@ -1,0 +1,6 @@
+{
+  "status": "aborted_before_execution",
+  "container": "lxr-pause-profile-release-20261120",
+  "reason": "Owned Docker container remained Created with empty log after source remount. Removed only that container and terminated its blocked docker client at root request. No compiler ran.",
+  "time_utc": "2026-11-23T14:14:30.307369+00:00"
+}

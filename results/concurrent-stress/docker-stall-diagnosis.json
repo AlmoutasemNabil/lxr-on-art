@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "job_root": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93",
+  "diagnosis": "Docker Desktop engine/backend is reachable, but current docker run clients appear blocked during create/API round-trip for the larger bind-mount sets; no evidence points to an executable wrapper or active Resource Saver. Likely Docker Desktop mount/create path stall (possibly virtiofs host-volume handling), not a proven single root cause.",
+  "observations": [
+    {
+      "evidence": "docker-recovery-v1.json",
+      "finding": "image-only and /record-only probes passed after an engine restart; these establish the daemon can create/run simple containers, but do not exercise <AOSP_ROOT>, <EXTERNAL_VOLUME>/experimental, or --init together."
+    },
+    {
+      "evidence": "native-precompile-stress-v1.json and core-stress-snapshot-v4.json; corresponding log files",
+      "finding": "Both current docker run clients remain alive, both output logs are zero bytes, and `docker ps -a` has no matching created containers. The CLI process samples are blocked waiting in a read/API path; parent Python runners wait on them."
+    },
+    {
+      "evidence": "~/Library/Containers/com.docker.docker/Data/log/host/com.docker.backend.log",
+      "finding": "For recent run attempts backend logs show ContainerCreate usage and source-path symlink evaluation, but no matching ContainerStart/creation completion event. This is consistent with a create request not completing; it does not prove which mount stalls."
+    },
+    {
+      "evidence": "type -a docker; /usr/local/bin/docker",
+      "finding": "`docker` resolves directly to Docker Desktop CLI symlink `<APPLICATIONS>/Docker.app/Contents/Resources/bin/docker`; no wrapper/shim found."
+    },
+    {
+      "evidence": "~/Library/Group Containers/group.com.docker/settings-store.json and Docker backend GET /app/settings/flat log",
+      "finding": "Current settings store and live settings response have useResourceSaver=false (current settings-store mtime 2026-11-14T22:12:13). Legacy settings.json has useResourceSaver=true but mtime 2025-01-29T01:25:32; treat that older file as stale, not effective setting."
+    },
+    {
+      "evidence": "docker info; ps -a",
+      "finding": "Daemon info and list commands respond; current engine reports Docker Desktop, 12 CPUs, about 20 GiB memory. This is not a full health check of volume mount operations."
+    }
+  ],
+  "most_likely_fault_domain": "Docker Desktop API create path while resolving/attaching one or more host bind mounts. Source/build/jobs mounts on <AOSP_ROOT> plus other bind roots differ from the passed /record-only probe. Resource Saver is not supported as the cause by current live settings.",
+  "recommended_reversible_recovery": [
+    "After root has safely recorded/handled the pending jobs, restart Docker Desktop once; prior engine restart restored operation temporarily.",
+    "Wait until docker info, docker ps -a, and _ping respond, then test one container at a time using the exact production flags and add bind mounts incrementally: --init, /src, /src/art, build output, /record, /tools, then /work/experimental and cargo-home. Keep image/network settings identical. This localizes a mount trigger without rerunning builds.",
+    "Keep Resource Saver disabled for the run and verify the live Settings response; do not edit the stale legacy settings.json. If recurrence continues, collect Docker Desktop diagnostics/logs and report the exact first mount combination that hangs before changing resource settings."
+  ],
+  "limitations": [
+    "No restart, process termination, setting change, or new container probe was performed.",
+    "Stall is inferred from client stacks, absent containers/output, and partial backend log events; no single filesystem mount has been isolated.",
+    "Pending native compile and Rust core test outcomes remain unknown; empty logs are not build failures or passes."
+  ]
+}

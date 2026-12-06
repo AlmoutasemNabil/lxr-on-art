@@ -1,0 +1,269 @@
+Integrating LXR with ART: Collector Contracts, Correctness Evidence, and a Negative Exploratory Result
+
+Research draft. Human authorship and acknowledgements remain to be supplied before submission.
+
+Abstract
+
+We present an integration and correctness case study of LXR in ART, building on existing MMTk–ART work. The study examines managed-store barriers, native ownership, weak-reference exposure, and collector–runtime phase boundaries. The 48 control outcomes matched their expectations, including 22 deliberate faults; an ungated release stress run completed 16,765 checked tracing cycles over 7,208.69 seconds with 0 unexpected failures. Exploratory measurements used 120 fresh processes running interpreted allocation-heavy workloads in a Linux container environment. The integration was nonmoving and used 1 GC worker; production CMC was unavailable. A native-owner remembered set and restricted metadata-accounting correction substantially reduced prototype costs. Diagnostic native-owner rescanning fell from 72.756 to 0.00958 ms per RC pause, while image-root scanning remained 26.033 ms. The locally pre-registered continuation criteria failed: successful-cell RC pause medians were 37.96–48.35 ms against a strict 10 ms target, and cache completed 0/10 processes at the original 2× heap cap. The resulting negative performance evidence applies to this restricted integration and experiment. It does not establish a general result about LXR or reference counting.
+
+Motivation
+
+A collector port crosses a runtime boundary whose obligations extend beyond the algorithm's managed-object graph. ART exposes native metadata, boot-image objects, system roots, reference-processing machinery, and compiled as well as interpreted stores. A collector may preserve its intended graph invariants in an isolated model yet violate them when a runtime can expose a weak target or mutate an edge outside ordinary Java field stores. Conversely, a conservative integration can preserve reachability while imposing repeated work that dominates pauses.
+
+LXR combines deferred, coalescing reference counting with concurrent tracing for cyclic garbage and a storage organization inherited from Immix. Its published evaluation and subsequent experience report concern different runtime and deployment contexts. We take that algorithmic foundation as prior work, not a contribution of this case study. [Low-Latency, High-Throughput Garbage Collection (2022)](https://www.steveblackburn.org/pubs/papers/lxr-pldi-2022.pdf) [Immix: A Mark-Region Garbage Collector with Space Efficiency, Fast Collection, and Mutator Performance (2008)](https://www.steveblackburn.org/pubs/papers/immix-pldi-2008.pdf)
+
+Existing MMTk–ART bindings and published ART evaluations also precede this work. Our contribution is the recorded contract implementation, fault-sensitive correctness evidence, and diagnosis of a restricted prototype that failed a locally recorded continuation gate. We make no first-integration claim. The empirical question is whether the selected native-owner and metadata changes make this particular prototype worth continuing under the declared criteria; it is not whether reference counting is generally preferable to tracing. [MMTk ART Binding](https://github.com/k-sareen/mmtk-art) [Reclaiming Energy: Quantifying the Energy Overheads of Garbage Collection on Mobile Devices (2026)](https://www.steveblackburn.org/pubs/papers/artenergy-ispass-2026.pdf)
+
+Design
+
+Collector and runtime boundary
+
+The exercised configuration enables ordinary RC collections and concurrent tracing with Initial and Final pauses, plus a stop-the-world Full fallback. It disables nursery and mature evacuation and parallel GC work. It also uses an eager rather than lazy decrement profile. These restrictions reduce the scope of the port and remain restrictions on interpretation. The recorded platform is existing Docker Desktop Linux VM, x86_64; workload processes run interpreted with JIT disabled. The compiled fixtures described below establish selected store-path contracts, not compiled application performance.
+
+The Rust collector and C++ runtime communicate through a versioned upcall interface. The source artifact records layout checks, native rebuild receipts, feature selections, and source fingerprints. Agreement on object identity, slot representation, owner liveness, and the collector phase is part of correctness, not merely a foreign-function-interface implementation detail.
+
+Barrier contracts
+
+| Boundary | Required contract in this integration | Failure the contract prevents |
+|---|---|---|
+| Managed reference replacement | Read and record the overwritten reference before publishing the new value. Coalesced RC logging must retain the appropriate old/current edge information; concurrent marking must also preserve the SATB obligation. | Lost decrements, missed newly referenced edges, or loss of the tracing snapshot. |
+| Compiled stores and array mutation | Conservative, optimized, and inline paths must implement the same logical prewrite contract. Bulk and array stores must not bypass it. Process and heap-window guards precede metadata access. | A fast path that appears correct in an allocation-free loop but omits a collector obligation. |
+| Native owner mutation | The owner remains live, the appropriate mutator exclusion is held, and mutation plus dirty notification contains no intervening safepoint. Native cleanup under exclusive access has the corresponding notification obligation. | A stale native-edge snapshot or notification through an invalid/reused owner identity. |
+| Weak exposure | A target returned by Reference.get() or a JNI weak-global read during marking must receive the required marking treatment before it is published strongly. | Reclamation of an object made strongly reachable by the application during the tracing cycle. |
+| Tracing completion | Drain pending barrier work and native<ROOT_HOME> obligations before reference processing and reclamation; phase transitions cannot silently drop those obligations. | Apparent termination with unprocessed reachability work. |
+
+The supported compiled subset uses conservative helper calls, guarded optimized calls, and inline store fixtures. These paths are correctness mechanisms in this artifact; the throughput workloads are interpreted. The study does not establish complete coverage of arbitrary compiler-generated allocations, calls, JNI behavior, or all ART execution modes.
+
+Native owners and the remembered set
+
+The original integration maintained native-edge snapshots broadly enough to include ordinary objects with empty native views. Repeatedly refreshing this population imposed work even when the relevant native edges had not changed. The revised design identifies native-capable owners, including Class, DexCache, ClassLoader, and Reference objects, and retains nonrooting owner identities in a coalescing dirty set. Promotion captures the current native view. An RC pause refreshes selected dirty, tracked owners and reconciles edge multiplicity with the prior snapshot.
+
+The dirty-only rule has explicit exceptions. Initial, Final, and Full boundaries refresh all tracked native owners. The next retaining pause after Final or Full restores unchanged Reference leases before old root/field decrements are processed. Retirement removes native snapshots and dirty identities before addresses can be reused. The remembered identities do not themselves make an owner a strong root. The current nonmoving restriction is significant: supporting relocation would require preserving these identity and update obligations under movement.
+
+Native notifications cover reference writes, class-related publication, image class-root publication, temporary-class retirement, and JIT MethodType-root installation/removal. JIT ownership is associated with the actual holding class, with holder lookup outside JIT locks and cleanup before metadata is freed. JVMTI redefinition/retransformation and managed fork are explicitly unsupported; obsolete-method aliases and lifecycle transitions are not treated as solved by the finite test suite. Boot-image roots retain their complete per-pause scan.
+
+Reference handling
+
+Soft, weak, and phantom references and finalizers are processed at tracing Final/Full boundaries. RC-only intervals retain referents through explicit leases rather than implementing independent RC-time reference processing. This is a documented semantic and memory-retention limitation of the configuration. The reference-phase bridge distinguishes deferred retention from tracing discovery, and temporary processing state is valid only in the appropriate stopped-world phase. The OOM path must still clear eligible soft references before reporting exhaustion. The suite tests that observable condition; it does not establish general resource-finalization latency bounds.
+
+Correctness Method and Findings
+
+We combine focused model tests, native ART controls with deliberate omissions, and ungated stress. These forms of evidence answer different questions. Focused tests make ownership and phase-transition invariants observable. Gated concurrent fixtures force a relevant interleaving and ask whether the oracle detects the intentionally broken contract. Ungated stress exercises uncontrolled interleavings but cannot prove absence of a race.
+
+The final native controls were run in debug and release configurations with diagnostic audit and heap-sanity instrumentation. There were 48 expected outcomes: 26 clean controls and 22 planned omission faults, with 0 unexpected failures. The following grouping is generated from the individual control receipts rather than inferred from a nominal test count.
+
+| Control group | Clean outcomes | Detected deliberate faults |
+|---|---:|---:|
+| Cycle and phase transitions | 2 | 0 |
+| Reference/finalizer handling | 2 | 0 |
+| Compiled-store SATB | 6 | 6 |
+| Java weak exposure | 8 | 8 |
+| JNI weak-global exposure | 8 | 8 |
+
+The compiled SATB mutation disables the relevant marking obligation only while marking is active. The native oracle identifies premature retirement of the strongly published target. Java weak-read and JNI weak-global controls expose a weak target during marking, publish it strongly, remove the weak holder, and complete tracing. Their deliberate exposure omissions are expected to trigger the same type of target-specific premature-reclamation evidence. The original failed executions remain in the artifact; an expected failure is not counted as a clean execution.
+
+A separate focused mutation replaced native-owner dirty notification with a no-op. It failed with the saved assertion assertion failed: !is_vo_bit_set(native_old) and process exit 101. That assertion detects failure to reclaim the stale native child. It is evidence of reclamation sensitivity, not evidence that this particular mutation detected premature reclamation. Final-source focused metadata and RC/concurrent-transition checks recorded 10 passing tests.
+
+The release ungated run used 4 application threads and allocation pressure, without the scheduling gate. It lasted 7,208.69 seconds and completed 45,684 RC pauses, 16,765 Initial pauses, 16,765 Final pauses, and 0 Full collections. Every completed tracing cycle had a nonempty heap-sanity traversal: 16,765 checks for 16,765 completed cycles, with 0 unexpected failures, or 0 per 1,000 cycles. The master seed was 20261123001; derived thread seeds are recorded in the supplied receipts. Logged concurrent work overlapped application progress. Full coverage comes from separate controls and the soft-reference test, not this stress run.
+
+The soft-reference test observed 0 uncleared soft references at the first caught OOM. Its native log recorded 6 completed Full collections with sanity checking. This result establishes the tested endpoint, not a general proof about every allocation-failure path.
+
+The audit-off measurement artifact does not run these fault-oracle hooks. The diagnostic and measurement variants share the frozen source but differ in compiled instrumentation. We therefore do not claim that a diagnostic control pass exhaustively validates the measurement configuration. The journal also records harness failures: a missing checker dependency stopped an initial control launch before native execution, and an interleaved GC log split a Java OOM header and caused an overly strict classifier to reject it. The classifier correction retained the original attempt and its raw output, and did not turn the OOM into a successful run. These are distinguished from collector failures and deliberate faults.
+
+Exploratory Measurements
+
+Protocol and the failed gate
+
+The hypothesis and stopping rules were recorded locally before the bounded round. The artifact contains the original protocol and its hashes; this was not an independently timestamped public registration. The following text is inserted verbatim from that file, including its original spacing.
+
+Hypothesis
+
+> The large, workload-insensitive RC pause is dominated by avoidable native-owner rescan and other fixed integration work. A sound dirty-owner remembered set and removal of unused forwarding-metadata charges can achieve RC pause p50 below10ms and completion of all three workloads at the original2x cap.
+
+Falsification and stop criteria
+
+> Any workload fails completion at the original2x cap in the final10-process cells.
+
+> RC-only pause p50 is10ms or higher in any final LXR cell (evaluate per-run and pooled; require everyrun below10ms).
+
+> Correctness regressions unresolved, required two-hour ungated stress incomplete/failed, or insufficient RC samples: no-go, never performance pass.
+
+> One week elapsed: stop optimization and report blockers; no extension without new user instruction.
+
+The gate evaluates RC-only pause medians, separately from the table of all GC pauses. It requires the declared per-process and pooled conditions, completion at the original low cap, and the independent correctness evidence. Missing RC observations cannot establish a pass. Both measured continuation conditions failed; engineering stopped rather than changing the criterion, recalibrating the denominator, or selectively replacing failed processes.
+
+| LXR workload | Cap/basis | Completed | Timed RC pauses | RC-only pooled median ms | Per-process median range ms |
+|---|---:|---:|---:|---:|---:|
+| cache | 2× | 0/10 | 0 | — | — |
+| cache | 4× | 10/10 | 80 | 48.35 | 47.03–52.20 |
+| churn | 2× | 10/10 | 450 | 37.96 | 37.46–39.18 |
+| churn | 4× | 10/10 | 110 | 41.69 | 41.41–42.75 |
+| list | 2× | 10/10 | 427 | 38.78 | 38.28–39.61 |
+| list | 4× | 10/10 | 100 | 42.91 | 42.03–45.61 |
+
+Workloads and execution
+
+The campaign uses object churn, a linked structure with turnover, and a bounded cache with eviction. They allocate during the measured region. They use 32,768 configured live nodes, 64 payload bytes, 100,000 warmup operations, and 1,000,000 timed operations per process. There are 10 fresh processes per collector/workload/cap cell, 120 processes overall. Every sample uses a fresh interpreter/ART process and isolated application-data directory; collector containers persist between samples. The original seed assignment and serial order were retained. There were 110 successful processes and 10 retained failures, all cache OOMs at the low LXR cap. There were 50 matching cross-collector checksum pairs and 10 incomplete pairs caused by those failures.
+
+The fixed heap basis is 4,317,184 bytes, comprising the recorded aligned-graph estimate and charged bootstrap allowance with page rounding. It excludes boot-image mappings and is not a proven minimum live or executable heap. The caps are 8,634,368 and 17,268,736 bytes, corresponding to 2 and 4 times that unchanged basis. LXR charges remaining side metadata to its cap; stock mark-sweep bounds managed allocation while other collector memory may lie outside that cap. Equal requested caps therefore do not imply equal object capacity or total footprint.
+
+The environment is a Docker Desktop Linux VM, with affinity to VM CPUs 0,1 and without pinned host frequency. The observed LXR GC-worker count per successful measurement process is 1. The stock mark-sweep runs use the recorded constrained worker settings, not an assumed default production configuration. CMC could not provide a valid baseline in this environment: the saved probe could not use the required userfaultfd facility and did not complete a valid CMC run. We do not substitute the resulting fallback for CMC or infer a CMC comparison from mark-sweep.
+
+Measures and results
+
+Wall and process CPU time use native clock deltas across the timed region, including collections there. LXR GC CPU is the GC-worker clock delta; mutator barrier work remains outside that numerator. The stock measurement uses ART's collector CPU accounting with constrained worker settings. GC CPU share is the median of per-process ratios, not a ratio of pooled sums. The supplied machine-readable summary also records process CPU time and metric sample counts.
+
+Pause quantiles pool individual pauses within each successful cell using nearest rank; pause-rich processes receive more weight. LXR's recorded interval starts before suspension and ends before resumption, excluding the resume operation itself; stock pause values come from ART's GC log. RSS is the median process high-water reading through the end-of-timing snapshot, including startup and warmup. It is neither average RSS nor a timed-window-only peak. No timing or memory value is imputed for an OOM cell.
+
+| Workload | Cap/basis | Collector | Completed | Wall s | GC CPU % | p50 / p99 / max ms | RSS MiB |
+|---|---:|---|---:|---:|---:|---:|---:|
+| cache | 2× | LXR | 0/10 | — | — | — / — / — | — |
+| cache | 2× | MS | 10/10 | 9.58 | 0.82 | 2.31 / 3.56 / 4.57 | 44.66 |
+| cache | 4× | LXR | 10/10 | 10.49 | 5.33 | 48.64 / 105.97 / 107.01 | 65.49 |
+| cache | 4× | MS | 10/10 | 9.28 | 0.33 | 2.38 / 3.35 / 3.35 | 54.03 |
+| churn | 2× | LXR | 10/10 | 17.92 | 9.67 | 37.96 / 55.92 / 100.73 | 56.78 |
+| churn | 2× | MS | 10/10 | 14.95 | 0.86 | 1.64 / 2.20 / 3.53 | 44.51 |
+| churn | 4× | LXR | 10/10 | 16.32 | 3.77 | 41.92 / 104.03 / 111.16 | 65.05 |
+| churn | 4× | MS | 10/10 | 14.73 | 0.37 | 1.45 / 2.44 / 2.48 | 54.74 |
+| list | 2× | LXR | 10/10 | 18.38 | 10.36 | 38.79 / 107.56 / 126.32 | 55.36 |
+| list | 2× | MS | 10/10 | 15.34 | 0.71 | 1.33 / 1.88 / 2.04 | 44.53 |
+| list | 4× | LXR | 10/10 | 16.74 | 3.49 | 43.11 / 108.67 / 110.56 | 62.92 |
+| list | 4× | MS | 10/10 | 15.10 | 0.35 | 1.34 / 1.64 / 2.07 | 54.81 |
+
+The successful-cell RC-only median range was 37.96–48.35 ms, above the strict 10 ms criterion. Cache completed 0/10 LXR processes at the original 2× cap. Within each complete, checksum-matched comparison, LXR had greater wall time, longer pooled median pauses, and greater RSS than mark-sweep. The artifact retains the full distribution samples; these descriptive summaries are not a confidence interval or a production latency guarantee.
+
+Cost Attribution Before and After
+
+Separate diagnostic profiles used matched churn/list processes at the original larger cap. The before profile contains 4 processes and 136 fully contained timed RC pauses; the after profile contains 4 processes and 42 such pauses. Endpoint checksums and graph sizes matched. A nested timer stack charges each interval exclusively to its innermost scope; the per-pause CPU and wall partitions conserve their measured totals. Conservation establishes complete attribution within that boundary, not negligible instrumentation overhead.
+
+Before combined changes
+
+| Contributor | Mean exclusive worker CPU ms/RC | CPU share % |
+|---|---:|---:|
+| Native-owner rescan | 72.756 | 40.12 |
+| Mature increments/promotion | 52.096 | 28.73 |
+| Image-root object scanning | 26.326 | 14.52 |
+| Nursery increments/promotion | 16.018 | 8.83 |
+| RC decrements | 12.256 | 6.76 |
+
+After combined changes
+
+| Contributor | Mean exclusive worker CPU ms/RC | CPU share % |
+|---|---:|---:|
+| Image-root object scanning | 26.033 | 60.03 |
+| RC decrements | 7.863 | 18.13 |
+| Nursery increments/promotion | 5.384 | 12.41 |
+| Mature increments/promotion | 2.296 | 5.29 |
+| FinishRC retirement cleanup | 0.572 | 1.32 |
+
+Native-owner rescanning cost 72.756 ms of mean exclusive GC-worker CPU per RC before the changes and 0.00958 ms afterward. Together with the baseline image scan, the repeated scans account for 99.081 ms per RC in that diagnostic profile. Native-owner visits changed from an average of 65,915.28 per RC to 40 across 42 after-profile pauses. The remaining image-root scan cost 26.033 ms per RC and contributed 60.03% of after-profile worker CPU. Its 5 packets per pause repeat over the registered image corpus. Suspension and unattributed scheduler work were small in this accounting.
+
+The native-owner capability filter, remembered set, and metadata correction were combined in the final candidate. Collection frequency and work per pause also changed. The profiles therefore do not isolate independent causal effects or justify subtracting diagnostic times from application wall time. Clock, stack, map and log overhead is included; no separate overhead correction was measured. The separate unprofiled campaign determines the continuation gate.
+
+For the previously completing larger-cap LXR cells, the historical and final campaign medians are shown below. Previously failing cells have no historical timing baseline. These cross-round observations also include host/VM variability, and must not be presented as an isolated speedup due to the remembered set.
+
+| LXR workload/cap | Historical wall s | Final wall s | Historical GC CPU % | Final GC CPU % | Historical RSS MiB | Final RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| churn, 4× | 22.14 | 16.32 | 29.32 | 3.77 | 76.35 | 65.05 |
+| list, 4× | 22.39 | 16.74 | 28.76 | 3.49 | 74.08 | 62.92 |
+
+Capacity Findings
+
+The pre-correction diagnoses used the remembered-set diagnostic build, not an identical historical measurement binary. All diagnosed workloads failed an aligned 80-byte byte-array allocation at the original low cap. The following counters are taken at the captured failure, not reconstructed from elapsed time or RSS.
+
+| Pre-correction diagnostic workload | Immix data pages | Immix metadata pages | Unused forwarding-pointer charge pages | Available pages |
+|---|---:|---:|---:|---:|
+| churn | 936 | 1,084 | 936 | 0 |
+| list | 952 | 1,100 | 952 | 9 |
+| cache | 936 | 1,084 | 936 | 0 |
+
+The unused forwarding-pointer table was removed from per-space mapping and charging only under the strictly nonmoving/no-evacuation configuration. Forwarding bits remain because liveness queries require them. Other metadata and global virtual-address reservations remain. An accounting correction does not imply an equal reduction in measured RSS.
+
+The post-correction diagnostic cache failure was an aligned 40-byte Node allocation before the timed window; available markers cannot distinguish setup from warmup more precisely. Of a 2,108-page budget, 2,016 pages were charged used, 2,101 reserved, and 85 held as collection reserve. Only 7 pages, or 28 KiB, were available. The allocator needed a 32 KiB data block spanning 8 pages, before remaining metadata charges. The reported 92 free pages included collection reserve and were not all allocation headroom.
+
+This evidence establishes an immediate budget/refill shortfall. It does not establish the underlying live occupancy, fragmentation, or a leak. Reported live-byte counters were uninformative despite nonempty observed maps. We preserve them as invalid live-occupancy evidence rather than interpreting them as an empty heap.
+
+The independent completion search retained the original workload and basis and used 3 fixed seeds per cap. It completed 111 actual process attempts across 37 tested caps, with 62 completions and 49 OOMs. The adjacent brackets are 4,096 bytes apart.
+
+| Workload | Smallest all-seed completing bytes | Cap/basis | Adjacent lower bytes | Cap/basis | Lower-cap completed |
+|---|---:|---:|---:|---:|---:|
+| churn | 5,181,440 | 1.200190× | 5,177,344 | 1.199241× | 0/3 |
+| list | 5,009,408 | 1.160342× | 5,005,312 | 1.159393× | 0/3 |
+| cache | 15,605,760 | 3.614801× | 15,601,664 | 3.613852× | 2/3 |
+
+These are the smallest tested caps completing every chosen seed, not mathematical minima or guarantees for unobserved runs. The lower cache neighbor completes only part of its seed set. Search processes are excluded from the measurement table; large-cap completion probes need not contain timed GC. Very small completing heaps can force frequent Full collections and poor throughput. Completing at a small cap is not itself a pause or memory advantage.
+
+Limitations
+
+The configuration omits evacuation, parallel workers and lazy decrement processing, and the integration keeps repeated image scanning and FinalMark heap enumeration. Unsupported JVMTI and fork modes narrow the domain. These costs and restrictions must not be attributed to LXR in general. Core availability of a collector also does not establish complete support in a particular runtime binding. [MMTk Features and Status](https://www.mmtk.io/status)
+
+The measurements use interpreted synthetic workloads in a VM, with host scheduling and frequency confounders, a limited fixed heap sweep, and no valid CMC baseline. They do not measure Android application response time, UI jank, device energy, multi-application behavior, or broad compiled workloads. Cross-collector heap accounting differs. RSS includes startup; pause intervals are instrument-specific; the CPU numerator excludes mutator-side barrier work. The study does not provide a full accounting of barrier fast-path versus slow-path execution in realistic compiled programs.
+
+Correctness evidence is finite and configuration-specific. Gated mutations demonstrate that selected oracles detect selected broken contracts. Ungated stress has recorded seeds and per-cycle checks, but does not establish exhaustive interleaving coverage or a statistical upper bound on failure probability. The measurement variant lacks the diagnostic fault hooks. The overall historical journal includes harness, build, capacity, and deliberate-fault events; its row count is not a count of distinct collector defects.
+
+The changes were developed and evaluated with AI assistance. Saved receipts, source snapshots, failed attempts, and generated claims improve inspectability but are not independent replication. The protocol was recorded locally, not independently notarized. Raw evidence and verified prior work limit the claims; neither generated prose nor passing harness summaries substitutes for review of those materials.
+
+What a Fair Evaluation Would Require
+
+A comparison capable of answering the broader collector question would require a supported ART integration with complete native/compiled barrier coverage, valid reference semantics, and the intended LXR evacuation and decrement policies. Parallelism should be evaluated as a controlled variable for both collectors rather than assumed beneficial on mobile hardware. The published mobile evaluations show why device and workload context matters. [Reclaiming Energy: Quantifying the Energy Overheads of Garbage Collection on Mobile Devices (2026)](https://www.steveblackburn.org/pubs/papers/artenergy-ispass-2026.pdf) [Memory Management on Mobile Devices (2024)](https://www.steveblackburn.org/pubs/papers/android-ismm-2024.pdf)
+
+It would use bare-metal Linux and representative ARM Android targets, documented CPU-affinity/frequency/thermal controls, comparable optimized builds, and a functioning production CMC baseline alongside relevant tracing collectors. Compiler coverage must include allocation, fields, arrays and calls in realistic programs, with consistent warmup and AOT/JIT policy. Workloads should include established Java suites and Android applications with collection inside the measured region, under multiple heap and process-memory budgets.
+
+The measurement plan should declare hypotheses and stopping rules before execution, preserve every attempted process, separate diagnostics from measurement, and compare matched workload outcomes. It should measure total wall/process CPU, collection pauses and tails, peak and average memory, mutator/collector work, and dynamic barrier paths with overhead controls. It should isolate changes where causal attribution is intended and retain source, environment and executable provenance for replication. This section states requirements; no such additional engineering or experiment was performed after the failed gate.
+
+Related Work
+
+LXR and its lineage. [Low-Latency, High-Throughput Garbage Collection (2022)](https://www.steveblackburn.org/pubs/papers/lxr-pldi-2022.pdf) presents the collector and an OpenJDK evaluation; the associated [[PLDI’22 Artifact] #132 Low-Latency, High-Throughput Garbage Collection (2022)](https://zenodo.org/records/6501899) archives reusable implementation material. Deferred/coalescing reference counting has prior Java work, including [An On-the-Fly Reference Counting Garbage Collector for Java (2001)](https://csaws.cs.technion.ac.il/~erez/Papers/refcount-oopsla.pdf), and LXR inherits the mark-region storage lineage of [Immix: A Mark-Region Garbage Collector with Space Efficiency, Fast Collection, and Mutator Performance (2008)](https://www.steveblackburn.org/pubs/papers/immix-pldi-2008.pdf). This study introduces neither a collector algorithm nor a new reference-counting model.
+
+Prior MMTk work on ART. The verified [MMTk ART Binding](https://github.com/k-sareen/mmtk-art) describes an existing binding, headless and device support, and several collectors. Its public support list does not name LXR, but that omission cannot establish absence of an experimental branch or prior implementation. The local source provenance records dependence on this binding. [Reclaiming Energy: Quantifying the Energy Overheads of Garbage Collection on Mobile Devices (2026)](https://www.steveblackburn.org/pubs/papers/artenergy-ispass-2026.pdf) is the closest verified published comparison: it evaluates MMTk Immix and SemiSpace against ART CC/CMC with physical-device, application and compilation controls. Our case differs in collector, binding obligations, correctness probes, and the deliberately limited VM-based exploratory measurement. It does not supersede that evaluation.
+
+Mobile methodology. [Memory Management on Mobile Devices (2024)](https://www.steveblackburn.org/pubs/papers/android-ismm-2024.pdf) studies ART memory-management evaluation in its mobile setting. The methodological differences help explain why this draft makes no device, energy or UI-performance claim. Official ART [Debug ART garbage collection](https://source.android.com/docs/core/runtime/gc-debug) documents verification and GC debugging, while the [ART runtime/gc/collector_type.h](https://android.googlesource.com/platform/art/+/master/runtime/gc/collector_type.h) confirms collector identities and build-dependent defaults; the exact tested baseline must be identified rather than inferred from a living overview page.
+
+Integration experience. [Advancing Performance via a Systematic Application of Research and Industrial Best Practice (2025)](https://www.steveblackburn.org/pubs/papers/prod-oopsla-2025.pdf) records LXR adaptation toward industrial workload requirements and explicitly notes that the collector was not yet in production. Its results cannot be transferred to this restricted ART port. Official [Starting a Port: NoGC](https://docs.mmtk.io/portingguide/howto/nogc.html) likewise documents runtime-specific obligations, including ART-related integration concerns. Our contribution is a reproducible account of the contracts exercised here and why this bounded attempt stopped.
+
+Search boundary. The verified search found existing MMTk-on-ART implementation and published evaluation. It did not verify a specific LXR-on-ART paper or thesis. The search was bounded to accessible indexed primary sources and did not exhaust private branches, historical branches, unindexed theses or citation databases. We make no absence-based novelty claim. The supplied related-work record lists links, verification notes and search coverage.
+
+Artifact and AI-Use Disclosure
+
+Implementation, experiments, data analysis, and drafting were AI-assisted under human direction. Human contributors remain responsible for reviewing the manuscript, source, citations, licensing decisions and publication claims. The draft does not assign authorship to an AI system or infer a human author list from local machine account names.
+
+All numerical claims, tables, the abstract, and the verbatim protocol excerpt are generated from saved result records or verified bibliographic records. The generator rejects literal numeric prose in its narrative templates and emits a provenance map for inserted values and a token-level map for numeric text. Unit conversions and aggregation formulas are recorded. Numeric identifiers in source paths, hashes, dates and bibliographic links are distinguished from empirical estimates. No collector or benchmark is executed by the paper generator.
+
+The release candidate includes upstream-based source patches, harness and fixture source, compact results, manifests and licences; scrubbed raw logs are packaged separately for a later repository deposit. Public copies may redact local path identifiers; those transformations must be listed with original/public hashes and must not alter empirical numeric values. Saved build recipes preserve the historical environment requirements. Patch application checks and manuscript regeneration are separate from a fresh runtime rebuild; engineering remains stopped. Component-specific licence texts and the release inventory govern distribution, not a blanket assertion that all files have the same licence.
+
+Release packaging, source lineage, licence scope, excluded generated binaries, and any remaining rebuild limitations are documented in ../REPRODUCING.txt, ../LICENSE-REVIEW.txt and ../RELEASE-INVENTORY.json. This is a prepared local release candidate; no public upload or independent clean rebuild is asserted.
+
+Evidence map
+
+- protocol: ../../results/bounded-round/protocol.json
+- manifest: ../../results/bounded-round/campaign/manifest.json
+- campaign: ../../results/bounded-round/campaign/summary/summary.json
+- gate: ../../results/bounded-round/campaign/rc-gate.json
+- correctness: ../../results/bounded-round/correctness-summary.json
+- controls: ../../results/bounded-round/harness-record/closeout/final-controls-v2/summary.json
+- before: ../../results/bounded-round/profile-ranking.json
+- after: ../../results/bounded-round/final-profile-ranking.json
+- minimum: ../../results/bounded-round/minimum-heap-sweep-v2-state.json
+- pre_oom: ../../results/bounded-round/OOM-DIAGNOSIS.json
+- post_oom: ../../results/bounded-round/POST-METADATA-CACHE-OOM-DIAGNOSIS.json
+- dirty: ../../results/bounded-round/candidate-negative-no-dirty.json
+- focused: ../../results/bounded-round/metadata-validation-tests-summary.json
+- features: ../../results/bounded-round/FEATURE-MATRIX.json
+- context: ../../results/bounded-round/runtime-context-candidate.json
+- historical: ../../results/exploratory/campaign-v4/summary/summary.json
+- verified bibliography: related-work.json
+
+References
+
+- Wenyu Zhao; Stephen M. Blackburn; Kathryn S. McKinley (2022). [Low-Latency, High-Throughput Garbage Collection](https://www.steveblackburn.org/pubs/papers/lxr-pldi-2022.pdf). published algorithm paper, PLDI 2022.
+- Wenyu Zhao; Stephen M. Blackburn; Kathryn S. McKinley (2022). [[PLDI’22 Artifact] #132 Low-Latency, High-Throughput Garbage Collection](https://zenodo.org/records/6501899). archived research software artifact.
+- k-sareen and repository contributors. [MMTk ART Binding](https://github.com/k-sareen/mmtk-art). primary repository and self-reported capability.
+- Kunal Sareen; Stephen M. Blackburn (2026). [Reclaiming Energy: Quantifying the Energy Overheads of Garbage Collection on Mobile Devices](https://www.steveblackburn.org/pubs/papers/artenergy-ispass-2026.pdf). published paper, ISPASS 2026.
+- Kunal Sareen; Stephen M. Blackburn; Sara S. Hamouda; Lokesh Gidra (2024). [Memory Management on Mobile Devices](https://www.steveblackburn.org/pubs/papers/android-ismm-2024.pdf). published paper, ISMM 2024.
+- Wenyu Zhao; Stephen M. Blackburn; Kathryn S. McKinley; Man Cao; Sara S. Hamouda (2025). [Advancing Performance via a Systematic Application of Research and Industrial Best Practice](https://www.steveblackburn.org/pubs/papers/prod-oopsla-2025.pdf). published experience paper, OOPSLA 2025.
+- Stephen M. Blackburn; Kathryn S. McKinley (2008). [Immix: A Mark-Region Garbage Collector with Space Efficiency, Fast Collection, and Mutator Performance](https://www.steveblackburn.org/pubs/papers/immix-pldi-2008.pdf). published algorithm paper, PLDI 2008.
+- Android Open Source Project. [Debug ART garbage collection](https://source.android.com/docs/core/runtime/gc-debug). official living documentation.
+- Android Open Source Project contributors. [ART runtime/gc/collector_type.h](https://android.googlesource.com/platform/art/+/master/runtime/gc/collector_type.h). official source file.
+- MMTk contributors. [Starting a Port: NoGC](https://docs.mmtk.io/portingguide/howto/nogc.html). official porting documentation.
+- MMTk contributors. [MMTk Features and Status](https://www.mmtk.io/status). official living project status.
+- Yossi Levanoni; Erez Petrank (2001). [An On-the-Fly Reference Counting Garbage Collector for Java](https://csaws.cs.technion.ac.il/~erez/Papers/refcount-oopsla.pdf). author-hosted published paper, OOPSLA 2001.

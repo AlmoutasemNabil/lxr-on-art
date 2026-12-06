@@ -1,0 +1,487 @@
+{
+  "status": "passed",
+  "expected": 48,
+  "completed": 48,
+  "results": [
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113200,
+      "run": "control-matrix-v7-native/debug-satb-conservative-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "compiled-satb",
+      "seed": 113200,
+      "run": "control-matrix-v7-native/debug-satb-conservative-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113201,
+      "run": "control-matrix-v7-native/debug-satb-optimized-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "optimized",
+      "mutation": "compiled-satb",
+      "seed": 113201,
+      "run": "control-matrix-v7-native/debug-satb-optimized-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113202,
+      "run": "control-matrix-v7-native/debug-satb-inline-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "inline",
+      "mutation": "compiled-satb",
+      "seed": 113202,
+      "run": "control-matrix-v7-native/debug-satb-inline-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113203,
+      "run": "control-matrix-v7-native/debug-weak-java-interpreted-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "interpreted",
+      "mutation": "java-weak",
+      "seed": 113203,
+      "run": "control-matrix-v7-native/debug-weak-java-interpreted-java-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113204,
+      "run": "control-matrix-v7-native/debug-weak-java-conservative-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "conservative",
+      "mutation": "java-weak",
+      "seed": 113204,
+      "run": "control-matrix-v7-native/debug-weak-java-conservative-java-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113205,
+      "run": "control-matrix-v7-native/debug-weak-java-optimized-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "optimized",
+      "mutation": "java-weak",
+      "seed": 113205,
+      "run": "control-matrix-v7-native/debug-weak-java-optimized-java-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113206,
+      "run": "control-matrix-v7-native/debug-weak-java-inline-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "inline",
+      "mutation": "java-weak",
+      "seed": 113206,
+      "run": "control-matrix-v7-native/debug-weak-java-inline-java-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113207,
+      "run": "control-matrix-v7-native/debug-weak-jni-interpreted-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "interpreted",
+      "mutation": "jni-weak",
+      "seed": 113207,
+      "run": "control-matrix-v7-native/debug-weak-jni-interpreted-jni-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113208,
+      "run": "control-matrix-v7-native/debug-weak-jni-conservative-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "conservative",
+      "mutation": "jni-weak",
+      "seed": 113208,
+      "run": "control-matrix-v7-native/debug-weak-jni-conservative-jni-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113209,
+      "run": "control-matrix-v7-native/debug-weak-jni-optimized-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "optimized",
+      "mutation": "jni-weak",
+      "seed": 113209,
+      "run": "control-matrix-v7-native/debug-weak-jni-optimized-jni-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113210,
+      "run": "control-matrix-v7-native/debug-weak-jni-inline-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "inline",
+      "mutation": "jni-weak",
+      "seed": 113210,
+      "run": "control-matrix-v7-native/debug-weak-jni-inline-jni-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "cycle",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113300,
+      "run": "control-matrix-v7-native/debug-cycle-interpreted-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "debug",
+      "case": "references",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113301,
+      "run": "control-matrix-v7-native/debug-references-interpreted-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113200,
+      "run": "control-matrix-v7-native/release-satb-conservative-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "compiled-satb",
+      "seed": 113200,
+      "run": "control-matrix-v7-native/release-satb-conservative-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113201,
+      "run": "control-matrix-v7-native/release-satb-optimized-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "optimized",
+      "mutation": "compiled-satb",
+      "seed": 113201,
+      "run": "control-matrix-v7-native/release-satb-optimized-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113202,
+      "run": "control-matrix-v7-native/release-satb-inline-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "inline",
+      "mutation": "compiled-satb",
+      "seed": 113202,
+      "run": "control-matrix-v7-native/release-satb-inline-compiled-satb",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113203,
+      "run": "control-matrix-v7-native/release-weak-java-interpreted-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "interpreted",
+      "mutation": "java-weak",
+      "seed": 113203,
+      "run": "control-matrix-v7-native/release-weak-java-interpreted-java-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113204,
+      "run": "control-matrix-v7-native/release-weak-java-conservative-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "conservative",
+      "mutation": "java-weak",
+      "seed": 113204,
+      "run": "control-matrix-v7-native/release-weak-java-conservative-java-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113205,
+      "run": "control-matrix-v7-native/release-weak-java-optimized-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "optimized",
+      "mutation": "java-weak",
+      "seed": 113205,
+      "run": "control-matrix-v7-native/release-weak-java-optimized-java-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113206,
+      "run": "control-matrix-v7-native/release-weak-java-inline-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "inline",
+      "mutation": "java-weak",
+      "seed": 113206,
+      "run": "control-matrix-v7-native/release-weak-java-inline-java-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113207,
+      "run": "control-matrix-v7-native/release-weak-jni-interpreted-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "interpreted",
+      "mutation": "jni-weak",
+      "seed": 113207,
+      "run": "control-matrix-v7-native/release-weak-jni-interpreted-jni-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113208,
+      "run": "control-matrix-v7-native/release-weak-jni-conservative-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "conservative",
+      "mutation": "jni-weak",
+      "seed": 113208,
+      "run": "control-matrix-v7-native/release-weak-jni-conservative-jni-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113209,
+      "run": "control-matrix-v7-native/release-weak-jni-optimized-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "optimized",
+      "mutation": "jni-weak",
+      "seed": 113209,
+      "run": "control-matrix-v7-native/release-weak-jni-optimized-jni-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113210,
+      "run": "control-matrix-v7-native/release-weak-jni-inline-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "inline",
+      "mutation": "jni-weak",
+      "seed": 113210,
+      "run": "control-matrix-v7-native/release-weak-jni-inline-jni-weak",
+      "status": "expected_premature_reclamation",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "cycle",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113300,
+      "run": "control-matrix-v7-native/release-cycle-interpreted-none",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "variant": "release",
+      "case": "references",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113301,
+      "run": "control-matrix-v7-native/release-references-interpreted-none",
+      "status": "passed",
+      "error": null
+    }
+  ]
+}

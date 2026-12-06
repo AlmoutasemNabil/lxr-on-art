@@ -1,0 +1,109 @@
+{
+  "label": "final-metadata-v1-diagnostic-release",
+  "profile": "release",
+  "source_snapshot": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-snapshots/final-metadata-v1",
+  "build_snapshot": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-snapshots/final-metadata-v1-diagnostic-release",
+  "target": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-final-metadata-v1-diagnostic-release",
+  "requested_features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity",
+    "headless_oom_diagnostics"
+  ],
+  "exact_expected_binding_features": [
+    "headless_audit",
+    "headless_concurrent",
+    "headless_host_trial",
+    "headless_immix_non_moving",
+    "headless_metadata_32bit",
+    "headless_no_evac",
+    "headless_oom_diagnostics",
+    "headless_sanity",
+    "headless_vo_bit",
+    "simple_scan_object"
+  ],
+  "exact_expected_core_features": [
+    "eager_sweeping",
+    "immix_non_moving",
+    "lxr_audit",
+    "lxr_no_evac",
+    "lxr_no_lazy",
+    "lxr_no_mature_evac",
+    "lxr_no_nursery_evac",
+    "non_moving_root",
+    "object_pinning",
+    "sanity",
+    "side_metadata_32bit",
+    "single_worker",
+    "vm_space",
+    "vo_bit"
+  ],
+  "archive_only": true,
+  "metadata_expected_applied": true,
+  "status": "built_archive_only",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity",
+    "headless_oom_diagnostics"
+  ],
+  "abi_upcalls_size": 200,
+  "abi_native_owner_kind_offset": 192,
+  "abi_struct_sha256": "ddd8aa152940bf502068010651d66b49581bc9ee168c0ba3c7b2c85bedad235c",
+  "abi_validation": "exact snapshot repr(C) definition and assertions match executed pinned-target layout test",
+  "abi_layout_test_receipt_sha256": "2494f2c8bc08b6ae0b8fd302266b5f0763c901c31fbc5f5e11647b8499703469",
+  "abi_reference_rust_receipt_sha256": "d3355b7366a54881fc601175549a7a589a0dd71804d75c584fde73aafc79fbbf",
+  "archive_path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-final-metadata-v1-diagnostic-release/release/libmmtk_art_headless_host.a",
+  "archive_container_path": "/round/rust-target-final-metadata-v1-diagnostic-release/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "b4fd2113a477ca0bbee5fee6cddb08cc62ada4001b4bc2d442a6b884680d705d",
+  "source_manifest": "<WORKSPACE>/results/lxr-bounded-round-20261123/final-metadata-v1-diagnostic-release-sources.json",
+  "source_manifest_sha256": "522b07d029805e32f43cd823fa2a6b08a6edd04ba7d23ceaf1a807bc0c4893ce",
+  "audit_enabled": true,
+  "sanity_enabled": true,
+  "oom_diagnostics_compiled": true,
+  "detail_compiled": false,
+  "metadata_change_applied": true,
+  "native_linked": false,
+  "cargo_fingerprints": [
+    {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-final-metadata-v1-diagnostic-release/release/.fingerprint/mmtk-art-headless-host-150be0fd78d39351/lib-mmtk_art_headless_host.json",
+      "sha256": "b0365d375ed960557dec5fccab78b33611221bde4ecf5cea74e6d73b110fded4",
+      "features": [
+        "headless_audit",
+        "headless_concurrent",
+        "headless_host_trial",
+        "headless_immix_non_moving",
+        "headless_metadata_32bit",
+        "headless_no_evac",
+        "headless_oom_diagnostics",
+        "headless_sanity",
+        "headless_vo_bit",
+        "simple_scan_object"
+      ]
+    },
+    {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-final-metadata-v1-diagnostic-release/release/.fingerprint/mmtk-2cc7526433a535ac/lib-mmtk.json",
+      "sha256": "2d3a7ac84e3680a46504b9988c5ed30c17dc10c711610ae281a2c9949ee634a8",
+      "features": [
+        "eager_sweeping",
+        "immix_non_moving",
+        "lxr_audit",
+        "lxr_no_evac",
+        "lxr_no_lazy",
+        "lxr_no_mature_evac",
+        "lxr_no_nursery_evac",
+        "non_moving_root",
+        "object_pinning",
+        "sanity",
+        "side_metadata_32bit",
+        "single_worker",
+        "vm_space",
+        "vo_bit"
+      ]
+    }
+  ],
+  "core_dependency_fingerprint": 16128086795039100828,
+  "feature_verification": "exact sets; archive inode -> binding fingerprint -> direct core dependency hash"
+}

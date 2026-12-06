@@ -1,0 +1,7 @@
+{
+  "category": "measurement_build_superseded",
+  "status": "superseded_unmeasured",
+  "attempt": "measurement-attempt2",
+  "summary": "Stopped owned v1 Rust build before completion, as root requested. Single-write metrics source v2 supersedes v1. No functional/performance run used v1. Source/log/failed build receipt preserved.",
+  "time_utc": "2026-11-20T20:39:47.064562+00:00"
+}

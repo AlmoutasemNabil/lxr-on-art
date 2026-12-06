@@ -1,0 +1,17 @@
+# Pooled runner review
+
+New files only: `pooled_container.py`, `sample_runner_pooled.py`, `run_campaign_pooled.py`, `freeze_campaign_pooled.py`. The original runners, freeze script, runtime context, planned order, native libraries, and benchmark binaries were not edited. No containers or ART processes were launched during implementation.
+
+The controller creates exactly two containers, one per collector, with UUID names and ownership labels. The shared layout preserves the original ordered bind mounts (including LXR boot overlay), pinned image, network isolation, init, core limit, CPU set 0,1, 4 GiB memory/swap cap, 512 MiB executable /tmp tmpfs, and /src working directory. The containers idle with sleep infinity between samples. Creation has a bounded 180-second wait and no automatic retry.
+
+Each sample invokes docker exec with a fresh Python interpreter, which starts one fresh ART process. The ART command construction, boot-image checks, allocation/checksum/heap checks, native-window parsing, pause extraction, and measurement calculations match the original byte for byte. Each ART environment receives a new writable /tmp/signal-LABEL-RANDOM ANDROID_DATA directory, removed in finally. Run records identify the process scope, Python PID, temporary directory and cleanup result, runner/layout/context hashes, and the original validation source hash. Launch records retain the docker exec command and container ID; state.json retains both exact container creation commands.
+
+The controller keeps the frozen order and ten fresh processes per cell. A pool-wide nonblocking file lock prevents simultaneous sample launches across the two containers. Other running containers cause a stop. Failed samples are retained; there is no sample retry. Recognized ART OOMs can continue only if ART actually exited nonzero and Android-data cleanup succeeded. Other launch, validation, timeout, cleanup, or paired checksum failures stop the controller.
+
+On ordinary exit, exceptions, SIGINT, SIGTERM, or SIGHUP, the controller checks ownership labels and removes only its own attempted container names. Cleanup errors are recorded and prevent complete status. SIGKILL or an unresponsive Docker daemon cannot guarantee synchronous cleanup; recorded UUID names identify any resources requiring inspection. A timed-out Docker creation is not retried or silently replaced.
+
+freeze_campaign_pooled.py writes the same campaign/manifest.json path and refuses an existing manifest. It reads the same planned order/calibrations and preserves seeds, work counts, rounding, live-basis formula, and heap caps. It hashes the new runner, controller, freeze script, layout helper, original validation source, and runtime context. run_campaign_pooled.py refuses an existing campaign state or sample launch evidence. Use the pooled freezer only after review, before creating the manifest.
+
+Static verification passed: all new Python sources parse; original ART argument construction and post-process measurement validation are identical; both collector mount lists and resource/image settings match the original. No Docker invocation was used for verification. Native pooled smoke, including confirmation of Android-data cleanup and both collectors, remains for root review and execution.
+
+Persistent container and filesystem caches may carry over between samples. These are ten fresh ART processes, not ten fresh containers. The second container remains idle while the first runs, and all samples remain exploratory measurements under the same container restrictions.

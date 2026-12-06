@@ -1,0 +1,63 @@
+{
+  "native_receipt_sha256": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878",
+  "parent_collector_receipt_sha256": "43e7005212d5ada6fae4c2ee793420285ae6ead2b015f89d3f1a50be21b2e202",
+  "artifacts": [
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so",
+      "sha256": "a422e1f4201a1dd2c82e9f27589926caa1437948958eabe9d9addc96d420ff5a",
+      "container_path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build/host/linux-x86/lib64/libart.so",
+      "size": 67707328,
+      "mtime_ns": 1794834181836812435
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so",
+      "sha256": "d652249451c2949fffd81977fc0ae422ba88ef954dfc5371d810bcdc779c81cd",
+      "container_path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build/host/linux-x86/lib64/libartd.so",
+      "size": 89180896,
+      "mtime_ns": 1794834198796198742
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+      "sha256": "1e27e002801602e7430ed87586f5969515dfaa177efa366c911afdc634e64772",
+      "container_path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build/host/linux-x86/lib64/libart_headless_smoke.so",
+      "size": 542648,
+      "mtime_ns": 1794834189802094609
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so",
+      "sha256": "b74848c0db8c0ffbe3c4524941fc8d4e1904ac0561dd0c1e453bf9a25e86f8b6",
+      "container_path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build/host/linux-x86/lib64/libart_headless_smoked.so",
+      "size": 601184,
+      "mtime_ns": 1794834201768187762
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64",
+      "sha256": "4c3a43460537f8d8fea399c31ccd12fa52def40a3e77c4823fd1a8d436129305",
+      "container_path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64",
+      "host_path": "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build/host/linux-x86/bin/dex2oat64",
+      "size": 87258008,
+      "mtime_ns": 1794834189717850766
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64",
+      "sha256": "ac1eafcd17639de7bb033c4bc3fb8c12a53931f3eeb4e55d50f5ef0eed401993",
+      "container_path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64",
+      "host_path": "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build/host/linux-x86/bin/dex2oatd64",
+      "size": 107602072,
+      "mtime_ns": 1794834202461001681
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+      "sha256": "276580f155f9e18125bea64c3fb86d30c622a552f236e9479d3091b6d57cbf40",
+      "container_path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+      "size": 9527736,
+      "mtime_ns": 1794693033140002314
+    }
+  ],
+  "validation": "Hashes checked successfully before and after v2 link in this session; same native files mounted read-only for v3, check stat before and after linking."
+}

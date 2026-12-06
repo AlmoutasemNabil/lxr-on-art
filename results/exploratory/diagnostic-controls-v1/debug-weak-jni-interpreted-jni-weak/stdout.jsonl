@@ -1,0 +1,4 @@
+{"event":"timing_seed","seed":835029184671}
+{"event":"mutation_graph_promoted","case":"weak-jni","mode":"interpreted","counts":[1,0,0,0],"black_owner":8261176,"source":8261192,"target":8261248,"cycle_peer":8261264}
+{"event":"controlled_store_completed","case":"weak-jni","mode":"interpreted","compiled_prewrites":0}
+{"event":"mutation_final_endpoint","case":"weak-jni","mode":"interpreted","first_state":3,"second_state":3,"first_status":0,"second_status":0,"destination":8261248,"target":8261248,"gate_state":23,"counts":[2,1,1,0]}

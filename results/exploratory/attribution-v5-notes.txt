@@ -1,0 +1,35 @@
+Purpose: separate diagnostic attribution collector, never the measured candidate.
+Source: attribution-src-v5; root reviewed attribution-v5.patch before build.
+Features: headless_host_trial,headless_concurrent,headless_measurement_detail.
+No audit or sanity features. Enable diagnostic scopes/counters with
+LXR_MEASUREMENT_DETAIL=1; basic per-pause metrics use LXR_MEASUREMENT_METRICS=1.
+Measurement-v3 source/binary remain unchanged.
+
+Added outcomes: core_enqueue_node_cumulative counts image_root_skips,
+logged_or_lost_claim_returns, slow_entered. Each actual enqueue_node invocation
+increments one category. Slow means entry into existing self.slow, not CPU time.
+These are partial counts: native/inlined paths bypassing enqueue_node are absent.
+The logged category includes contenders that lose the log claim to another writer.
+All sites are compile-time measurement_detail guarded; no per-barrier timers.
+Existing barrier_abi_cumulative remains separately labeled Rust ABI-entry counts.
+
+Added native_owner_rescan coarse scope: RefreshNative::do_work from before
+owners-vector cloning through native snapshots, diffs, increments, SATB work
+submission and decrement scheduling. Count is owner entries including empty ones.
+It differs from existing scan_all_roots, which times the ART root callback.
+
+Added finalmark_discover_marked_references whole work-body scope includes
+all-object enumeration, dedup/filter, notify_reachable_object and seen-set cleanup.
+Existing finalmark_all_object_enumeration is nested within it. Do NOT add these
+two times: whole contains the narrower enumeration scope (including its logging).
+Both report existing candidate-vector length; no extra per-object work/logging.
+
+All coarse times are diagnostic-run current-worker CPU/wall, not whole-process
+CPU; diagnostic instrumentation overhead is included. Pause endpoints remain
+pre-suspend through pre-resume, with saved records emitted after resume.
+
+Native validation inherits successful v2 pre/post hashes from this same session,
+checks parent receipt identity and pre/post native artifact size/mtime. Native
+baseline stays read-only. No repeated346MB digest pass or native rebuild.
+v4 source/aborted attempt retained and marked superseded_unmeasured; no v4 DSO
+or runtime validation claimed. v5 runtime verification is root-owned and pending.

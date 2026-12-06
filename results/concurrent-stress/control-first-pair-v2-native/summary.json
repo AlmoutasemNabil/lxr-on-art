@@ -1,0 +1,17 @@
+{
+  "status": "failed_partial",
+  "expected": 2,
+  "completed": 1,
+  "results": [
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113200,
+      "run": "control-first-pair-v2-native/debug-satb-conservative-none",
+      "status": "failed",
+      "error": "AssertionError('missing controlled snapshots')"
+    }
+  ]
+}

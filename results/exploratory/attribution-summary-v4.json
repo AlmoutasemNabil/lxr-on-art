@@ -1,0 +1,325 @@
+{
+  "scope": "separate instrumented diagnostic runs, not the10-process measurement cells",
+  "notes": [
+    "RC pause CPU includes native-owner rescan and root callbacks; do not sum nested costs.",
+    "finalmark_all_object_enumeration is nested inside finalmark_discover_marked_references, itself inside Final pause.",
+    "No Final scope records means Final was not observed in that timed window, not that Final is free.",
+    "Cumulative counters are sampled after resume; exact timed counts unavailable. Approximate bounds use interior/exterior snapshots, with sequential clock/counter reads rather than an atomic boundary snapshot.",
+    "Core enqueue_node counts omit native/inline exits before reaching core; ABI counts are not slow-path counts.",
+    "Barrier CPU cost is unmeasured. Detail counters alter diagnostic mutator cost."
+  ],
+  "runs": [
+    {
+      "label": "attribution-v5-benchmark-v4-churn-2x",
+      "status": "failed",
+      "diagnostic_only": true,
+      "raw_logs": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/attribution-v5-benchmark-v4-churn-2x/stderr.log",
+      "error": "AssertionError('ART process failed')",
+      "timed_attribution_available": false,
+      "pre_timing_oom": true
+    },
+    {
+      "label": "attribution-v5-benchmark-v4-churn-4x",
+      "status": "passed",
+      "diagnostic_only": true,
+      "raw_logs": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/attribution-v5-benchmark-v4-churn-4x/stderr.log",
+      "timed_attribution_available": true,
+      "gc_worker_cpu_ns": 6579329954,
+      "process_cpu_ns": 22112813816,
+      "pause_cpu_ns_by_kind": {
+        "1": 6229002014,
+        "2": 144835597,
+        "3": 180016823
+      },
+      "pause_counts_by_kind": {
+        "1": 35,
+        "2": 1,
+        "3": 1
+      },
+      "detail_scopes": {
+        "scan_all_roots": {
+          "calls": 37,
+          "cpu_ns": 4298844,
+          "wall_ns": 4276082,
+          "count_sum": 37,
+          "by_kind": {
+            "1": {
+              "cpu_ns": 4083386,
+              "calls": 35
+            },
+            "2": {
+              "cpu_ns": 109147,
+              "calls": 1
+            },
+            "3": {
+              "cpu_ns": 106311,
+              "calls": 1
+            }
+          },
+          "count_unit": "callback_invocations"
+        },
+        "native_owner_rescan": {
+          "calls": 37,
+          "cpu_ns": 2711366074,
+          "wall_ns": 2711392470,
+          "count_sum": 2438733,
+          "by_kind": {
+            "1": {
+              "cpu_ns": 2564644642,
+              "calls": 35
+            },
+            "2": {
+              "cpu_ns": 72301752,
+              "calls": 1
+            },
+            "3": {
+              "cpu_ns": 74419680,
+              "calls": 1
+            }
+          },
+          "count_unit": "native_owners"
+        },
+        "finalmark_all_object_enumeration": {
+          "calls": 1,
+          "cpu_ns": 569609,
+          "wall_ns": 568856,
+          "count_sum": 88085,
+          "by_kind": {
+            "3": {
+              "cpu_ns": 569609,
+              "calls": 1
+            }
+          },
+          "count_unit": "enumerated_candidates"
+        },
+        "finalmark_discover_marked_references": {
+          "calls": 1,
+          "cpu_ns": 64351178,
+          "wall_ns": 65307623,
+          "count_sum": 88085,
+          "by_kind": {
+            "3": {
+              "cpu_ns": 64351178,
+              "calls": 1
+            }
+          },
+          "count_unit": "enumerated_candidates"
+        }
+      },
+      "worker_cpu_outside_contained_pauses_ns": 25475520,
+      "barrier_counters": {
+        "barrier_abi_cumulative": {
+          "scope": "partial entry coverage, counts only; no barrier CPU inference",
+          "process_lifetime_final": {
+            "write_pre_calls": 2266546,
+            "array_copy_pre_calls": 15,
+            "weak_load_calls": 142
+          },
+          "approximate_timed_count_bounds_from_snapshots": {
+            "write_pre_calls": {
+              "lower": 1936498,
+              "upper": 2014839
+            },
+            "array_copy_pre_calls": {
+              "lower": 0,
+              "upper": 4
+            },
+            "weak_load_calls": {
+              "lower": 0,
+              "upper": 24
+            }
+          },
+          "snapshot_count": 42
+        },
+        "core_enqueue_node_cumulative": {
+          "scope": "partial entry coverage, counts only; no barrier CPU inference",
+          "process_lifetime_final": {
+            "image_root_skips": 83,
+            "logged_or_lost_claim_returns": 1197278,
+            "slow_entered": 1069195
+          },
+          "approximate_timed_count_bounds_from_snapshots": {
+            "image_root_skips": {
+              "lower": 0,
+              "upper": 4
+            },
+            "logged_or_lost_claim_returns": {
+              "lower": 968193,
+              "upper": 1007456
+            },
+            "slow_entered": {
+              "lower": 968253,
+              "upper": 1007459
+            }
+          },
+          "snapshot_count": 42
+        }
+      }
+    },
+    {
+      "label": "attribution-v5-benchmark-v4-list-2x",
+      "status": "failed",
+      "diagnostic_only": true,
+      "raw_logs": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/attribution-v5-benchmark-v4-list-2x/stderr.log",
+      "error": "AssertionError('ART process failed')",
+      "timed_attribution_available": false,
+      "pre_timing_oom": true
+    },
+    {
+      "label": "attribution-v5-benchmark-v4-list-4x",
+      "status": "passed",
+      "diagnostic_only": true,
+      "raw_logs": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/attribution-v5-benchmark-v4-list-4x/stderr.log",
+      "timed_attribution_available": true,
+      "gc_worker_cpu_ns": 6534957655,
+      "process_cpu_ns": 22550462761,
+      "pause_cpu_ns_by_kind": {
+        "1": 6173030699,
+        "2": 145933984,
+        "3": 204174305
+      },
+      "pause_counts_by_kind": {
+        "1": 34,
+        "2": 1,
+        "3": 1
+      },
+      "detail_scopes": {
+        "scan_all_roots": {
+          "calls": 36,
+          "cpu_ns": 4184684,
+          "wall_ns": 4163338,
+          "count_sum": 36,
+          "by_kind": {
+            "1": {
+              "cpu_ns": 3951794,
+              "calls": 34
+            },
+            "2": {
+              "cpu_ns": 110294,
+              "calls": 1
+            },
+            "3": {
+              "cpu_ns": 122596,
+              "calls": 1
+            }
+          },
+          "count_unit": "callback_invocations"
+        },
+        "native_owner_rescan": {
+          "calls": 36,
+          "cpu_ns": 2647135734,
+          "wall_ns": 2647126066,
+          "count_sum": 2373191,
+          "by_kind": {
+            "1": {
+              "cpu_ns": 2488135038,
+              "calls": 34
+            },
+            "2": {
+              "cpu_ns": 72610097,
+              "calls": 1
+            },
+            "3": {
+              "cpu_ns": 86390599,
+              "calls": 1
+            }
+          },
+          "count_unit": "native_owners"
+        },
+        "finalmark_all_object_enumeration": {
+          "calls": 1,
+          "cpu_ns": 615810,
+          "wall_ns": 614706,
+          "count_sum": 86680,
+          "by_kind": {
+            "3": {
+              "cpu_ns": 615810,
+              "calls": 1
+            }
+          },
+          "count_unit": "enumerated_candidates"
+        },
+        "finalmark_discover_marked_references": {
+          "calls": 1,
+          "cpu_ns": 62447118,
+          "wall_ns": 63088121,
+          "count_sum": 86680,
+          "by_kind": {
+            "3": {
+              "cpu_ns": 62447118,
+              "calls": 1
+            }
+          },
+          "count_unit": "enumerated_candidates"
+        }
+      },
+      "worker_cpu_outside_contained_pauses_ns": 11818667,
+      "barrier_counters": {
+        "barrier_abi_cumulative": {
+          "scope": "partial entry coverage, counts only; no barrier CPU inference",
+          "process_lifetime_final": {
+            "write_pre_calls": 5599314,
+            "array_copy_pre_calls": 15,
+            "weak_load_calls": 142
+          },
+          "approximate_timed_count_bounds_from_snapshots": {
+            "write_pre_calls": {
+              "lower": 4815076,
+              "upper": 5028812
+            },
+            "array_copy_pre_calls": {
+              "lower": 0,
+              "upper": 4
+            },
+            "weak_load_calls": {
+              "lower": 0,
+              "upper": 24
+            }
+          },
+          "snapshot_count": 41
+        },
+        "core_enqueue_node_cumulative": {
+          "scope": "partial entry coverage, counts only; no barrier CPU inference",
+          "process_lifetime_final": {
+            "image_root_skips": 83,
+            "logged_or_lost_claim_returns": 4530724,
+            "slow_entered": 1068517
+          },
+          "approximate_timed_count_bounds_from_snapshots": {
+            "image_root_skips": {
+              "lower": 0,
+              "upper": 4
+            },
+            "logged_or_lost_claim_returns": {
+              "lower": 3852053,
+              "upper": 4023042
+            },
+            "slow_entered": {
+              "lower": 963207,
+              "upper": 1005951
+            }
+          },
+          "snapshot_count": 41
+        }
+      }
+    },
+    {
+      "label": "attribution-v5-benchmark-v4-cache-2x",
+      "status": "failed",
+      "diagnostic_only": true,
+      "raw_logs": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/attribution-v5-benchmark-v4-cache-2x/stderr.log",
+      "error": "AssertionError('ART process failed')",
+      "timed_attribution_available": false,
+      "pre_timing_oom": true
+    },
+    {
+      "label": "attribution-v5-benchmark-v4-cache-4x",
+      "status": "failed",
+      "diagnostic_only": true,
+      "raw_logs": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/attribution-v5-benchmark-v4-cache-4x/stderr.log",
+      "error": "AssertionError('ART process failed')",
+      "timed_attribution_available": false,
+      "pre_timing_oom": true
+    }
+  ]
+}

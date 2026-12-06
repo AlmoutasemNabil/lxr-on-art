@@ -1,0 +1,14 @@
+{"event":"compiled","name":"single","bytes":349}
+{"event":"compiled","name":"nullStore","bytes":250}
+{"event":"compiled","name":"self","bytes":62}
+{"event":"compiled","name":"bounds","bytes":265}
+{"event":"compiled","name":"partialFail","bytes":540}
+{"event":"compiled","name":"typeStore","bytes":349}
+{"event":"compiled","name":"redundant","bytes":1187}
+{"event":"compiled","name":"carry","bytes":905}
+{"event":"compiled","name":"clear","bytes":301}
+{"event":"compiled","name":"publish","bytes":1275}
+{"event":"gc_root_overlap","attempt":0,"both_null_completed_pauses":16,"collections_during_invoke":16}
+{"event":"compiled_store_contention","worker0_calls":8,"worker1_calls":8,"gc_delta":8}
+{"event":"image_array_fallback","owner":1880310880,"same_reference":true}
+{"event":"correctness","passed":true,"mode":"optimized"}

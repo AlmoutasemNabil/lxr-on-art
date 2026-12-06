@@ -1,0 +1,5 @@
+{"event":"timing_seed","seed":835029184671}
+{"event":"compiled","name":"single","bytes":275}
+{"event":"compiled","name":"clearSource","bytes":176}
+{"event":"mutation_graph_promoted","case":"weak-java","mode":"conservative","counts":[1,0,0,0],"black_owner":8268288,"source":8268304,"target":8268360,"cycle_peer":8268376}
+{"event":"controlled_store_completed","case":"weak-java","mode":"conservative","compiled_prewrites":2}

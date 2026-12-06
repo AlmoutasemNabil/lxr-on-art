@@ -1,0 +1,175 @@
+Integrating LXR with ART: Collector Contracts, Correctness Evidence, and a Negative Exploratory Result
+
+Research draft. Human authorship and acknowledgements remain to be supplied before submission.
+
+Abstract
+
+{{abstract}}
+
+Motivation
+
+A collector port crosses a runtime boundary whose obligations extend beyond the algorithm's managed-object graph. ART exposes native metadata, boot-image objects, system roots, reference-processing machinery, and compiled as well as interpreted stores. A collector may preserve its intended graph invariants in an isolated model yet violate them when a runtime can expose a weak target or mutate an edge outside ordinary Java field stores. Conversely, a conservative integration can preserve reachability while imposing repeated work that dominates pauses.
+
+LXR combines deferred, coalescing reference counting with concurrent tracing for cyclic garbage and a storage organization inherited from Immix. Its published evaluation and subsequent experience report concern different runtime and deployment contexts. We take that algorithmic foundation as prior work, not a contribution of this case study. {{cite_lxr}} {{cite_immix}}
+
+Existing MMTk–ART bindings and published ART evaluations also precede this work. Our contribution is the recorded contract implementation, fault-sensitive correctness evidence, and diagnosis of a restricted prototype that failed a locally recorded continuation gate. We make no first-integration claim. The empirical question is whether the selected native-owner and metadata changes make this particular prototype worth continuing under the declared criteria; it is not whether reference counting is generally preferable to tracing. {{cite_art_binding}} {{cite_mobile_energy}}
+
+Design
+
+Collector and runtime boundary
+
+The exercised configuration enables ordinary RC collections and concurrent tracing with Initial and Final pauses, plus a stop-the-world Full fallback. It disables nursery and mature evacuation and parallel GC work. It also uses an eager rather than lazy decrement profile. These restrictions reduce the scope of the port and remain restrictions on interpretation. The recorded platform is {{platform_description}}; workload processes run interpreted with JIT disabled. The compiled fixtures described below establish selected store-path contracts, not compiled application performance.
+
+The Rust collector and C++ runtime communicate through a versioned upcall interface. The source artifact records layout checks, native rebuild receipts, feature selections, and source fingerprints. Agreement on object identity, slot representation, owner liveness, and the collector phase is part of correctness, not merely a foreign-function-interface implementation detail.
+
+Barrier contracts
+
+| Boundary | Required contract in this integration | Failure the contract prevents |
+|---|---|---|
+| Managed reference replacement | Read and record the overwritten reference before publishing the new value. Coalesced RC logging must retain the appropriate old/current edge information; concurrent marking must also preserve the SATB obligation. | Lost decrements, missed newly referenced edges, or loss of the tracing snapshot. |
+| Compiled stores and array mutation | Conservative, optimized, and inline paths must implement the same logical prewrite contract. Bulk and array stores must not bypass it. Process and heap-window guards precede metadata access. | A fast path that appears correct in an allocation-free loop but omits a collector obligation. |
+| Native owner mutation | The owner remains live, the appropriate mutator exclusion is held, and mutation plus dirty notification contains no intervening safepoint. Native cleanup under exclusive access has the corresponding notification obligation. | A stale native-edge snapshot or notification through an invalid/reused owner identity. |
+| Weak exposure | A target returned by Reference.get() or a JNI weak-global read during marking must receive the required marking treatment before it is published strongly. | Reclamation of an object made strongly reachable by the application during the tracing cycle. |
+| Tracing completion | Drain pending barrier work and native<ROOT_HOME> obligations before reference processing and reclamation; phase transitions cannot silently drop those obligations. | Apparent termination with unprocessed reachability work. |
+
+The supported compiled subset uses conservative helper calls, guarded optimized calls, and inline store fixtures. These paths are correctness mechanisms in this artifact; the throughput workloads are interpreted. The study does not establish complete coverage of arbitrary compiler-generated allocations, calls, JNI behavior, or all ART execution modes.
+
+Native owners and the remembered set
+
+The original integration maintained native-edge snapshots broadly enough to include ordinary objects with empty native views. Repeatedly refreshing this population imposed work even when the relevant native edges had not changed. The revised design identifies native-capable owners, including Class, DexCache, ClassLoader, and Reference objects, and retains nonrooting owner identities in a coalescing dirty set. Promotion captures the current native view. An RC pause refreshes selected dirty, tracked owners and reconciles edge multiplicity with the prior snapshot.
+
+The dirty-only rule has explicit exceptions. Initial, Final, and Full boundaries refresh all tracked native owners. The next retaining pause after Final or Full restores unchanged Reference leases before old root/field decrements are processed. Retirement removes native snapshots and dirty identities before addresses can be reused. The remembered identities do not themselves make an owner a strong root. The current nonmoving restriction is significant: supporting relocation would require preserving these identity and update obligations under movement.
+
+Native notifications cover reference writes, class-related publication, image class-root publication, temporary-class retirement, and JIT MethodType-root installation/removal. JIT ownership is associated with the actual holding class, with holder lookup outside JIT locks and cleanup before metadata is freed. JVMTI redefinition/retransformation and managed fork are explicitly unsupported; obsolete-method aliases and lifecycle transitions are not treated as solved by the finite test suite. Boot-image roots retain their complete per-pause scan.
+
+Reference handling
+
+Soft, weak, and phantom references and finalizers are processed at tracing Final/Full boundaries. RC-only intervals retain referents through explicit leases rather than implementing independent RC-time reference processing. This is a documented semantic and memory-retention limitation of the configuration. The reference-phase bridge distinguishes deferred retention from tracing discovery, and temporary processing state is valid only in the appropriate stopped-world phase. The OOM path must still clear eligible soft references before reporting exhaustion. The suite tests that observable condition; it does not establish general resource-finalization latency bounds.
+
+Correctness Method and Findings
+
+We combine focused model tests, native ART controls with deliberate omissions, and ungated stress. These forms of evidence answer different questions. Focused tests make ownership and phase-transition invariants observable. Gated concurrent fixtures force a relevant interleaving and ask whether the oracle detects the intentionally broken contract. Ungated stress exercises uncontrolled interleavings but cannot prove absence of a race.
+
+The final native controls were run in debug and release configurations with diagnostic audit and heap-sanity instrumentation. There were {{controls_total}} expected outcomes: {{controls_clean}} clean controls and {{controls_faults}} planned omission faults, with {{controls_unexpected}} unexpected failures. The following grouping is generated from the individual control receipts rather than inferred from a nominal test count.
+
+{{control_table}}
+
+The compiled SATB mutation disables the relevant marking obligation only while marking is active. The native oracle identifies premature retirement of the strongly published target. Java weak-read and JNI weak-global controls expose a weak target during marking, publish it strongly, remove the weak holder, and complete tracing. Their deliberate exposure omissions are expected to trigger the same type of target-specific premature-reclamation evidence. The original failed executions remain in the artifact; an expected failure is not counted as a clean execution.
+
+A separate focused mutation replaced native-owner dirty notification with a no-op. It failed with the saved assertion {{dirty_assertion}} and process exit {{dirty_exit}}. That assertion detects failure to reclaim the stale native child. It is evidence of reclamation sensitivity, not evidence that this particular mutation detected premature reclamation. Final-source focused metadata and RC/concurrent-transition checks recorded {{focused_tests}} passing tests.
+
+The release ungated run used {{stress_workers}} application threads and allocation pressure, without the scheduling gate. It lasted {{stress_seconds}} seconds and completed {{stress_rc}} RC pauses, {{stress_initial}} Initial pauses, {{stress_final}} Final pauses, and {{stress_full}} Full collections. Every completed tracing cycle had a nonempty heap-sanity traversal: {{stress_sanity}} checks for {{stress_cycles}} completed cycles, with {{stress_failures}} unexpected failures, or {{stress_failure_rate}} per {{stress_rate_denominator}} cycles. The master seed was {{stress_seed}}; derived thread seeds are recorded in the supplied receipts. Logged concurrent work overlapped application progress. Full coverage comes from separate controls and the soft-reference test, not this stress run.
+
+The soft-reference test observed {{soft_uncleared}} uncleared soft references at the first caught OOM. Its native log recorded {{soft_full}} completed Full collections with sanity checking. This result establishes the tested endpoint, not a general proof about every allocation-failure path.
+
+The audit-off measurement artifact does not run these fault-oracle hooks. The diagnostic and measurement variants share the frozen source but differ in compiled instrumentation. We therefore do not claim that a diagnostic control pass exhaustively validates the measurement configuration. The journal also records harness failures: a missing checker dependency stopped an initial control launch before native execution, and an interleaved GC log split a Java OOM header and caused an overly strict classifier to reject it. The classifier correction retained the original attempt and its raw output, and did not turn the OOM into a successful run. These are distinguished from collector failures and deliberate faults.
+
+Exploratory Measurements
+
+Protocol and the failed gate
+
+The hypothesis and stopping rules were recorded locally before the bounded round. The artifact contains the original protocol and its hashes; this was not an independently timestamped public registration. The following text is inserted verbatim from that file, including its original spacing.
+
+{{pre_registration}}
+
+The gate evaluates RC-only pause medians, separately from the table of all GC pauses. It requires the declared per-process and pooled conditions, completion at the original low cap, and the independent correctness evidence. Missing RC observations cannot establish a pass. Both measured continuation conditions failed; engineering stopped rather than changing the criterion, recalibrating the denominator, or selectively replacing failed processes.
+
+{{gate_table}}
+
+Workloads and execution
+
+The campaign uses object churn, a linked structure with turnover, and a bounded cache with eviction. They allocate during the measured region. They use {{live_nodes}} configured live nodes, {{payload_bytes}} payload bytes, {{warmup_ops}} warmup operations, and {{timed_ops}} timed operations per process. There are {{replicates}} fresh processes per collector/workload/cap cell, {{campaign_total}} processes overall. Every sample uses a fresh interpreter/ART process and isolated application-data directory; collector containers persist between samples. The original seed assignment and serial order were retained. There were {{campaign_passed}} successful processes and {{campaign_failed}} retained failures, all cache OOMs at the low LXR cap. There were {{checksum_matched}} matching cross-collector checksum pairs and {{checksum_incomplete}} incomplete pairs caused by those failures.
+
+The fixed heap basis is {{heap_basis_bytes}} bytes, comprising the recorded aligned-graph estimate and charged bootstrap allowance with page rounding. It excludes boot-image mappings and is not a proven minimum live or executable heap. The caps are {{heap_caps_bytes}} bytes, corresponding to {{heap_ratios}} times that unchanged basis. LXR charges remaining side metadata to its cap; stock mark-sweep bounds managed allocation while other collector memory may lie outside that cap. Equal requested caps therefore do not imply equal object capacity or total footprint.
+
+The environment is a Docker Desktop Linux VM, with affinity to VM CPUs {{cpu_affinity}} and without pinned host frequency. The observed LXR GC-worker count per successful measurement process is {{gc_workers}}. The stock mark-sweep runs use the recorded constrained worker settings, not an assumed default production configuration. CMC could not provide a valid baseline in this environment: the saved probe could not use the required userfaultfd facility and did not complete a valid CMC run. We do not substitute the resulting fallback for CMC or infer a CMC comparison from mark-sweep.
+
+Measures and results
+
+Wall and process CPU time use native clock deltas across the timed region, including collections there. LXR GC CPU is the GC-worker clock delta; mutator barrier work remains outside that numerator. The stock measurement uses ART's collector CPU accounting with constrained worker settings. GC CPU share is the median of per-process ratios, not a ratio of pooled sums. The supplied machine-readable summary also records process CPU time and metric sample counts.
+
+Pause quantiles pool individual pauses within each successful cell using nearest rank; pause-rich processes receive more weight. LXR's recorded interval starts before suspension and ends before resumption, excluding the resume operation itself; stock pause values come from ART's GC log. RSS is the median process high-water reading through the end-of-timing snapshot, including startup and warmup. It is neither average RSS nor a timed-window-only peak. No timing or memory value is imputed for an OOM cell.
+
+{{measurement_table}}
+
+The successful-cell RC-only median range was {{rc_min_ms}}–{{rc_max_ms}} ms, above the strict {{rc_threshold_ms}} ms criterion. Cache completed {{cache_low_passed}}/{{replicates}} LXR processes at the original {{low_ratio}}× cap. Within each complete, checksum-matched comparison, LXR had greater wall time, longer pooled median pauses, and greater RSS than mark-sweep. The artifact retains the full distribution samples; these descriptive summaries are not a confidence interval or a production latency guarantee.
+
+Cost Attribution Before and After
+
+Separate diagnostic profiles used matched churn/list processes at the original larger cap. The before profile contains {{profile_before_processes}} processes and {{profile_before_rc}} fully contained timed RC pauses; the after profile contains {{profile_after_processes}} processes and {{profile_after_rc}} such pauses. Endpoint checksums and graph sizes matched. A nested timer stack charges each interval exclusively to its innermost scope; the per-pause CPU and wall partitions conserve their measured totals. Conservation establishes complete attribution within that boundary, not negligible instrumentation overhead.
+
+{{profile_tables}}
+
+Native-owner rescanning cost {{native_before_ms}} ms of mean exclusive GC-worker CPU per RC before the changes and {{native_after_ms}} ms afterward. Together with the baseline image scan, the repeated scans account for {{repeated_scans_before_ms}} ms per RC in that diagnostic profile. Native-owner visits changed from an average of {{native_visits_before}} per RC to {{native_visits_after_total}} across {{profile_after_rc}} after-profile pauses. The remaining image-root scan cost {{image_after_ms}} ms per RC and contributed {{image_after_share}}% of after-profile worker CPU. Its {{image_packets_per_rc}} packets per pause repeat over the registered image corpus. Suspension and unattributed scheduler work were small in this accounting.
+
+The native-owner capability filter, remembered set, and metadata correction were combined in the final candidate. Collection frequency and work per pause also changed. The profiles therefore do not isolate independent causal effects or justify subtracting diagnostic times from application wall time. Clock, stack, map and log overhead is included; no separate overhead correction was measured. The separate unprofiled campaign determines the continuation gate.
+
+For the previously completing larger-cap LXR cells, the historical and final campaign medians are shown below. Previously failing cells have no historical timing baseline. These cross-round observations also include host/VM variability, and must not be presented as an isolated speedup due to the remembered set.
+
+{{historical_table}}
+
+Capacity Findings
+
+The pre-correction diagnoses used the remembered-set diagnostic build, not an identical historical measurement binary. All diagnosed workloads failed an aligned {{pre_oom_aligned}}-byte byte-array allocation at the original low cap. The following counters are taken at the captured failure, not reconstructed from elapsed time or RSS.
+
+{{pre_capacity_table}}
+
+The unused forwarding-pointer table was removed from per-space mapping and charging only under the strictly nonmoving/no-evacuation configuration. Forwarding bits remain because liveness queries require them. Other metadata and global virtual-address reservations remain. An accounting correction does not imply an equal reduction in measured RSS.
+
+The post-correction diagnostic cache failure was an aligned {{post_oom_aligned}}-byte Node allocation before the timed window; available markers cannot distinguish setup from warmup more precisely. Of a {{oom_budget_pages}}-page budget, {{oom_used_pages}} pages were charged used, {{oom_reserved_pages}} reserved, and {{oom_collection_reserve}} held as collection reserve. Only {{oom_available_pages}} pages, or {{oom_available_kib}} KiB, were available. The allocator needed a {{block_kib}} KiB data block spanning {{block_pages}} pages, before remaining metadata charges. The reported {{oom_free_pages}} free pages included collection reserve and were not all allocation headroom.
+
+This evidence establishes an immediate budget/refill shortfall. It does not establish the underlying live occupancy, fragmentation, or a leak. Reported live-byte counters were uninformative despite nonempty observed maps. We preserve them as invalid live-occupancy evidence rather than interpreting them as an empty heap.
+
+The independent completion search retained the original workload and basis and used {{minimum_seeds}} fixed seeds per cap. It completed {{minimum_attempts}} actual process attempts across {{minimum_caps}} tested caps, with {{minimum_passes}} completions and {{minimum_ooms}} OOMs. The adjacent brackets are {{minimum_resolution}} bytes apart.
+
+{{minimum_table}}
+
+These are the smallest tested caps completing every chosen seed, not mathematical minima or guarantees for unobserved runs. The lower cache neighbor completes only part of its seed set. Search processes are excluded from the measurement table; large-cap completion probes need not contain timed GC. Very small completing heaps can force frequent Full collections and poor throughput. Completing at a small cap is not itself a pause or memory advantage.
+
+Limitations
+
+The configuration omits evacuation, parallel workers and lazy decrement processing, and the integration keeps repeated image scanning and FinalMark heap enumeration. Unsupported JVMTI and fork modes narrow the domain. These costs and restrictions must not be attributed to LXR in general. Core availability of a collector also does not establish complete support in a particular runtime binding. {{cite_mmtk_status}}
+
+The measurements use interpreted synthetic workloads in a VM, with host scheduling and frequency confounders, a limited fixed heap sweep, and no valid CMC baseline. They do not measure Android application response time, UI jank, device energy, multi-application behavior, or broad compiled workloads. Cross-collector heap accounting differs. RSS includes startup; pause intervals are instrument-specific; the CPU numerator excludes mutator-side barrier work. The study does not provide a full accounting of barrier fast-path versus slow-path execution in realistic compiled programs.
+
+Correctness evidence is finite and configuration-specific. Gated mutations demonstrate that selected oracles detect selected broken contracts. Ungated stress has recorded seeds and per-cycle checks, but does not establish exhaustive interleaving coverage or a statistical upper bound on failure probability. The measurement variant lacks the diagnostic fault hooks. The overall historical journal includes harness, build, capacity, and deliberate-fault events; its row count is not a count of distinct collector defects.
+
+The changes were developed and evaluated with AI assistance. Saved receipts, source snapshots, failed attempts, and generated claims improve inspectability but are not independent replication. The protocol was recorded locally, not independently notarized. Raw evidence and verified prior work limit the claims; neither generated prose nor passing harness summaries substitutes for review of those materials.
+
+What a Fair Evaluation Would Require
+
+A comparison capable of answering the broader collector question would require a supported ART integration with complete native/compiled barrier coverage, valid reference semantics, and the intended LXR evacuation and decrement policies. Parallelism should be evaluated as a controlled variable for both collectors rather than assumed beneficial on mobile hardware. The published mobile evaluations show why device and workload context matters. {{cite_mobile_energy}} {{cite_mobile_method}}
+
+It would use bare-metal Linux and representative ARM Android targets, documented CPU-affinity/frequency/thermal controls, comparable optimized builds, and a functioning production CMC baseline alongside relevant tracing collectors. Compiler coverage must include allocation, fields, arrays and calls in realistic programs, with consistent warmup and AOT/JIT policy. Workloads should include established Java suites and Android applications with collection inside the measured region, under multiple heap and process-memory budgets.
+
+The measurement plan should declare hypotheses and stopping rules before execution, preserve every attempted process, separate diagnostics from measurement, and compare matched workload outcomes. It should measure total wall/process CPU, collection pauses and tails, peak and average memory, mutator/collector work, and dynamic barrier paths with overhead controls. It should isolate changes where causal attribution is intended and retain source, environment and executable provenance for replication. This section states requirements; no such additional engineering or experiment was performed after the failed gate.
+
+Related Work
+
+LXR and its lineage. {{cite_lxr}} presents the collector and an OpenJDK evaluation; the associated {{cite_lxr_artifact}} archives reusable implementation material. Deferred/coalescing reference counting has prior Java work, including {{cite_rc_lineage}}, and LXR inherits the mark-region storage lineage of {{cite_immix}}. This study introduces neither a collector algorithm nor a new reference-counting model.
+
+Prior MMTk work on ART. The verified {{cite_art_binding}} describes an existing binding, headless and device support, and several collectors. Its public support list does not name LXR, but that omission cannot establish absence of an experimental branch or prior implementation. The local source provenance records dependence on this binding. {{cite_mobile_energy}} is the closest verified published comparison: it evaluates MMTk Immix and SemiSpace against ART CC/CMC with physical-device, application and compilation controls. Our case differs in collector, binding obligations, correctness probes, and the deliberately limited VM-based exploratory measurement. It does not supersede that evaluation.
+
+Mobile methodology. {{cite_mobile_method}} studies ART memory-management evaluation in its mobile setting. The methodological differences help explain why this draft makes no device, energy or UI-performance claim. Official ART {{cite_art_debug}} documents verification and GC debugging, while the {{cite_art_types}} confirms collector identities and build-dependent defaults; the exact tested baseline must be identified rather than inferred from a living overview page.
+
+Integration experience. {{cite_productization}} records LXR adaptation toward industrial workload requirements and explicitly notes that the collector was not yet in production. Its results cannot be transferred to this restricted ART port. Official {{cite_porting}} likewise documents runtime-specific obligations, including ART-related integration concerns. Our contribution is a reproducible account of the contracts exercised here and why this bounded attempt stopped.
+
+Search boundary. The verified search found existing MMTk-on-ART implementation and published evaluation. It did not verify a specific LXR-on-ART paper or thesis. The search was bounded to accessible indexed primary sources and did not exhaust private branches, historical branches, unindexed theses or citation databases. We make no absence-based novelty claim. The supplied related-work record lists links, verification notes and search coverage.
+
+Artifact and AI-Use Disclosure
+
+Implementation, experiments, data analysis, and drafting were AI-assisted under human direction. Human contributors remain responsible for reviewing the manuscript, source, citations, licensing decisions and publication claims. The draft does not assign authorship to an AI system or infer a human author list from local machine account names.
+
+All numerical claims, tables, the abstract, and the verbatim protocol excerpt are generated from saved result records or verified bibliographic records. The generator rejects literal numeric prose in its narrative templates and emits a provenance map for inserted values and a token-level map for numeric text. Unit conversions and aggregation formulas are recorded. Numeric identifiers in source paths, hashes, dates and bibliographic links are distinguished from empirical estimates. No collector or benchmark is executed by the paper generator.
+
+The release candidate includes upstream-based source patches, harness and fixture source, compact results, manifests and licences; scrubbed raw logs are packaged separately for a later repository deposit. Public copies may redact local path identifiers; those transformations must be listed with original/public hashes and must not alter empirical numeric values. Saved build recipes preserve the historical environment requirements. Patch application checks and manuscript regeneration are separate from a fresh runtime rebuild; engineering remains stopped. Component-specific licence texts and the release inventory govern distribution, not a blanket assertion that all files have the same licence.
+
+{{artifact_status}}
+
+Evidence map
+
+{{evidence_map}}
+
+References
+
+{{bibliography}}

@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "scope": "diagnostic_post_change_profile_only",
+  "runtime_processes": 4,
+  "timed_rc_pauses": 42,
+  "every_pause_cpu_wall_conserved": true,
+  "baseline_checksum_and_graph_match": true,
+  "prepared_input_hashes_unchanged": true,
+  "ranking": "final-profile-ranking.json",
+  "findings": "FINAL-PROFILE-FINDINGS.txt",
+  "collector_receipt": "collector-final-profile-v1-release/receipt.json",
+  "no_policy_changes": true,
+  "no_sweep_or_campaign_started": true,
+  "owned_builds_or_runtime_active": false,
+  "root_minimum_sweep_started_after_profiles": true,
+  "change_scope": "combined remembered-set/capability and metadata changes; individual effects not isolated",
+  "baseline_timed_rc_pauses": 136,
+  "post_timed_rc_pauses": 42
+}

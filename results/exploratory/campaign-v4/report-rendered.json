@@ -1,0 +1,45 @@
+{
+  "completed_utc": "2026-11-21T00:11:09.676222+00:00",
+  "measurement_counts": {
+    "passed": 80,
+    "failed": 40,
+    "missing": 0,
+    "invalid": 0,
+    "incomplete": 0
+  },
+  "paired_checksums": {
+    "incomplete": 40,
+    "matched": 20
+  },
+  "failure_timing": {
+    "before_timing": 40
+  },
+  "artifact_identity_counts": {
+    "dex_sha256": {
+      "be890e24057dfc17d4ab3d5cb4bbcec045889ba8b7d0b7fc0e92aca67fcbeaa6": 120
+    },
+    "runner_sha256": {
+      "6366de281df3cfff38b0209a45e871ad1328c375423dcc54095f914fb677c32e": 120
+    },
+    "context_sha256": {
+      "e91180c20547f17ffb8455d9a615878cf0433506c6fc163ac37c970536eff821": 120
+    },
+    "collector_sha256": {
+      "c580ef629c2f655746130c74370e1e36058c46495a0900fc0d3c806284923161": 60
+    }
+  },
+  "paired_cell_ratios": {
+    "churn": {
+      "wall_ratio": 1.5031426877902585,
+      "rss_ratio": 1.392895318178579,
+      "pooled_p99_ratio": 92.94005019642077
+    },
+    "list": {
+      "wall_ratio": 1.4980481560825951,
+      "rss_ratio": 1.3758615685989988,
+      "pooled_p99_ratio": 132.350863322884
+    }
+  },
+  "diagnostic_processes": 6,
+  "scope": "exploratory_handicapped_container; no CMC result; exact measurement48 unmet"
+}

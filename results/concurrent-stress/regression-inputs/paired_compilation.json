@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "status": "compiled_not_executed",
+  "started_ns": 1794408602301063000,
+  "workspace_root": "<WORKSPACE>",
+  "compiled_root": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy",
+  "sources": [
+    {
+      "path": "<WORKSPACE>/benchmarks/java/ArcBench.java",
+      "sha256": "e12dcc0d1362ad8c81a8f550dcee37093260511739b07285efa80c655a5b7ae4"
+    },
+    {
+      "path": "<WORKSPACE>/benchmarks/java/ArcSemantics.java",
+      "sha256": "730fad551a2585694878469bd433f9e2d1250ca1a7c0e9bc5375dfca5bdbde06"
+    },
+    {
+      "path": "<WORKSPACE>/benchmarks/java/HeadlessReferenceSmoke.java",
+      "sha256": "14870bcd5adbc2d7eb1b94f213729c0df730e79dc7f199f2a5d64649689da743"
+    },
+    {
+      "path": "<WORKSPACE>/benchmarks/java/HeadlessBench.java",
+      "sha256": "69062be1204d83ff42ad9bf13da2237537c8208a48d82e7f01c4bfa345572852"
+    },
+    {
+      "path": "<WORKSPACE>/experimental/lxr-art/java-smoke/HeadlessLoaderPayload.java",
+      "sha256": "c0dfc0542188e2a6e6f38dda600f8388d7febd48509658341fc6a81aa9c51fdf"
+    }
+  ],
+  "supporting_inputs": [
+    {
+      "path": "<WORKSPACE>/tools/run-headless-comparison.py",
+      "sha256": "4a77a599134ae173c2279107bb6bdf8cf40c863411024b310be6f85c4a987dfc"
+    },
+    {
+      "path": "<WORKSPACE>/experimental/lxr-art/java-smoke/verify.py",
+      "sha256": "6333a6ab768f3409389ff5eddcacac34b6ce8dc347863fe6af6e848f73ba5808"
+    },
+    {
+      "path": "<WORKSPACE>/experimental/lxr-art/java-smoke/Android.bp",
+      "sha256": "65d5b3e26df10b33c05edc218b74d4ccf9fb117726fd23025ca9902c239667d5"
+    },
+    {
+      "path": "<WORKSPACE>/experimental/lxr-art/java-smoke/headless_reference_smoke_jni.cc",
+      "sha256": "0dab0aead2dcefb34356c65de0a4f9900a15ffe5419aa023c89b06a0c2e472dd"
+    },
+    {
+      "path": "<WORKSPACE>/benchmarks/headless-comparison-protocol.json",
+      "sha256": "9de94a41c37e7d5acd0a5668080406942757ca898c6fb8c7857b86798988df14"
+    },
+    {
+      "path": "<WORKSPACE>/tools/validate-benchmarks.py",
+      "sha256": "8ea73724efa59ca84d0637e1571d4e90ab17e99ca4c42561485539d4c9f4a508"
+    },
+    {
+      "path": "<WORKSPACE>/tools/host_art_boot.py",
+      "sha256": "608515f0ebcf22209aab5400606420c914dce0801fe76641343b22c349834f55"
+    }
+  ],
+  "tools": [
+    {
+      "path": "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+      "sha256": "a083e86d1790a6454e19b0cad14f0a1a60a185c93f9eba596a34dacbd294de02"
+    },
+    {
+      "path": "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+      "sha256": "f8d288a5a7fa072fd68e177f82353ee3dcf38c38d8c62c8017eef729bb2d785c"
+    },
+    {
+      "path": "<USER_HOME><ANDROID_SDK>/sdk/build-tools/36.0.0/lib/d8.jar",
+      "sha256": "4097ff9c46c185c6e7214da7fe9b1befb5adeea5cc9ca349270e0249904f9240"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+        "--release",
+        "11",
+        "-Xlint:all",
+        "-h",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/jni-headers",
+        "-d",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/ArcBench.java",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/ArcSemantics.java",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/HeadlessReferenceSmoke.java",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/HeadlessBench.java"
+      ],
+      "exit_code": 0,
+      "started_ns": 1794408602347652000,
+      "ended_ns": 1794408603325439000,
+      "log": {
+        "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main-0.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+        "-cp",
+        "<USER_HOME><ANDROID_SDK>/sdk/build-tools/36.0.0/lib/d8.jar",
+        "com.android.tools.r8.D8",
+        "--min-api",
+        "28",
+        "--output",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/dex",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/ArcBench$Node.class",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/ArcBench$VolatileSlots.class",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/ArcBench.class",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/ArcSemantics$Node.class",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/ArcSemantics.class",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/HeadlessBench.class",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/HeadlessReferenceSmoke$Finalizable.class",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/HeadlessReferenceSmoke$Node.class",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/HeadlessReferenceSmoke.class"
+      ],
+      "exit_code": 0,
+      "started_ns": 1794408603327771000,
+      "ended_ns": 1794408604422898000,
+      "log": {
+        "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main-1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+        "--release",
+        "11",
+        "-Xlint:all",
+        "-h",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/jni-headers",
+        "-d",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/classes",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/HeadlessLoaderPayload.java"
+      ],
+      "exit_code": 0,
+      "started_ns": 1794408604424596000,
+      "ended_ns": 1794408605037832000,
+      "log": {
+        "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload-0.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+        "-cp",
+        "<USER_HOME><ANDROID_SDK>/sdk/build-tools/36.0.0/lib/d8.jar",
+        "com.android.tools.r8.D8",
+        "--min-api",
+        "28",
+        "--output",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/dex",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/classes/HeadlessLoaderPayload$Helper.class",
+        "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/classes/HeadlessLoaderPayload.class"
+      ],
+      "exit_code": 0,
+      "started_ns": 1794408605039157000,
+      "ended_ns": 1794408605770506000,
+      "log": {
+        "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload-1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "scope": "Compilation only; no collector execution",
+  "outputs": {
+    "main": {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/dex/classes.dex",
+      "sha256": "bbb72c47b333b69fe5d230a41b5530f2f8f6b5f7ce2e1fca8ec68834e0eedd19"
+    },
+    "payload": {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/dex/classes.dex",
+      "sha256": "6c570b0206aefac12e3e444da69e5c00b9d15cd43b6ec7e94e23649b61c78c34"
+    }
+  },
+  "copied_sources": [
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/ArcBench.java",
+      "sha256": "e12dcc0d1362ad8c81a8f550dcee37093260511739b07285efa80c655a5b7ae4"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/ArcSemantics.java",
+      "sha256": "730fad551a2585694878469bd433f9e2d1250ca1a7c0e9bc5375dfca5bdbde06"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/HeadlessBench.java",
+      "sha256": "69062be1204d83ff42ad9bf13da2237537c8208a48d82e7f01c4bfa345572852"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/HeadlessReferenceSmoke.java",
+      "sha256": "14870bcd5adbc2d7eb1b94f213729c0df730e79dc7f199f2a5d64649689da743"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/HeadlessLoaderPayload.java",
+      "sha256": "c0dfc0542188e2a6e6f38dda600f8388d7febd48509658341fc6a81aa9c51fdf"
+    }
+  ],
+  "class_files": [
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/ArcBench$Node.class",
+      "sha256": "a459c887cd2319845c5332be93981489e754c6603cfa65f9818f906bbec349d2"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/ArcBench$VolatileSlots.class",
+      "sha256": "00ba7912b3c3e1228f35d4ccf6a6fa13aa8f8951dcf9b18396dffa6d111bd25e"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/ArcBench.class",
+      "sha256": "b69c00e2d39f4a01084810daad709d685d4a7d4e3306b42472a0995227bfbefa"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/ArcSemantics$Node.class",
+      "sha256": "dbd99256764cdf52b349225fd6e649a0b6ec01811c7cb797d94a3fd5fa5d3788"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/ArcSemantics.class",
+      "sha256": "a62cf1a38841d2883806ab0fd851f582894097632f7b861b7d61fc3da2b333c2"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/HeadlessBench.class",
+      "sha256": "5ec0a5079ddd41e18535a1412cf53b599c929d1167cfb4086b85d3ca52e262b6"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/HeadlessReferenceSmoke$Finalizable.class",
+      "sha256": "7145c9860630a21e1f5f3b8a113a1526d1638e6c7fd468508bfb2467c941e5df"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/HeadlessReferenceSmoke$Node.class",
+      "sha256": "410dce9b487fa0fd63f21eeeab6d2407ef2bd6fe7377d0505c31da77d0ee4cf8"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/classes/HeadlessReferenceSmoke.class",
+      "sha256": "936d243d87e3f6f4701f11387062270c2d3161cc055af9c2715ff5eded4f649b"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/classes/HeadlessLoaderPayload$Helper.class",
+      "sha256": "c4c3d95d533c4d50a21b53d45ac51854d40d34a98b01f75975043b6259164451"
+    },
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/payload/classes/HeadlessLoaderPayload.class",
+      "sha256": "642918e215a120b525bcf95bd3611bd7fafc2dc6ca71191d8eec4ab7c49c038b"
+    }
+  ],
+  "jni_headers": [
+    {
+      "path": "<WORKSPACE>/results/headless-paired-compile-20261111T145001Z-stock-soft-policy/main/jni-headers/HeadlessReferenceSmoke.h",
+      "sha256": "af0103e81a343d59c62abd60705e6481ad2c7efc4e84ca5143c85a731922ddc5"
+    }
+  ],
+  "dex_classes": {
+    "main": [
+      "LArcBench$Node;",
+      "LArcBench$VolatileSlots;",
+      "LArcBench-IA;",
+      "LArcBench;",
+      "LArcSemantics$$ExternalSyntheticBackportWithForwarding0;",
+      "LArcSemantics$$ExternalSyntheticLambda1;",
+      "LArcSemantics$Node;",
+      "LArcSemantics;",
+      "LHeadlessBench;",
+      "LHeadlessReferenceSmoke$Finalizable;",
+      "LHeadlessReferenceSmoke$Node;",
+      "LHeadlessReferenceSmoke-IA;",
+      "LHeadlessReferenceSmoke;"
+    ],
+    "payload": [
+      "LHeadlessLoaderPayload$Helper;",
+      "LHeadlessLoaderPayload-IA;",
+      "LHeadlessLoaderPayload;"
+    ]
+  },
+  "ended_ns": 1794408605815176000
+}

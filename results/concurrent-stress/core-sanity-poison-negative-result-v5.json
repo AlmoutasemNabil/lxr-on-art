@@ -1,0 +1,12 @@
+{
+  "run": "core-sanity-poison-negative-v5",
+  "expected_failure": true,
+  "exit_code": 1,
+  "selected": 1,
+  "assertion": "sweep queried object size after poisoning its header",
+  "negative_core": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-poison-negative-v5",
+  "old_ordering_sha256": "0047d7ca9f5c4c1aeb9ba9000f64de22a8610dce9bde5794e742feba6e0c7d1b",
+  "new_test_sha256": "1fd8e4e0cac44ece684972b8d9d622c064b6730df2cd95c22b892050e808f42a",
+  "log": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-sanity-poison-negative-v5.log",
+  "failure_ledger": "RUN-core-sanity-poison-negative-v5"
+}

@@ -1,0 +1,63 @@
+Post-change diagnostic profile findings
+
+Exactly four approved fresh processes completed: two list and two churn, same
+benchmark-v4 seeds/work/warmup/4x heap cap as baseline profiling. No policy or input
+changes were made during execution; preparation input hashes were rechecked.
+All workload checksums and aligned graph sizes match corresponding baseline runs.
+Every pause CPU/wall partition conserves exactly. 42 fully-contained timed RC pauses:
+20 list,22 churn, versus136 RC pauses across the four baseline profiles.
+
+Baseline pooled top five EXCLUSIVE current-worker CPU contributors:
+Rank  Contributor                                   Mean ms/RC   CPU share
+   1  Native-owner rescan                              72.756     40.12%
+   2  Mature increments/promotion (KIND2)              52.096     28.73%
+   3  Registered image-root object scanning            26.326     14.52%
+   4  Nursery increments/promotion (KIND1)             16.018      8.83%
+   5  RC decrements                                    12.256      6.76%
+
+After combined remembered-set + metadata changes, pooled top five:
+Rank  Contributor                                   Mean ms/RC   CPU share
+   1  Registered image-root object scanning            26.033     60.03%
+   2  RC decrements                                     7.863     18.13%
+   3  Nursery increments/promotion (KIND1)              5.384     12.41%
+   4  Mature increments/promotion (KIND2)               2.296      5.29%
+   5  FinishRC retirement cleanup                       0.572      1.32%
+
+Top-five share: 97.19%.
+Total mean diagnostic worker CPU/RC: 43.368ms; baseline 181.327ms.
+Native-owner rescan is now0.00958ms/RC (40 owner visits across42 calls), compared
+with baseline72.756ms/RC (~65,915 visits/RC). These results follow the combined
+remembered-set/capability and metadata changes; individual causal effects were not
+isolated. No further optimization was attempted.
+
+Remaining fixed versus per-object work:
+- Registered image-root object scanning remains an observed26.033ms/RC and exactly
+  5 packets per RC (210 packets total), with the same boot-image corpus. This was
+  measured anew; it was not inferred from the baseline26.326ms. It is60.03% of
+  current RC CPU. The code still initializes/scans registered image objects and
+  their managed/native values every pause (core/src/policy/vmspace.rs:460).
+- Increment/promotion work totals7.680ms/RC across both packet variants. It scales
+  with changed slots/newly promoted graphs rather than a constant integration floor.
+  List and churn split work differently between mature/nursery packet types.
+- ProcessDecs7.863ms/RC scales with decremented/retired objects and recursive fields.
+- FinishRC retirement cleanup is0.572ms/RC. Scheduler/unscoped0.159ms/RC, native
+  suspend0.0114ms/RC and mutator flush0.00479ms/RC are not the remaining large cost.
+
+Scope/limitations:
+This is diagnostic attribution only. Clock/stack/map bookkeeping and detail logs
+have overhead which is included and was not separately isolated or subtracted.
+Exact conservation validates partitioning, not zero instrumentation overhead.
+The metadata change also altered collection frequency and work per pause; these
+per-RC comparisons are not application throughput, an isolated causal effect, or
+an official campaign result.
+Only RC pauses fully contained in the native timed windows were ranked; no
+overlapping/nested scope times were added. CPU is the one GC worker, not all
+threads or mutator barrier CPU. Resume lies outside the pre-resume pause boundary.
+
+Fresh native ABI10/11 artifacts were used; baseline phase1 ART was not used.
+Profiler DSO SHA256:714bb8ce16c036bd12ef02f12144d3f138b07ef8e45b7abc357186687b5c16d0.
+Audit/sanity/OOM off, detail on; exact archive/direct-core feature proof passed.
+Evidence: final-profile-ranking.json; final-profile-ranking-{churn,list}.json;
+final-profile-functional-comparison.json; collector-final-profile-v1-release/receipt.json;
+raw runs/post-profile-20261123-*/{run.json,stderr.log,stdout.jsonl}.
+No minimum-heap sweep or campaign was started. No containers remain owned here.

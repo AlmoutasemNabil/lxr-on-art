@@ -1,0 +1,13 @@
+{
+  "status": "verified_source_backup",
+  "phase1_complete": false,
+  "export": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/source-checkpoint-v7",
+  "backup": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-stress-source-v7-20261115.tar.gz",
+  "archive_sha256": "1f8c22953255c3d3b2ddfc3c5e19de148ab7856e8ec428a915ba36b1e8a25a52",
+  "archive_bytes": 2039250,
+  "files": 610,
+  "art_base_tree": "8869db5bd8f4aa16a97cc0be1b993cc663e44372",
+  "art_candidate_tree": "45ba78fc01a01a45423c1ffcbc2dc82df4137861",
+  "patch_reverse_check": "passed",
+  "all_archive_files_verified": true
+}

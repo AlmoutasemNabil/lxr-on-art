@@ -1,0 +1,3 @@
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"small-allocation-pressure-start","refcount":0,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":0}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"small-allocation-pressure-complete","refcount":2,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":54001664}
+{"event":"fixture_result","fixture":"lxr_rc_bringup","test":"small_allocation_pressure","status":"passed"}

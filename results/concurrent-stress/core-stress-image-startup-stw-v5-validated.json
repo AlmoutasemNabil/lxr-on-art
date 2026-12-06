@@ -1,0 +1,19 @@
+{
+  "run": "core-stress-image-startup-stw-v5",
+  "profile": "stw",
+  "selector": "mmtk::mock_test_always_live_vm_space::mock_test_stopped_image_root_startup_policy",
+  "expected": 1,
+  "selected": [
+    1
+  ],
+  "results": [
+    [
+      1,
+      0
+    ]
+  ],
+  "names": [
+    "mmtk::mock_test_always_live_vm_space::mock_test_stopped_image_root_startup_policy"
+  ],
+  "valid": true
+}

@@ -1,0 +1,7 @@
+{
+  "java": "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+  "javac": "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+  "d8": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/build/host/linux-x86/framework/d8.jar",
+  "d8_sha256": "0d8bcd775f8c91a04694803ee952fb664d98d9e2489f5d2199feaf92ff10d190",
+  "driver_sha256": "17ed0fddfd0d20adc4658d3db728355f827ed15ac1ced2b45ae5b675e81fee45"
+}

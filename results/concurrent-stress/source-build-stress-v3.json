@@ -1,0 +1,8 @@
+{
+  "tree": "af8a0f6d462b7d3490ba48d2e0c20f2fe4a40a18",
+  "rust_source_manifest_sha256": "b3a2e3cea6f91b634af48a3e1c9386e986439fdd046194a7e03fe9c21d4d5bf8",
+  "core_test_summary_sha256": "b9dfe93f32e18f5550a78221b1d1e404057cc9a08c252a9643f838aa1b9b113f",
+  "native_manifest_sha256": "f3b97144518986b538e8bcca31707ee64988e37e98d0d0457b84a2cd1b87d5fd",
+  "driver_sha256": "4053d1211cfe8ef10d82bb9c2a1f8ccb935b15632144ce78f02ea351c861c8a1",
+  "compiler_tools_pending": false
+}

@@ -1,0 +1,16 @@
+HOST HOTSPOT FUNCTIONAL CHECKS ONLY; NO LXR/CMC RESULTS
+churn-live128: counts, operations, allocations, checksum determinism PASS
+churn-live1: counts, operations, allocations, checksum determinism PASS
+churn-live7: counts, operations, allocations, checksum determinism PASS
+list-live128: counts, operations, allocations, checksum determinism PASS
+list-live1: counts, operations, allocations, checksum determinism PASS
+list-live7: counts, operations, allocations, checksum determinism PASS
+cache-live128: counts, operations, allocations, checksum determinism PASS
+cache-live1: counts, operations, allocations, checksum determinism PASS
+cache-live7: counts, operations, allocations, checksum determinism PASS
+bad-mode: rejected PASS
+zero-live: rejected PASS
+oversize-payload: rejected PASS
+oversize-total: rejected PASS
+too-many-iterations: rejected PASS
+negative-warmup: rejected PASS

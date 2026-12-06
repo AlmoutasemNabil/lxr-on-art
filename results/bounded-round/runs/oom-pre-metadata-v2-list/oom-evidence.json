@@ -1,0 +1,234 @@
+{
+  "source_log": "/measurement/runs/oom-pre-metadata-v2-list/stderr.log",
+  "original_failures": [
+    {
+      "request": {
+        "seq": "63846",
+        "tid": "50",
+        "depth": "1",
+        "error": "heap",
+        "bytes": "80",
+        "align": "8",
+        "offset": "0",
+        "semantics": "0",
+        "allocator": "Default",
+        "oom_events": "1",
+        "snapshot": "best_effort_before_throw",
+        "event": "LXR_OOM_REQUEST",
+        "log_line": 42
+      },
+      "native_class": [
+        {
+          "seq": "63846",
+          "tid": "50",
+          "bytes": "76",
+          "klass": "0x70042b58",
+          "event": "LXR_OOM_NATIVE_CLASS",
+          "log_line": 98
+        }
+      ],
+      "native_descriptor": [
+        {
+          "seq": "63846",
+          "tid": "50",
+          "descriptor": "[B",
+          "event": "LXR_OOM_NATIVE_DESCRIPTOR",
+          "log_line": 99
+        }
+      ],
+      "heap": [
+        {
+          "seq": "63846",
+          "total_pages": "2108",
+          "charged_used_pages": "2052",
+          "reserved_pages": "2099",
+          "collection_reserved_pages": "47",
+          "available_pages": "9",
+          "free_pages": "56",
+          "page_bytes": "4096",
+          "last_gc_report_live_available": "true",
+          "last_gc_report_live_bytes": "0",
+          "live_capture_count": "4",
+          "live_snapshot_may_lag": "true",
+          "live_scope": "all_reported_spaces_not_exact_oom",
+          "count_live_bytes_enabled": "true",
+          "event": "LXR_OOM_HEAP",
+          "log_line": 43
+        }
+      ],
+      "spaces": [
+        {
+          "seq": "63846",
+          "name": "immix",
+          "data_reserved_pages": "952",
+          "data_committed_pages": "952",
+          "metadata_charged_pages": "1100",
+          "total_charged_pages": "2052",
+          "available_physical_pages": "4096",
+          "event": "LXR_OOM_SPACE",
+          "log_line": 44
+        },
+        {
+          "seq": "63846",
+          "name": "immortal",
+          "data_reserved_pages": "0",
+          "data_committed_pages": "0",
+          "metadata_charged_pages": "0",
+          "total_charged_pages": "0",
+          "available_physical_pages": "7168",
+          "event": "LXR_OOM_SPACE",
+          "log_line": 45
+        },
+        {
+          "seq": "63846",
+          "name": "los",
+          "data_reserved_pages": "0",
+          "data_committed_pages": "0",
+          "metadata_charged_pages": "0",
+          "total_charged_pages": "0",
+          "available_physical_pages": "4096",
+          "event": "LXR_OOM_SPACE",
+          "log_line": 46
+        },
+        {
+          "seq": "63846",
+          "name": "nonmoving",
+          "data_reserved_pages": "0",
+          "data_committed_pages": "0",
+          "metadata_charged_pages": "0",
+          "total_charged_pages": "0",
+          "available_physical_pages": "4096",
+          "event": "LXR_OOM_SPACE",
+          "log_line": 47
+        },
+        {
+          "seq": "63846",
+          "name": "vm_space",
+          "data_reserved_pages": "401",
+          "data_committed_pages": "401",
+          "metadata_charged_pages": "48",
+          "total_charged_pages": "449",
+          "available_physical_pages": "0",
+          "event": "LXR_OOM_SPACE",
+          "log_line": 48
+        }
+      ],
+      "native_pcs": [
+        {
+          "seq": "63846",
+          "tid": "50",
+          "count": "32",
+          "pcs": "0x7ff6582e785b,0x7ff6582b4ce0,0x7ff65830bad8,0x7ff658303c9f,0x7ff6582c5254,0x7ff65746f98b,0x7ff656ef5e4e,0x7ff657051583,0x7ff65744d1b6,0x7ff657042cb3,0x7ff657049488,0x7ff657050df4,0x7ff65704d6f5,0x7ff657054670,0x7ff65744d1b6,0x7ff657042cb3,0x7ff657049488,0x7ff657050df4,0x7ff65704d6f5,0x7ff657054670,0x7ff65744d1b6,0x7ff657042cb3,0x7ff657049488,0x7ff657050df4,0x7ff65704e4a6,0x7ff6570545a4,0x7ff65744d1b6,0x7ff657042cb3,0x7ff65742a8d4,0x7ff65746c50d,0x7ff657451b87,0x7ff656e9430d,",
+          "event": "LXR_OOM_NATIVE_PCS",
+          "log_line": 49
+        }
+      ],
+      "exact_class_available": true,
+      "heap_snapshot_available": true,
+      "metadata_counters_add_up": true,
+      "counter_caveat": "Best-effort snapshot; concurrent page-accounting changes may affect equality. Last GC live report can lag and is not exact current object liveness."
+    }
+  ],
+  "live_capture_records": [
+    {
+      "capture": "1",
+      "space": "vm_space",
+      "live_bytes": "0",
+      "used_pages": "449",
+      "used_bytes": "1839104",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 8
+    },
+    {
+      "capture": "1",
+      "space": "immix",
+      "live_bytes": "0",
+      "used_pages": "2052",
+      "used_bytes": "8404992",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 9
+    },
+    {
+      "capture": "2",
+      "space": "vm_space",
+      "live_bytes": "0",
+      "used_pages": "449",
+      "used_bytes": "1839104",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 18
+    },
+    {
+      "capture": "2",
+      "space": "immix",
+      "live_bytes": "0",
+      "used_pages": "2052",
+      "used_bytes": "8404992",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 19
+    },
+    {
+      "capture": "3",
+      "space": "vm_space",
+      "live_bytes": "0",
+      "used_pages": "449",
+      "used_bytes": "1839104",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 28
+    },
+    {
+      "capture": "3",
+      "space": "immix",
+      "live_bytes": "0",
+      "used_pages": "2052",
+      "used_bytes": "8404992",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 29
+    },
+    {
+      "capture": "4",
+      "space": "vm_space",
+      "live_bytes": "0",
+      "used_pages": "449",
+      "used_bytes": "1839104",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 38
+    },
+    {
+      "capture": "4",
+      "space": "immix",
+      "live_bytes": "0",
+      "used_pages": "2052",
+      "used_bytes": "8404992",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 39
+    },
+    {
+      "capture": "5",
+      "space": "immix",
+      "live_bytes": "0",
+      "used_pages": "61",
+      "used_bytes": "249856",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 106
+    },
+    {
+      "capture": "5",
+      "space": "vm_space",
+      "live_bytes": "0",
+      "used_pages": "449",
+      "used_bytes": "1839104",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 107
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "candidate": {
+    "native": {
+      "tree": "45ba78fc01a01a45423c1ffcbc2dc82df4137861",
+      "rust_source_manifest_sha256": "06d7d54a1286afd923b1e07c7ebb93167b30d2313d475f0cdf149cfec3fdeb83",
+      "core_test_summary_sha256": "9854f2c38599dace06849770e22d087d22f6185c8a0cc21a58c4ecac4e01003d",
+      "native_manifest_sha256": "f3b97144518986b538e8bcca31707ee64988e37e98d0d0457b84a2cd1b87d5fd",
+      "driver_sha256": "4053d1211cfe8ef10d82bb9c2a1f8ccb935b15632144ce78f02ea351c861c8a1",
+      "compiler_tools_pending": false,
+      "label": "stress-v4",
+      "lxr_audit": true,
+      "concurrent_enabled": true,
+      "sanity_enabled": true,
+      "rust_features": [
+        "headless_host_trial",
+        "headless_concurrent",
+        "headless_audit",
+        "headless_sanity"
+      ],
+      "execution_profile": "interpreter_and_restricted_compiled",
+      "artifacts": {
+        "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so": {
+          "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so",
+          "sha256": "0fca568a8237be05f0b4125ffe066d18e62ae2f065bb60c173e78478e3907dc6"
+        },
+        "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so": {
+          "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so",
+          "sha256": "10807fff67249ed5697db4a282726eefe62975729a3b30c706b8da17bdf266eb"
+        },
+        "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so": {
+          "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+          "sha256": "1e27e002801602e7430ed87586f5969515dfaa177efa366c911afdc634e64772"
+        },
+        "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so": {
+          "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so",
+          "sha256": "b74848c0db8c0ffbe3c4524941fc8d4e1904ac0561dd0c1e453bf9a25e86f8b6"
+        },
+        "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64": {
+          "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64",
+          "sha256": "2aeb5bc98aa22ea0d1a95c082a62d76413e925c5fdaf55d3723d28e778fc02c5"
+        },
+        "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64": {
+          "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64",
+          "sha256": "8a9e07a9ca7ac05073280a2e09924f12777a420673d27616b037150163e61988"
+        }
+      },
+      "collector": {
+        "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+        "sha256": "276580f155f9e18125bea64c3fb86d30c622a552f236e9479d3091b6d57cbf40"
+      },
+      "rust_archive_sha256": "63e9c64225df26b1135f3edaf5fa68bc2816a532cfed8b501935994cc8612c4e"
+    },
+    "java": {
+      "status": "built_unrun",
+      "label": "fixtures-candidate-v5",
+      "commands": [
+        [
+          "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+          "--release",
+          "11",
+          "-Xlint:all",
+          "-d",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/sources/CompiledOwnershipFixture.java",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/sources/ConcurrentMutationFixture.java",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/sources/ConcurrentTiming.java",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/sources/RcConcurrentFixture.java",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/sources/ReferenceConcurrentFixture.java"
+        ],
+        [
+          "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+          "-cp",
+          "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/build/host/linux-x86/framework/d8.jar",
+          "com.android.tools.r8.D8",
+          "--min-api",
+          "28",
+          "--output",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/dex",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/CompiledOwnershipFixture.class",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ConcurrentMutationFixture$MarkerStarter.class",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ConcurrentMutationFixture.class",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ConcurrentTiming.class",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/RcConcurrentFixture$AllocationMutator.class",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/RcConcurrentFixture.class",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ReferenceConcurrentFixture$AllocationMutator.class",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ReferenceConcurrentFixture$Child.class",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ReferenceConcurrentFixture$Finalizable.class",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ReferenceConcurrentFixture$Holders.class",
+          "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ReferenceConcurrentFixture.class"
+        ]
+      ],
+      "manifest_sha256": "3faec2df25b46e5f7b11fd8ff70d38e1d546cf95fef11dbdd65b41c2cc881aee",
+      "dex_sha256": "aad113c217bae0b22208f3362df1098b8dc7263e83b707acfc19e702424678f8",
+      "dex_checksum": 386632834,
+      "artifacts": {
+        "classes/ReferenceConcurrentFixture$Finalizable.class": "712b2a53f51384a19854e11748a312210d34c546df109ae4ee4dba5c149c2dd7",
+        "classes/ConcurrentMutationFixture$MarkerStarter.class": "609ab572e9ea7228be3e380bd43cd1df42020201cb6432ee745c6ae8674a270f",
+        "classes/ReferenceConcurrentFixture$AllocationMutator.class": "5a5fbb9f5f3b4da7402322df7f61f6f4d05fd7da67632f7aa93bb660355b14b7",
+        "classes/RcConcurrentFixture$AllocationMutator.class": "9577f660370fdb3d04cbcb13f5a8013e9f6d1fce9f31825b17d59f9d96eab5d4",
+        "classes/ReferenceConcurrentFixture$Child.class": "ca2419180fb5c649d4b5f83099403365b68588d76e22e699d9ed8aa54be3c090",
+        "classes/RcConcurrentFixture.class": "b8a692e627a95c0e99cd505d0cf417870beb30fbe71247d24542e313e2a6a0e5",
+        "classes/ConcurrentTiming.class": "de1b7806ffb91a21bd21bb107df70cc3055e2e5f00c0ec1376ab9a651a6fe1b5",
+        "classes/ReferenceConcurrentFixture$Holders.class": "a95f79093afdb876c9a457cf7b7b4bcf538e4b4ccce89940c82f603bbd2363f2",
+        "classes/ReferenceConcurrentFixture.class": "4aee63200225c89057436f2fa1da6b522586d970bae46db94dbaafbe17c25cdd",
+        "classes/CompiledOwnershipFixture.class": "fa6353a9e4dafe873a6b45db80a3191a96addfc97be7a6d7301513cc3d65f6c2",
+        "classes/ConcurrentMutationFixture.class": "c01f06b722c9f502ba0a57c989304e97ac33d016cfe7ce955bbd33eaa6704f02",
+        "dex/classes.dex": "aad113c217bae0b22208f3362df1098b8dc7263e83b707acfc19e702424678f8"
+      }
+    },
+    "java_label": "fixtures-candidate-v5",
+    "profile_label": "collector-profiles-stress-v7",
+    "collectors": {
+      "debug": {
+        "profile": "debug",
+        "path": "/record/collector-profiles-stress-v7/debug/libmmtk_art_headless_host.so",
+        "sha256": "c157fa00a19656ee20a5b74d647385c9e58520c6dab6ee93c01fdef6490860b1",
+        "wrapper": "/record/collector-profiles-stress-v7/debug/launch.sh",
+        "wrapper_sha256": "caccb2a1a1c517ed73abbc2d9cc93d8c7a15c0e48db1e509cee77019e429e45e",
+        "archive_sha256": "5e67e61d8ab850586d223d432ae42ee8074bda26fe67cd2320625a3c107c1c0f",
+        "rust_receipt_sha256": "56fd07de4fd85a517fa1bf962941ba9bced83a46b1a36fe8825a96a2726ef6c1",
+        "rust_features": [
+          "headless_host_trial",
+          "headless_concurrent",
+          "headless_audit",
+          "headless_sanity"
+        ],
+        "sanity_enabled": true,
+        "source_manifest_sha256": "06d7d54a1286afd923b1e07c7ebb93167b30d2313d475f0cdf149cfec3fdeb83",
+        "base_native_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+        "link_protocol_sha256": "c72d1c2dd36bec0416b549a347977566d969e3b742b149b1b60c45f415966bba"
+      },
+      "release": {
+        "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+        "sha256": "276580f155f9e18125bea64c3fb86d30c622a552f236e9479d3091b6d57cbf40",
+        "profile": "release",
+        "wrapper": null
+      }
+    },
+    "boot": {
+      "schema": 2,
+      "host_out": "/src/out/mmtk-headless-v2/host/linux-x86",
+      "bitness": 64,
+      "isa": "x86_64",
+      "image_base": "/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/boot.art",
+      "required_isa_image": "/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot.art",
+      "required_image_files": [
+        "apex/art_boot_images/javalib/x86_64/boot.art",
+        "apex/art_boot_images/javalib/x86_64/boot.oat",
+        "apex/art_boot_images/javalib/x86_64/boot.vdex",
+        "apex/art_boot_images/javalib/x86_64/boot-core-libart.art",
+        "apex/art_boot_images/javalib/x86_64/boot-core-libart.oat",
+        "apex/art_boot_images/javalib/x86_64/boot-core-libart.vdex",
+        "apex/art_boot_images/javalib/x86_64/boot-okhttp.art",
+        "apex/art_boot_images/javalib/x86_64/boot-okhttp.oat",
+        "apex/art_boot_images/javalib/x86_64/boot-okhttp.vdex",
+        "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.art",
+        "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.oat",
+        "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.vdex",
+        "apex/art_boot_images/javalib/x86_64/boot-apache-xml.art",
+        "apex/art_boot_images/javalib/x86_64/boot-apache-xml.oat",
+        "apex/art_boot_images/javalib/x86_64/boot-apache-xml.vdex",
+        "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.art",
+        "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.oat",
+        "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.vdex",
+        "apex/art_boot_images/javalib/x86_64/boot-conscrypt.art",
+        "apex/art_boot_images/javalib/x86_64/boot-conscrypt.oat",
+        "apex/art_boot_images/javalib/x86_64/boot-conscrypt.vdex"
+      ],
+      "bootclasspath_order": [
+        "apex/com.android.art/javalib/core-oj.jar",
+        "apex/com.android.art/javalib/core-libart.jar",
+        "apex/com.android.art/javalib/okhttp.jar",
+        "apex/com.android.art/javalib/bouncycastle.jar",
+        "apex/com.android.art/javalib/apache-xml.jar",
+        "apex/com.android.i18n/javalib/core-icu4j.jar",
+        "apex/com.android.conscrypt/javalib/conscrypt.jar"
+      ],
+      "android_log_tags": "*:w",
+      "runtime_flags": [
+        "-Xbootclasspath:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+        "-Xbootclasspath-locations:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+        "-Ximage:/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/boot.art"
+      ],
+      "files_sha256": {
+        "apex/art_boot_images/javalib/x86_64/boot-apache-xml.art": "64ac84e5c37c84e44f01ffad398091d50cb78ca3cfca59c51bc089947080d2e6",
+        "apex/art_boot_images/javalib/x86_64/boot-apache-xml.oat": "b6c2ed641742c5b33e5ec621202a5ea42c8a20e14848395688a3e040e19db632",
+        "apex/art_boot_images/javalib/x86_64/boot-apache-xml.vdex": "c13ca13bd4a510817b1031cf3a66e68bd99deffd9d2f5f628fd08e708addbe7e",
+        "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.art": "74c645937d0e02f58874b3e4d5b07660938317025a47c21b6e655106f944cf48",
+        "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.oat": "a1f96f123fc9139bd8881dae367e8fbf7d70f8c95fff888f9b19c03fc3355554",
+        "apex/art_boot_images/javalib/x86_64/boot-bouncycastle.vdex": "854c375a240bf95f5b5f782fd2b9b4c4efcdb65de73b3296ec509f85cc63aa91",
+        "apex/art_boot_images/javalib/x86_64/boot-conscrypt.art": "1e105ab983fe2969c362d04347c15ce849073654f18508e67add2f631566a392",
+        "apex/art_boot_images/javalib/x86_64/boot-conscrypt.oat": "4b686de7c76a448e3140b7d303c3fc90c8487657fb89ad21021519df9408117f",
+        "apex/art_boot_images/javalib/x86_64/boot-conscrypt.vdex": "b9ea1cb73b1958a095f616b4e28ddb853bc38a1ea7b7cf0dc430283b1235e542",
+        "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.art": "a52c7a6874313c2cb5636a77d88f04ad136f340383a23bdef74ed467794e6633",
+        "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.oat": "f21ee20958033499fa3069b68072c7b48a851c798d802671e9df7af2d0ad2828",
+        "apex/art_boot_images/javalib/x86_64/boot-core-icu4j.vdex": "5363ddd3450c3f1a71f66226df252c1409d737feb7d0aa28a26bd430da1db977",
+        "apex/art_boot_images/javalib/x86_64/boot-core-libart.art": "377f7d2f83aa554a83c73dc307147a5cc2f932d99a2f5efa4426e061f6202763",
+        "apex/art_boot_images/javalib/x86_64/boot-core-libart.oat": "bbe5c2cef9b77196561f987165db8ece5fdb61cf7021c6aa36c31f67370015f4",
+        "apex/art_boot_images/javalib/x86_64/boot-core-libart.vdex": "7a97847053bb00d567c4a8a5425c4c9eb3011ccde72a583166d174340d9e198a",
+        "apex/art_boot_images/javalib/x86_64/boot-okhttp.art": "3544ad540f2fa6a327fd6ee709c819138debef8c7178c7223d67e5009ece6a02",
+        "apex/art_boot_images/javalib/x86_64/boot-okhttp.oat": "887b9281d0033c5daa01035b174b0e417cbc2849c6afab82e20cde248b5ce305",
+        "apex/art_boot_images/javalib/x86_64/boot-okhttp.vdex": "f2f5f5c5c632dd46c9c18a7414f9a290162fad30a09433db167c559c518859da",
+        "apex/art_boot_images/javalib/x86_64/boot.art": "e438cbc6e8d748a81e6f0f8e2f596be5f82eb0d12b044fe2425b42592f72444a",
+        "apex/art_boot_images/javalib/x86_64/boot.oat": "0dfcf7e4c0f0659ef709fb659954f0bd4cca828c71062a4ff4e9407953fcc3be",
+        "apex/art_boot_images/javalib/x86_64/boot.vdex": "68fe95c8948f7a861d20efd46329c3e4772e07ed7ec6251d0b7be924a347c3a1",
+        "apex/com.android.art/javalib/apache-xml.jar": "3bb9166a2fcdb150b6e392647f4b72a5e63629caf2e1409d96d23e0258277934",
+        "apex/com.android.art/javalib/bouncycastle.jar": "e9fe1c19ad6de6297fccf2a720919e2119cc3157b2f59ceb1c7040f98f2394eb",
+        "apex/com.android.art/javalib/core-libart.jar": "6310594261034180b9ccac3b912c18cdba1517c22152e89b075949ea7e4c6ef0",
+        "apex/com.android.art/javalib/core-oj.jar": "a219b0e9bf505ddf72363039e91a3aaf8236bc75f814135dd704ab4d5eff4af4",
+        "apex/com.android.art/javalib/okhttp.jar": "d5f4ead977e8ce3058c4f80ade4df9ac76d7fa590d7272d462906478326834c0",
+        "apex/com.android.conscrypt/javalib/conscrypt.jar": "83bf914ede22cd75e76d2d75fe7ace0dee6f027edc449c269a39d91f2f33e219",
+        "apex/com.android.i18n/javalib/core-icu4j.jar": "e55e50e11e80f6c85207323ffe59e3873fd2026a7e9f0eac728b62f24d4b37a8"
+      },
+      "selection": "Explicit absolute locations matching host boot-image dex2oat order"
+    },
+    "native_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+    "java_receipt_sha256": "432c53d6d96dc97201b1f722ada979b88019517f49d8564c4472ab3b59bb6ea7",
+    "driver_sha256": "80979edae9d2f20abf8890337e769acb34f71c124609188f74b1e338064a0e59",
+    "validator_sha256": "f6e48dd1ff1b5f61c5a6a24af399cbd3ff96242d84217401d9d3e5909f3577dc"
+  },
+  "cases": [
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113200
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "compiled-satb",
+      "seed": 113200
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113201
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "optimized",
+      "mutation": "compiled-satb",
+      "seed": 113201
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113202
+    },
+    {
+      "variant": "debug",
+      "case": "satb",
+      "mode": "inline",
+      "mutation": "compiled-satb",
+      "seed": 113202
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113203
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "interpreted",
+      "mutation": "java-weak",
+      "seed": 113203
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113204
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "conservative",
+      "mutation": "java-weak",
+      "seed": 113204
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113205
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "optimized",
+      "mutation": "java-weak",
+      "seed": 113205
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113206
+    },
+    {
+      "variant": "debug",
+      "case": "weak-java",
+      "mode": "inline",
+      "mutation": "java-weak",
+      "seed": 113206
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113207
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "interpreted",
+      "mutation": "jni-weak",
+      "seed": 113207
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113208
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "conservative",
+      "mutation": "jni-weak",
+      "seed": 113208
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113209
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "optimized",
+      "mutation": "jni-weak",
+      "seed": 113209
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113210
+    },
+    {
+      "variant": "debug",
+      "case": "weak-jni",
+      "mode": "inline",
+      "mutation": "jni-weak",
+      "seed": 113210
+    },
+    {
+      "variant": "debug",
+      "case": "cycle",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113300
+    },
+    {
+      "variant": "debug",
+      "case": "references",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113301
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113200
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "conservative",
+      "mutation": "compiled-satb",
+      "seed": 113200
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113201
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "optimized",
+      "mutation": "compiled-satb",
+      "seed": 113201
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113202
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "mode": "inline",
+      "mutation": "compiled-satb",
+      "seed": 113202
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113203
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "interpreted",
+      "mutation": "java-weak",
+      "seed": 113203
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113204
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "conservative",
+      "mutation": "java-weak",
+      "seed": 113204
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113205
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "optimized",
+      "mutation": "java-weak",
+      "seed": 113205
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113206
+    },
+    {
+      "variant": "release",
+      "case": "weak-java",
+      "mode": "inline",
+      "mutation": "java-weak",
+      "seed": 113206
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113207
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "interpreted",
+      "mutation": "jni-weak",
+      "seed": 113207
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "conservative",
+      "mutation": "none",
+      "seed": 113208
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "conservative",
+      "mutation": "jni-weak",
+      "seed": 113208
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "optimized",
+      "mutation": "none",
+      "seed": 113209
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "optimized",
+      "mutation": "jni-weak",
+      "seed": 113209
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "inline",
+      "mutation": "none",
+      "seed": 113210
+    },
+    {
+      "variant": "release",
+      "case": "weak-jni",
+      "mode": "inline",
+      "mutation": "jni-weak",
+      "seed": 113210
+    },
+    {
+      "variant": "release",
+      "case": "cycle",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113300
+    },
+    {
+      "variant": "release",
+      "case": "references",
+      "mode": "interpreted",
+      "mutation": "none",
+      "seed": 113301
+    }
+  ],
+  "expected": 48,
+  "driver_sha256": "5c70abbf1b6415ff166ec662e6d26e3597b36a81ac6aeb2b7283608a53a51215",
+  "created_utc": "2026-11-14T21:59:54.454695+00:00",
+  "hypothesis": "Clean control retains published target; isolated marking omission retires that exact still strongly published target at FinalMark.",
+  "failure_rule": "Stop if any clean fails or omission lacks proven premature retirement; no retries.",
+  "scope": "correctness_only"
+}

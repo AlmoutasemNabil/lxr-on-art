@@ -1,0 +1,13 @@
+{
+  "hypothesis": "Weak-exposure graph has no deep chain or explicit JIT compilation; check whether it reaches natural marking and preserves an exposed target. This also isolates compiled setup from the shared starter/pressure loop.",
+  "java": "fixtures-candidate-v4",
+  "native": "stress-v2",
+  "collector_profiles": "collector-profiles-stress-v5",
+  "seed": 113204,
+  "falsifiers": [
+    "Full instead of Initial",
+    "missing ordered gate or exposure",
+    "target retired after strong publication",
+    "sanity failure"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "status": "stopped",
+  "started_utc": "2026-11-23T17:53:36.515750+00:00",
+  "basis_bytes": 4317184,
+  "quantum_bytes": 4096,
+  "seeds": {
+    "0": 579556872186,
+    "1": 305692840302,
+    "2": 869080318629
+  },
+  "source_sha256": {
+    "run_minimum_heap_sweep.py": "d5e33a68e31b4815ddaee7924968e04b1e18c05fe099f1e2488fd1da5b4fcdf6",
+    "sample_runner_pooled_v4.py": "6366de281df3cfff38b0209a45e871ad1328c375423dcc54095f914fb677c32e",
+    "sample_runner.py": "ec5317e1b3bf7ee35f4a9d0a4fbd5b0ef7f3ff912f03fe98ecf4335c2ad628ab",
+    "pooled_container.py": "8a86556a1a5da8869a7c8b36a7a1e5b6eadf1d66b85e8423278fcfebafe43737",
+    "runtime-context-candidate.json": "c85f8c3dfe00d4c38debcb375212b10ac3d8286b6fe69d2ecf01920e241ce0f5"
+  },
+  "container": "lxr-minheap-0463cd43aad048b983532c81d134001c",
+  "pool_token": "0463cd43aad048b983532c81d134001c",
+  "probes": [
+    {
+      "workload": "churn",
+      "pages": 2108,
+      "heap_bytes": 8634368,
+      "heap_ratio": 2.0,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-churn-p2108-r0",
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-churn-p2108-r0/run.json"
+        },
+        {
+          "label": "minheap-churn-p2108-r1",
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-churn-p2108-r1/run.json"
+        },
+        {
+          "label": "minheap-churn-p2108-r2",
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-churn-p2108-r2/run.json"
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "list",
+      "pages": 2108,
+      "heap_bytes": 8634368,
+      "heap_ratio": 2.0,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-list-p2108-r0",
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-list-p2108-r0/run.json"
+        },
+        {
+          "label": "minheap-list-p2108-r1",
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-list-p2108-r1/run.json"
+        },
+        {
+          "label": "minheap-list-p2108-r2",
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-list-p2108-r2/run.json"
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "cache",
+      "pages": 2108,
+      "heap_bytes": 8634368,
+      "heap_ratio": 2.0,
+      "status": "running",
+      "runs": [
+        {
+          "label": "minheap-cache-p2108-r0",
+          "seed": 579556872186,
+          "passed": false,
+          "oom": false,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-cache-p2108-r0/run.json"
+        }
+      ],
+      "passes": 0
+    }
+  ],
+  "results": {},
+  "limits": {
+    "hours": 6,
+    "distinct_caps_per_workload": 24,
+    "maximum_heap_ratio": 16
+  },
+  "scope": "Minimum tested 3/3-completing cap; empirical, not a mathematical minimum",
+  "elapsed_seconds": 138.2312423440162,
+  "container_argv": [
+    "docker",
+    "run",
+    "--detach",
+    "--init",
+    "--pull=never",
+    "--network=none",
+    "--ulimit",
+    "core=0",
+    "--name",
+    "lxr-minheap-0463cd43aad048b983532c81d134001c",
+    "--label",
+    "androidarc.signal.pool=0463cd43aad048b983532c81d134001c",
+    "--label",
+    "androidarc.signal.collector=LXR",
+    "--cpuset-cpus",
+    "0,1",
+    "--memory=4g",
+    "--memory-swap=4g",
+    "--tmpfs",
+    "/tmp:rw,exec,size=512m",
+    "--workdir",
+    "/src",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>,dst=/src,readonly",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>/out/lxr-bounded-round-20261123/art,dst=/src/art,readonly",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>/out/lxr-bounded-round-20261123/build,dst=/src/out/mmtk-headless-v2,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93,dst=/record,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/measurement",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/tools,dst=/tools,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/boot-images-v4/generated/javalib,dst=/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/round",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4,dst=/measurement/benchmark-v4,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120/native-metrics/stock,dst=/measurement/native-metrics/stock,readonly",
+    "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+    "sleep",
+    "infinity"
+  ],
+  "creation": {
+    "exit_code": 0,
+    "stdout": "ed14043f6a7ac18e38b4d59265ba570ce2af45425f8a16b9bbd94d337d72ca94\n",
+    "stderr": ""
+  },
+  "error": "AssertionError('Unexpected failure; not classified as capacity')",
+  "cleanup": {
+    "exit_code": 0,
+    "stdout": "lxr-minheap-0463cd43aad048b983532c81d134001c\n",
+    "stderr": ""
+  }
+}

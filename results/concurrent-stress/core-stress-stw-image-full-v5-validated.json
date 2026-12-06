@@ -1,0 +1,19 @@
+{
+  "run": "core-stress-stw-image-full-v5",
+  "profile": "stw",
+  "selector": "plan::lxr::mock_test_lxr_image_roots::mock_test_lxr_image_root_accounting",
+  "expected": 1,
+  "selected": [
+    1
+  ],
+  "results": [
+    [
+      1,
+      0
+    ]
+  ],
+  "names": [
+    "plan::lxr::mock_test_lxr_image_roots::mock_test_lxr_image_root_accounting"
+  ],
+  "valid": true
+}

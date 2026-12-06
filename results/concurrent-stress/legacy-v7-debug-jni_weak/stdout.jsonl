@@ -1,0 +1,4 @@
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"jni-weak-prepared","refcount":0,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":0}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"jni-weak-retained-after-rc","refcount":2,"initial_mark":0,"final_mark":0,"full":0,"pressure_bytes":97517568}
+{"event":"counts","fixture":"lxr_rc_bringup","stage":"jni-weak-cleared-by-full","refcount":2,"initial_mark":0,"final_mark":0,"full":2,"pressure_bytes":0}
+{"event":"fixture_result","fixture":"lxr_rc_bringup","test":"jni_weak","status":"passed"}

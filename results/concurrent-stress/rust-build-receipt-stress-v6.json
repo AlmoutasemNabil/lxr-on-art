@@ -1,0 +1,42 @@
+{
+  "label": "stress-v6",
+  "profile": "release",
+  "source_manifest_sha256": "b3a2e3cea6f91b634af48a3e1c9386e986439fdd046194a7e03fe9c21d4d5bf8",
+  "core_manifest_sha256": "bba09b9b4920e41b96270fd441b1241bd9470bd99bbd1067a5d1608c739ce8d3",
+  "archive_path": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/rust-cm-target-binding-v5/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "1b1b64d274092fbaa69cdb5ca881ed1af05d62edada95c9e79cf268f8cf30347",
+  "archive_bytes": 36275386,
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity"
+  ],
+  "sanity_enabled": true,
+  "release_no_default_features": true,
+  "build": "rust-policy-release-v6",
+  "release_clean": "rust-policy-release-clean-v6",
+  "tests": [
+    "core-cm-test-summary-stress-v6",
+    "core-policy-focused-v6",
+    "core-policy-audit-v6"
+  ],
+  "core_test_counts": {
+    "strict_selectors": 10,
+    "selected": 12,
+    "passed": 12,
+    "audit_sanity": 2
+  },
+  "binding_contract_tests_carried_from": "stress-v5; binding source identical; v6 changes only core policy observer",
+  "exported_audit_symbols": [
+    "mmtk_headless_audit_arm_scan_gate",
+    "mmtk_headless_audit_scan_gate_state",
+    "mmtk_headless_audit_release_scan_gate",
+    "mmtk_headless_audit_target_status",
+    "mmtk_headless_audit_enter_compiled_store",
+    "mmtk_headless_audit_leave_compiled_store",
+    "mmtk_headless_audit_is_stress_target"
+  ],
+  "installed": false,
+  "source_snapshot": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/stress-v6-source-snapshot"
+}

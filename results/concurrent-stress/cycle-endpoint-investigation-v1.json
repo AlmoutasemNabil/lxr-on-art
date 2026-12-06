@@ -1,0 +1,43 @@
+{
+  "scope": "Phase1 correctness only; preserve both stopped campaigns and every original outcome",
+  "created_utc": "2026-11-15T03:32:34.440252+00:00",
+  "known_failure": "seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093",
+  "seed": 6583112403117397093,
+  "observed": {
+    "native_exit": 0,
+    "java_endpoint_counts": [
+      4,
+      2,
+      1,
+      0
+    ],
+    "final_native_counts": [
+      4,
+      2,
+      2,
+      0
+    ],
+    "retirement_pause": 6,
+    "sanity_visited": [
+      45215,
+      45210
+    ]
+  },
+  "hypothesis": "The cycle validator incorrectly requires the Java endpoint to be globally quiescent and equal to the end-of-process native count vector. The allocation thread can start a second Initial before its stop is observed. Java joins that thread but does not wait for the independent marking worker; a second Final can finish after the Java endpoint. Separate completed() calls in counts() also are not an atomic snapshot. The retained run already shows the watched cycle reclaimed during the first completed Final and nonempty sanity after both Finals.",
+  "falsifiers": [
+    "Native completed-counter sequence cannot be reconciled exactly with every selected pause and natural trigger",
+    "Either watched identity retires before Final, before its last-root drop, or outside a completed tracing cycle",
+    "Java counter observations cannot occur in their program order within the native completion timeline",
+    "The native trace ends with a selected or started cycle lacking completion/sanity",
+    "Any existing clean or omission record loses its required survival/retirement/mutation evidence under a corrected validator"
+  ],
+  "plan": [
+    "Independent source review of fixture counter reads, allocation-thread stop/join and native count publication",
+    "Versioned cycle validator using complete native timeline and sequential Java observations; unchanged target-retirement and overlap requirements",
+    "Preserve v4/v5 validator module dependencies and all raw runs",
+    "Offline positive and deliberately corrupted evidence checks before activating v6",
+    "Revalidate all33893 completed unique original seeds under v6, keeping two original harness failures explicit if both diagnoses hold",
+    "Run the exact remaining14107 original seeds, not duplicate retries; separately label same-seed diagnostic checks",
+    "Final combined audit reconciles all three native segments and both original failures"
+  ]
+}

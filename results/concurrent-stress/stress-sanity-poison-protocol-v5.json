@@ -1,0 +1,19 @@
+{
+  "root_cause": "SweepDeadCycles poisoned raw header before unmark_straddle_object calls VMObjectModel::get_current_size; ART SizeOf class access faulted at 0xdead",
+  "failing_seed": 113110,
+  "v4_failure": "sanity-smoke-cycle-debug-v1-native",
+  "patch": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-sanity-poison-v5.patch",
+  "core_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-cm-source-manifest-stress-v5.json",
+  "core_manifest_sha256": "b4f3b181c83d3db4e6a919ca5c5f7da868ebfa4588b79c39aa5bda061d7df039",
+  "combined_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/rust-source-stress-v5.json",
+  "combined_manifest_sha256": "f87d9abe45a79a200b7a8ec76476c47bdbcccee55ef12a34da5c5dc8dc7cb6ce",
+  "snapshot": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/stress-v5-source-snapshot",
+  "focused_regression": "existing Initial->RC->Final mock get_object_size now asserts header != 0xdead; old ordering must fail when sweeping cycle",
+  "tests_required": [
+    "focused CM lifecycle with sanity",
+    "core 10 strict selectors/12 selected",
+    "binding tests if core dependency recompiles",
+    "Rust release and debug archives with same 4 features"
+  ],
+  "native_build": false
+}

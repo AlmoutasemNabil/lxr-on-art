@@ -1,0 +1,16 @@
+{
+  "hypothesis": "Determine whether Full-before-Initial is specific to compiled fixture setup or Rust debug profile; compare unchanged natural-cycle fixture under full debug and controlled SATB under full release. No source or policy change.",
+  "java": "fixtures-candidate-v4",
+  "cases": [
+    {
+      "variant": "debug",
+      "case": "cycle",
+      "seed": 113110
+    },
+    {
+      "variant": "release",
+      "case": "satb",
+      "seed": 113200
+    }
+  ]
+}

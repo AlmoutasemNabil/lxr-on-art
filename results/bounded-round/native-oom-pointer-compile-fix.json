@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-11-23T14:49:00.315298+00:00",
+  "category": "native_compile_fix",
+  "file": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/art/runtime/gc/heap-inl.h",
+  "change": "Remove .Ptr() because rooted_class.Get() returns mirror::Class*, preserving exact class identity diagnostic",
+  "source_sha256": "1b7a3abfac8e1c2aef3c004b627bbe9f3725d6b72ad8e66b053db0af6b33c35d",
+  "failed_attempt": "candidate-pre-metadata-v1",
+  "retry_label": "candidate-pre-metadata-v2",
+  "semantics_changed": false
+}

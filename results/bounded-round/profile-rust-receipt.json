@@ -1,0 +1,14 @@
+{
+  "profile": "release",
+  "archive_path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-profile/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "f81deec1dc205ae79b1cc887f1b5ec6ddda3c76b7e1b75334ac31a59cdd64d4d",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_measurement_detail"
+  ],
+  "sanity_enabled": false,
+  "audit_enabled": false,
+  "source_manifest_sha256": "70ba7a2679fe4d53624d61605e8dd501f1423393573bf2d2b8917627f5532e69",
+  "source_manifest": "<WORKSPACE>/results/lxr-bounded-round-20261123/profile-sources.json"
+}

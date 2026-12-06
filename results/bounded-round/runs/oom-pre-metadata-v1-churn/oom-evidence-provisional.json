@@ -1,0 +1,274 @@
+{
+  "source_log": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/oom-pre-metadata-v1-churn/stderr.log",
+  "original_failures": [
+    {
+      "request": {
+        "seq": "62755",
+        "tid": "25",
+        "depth": "1",
+        "error": "heap",
+        "bytes": "80",
+        "align": "8",
+        "offset": "0",
+        "semantics": "0",
+        "allocator": "Default",
+        "oom_events": "1",
+        "snapshot": "best_effort_before_throw",
+        "event": "LXR_OOM_REQUEST",
+        "log_line": 46
+      },
+      "native_class": [
+        {
+          "seq": "62755",
+          "tid": "25",
+          "bytes": "76",
+          "klass": "0x70042b58",
+          "event": "LXR_OOM_NATIVE_CLASS",
+          "log_line": 102
+        }
+      ],
+      "native_descriptor": [
+        {
+          "seq": "62755",
+          "tid": "25",
+          "descriptor": "[B",
+          "event": "LXR_OOM_NATIVE_DESCRIPTOR",
+          "log_line": 103
+        }
+      ],
+      "heap": [
+        {
+          "seq": "62755",
+          "total_pages": "2108",
+          "charged_used_pages": "2062",
+          "reserved_pages": "2108",
+          "collection_reserved_pages": "46",
+          "available_pages": "0",
+          "free_pages": "46",
+          "page_bytes": "4096",
+          "last_gc_report_live_available": "true",
+          "last_gc_report_live_bytes": "0",
+          "live_capture_count": "4",
+          "live_snapshot_may_lag": "true",
+          "live_scope": "all_reported_spaces_not_exact_oom",
+          "count_live_bytes_enabled": "true",
+          "event": "LXR_OOM_HEAP",
+          "log_line": 47
+        }
+      ],
+      "spaces": [
+        {
+          "seq": "62755",
+          "name": "immix",
+          "data_reserved_pages": "936",
+          "data_committed_pages": "936",
+          "metadata_charged_pages": "1084",
+          "total_charged_pages": "2020",
+          "available_physical_pages": "3072",
+          "event": "LXR_OOM_SPACE",
+          "log_line": 48
+        },
+        {
+          "seq": "62755",
+          "name": "immortal",
+          "data_reserved_pages": "0",
+          "data_committed_pages": "0",
+          "metadata_charged_pages": "0",
+          "total_charged_pages": "0",
+          "available_physical_pages": "6144",
+          "event": "LXR_OOM_SPACE",
+          "log_line": 49
+        },
+        {
+          "seq": "62755",
+          "name": "los",
+          "data_reserved_pages": "33",
+          "data_committed_pages": "33",
+          "metadata_charged_pages": "9",
+          "total_charged_pages": "42",
+          "available_physical_pages": "4063",
+          "event": "LXR_OOM_SPACE",
+          "log_line": 50
+        },
+        {
+          "seq": "62755",
+          "name": "nonmoving",
+          "data_reserved_pages": "0",
+          "data_committed_pages": "0",
+          "metadata_charged_pages": "0",
+          "total_charged_pages": "0",
+          "available_physical_pages": "3072",
+          "event": "LXR_OOM_SPACE",
+          "log_line": 51
+        },
+        {
+          "seq": "62755",
+          "name": "vm_space",
+          "data_reserved_pages": "401",
+          "data_committed_pages": "401",
+          "metadata_charged_pages": "48",
+          "total_charged_pages": "449",
+          "available_physical_pages": "0",
+          "event": "LXR_OOM_SPACE",
+          "log_line": 52
+        }
+      ],
+      "native_pcs": [
+        {
+          "seq": "62755",
+          "tid": "25",
+          "count": "32",
+          "pcs": "0x7f26418e785b,0x7f26418b4ce0,0x7f264190bad8,0x7f2641903c9f,0x7f26418c5254,0x7f2640a6f98b,0x7f26404f5e4e,0x7f2640651583,0x7f2640a4d1b6,0x7f2640642cb3,0x7f2640649488,0x7f2640650df4,0x7f264064d6f5,0x7f2640654670,0x7f2640a4d1b6,0x7f2640642cb3,0x7f2640649488,0x7f2640650df4,0x7f264064d6f5,0x7f2640654670,0x7f2640a4d1b6,0x7f2640642cb3,0x7f2640649488,0x7f2640650df4,0x7f264064e4a6,0x7f26406545a4,0x7f2640a4d1b6,0x7f2640642cb3,0x7f2640a2a8d4,0x7f2640a6c50d,0x7f2640a51b87,0x7f264049430d,",
+          "event": "LXR_OOM_NATIVE_PCS",
+          "log_line": 53
+        }
+      ],
+      "exact_class_available": true,
+      "heap_snapshot_available": true,
+      "metadata_counters_add_up": true,
+      "counter_caveat": "Best-effort snapshot; concurrent page-accounting changes may affect equality. Last GC live report can lag and is not exact current object liveness."
+    }
+  ],
+  "live_capture_records": [
+    {
+      "capture": "1",
+      "space": "vm_space",
+      "live_bytes": "0",
+      "used_pages": "449",
+      "used_bytes": "1839104",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 8
+    },
+    {
+      "capture": "1",
+      "space": "los",
+      "live_bytes": "0",
+      "used_pages": "42",
+      "used_bytes": "172032",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 9
+    },
+    {
+      "capture": "1",
+      "space": "immix",
+      "live_bytes": "0",
+      "used_pages": "2020",
+      "used_bytes": "8273920",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 10
+    },
+    {
+      "capture": "2",
+      "space": "immix",
+      "live_bytes": "0",
+      "used_pages": "2020",
+      "used_bytes": "8273920",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 19
+    },
+    {
+      "capture": "2",
+      "space": "los",
+      "live_bytes": "0",
+      "used_pages": "42",
+      "used_bytes": "172032",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 20
+    },
+    {
+      "capture": "2",
+      "space": "vm_space",
+      "live_bytes": "0",
+      "used_pages": "449",
+      "used_bytes": "1839104",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 21
+    },
+    {
+      "capture": "3",
+      "space": "immix",
+      "live_bytes": "0",
+      "used_pages": "2020",
+      "used_bytes": "8273920",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 30
+    },
+    {
+      "capture": "3",
+      "space": "los",
+      "live_bytes": "0",
+      "used_pages": "42",
+      "used_bytes": "172032",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 31
+    },
+    {
+      "capture": "3",
+      "space": "vm_space",
+      "live_bytes": "0",
+      "used_pages": "449",
+      "used_bytes": "1839104",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 32
+    },
+    {
+      "capture": "4",
+      "space": "los",
+      "live_bytes": "0",
+      "used_pages": "42",
+      "used_bytes": "172032",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 41
+    },
+    {
+      "capture": "4",
+      "space": "immix",
+      "live_bytes": "0",
+      "used_pages": "2020",
+      "used_bytes": "8273920",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 42
+    },
+    {
+      "capture": "4",
+      "space": "vm_space",
+      "live_bytes": "0",
+      "used_pages": "449",
+      "used_bytes": "1839104",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 43
+    },
+    {
+      "capture": "5",
+      "space": "immix",
+      "live_bytes": "0",
+      "used_pages": "61",
+      "used_bytes": "249856",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 110
+    },
+    {
+      "capture": "5",
+      "space": "vm_space",
+      "live_bytes": "0",
+      "used_pages": "449",
+      "used_bytes": "1839104",
+      "scope": "previous_completed_gc_report_not_current_oom",
+      "event": "LXR_OOM_LIVE_CAPTURE",
+      "log_line": 111
+    }
+  ]
+}

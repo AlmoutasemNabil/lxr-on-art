@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "offline_only": true,
+  "records": 33893,
+  "validated_clean": 18360,
+  "detected_omissions": 15533,
+  "original_validator_failures": 2,
+  "reclassified_instrumentation_failures": 2,
+  "known_failures": [
+    "seed-stress-v7-native/0528-weak-jni-conservative-release-none-s7331744187912558326",
+    "seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093"
+  ],
+  "original_results_sha256": {
+    "seed-stress-v7-native": "b7b02d4559cf63c7d3b81c55bafbc5692fb0fc8bef4ee9fcaaf0ae1c309a938c",
+    "seed-remainder-v7-v5-native": "68278c5a3ee639ce3e3ebc385988313c116538ee7a87574c69f4a8b208735e74"
+  },
+  "native_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+  "java_receipt_sha256": "432c53d6d96dc97201b1f722ada979b88019517f49d8564c4472ab3b59bb6ea7",
+  "validator_sha256": "2a7838da0ba318ecf9fdcfa56d7071d1bb1ea5c3e886c3ec93be35ded141febe",
+  "cycle_validator_sha256": "d1c85ad6b9969ca1e7c0c3cc91c1f03f0d29b6f73e607728c8afb98c107929bd",
+  "records_sha256": "a2240929799eaa7e64ebc192f90c449621c936be46378d2e5f7a1debe0d315e6"
+}

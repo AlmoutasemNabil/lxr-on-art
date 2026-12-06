@@ -1,0 +1,35 @@
+{
+  "started_utc": "2026-11-23T14:08:51.839994+00:00",
+  "deadline_utc": "2026-11-30T14:08:51.839994+00:00",
+  "status": "profiling_baseline",
+  "baseline": "<WORKSPACE>/results/lxr-exploratory-20261120",
+  "hypothesis": "The large, workload-insensitive RC pause is dominated by avoidable native-owner rescan and other fixed integration work. A sound dirty-owner remembered set and removal of unused forwarding-metadata charges can achieve RC pause p50 below10ms and completion of all three workloads at the original2x cap.",
+  "falsification_and_stop": [
+    "Any workload fails completion at the original2x cap in the final10-process cells.",
+    "RC-only pause p50 is10ms or higher in any final LXR cell (evaluate per-run and pooled; require everyrun below10ms).",
+    "Correctness regressions unresolved, required two-hour ungated stress incomplete/failed, or insufficient RC samples: no-go, never performance pass.",
+    "One week elapsed: stop optimization and report blockers; no extension without new user instruction."
+  ],
+  "scope": "One bounded exploratory container round; nonmoving LXR,oneGCworker,interpreted; productionCMC still unavailable.",
+  "fixed_workload_and_heaps": {
+    "reuse_manifest": "../lxr-exploratory-20261120/campaign-v4/manifest.json",
+    "basis_bytes": 4317184,
+    "heap_caps_bytes": [
+      8634368,
+      17268736
+    ],
+    "samples": 120,
+    "operations": 1000000,
+    "warmup": 100000,
+    "no_recalibration_to_ease_gate": true
+  },
+  "sequence": [
+    "Profile unmodifiedbaseline RC work into exclusive/nested timings and rank topfive contributors.",
+    "Implement dirty-owner remembered set with correct native-edge mutation coverage and refreshinitialization; Phase1controls and2h ungated stress.",
+    "Diagnose allocation failure+heapstate and remove unused forwardingmetadatacharge safely; report minimum tested completingratio with searchresolution.",
+    "Freeze finalcandidate and rerun same120processes; go/no-go against gates."
+  ],
+  "safety_of_optimization": "No pruning of owners solely from Java stores if native references can change through uninstrumented runtime/JNI paths. Close all mutation paths or report blocker. Trace-cycle full native-edge discovery retained if correctness requires it and disclosed.",
+  "failure_ledger": "failures.jsonl",
+  "historical_evidence": "Baseline/earlier sources and results immutable; all new work here."
+}

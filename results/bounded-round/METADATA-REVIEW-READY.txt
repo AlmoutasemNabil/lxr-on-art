@@ -1,0 +1,54 @@
+Metadata proposal review/preparation — NOT APPLIED, NOT COMPILED
+
+Proposal dry-run matches the exact current source-candidate. source-candidate and
+metadata-proposal.patch were not modified. Native build resource use was avoided.
+
+Review conclusion: no blocking issue found for the narrowly guarded profile,
+subject to the planned post-patch tests and native correctness/stress gates.
+- RC-only removal occurs inside side_metadata_specs' rc_enabled branch; LXR is the
+  only plan declaring rc_enabled=true (core/src/plan/lxr/global.rs:93).
+- Runtime space never_move_objects and !plan.moves_objects are both required,
+  plus side_metadata_32bit, immix_non_moving and both no-evacuation features.
+  immix_non_moving normalizes the space flag before the predicate is computed.
+- LXR nursery forwarding is excluded by NURSERY_EVACUATION=false; mature trace
+  forwarding is excluded by MATURE_EVACUATION=false. The non-RC opportunistic
+  forwarding path is not used by this RC plan.
+- Forwarding bits MUST remain mapped: RC is_live/is_reachable still read them
+  (immixspace.rs:121,168). Pointer reads are guarded by forwarded-state bits;
+  debug printing has the same guard. With this immutable nonmoving profile no
+  operation publishes FORWARDED/BEING_FORWARDED and new metadata starts zero.
+- initialize_object_metadata does not write a forwarding pointer. No unconditional
+  pointer-data load/store was found in the active nonmoving RC paths.
+- The proposal filters a spec vector only; VM metadata declarations/offsets are
+  unchanged. Other retained tables must keep exact offsets. Non-RC Immix and
+  cases with the predicate false retain their original vectors.
+
+Pending focused assertions: metadata-validation-tests-pending.rs (not in source).
+After approval, copy to an approved disposable post-patch snapshot as
+core/src/policy/immix/metadata_omission_validation.rs and include from immixspace.rs:
+  #[cfg(all(test, feature="mock_test", target_pointer_width="64"))]
+  #[path="metadata_omission_validation.rs"]
+  mod metadata_omission_validation;
+Three tests assert only the pointer spec disappears, forwarding bits/all other
+specs retain exact layout, charge reduction equals one metadata page per data
+page at0/1/7/63/1024/2048pages, and non-RC vectors remain unchanged. Existing real
+RC/CM/weak-owner mocks should then run against the omitted mapping to exercise
+remaining forwarding-bit/liveness accesses. These tests have NOT been run yet.
+
+Prepared builder: build_final_archive.py; syntax checked, not executed.
+It requires an already frozen source snapshot and a fresh label. Default prints
+plan only. After root authorization and post-metadata source freeze, execute three
+variants sequentially:
+  --variant diagnostic-release  (audit+sanity+OOM on, detail off)
+  --variant diagnostic-debug    (same features)
+  --variant measurement-release (audit+sanity+detail+OOM all absent)
+Use --source-snapshot PATH --label VERSION; add --execute only when authorized.
+Each variant makes an immutable per-build copy mounted read-only at /candidate,
+uses external COW target caches, builds an archive only, and records no native link.
+Actual archive feature proof requires exact full binding/core feature sets: final
+archive inode identifies the binding fingerprint, whose direct mmtk dependency
+fingerprint hash identifies the precise core fingerprint. This avoids relying on
+CLI flags or accidentally scanning unrelated cached profiles. No heavy native
+artifact digest pass or native rebuild is introduced.
+
+Ready/waiting for root pre-fix OOM evidence and authorization to apply/validate.

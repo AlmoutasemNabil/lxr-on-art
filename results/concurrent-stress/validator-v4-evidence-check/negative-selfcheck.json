@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "offline_only": true,
+  "cases": [
+    {
+      "case": "missing_exact_compiled_old_value",
+      "status": "rejected_expected_invalid_evidence",
+      "error": "exact compiled S[0] old-target log not observed inside gate"
+    },
+    {
+      "case": "explicit_trigger",
+      "status": "rejected_expected_invalid_evidence",
+      "error": "controlled pause did not use allocation policy"
+    },
+    {
+      "case": "user_selection",
+      "status": "rejected_expected_invalid_evidence",
+      "error": "non-natural or emergency controlled pause"
+    },
+    {
+      "case": "emergency_selection",
+      "status": "rejected_expected_invalid_evidence",
+      "error": "non-natural or emergency controlled pause"
+    },
+    {
+      "case": "missing_sanity_counts",
+      "status": "rejected_expected_invalid_evidence",
+      "error": "missing genuine complete sanity traversal for pause 4"
+    },
+    {
+      "case": "missing_completion",
+      "status": "rejected_expected_invalid_evidence",
+      "error": "selected pause did not produce exact completed count increment"
+    },
+    {
+      "case": "wrong_old_target",
+      "status": "rejected_expected_invalid_evidence",
+      "error": "exact compiled S[0] old-target log not observed inside gate"
+    },
+    {
+      "case": "wrong_source_slot",
+      "status": "rejected_expected_invalid_evidence",
+      "error": "exact compiled S[0] old-target log not observed inside gate"
+    }
+  ]
+}

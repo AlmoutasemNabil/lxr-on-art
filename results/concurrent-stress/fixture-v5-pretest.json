@@ -1,0 +1,21 @@
+{
+  "hypothesis": "20MiB retained ballast plus controlled graph stays below normal Full emergency occupancy while exceeding natural CM threshold. 64MiB heap and collector policy unchanged.",
+  "evidence": "policy-counter-satb-v6-native/stderr.log",
+  "observed_rc4": {
+    "mature_pages": 13955,
+    "total_pages": 16384,
+    "immix_pages": 13916,
+    "los_pages": 44,
+    "full_cutoff_pages": 13927
+  },
+  "changes": [
+    "24 to20MiB ballast for controlled tests only",
+    "revert two extra RC drains; failed hypothesis, not needed for target promotion"
+  ],
+  "falsifiers": [
+    "Full beforeInitial remains",
+    "source already scanned or target not white at gate",
+    "no natural Initial/Final",
+    "clean target reclaimed or marking omission undetected"
+  ]
+}

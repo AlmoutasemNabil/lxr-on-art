@@ -1,0 +1,8 @@
+{"event":"timing_seed","seed":835029184671}
+{"event":"cycle_start","counts":[0,0,0,0]}
+{"event":"cycle_promoted","counts":[1,0,0,0]}
+{"event":"cycle_survived_rc","counts":[3,0,0,0]}
+{"event":"cycle_final_diagnostic","counts":[4,1,1,0],"first_state":3,"second_state":3,"first_allocated":false,"second_allocated":false}
+{"event":"cycle_final_endpoint","counts":[4,1,1,0],"first_state":3,"second_state":3,"pressure_bytes":191938560}
+{"event":"timing_summary","seed":835029184671,"jitter_calls":22688}
+{"event":"fixture_result","case":"cycle","status":"passed"}

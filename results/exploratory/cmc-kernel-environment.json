@@ -1,0 +1,22 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"kernel\": \"6.12.54-linuxkit\", \"machine\": \"x86_64\", \"paths\": {\"/proc/sys/vm/unprivileged_userfaultfd\": false, \"/dev/userfaultfd\": false, \"/proc/config.gz\": true}, \"kernel_config_matches\": [\"# CONFIG_USERFAULTFD is not set\"]}\n",
+  "stderr": "",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--read-only",
+    "--security-opt",
+    "seccomp=unconfined",
+    "--entrypoint",
+    "python3",
+    "android-arc-build:2026-11-11",
+    "-c",
+    "import os,json,platform,gzip\npaths=['/proc/sys/vm/unprivileged_userfaultfd','/dev/userfaultfd','/proc/config.gz']\nx={'kernel':platform.release(),'machine':platform.machine(),'paths':{a:os.path.exists(a) for a in paths}}\nif os.path.isfile(paths[0]):x['unprivileged_userfaultfd']=open(paths[0]).read().strip()\nif os.path.isfile(paths[2]):\n try:x['kernel_config_matches']=[a for a in gzip.open(paths[2],'rt').read().splitlines() if 'CONFIG_USERFAULTFD' in a]\n except OSError as e:x['config_read_error']=str(e)\nprint(json.dumps(x))"
+  ]
+}

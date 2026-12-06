@@ -1,0 +1,22 @@
+{
+  "current_task": "Exploratory container check finished; full requested design remains incomplete.",
+  "do_not_claim": [
+    "CMC superiority",
+    "compiler-integrated LXR performance",
+    "production/device performance",
+    "exact48 measurement-artifact control pass",
+    "barrier CPU attribution"
+  ],
+  "recommended_next_work": [
+    "Reduce correctness-first native-owner rescan work; preserve concurrent-reference correctness tests.",
+    "Resolve unused forwarding-metadata budget charges in nonmoving profile; recalibrate equal requested caps.",
+    "Build meaningful control coverage for the audit-off artifact.",
+    "Provide a userfaultfd-capable Linux environment to obtain real CMC data."
+  ],
+  "before_broader_performance_evaluation": [
+    "Evacuation and parallel LXR workers, or explicit handicapped qualification.",
+    "Wider compiled allocation/store/call subset.",
+    "Bare-metal controlled CPU conditions and a real benchmark suite."
+  ],
+  "authorization": "Recommendations recorded; no further optimization/build started by this closeout."
+}

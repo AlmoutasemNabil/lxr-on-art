@@ -1,0 +1,5 @@
+{
+  "native_receipt": "/round/native-candidate-pre-metadata-receipt.json",
+  "collector_profiles": "/round/candidate-diagnostic-final-v1",
+  "stage": "final_combined"
+}

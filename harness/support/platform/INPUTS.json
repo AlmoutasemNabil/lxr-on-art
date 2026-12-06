@@ -1,0 +1,54 @@
+{
+  "scope": "Byte-for-byte copied AOSP sources; generated real bindings and original C wrappers, not replacement tracing implementations. Native libcutils linkage remains required.",
+  "files": [
+    {
+      "repository": "https://android.googlesource.com/platform/system/extras",
+      "commit": "fc2494a2abd7ab21774d03deb09c1362bbb0bba8",
+      "source": "libatrace_rust/src/lib.rs",
+      "copy": "platform/atrace/src/lib.rs",
+      "sha256": "d262c7fc945fd68f20bb892427a3e47c1bf017d24af7c923d8f87ac90ca1a5e1"
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/extras",
+      "commit": "fc2494a2abd7ab21774d03deb09c1362bbb0bba8",
+      "source": "libatrace_rust/Android.bp",
+      "copy": "platform/atrace/UPSTREAM.Android.bp",
+      "sha256": "e616f768185242758fda9f101ae21e55cc1a45e93c6782a1d889a6023308ad73"
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/extras",
+      "commit": "fc2494a2abd7ab21774d03deb09c1362bbb0bba8",
+      "source": "libatrace_rust/bindgen/cutils_trace.h",
+      "copy": "platform/cutils-trace-bindgen/vendor/bindgen/cutils_trace.h",
+      "sha256": "117b51c0259205f721759984df794c3ab388e885eddcb86ca8bc8e7f89b35bc2"
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/extras",
+      "commit": "fc2494a2abd7ab21774d03deb09c1362bbb0bba8",
+      "source": "libatrace_rust/bindgen/cutils_trace_wrap.h",
+      "copy": "platform/cutils-trace-bindgen/vendor/bindgen/cutils_trace_wrap.h",
+      "sha256": "c13b58641c93fa5c2cad7c49b7a150e74732889464aea93cc2338dfcda076368"
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/extras",
+      "commit": "fc2494a2abd7ab21774d03deb09c1362bbb0bba8",
+      "source": "libatrace_rust/bindgen/cutils_trace_wrap.c",
+      "copy": "platform/cutils-trace-bindgen/vendor/bindgen/cutils_trace_wrap.c",
+      "sha256": "5b4250071906b68a7d4aa98d4f32883f7e47e8e92b23d4d7273b09d9471ad9e1"
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/core",
+      "commit": "a3b721a32242006b59cb12bd62c9133632af3a2d",
+      "source": "libcutils/include/cutils/trace.h",
+      "copy": "platform/cutils-trace-bindgen/vendor/include/cutils/trace.h",
+      "sha256": "118278d32f4301d05e67223f03004025d143dc78a2c7c14d41f1914d495d80ac"
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/core",
+      "commit": "a3b721a32242006b59cb12bd62c9133632af3a2d",
+      "source": "libcutils/include/cutils/compiler.h",
+      "copy": "platform/cutils-trace-bindgen/vendor/include/cutils/compiler.h",
+      "sha256": "b544a1f41e0ec7592773af661cd21ba53c3e1165dd4a67c32d6cd9d79cf2abd6"
+    }
+  ]
+}

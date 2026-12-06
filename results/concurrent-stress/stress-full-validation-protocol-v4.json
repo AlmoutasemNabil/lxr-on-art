@@ -1,0 +1,16 @@
+{
+  "core_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-cm-source-manifest-stress-v4.json",
+  "core_manifest_sha256": "4fe86003be4d3078b52f62675d246a2d364f7a1e58320fb79736c51e7d902356",
+  "rust_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/rust-source-stress-v4.json",
+  "rust_manifest_sha256": "13e010f50401501d08e6f4390ef9f52516511fd0ac8395d5771d24807ae74318",
+  "snapshot": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/stress-v4-source-snapshot",
+  "core_selectors": 10,
+  "core_expected_tests": 12,
+  "contracts_expected": 20,
+  "stopped_gate_expected": 1,
+  "binding_audit_sanity_previous": "rust-stress-binding-sanity-v4 55/55",
+  "core_audit_sanity_previous": "core-stress-clean-mutant-sanity-v4 1/1; core-stress-cm-lifecycle-sanity-v4 1/1",
+  "release_features": "headless_host_trial,headless_concurrent,headless_audit,headless_sanity",
+  "release_target": "/record/rust-cm-target-binding-v5",
+  "installed": false
+}

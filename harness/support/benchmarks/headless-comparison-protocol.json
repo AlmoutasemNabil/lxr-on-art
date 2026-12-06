@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "blocked_on_working_native_java_collector",
+  "scope": "Restricted Linux x86_64 host ART experiment; no Android device, frame-rate or energy claim",
+  "variants": {
+    "control": "Stock mark-sweep ownership in a matched headless build profile",
+    "candidate": "Actual MMTk/LXR ownership in the same build profile"
+  },
+  "preferred_runtime_layout": "Use the same eventual ART binary with a verified collector selection when supported; identical binary hashes alone must not be rejected",
+  "shared_configuration": {
+    "interpreter": "C++ interpreter for both variants",
+    "runtime_flags": ["-Xint", "-Xusejit:false", "-Xms64m", "-Xmx64m"],
+    "build_profile": "Match the effective interpreter, read-barrier, heap-poisoning, TLAB, generational and compiler settings",
+    "bytecode": "Identical SHA-256 of ArcBench classes.dex",
+    "environment": "Same Mac, Docker image, VM CPU/RAM limits, file sharing and host load conditions",
+    "workloads": ["acyclic", "cycles", "overwrite", "volatile-overwrite", "arraycopy", "chain-drop", "primitive-control"],
+    "warmup_batches": 100,
+    "measured_batches": 1000,
+    "units_per_batch": 1024,
+    "fresh_process_pairs_per_workload": 10,
+    "ordering": "Alternate control/candidate order within workload pairs; retain the exact order and timestamps",
+    "warmup_limit": "Inspect pilot stability before treating fixed warmup as sufficient; any revised warmup must apply to both variants in a fresh complete experiment"
+  },
+  "required_before_timing": [
+    "Native runtime startup and allocation/collection counters demonstrate which collector actually owns Java objects in each process",
+    "Correctness, cycles, weak/soft/phantom references, finalizers and native references pass under the exact selected collector and execution mode",
+    "Effective runtime/build flags, executable/library hashes, source patches and environment are recorded"
+  ],
+  "measurements": [
+    "Per-workload batch time and units/second, retaining each independent process observation",
+    "Per-process p50/p95/p99/max whole-batch latency; never relabel these as GC pauses",
+    "Actual collector pause events measured separately from batch timing",
+    "Whole-process user/system CPU time and peak RSS, including startup and warmup",
+    "Reclamation and retained-memory behavior for cyclic and long-lived workloads"
+  ],
+  "reporting": "Report repeated paired results, variability and regressions for every workload; no combined score across unrelated workloads",
+  "existing_results": "The earlier JIT/VirtioFS baseline is historical context only and cannot serve as the matched control",
+  "runner_status": "Existing runner needs common effective flags, collector activation evidence and paired scheduling before this protocol can execute"
+}

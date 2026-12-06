@@ -1,0 +1,1367 @@
+{
+  "created_utc": "2026-11-20T21:15:18.759691+00:00",
+  "status": "frozen",
+  "order_seed": 20261121,
+  "live_nodes": 32768,
+  "payload_bytes": 64,
+  "warmup_operations": 100000,
+  "timed_operations": 1000000,
+  "fresh_processes_per_cell": 10,
+  "allocation_expected": {
+    "churn": 1000000,
+    "list": 1000000,
+    "cache": 500000
+  },
+  "samples": [
+    {
+      "label": "campaign-lxr-list-2x-r00",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r00",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-2x-r00",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-4x-r00",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-cache-4x-r00",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r00",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-4x-r00",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-list-4x-r00",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r00",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-cache-2x-r00",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r00",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-churn-2x-r00",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "seed": 579556872186,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-4x-r01",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-churn-2x-r01",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-2x-r01",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-4x-r01",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-list-4x-r01",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r01",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-list-2x-r01",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r01",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r01",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-cache-2x-r01",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-list-4x-r01",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r01",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "seed": 305692840302,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r02",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-2x-r02",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r02",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-list-2x-r02",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-4x-r02",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-list-4x-r02",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-cache-4x-r02",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r02",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r02",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-2x-r02",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-list-2x-r02",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-4x-r02",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "seed": 869080318629,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-cache-2x-r03",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-list-2x-r03",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r03",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-churn-2x-r03",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-4x-r03",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r03",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r03",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-churn-4x-r03",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-list-4x-r03",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-list-4x-r03",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r03",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-2x-r03",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "seed": 92810588978,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r04",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-2x-r04",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-4x-r04",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-list-2x-r04",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-2x-r04",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r04",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-list-4x-r04",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-cache-4x-r04",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r04",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-churn-4x-r04",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-cache-2x-r04",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r04",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "seed": 78759004949,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-churn-4x-r05",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r05",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-churn-2x-r05",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r05",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-cache-4x-r05",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-list-4x-r05",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-list-2x-r05",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r05",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-2x-r05",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-list-4x-r05",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r05",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-list-2x-r05",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "seed": 1052284322934,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-2x-r06",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-2x-r06",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-4x-r06",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r06",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-cache-4x-r06",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r06",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-list-4x-r06",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-list-2x-r06",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-2x-r06",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-4x-r06",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r06",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r06",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "seed": 176869697417,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r07",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r07",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-2x-r07",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-2x-r07",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-2x-r07",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-list-2x-r07",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-4x-r07",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-list-4x-r07",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r07",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r07",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-churn-4x-r07",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-list-4x-r07",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "seed": 383805055321,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r08",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r08",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-list-2x-r08",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-2x-r08",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-4x-r08",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-churn-2x-r08",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r08",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-4x-r08",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-list-2x-r08",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-list-4x-r08",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-list-4x-r08",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r08",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "seed": 181121751415,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-2x-r09",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r09",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-ms-list-2x-r09",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-churn-4x-r09",
+      "collector": "MS",
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-list-4x-r09",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-list-2x-r09",
+      "collector": "LXR",
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r09",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r09",
+      "collector": "LXR",
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-4x-r09",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r09",
+      "collector": "LXR",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-cache-2x-r09",
+      "collector": "MS",
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 8503296,
+      "heap_mib": 8.109375
+    },
+    {
+      "label": "campaign-ms-list-4x-r09",
+      "collector": "MS",
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "seed": 401988367592,
+      "heap_bytes": 17006592,
+      "heap_mib": 16.21875
+    }
+  ],
+  "CMC": {
+    "status": "unavailable",
+    "reason": "CONFIG_USERFAULTFD disabled inexistingDockerVM kernel",
+    "planned_cells": 6,
+    "planned_processes": 60
+  },
+  "rules": [
+    "All120 LXR/MS attempts kept, including OOM; no replacement of failures.",
+    "Serialize runtime processes after all build containersstop.",
+    "Heap values appended from calibration before execution; no adjustment after viewing outcomes.",
+    "Paired seed, operations and payload/live sizes across collectors and ratios.",
+    "Accepted throughput requires completeprocess, exactendpoint invariants, and GC insidewindow.",
+    "No aggregate can claim CMC comparison; no compiled-store speed claim."
+  ],
+  "execution_mode": "fresh_processes_in_two_persistent_collector_containers",
+  "fresh_process_scope": "Ten fresh ART processes per cell, not ten fresh containers. Fresh Python interpreter and unique temporary ANDROID_DATA for every sample. Containers persist; container and filesystem caches may carry over.",
+  "pooled_source_sha256": {
+    "sample_runner_pooled.py": "0abc94782ce24fdbd61e10ff5623c59b9c96fab7d8efe281b5382d2413889af8",
+    "run_campaign_pooled.py": "019e239fcab9ad350ea23c76a4b2e90b8aad4913eb4f1e0f73c31c23017c7604",
+    "freeze_campaign_pooled.py": "9470d67f8d902b0fb94e7cfa3dbc9b7b9cad3068fbf86d3d195ee97393851d3b",
+    "pooled_container.py": "984b90cfaab240e5a11cacdd669bd139ee2933849e80c57ee66f3e92cf457d01",
+    "sample_runner.py": "ec5317e1b3bf7ee35f4a9d0a4fbd5b0ef7f3ff912f03fe98ecf4335c2ad628ab"
+  },
+  "launcher_sha256": "019e239fcab9ad350ea23c76a4b2e90b8aad4913eb4f1e0f73c31c23017c7604",
+  "layout_sha256": "984b90cfaab240e5a11cacdd669bd139ee2933849e80c57ee66f3e92cf457d01",
+  "frozen_utc": "2026-11-20T23:19:24.617796+00:00",
+  "calibrations": [
+    {
+      "collector": "LXR",
+      "workload": "churn",
+      "path": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/lxr-churn-calibration-v3/run.json",
+      "sha256": "cce2075e9c100f0d5cc8e707765de63a4b2db54a1f282e221dbf3df1a5edbe1a",
+      "event": "calibration",
+      "live_nodes": 32768,
+      "payload_bytes": 64,
+      "graph_bytes": 3801180,
+      "aligned_graph_bytes": 4063328,
+      "baseline_managed_bytes": 184320,
+      "post_full_managed_bytes": 8863744,
+      "runtime_max_memory": 67108864,
+      "consumed_checksum": -6598264142255913944
+    },
+    {
+      "collector": "LXR",
+      "workload": "list",
+      "path": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/lxr-list-calibration-v3/run.json",
+      "sha256": "e0555224f00a245d70287e754a3169fde9d0c37584058b2295e37b70de6b224e",
+      "event": "calibration",
+      "live_nodes": 32768,
+      "payload_bytes": 64,
+      "graph_bytes": 3670096,
+      "aligned_graph_bytes": 3932240,
+      "baseline_managed_bytes": 184320,
+      "post_full_managed_bytes": 8691712,
+      "runtime_max_memory": 67108864,
+      "consumed_checksum": -6598264142255913944
+    },
+    {
+      "collector": "LXR",
+      "workload": "cache",
+      "path": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/lxr-cache-calibration-v3/run.json",
+      "sha256": "4aa5bdb9983ff690ab6c7cc898a117098c969a3392c0a5f7a308d38f47e79e62",
+      "event": "calibration",
+      "live_nodes": 32768,
+      "payload_bytes": 64,
+      "graph_bytes": 3801180,
+      "aligned_graph_bytes": 4063328,
+      "baseline_managed_bytes": 184320,
+      "post_full_managed_bytes": 8863744,
+      "runtime_max_memory": 67108864,
+      "consumed_checksum": 2856244319373086320
+    },
+    {
+      "collector": "MS",
+      "workload": "churn",
+      "path": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/ms-churn-calibration-v3/run.json",
+      "sha256": "7d27c246e44861fe26bcd91b77c55309c704da5e064b3987fefb9d88d6c1f023",
+      "event": "calibration",
+      "live_nodes": 32768,
+      "payload_bytes": 64,
+      "graph_bytes": 3801180,
+      "aligned_graph_bytes": 4063328,
+      "baseline_managed_bytes": 19480,
+      "post_full_managed_bytes": 4087480,
+      "runtime_max_memory": 67108864,
+      "consumed_checksum": -6598264142255913944
+    },
+    {
+      "collector": "MS",
+      "workload": "list",
+      "path": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/ms-list-calibration-v3/run.json",
+      "sha256": "004f85e183092044bbaab188c3b946522a19129453b674084715f686579667fb",
+      "event": "calibration",
+      "live_nodes": 32768,
+      "payload_bytes": 64,
+      "graph_bytes": 3670096,
+      "aligned_graph_bytes": 3932240,
+      "baseline_managed_bytes": 19496,
+      "post_full_managed_bytes": 3952304,
+      "runtime_max_memory": 67108864,
+      "consumed_checksum": -6598264142255913944
+    },
+    {
+      "collector": "MS",
+      "workload": "cache",
+      "path": "<WORKSPACE>/results/lxr-exploratory-20261120/runs/ms-cache-calibration-v3/run.json",
+      "sha256": "4d672abdf364b141fb0d7524da101fbc6e1df7a11d1b797ca4cbc0ae6243e470",
+      "event": "calibration",
+      "live_nodes": 32768,
+      "payload_bytes": 64,
+      "graph_bytes": 3801180,
+      "aligned_graph_bytes": 4063328,
+      "baseline_managed_bytes": 19528,
+      "post_full_managed_bytes": 4087504,
+      "runtime_max_memory": 67108864,
+      "consumed_checksum": -6598264142255913944
+    }
+  ],
+  "live_basis_bytes": 4251648,
+  "live_basis_components": {
+    "maximum_aligned_graph_bytes": 4063328,
+    "maximum_empty_post_full_charged_bootstrap_allowance": 184320,
+    "rounding_bytes": 4096
+  },
+  "live_basis_scope": "Common conservative live-heap estimate, not a proven minimal executable heap; excludes boot-image mappings. Charged bootstrap allowance includes collector accounting overhead.",
+  "heap_accounting_caveat": "Equal requested caps: LXR charges estimated side metadata; stock MS bounds managed allocation footprint. Not equal total footprint or available object capacity.",
+  "runner_sha256": "0abc94782ce24fdbd61e10ff5623c59b9c96fab7d8efe281b5382d2413889af8",
+  "context_sha256": "6550a801d5b90f710b829bed595d59d0af98375527645795e19ba5e0ba4f98a5",
+  "stock_receipt": {
+    "path": "<WORKSPACE>/results/lxr-exploratory-20261120/ms-baseline/build-receipt.json",
+    "sha256": "10438dff0330dc0c58b5d11cdf88429eba8730d2f37147725fb80b11bcdf0213"
+  },
+  "measurement_collector_receipt": {
+    "profile": "release",
+    "path": "/measurement/collector-measurement-v3-release/libmmtk_art_headless_host.so",
+    "sha256": "c580ef629c2f655746130c74370e1e36058c46495a0900fc0d3c806284923161",
+    "wrapper": "/measurement/collector-measurement-v3-release/launch.sh",
+    "wrapper_sha256": "487dd494411ba17bc4942cf05046fcd8ef5cd5210c6c39abe70627bdbe360ec1",
+    "archive_sha256": "3beebfbc7428fd7d3ad439f6d3fde8c8e20d87a33d775e2a505178fa2154ac2e",
+    "rust_receipt_sha256": "0ebfabcf4a6257a170ca1fde92922ec1ee79b907094714aed77f2368eeec03fc",
+    "rust_features": [
+      "headless_host_trial",
+      "headless_concurrent"
+    ],
+    "sanity_enabled": false,
+    "audit_enabled": false,
+    "source_manifest_sha256": "c061391bef8d697c4fad622568878d6c4321d78ef1f83d94adeab2307099294a",
+    "base_native_receipt_sha256": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878",
+    "link_protocol_sha256": "44c341f80569452547260877ecf9c21abbb1f065d9490631092cf0d1ea02a995"
+  }
+}

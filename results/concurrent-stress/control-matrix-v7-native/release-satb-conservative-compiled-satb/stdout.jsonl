@@ -1,0 +1,5 @@
+{"event":"timing_seed","seed":113200}
+{"event":"compiled","name":"single","bytes":275}
+{"event":"compiled","name":"clearSource","bytes":176}
+{"event":"mutation_graph_promoted","case":"satb","mode":"conservative","counts":[1,0,0,0],"black_owner":8267800,"source":8267816,"target":8267872,"cycle_peer":8267888}
+{"event":"controlled_store_completed","case":"satb","mode":"conservative","compiled_prewrites":2}

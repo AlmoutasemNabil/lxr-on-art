@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "processes": 80,
+  "measured_invocations": 800,
+  "independent_blocks_per_workload": 10,
+  "scope": "Linux x86_64 restricted compiled array stores; LXR Full-only; no timed collections; not end-to-end Android or Swift ARC",
+  "direction": "time ratio below one is faster; RSS is whole-process peak including setup",
+  "bootstrap": "paired process-block ratios, percentile bootstrap, 10000 samples, seed 20261114",
+  "input_identity": [
+    "e213bb87810855d0e230a601593c3753228586796145eabd2cb20722ab0738ae",
+    "980ae68bd91ac46b7ab494728b652603d82354680969bd85872923db7f84f786"
+  ],
+  "comparisons": [
+    {
+      "workload": "redundant",
+      "candidate": "conservative",
+      "control": "stock",
+      "paired_median_time_ratio": 192.6469301826402,
+      "bootstrap_95": [
+        184.27538159889124,
+        195.7680552851859
+      ],
+      "process_pair_ratios": [
+        193.58286839666357,
+        192.24260078047516,
+        195.7680552851859,
+        202.58595513691168,
+        188.7572121403203,
+        196.1567320219015,
+        193.05125958480525,
+        183.57394279673787,
+        182.7115768879493,
+        184.27538159889124
+      ],
+      "candidate_median_ns": 20780433.0,
+      "control_median_ns": 107857.25,
+      "paired_median_peak_rss_ratio": 1.2455172069076923
+    },
+    {
+      "workload": "redundant",
+      "candidate": "optimized",
+      "control": "stock",
+      "paired_median_time_ratio": 79.25051748877944,
+      "bootstrap_95": [
+        77.48917232616071,
+        81.52553154009954
+      ],
+      "process_pair_ratios": [
+        74.79740037071362,
+        79.23647377251281,
+        84.62695013765678,
+        78.43015811944021,
+        80.27336585094446,
+        79.26456120504606,
+        75.74187087980863,
+        78.37993017659849,
+        83.3298933225775,
+        79.72116975762155
+      ],
+      "candidate_median_ns": 8548337.0,
+      "control_median_ns": 107857.25,
+      "paired_median_peak_rss_ratio": 1.2408008692491215
+    },
+    {
+      "workload": "redundant",
+      "candidate": "inline",
+      "control": "stock",
+      "paired_median_time_ratio": 3.5837186600824396,
+      "bootstrap_95": [
+        3.4020584741573328,
+        3.7181209609375725
+      ],
+      "process_pair_ratios": [
+        3.3672428174235405,
+        3.367921730022339,
+        3.745691852758234,
+        3.664736722556241,
+        3.676160758167268,
+        3.502700597608638,
+        3.7181209609375725,
+        3.754074190841358,
+        3.4361952182923265,
+        3.435901120345606
+      ],
+      "candidate_median_ns": 386519.0,
+      "control_median_ns": 107857.25,
+      "paired_median_peak_rss_ratio": 1.2447702427745033
+    },
+    {
+      "workload": "redundant",
+      "candidate": "optimized",
+      "control": "conservative",
+      "paired_median_time_ratio": 0.4187211393879604,
+      "bootstrap_95": [
+        0.3923407236125081,
+        0.4322817122250927
+      ],
+      "process_pair_ratios": [
+        0.3863843995608589,
+        0.4121691729659556,
+        0.4322817122250927,
+        0.38714509140791875,
+        0.42527310580996514,
+        0.4040878963878534,
+        0.3923407236125081,
+        0.4269665344791588,
+        0.4560734176886933,
+        0.432619751297811
+      ],
+      "candidate_median_ns": 8548337.0,
+      "control_median_ns": 20780433.0,
+      "paired_median_peak_rss_ratio": 0.9984860927927606
+    },
+    {
+      "workload": "redundant",
+      "candidate": "inline",
+      "control": "optimized",
+      "paired_median_time_ratio": 0.04463969868060215,
+      "bootstrap_95": [
+        0.043098980243163394,
+        0.046845691593615305
+      ],
+      "process_pair_ratios": [
+        0.045018179786124754,
+        0.042504689692421334,
+        0.04426121757507954,
+        0.046726116718715065,
+        0.04579552282625528,
+        0.04418999543248153,
+        0.04908937312675695,
+        0.04789586036097533,
+        0.04123604484876161,
+        0.043098980243163394
+      ],
+      "candidate_median_ns": 386519.0,
+      "control_median_ns": 8548337.0,
+      "paired_median_peak_rss_ratio": 1.0016305461773771
+    },
+    {
+      "workload": "carry",
+      "candidate": "conservative",
+      "control": "stock",
+      "paired_median_time_ratio": 37.95763000546638,
+      "bootstrap_95": [
+        37.489880446825254,
+        38.65893788774686
+      ],
+      "process_pair_ratios": [
+        38.84688345675269,
+        38.54654884389002,
+        38.470992318741025,
+        37.739840063510755,
+        37.995664101706254,
+        37.9195959092265,
+        37.30915279642757,
+        37.489880446825254,
+        37.21026678382972,
+        39.039623432455095
+      ],
+      "candidate_median_ns": 8517266.5,
+      "control_median_ns": 224201.5,
+      "paired_median_peak_rss_ratio": 1.2529740491118844
+    },
+    {
+      "workload": "carry",
+      "candidate": "optimized",
+      "control": "stock",
+      "paired_median_time_ratio": 38.19819988967941,
+      "bootstrap_95": [
+        37.562893692624996,
+        39.34933367229522
+      ],
+      "process_pair_ratios": [
+        38.02731127091479,
+        38.62523390958544,
+        38.36908850844403,
+        39.34933367229522,
+        37.24514553362329,
+        41.779154775314666,
+        39.388145127832225,
+        37.7224930726927,
+        37.2672365727132,
+        37.85855081253679
+      ],
+      "candidate_median_ns": 8565649.5,
+      "control_median_ns": 224201.5,
+      "paired_median_peak_rss_ratio": 1.250465040446233
+    },
+    {
+      "workload": "carry",
+      "candidate": "inline",
+      "control": "stock",
+      "paired_median_time_ratio": 2.318132156961357,
+      "bootstrap_95": [
+        2.2466739673965166,
+        2.3767614990389383
+      ],
+      "process_pair_ratios": [
+        2.2912332871160883,
+        2.2466739673965166,
+        2.2829709789367567,
+        2.228163718590275,
+        2.361958291513327,
+        2.234538274199365,
+        2.3450310268066255,
+        2.3756016112816467,
+        2.3915647065645502,
+        2.4562135428744716
+      ],
+      "candidate_median_ns": 519797.5,
+      "control_median_ns": 224201.5,
+      "paired_median_peak_rss_ratio": 1.2523634038945333
+    },
+    {
+      "workload": "carry",
+      "candidate": "optimized",
+      "control": "conservative",
+      "paired_median_time_ratio": 1.001786161638353,
+      "bootstrap_95": [
+        0.9802472575272275,
+        1.0426470702068666
+      ],
+      "process_pair_ratios": [
+        0.9789024984011828,
+        1.0020412998843058,
+        0.9973511520198727,
+        1.0426470702068666,
+        0.9802472575272275,
+        1.101782700304279,
+        1.0557233862357691,
+        1.0062046777182279,
+        1.0015310233924,
+        0.969746823455873
+      ],
+      "candidate_median_ns": 8565649.5,
+      "control_median_ns": 8517266.5,
+      "paired_median_peak_rss_ratio": 1.0007206913498599
+    },
+    {
+      "workload": "carry",
+      "candidate": "inline",
+      "control": "optimized",
+      "paired_median_time_ratio": 0.05989438801784853,
+      "bootstrap_95": [
+        0.058062730918679514,
+        0.06357455827588716
+      ],
+      "process_pair_ratios": [
+        0.06025230842098846,
+        0.058165964060064114,
+        0.05950026616958426,
+        0.056625195667774776,
+        0.06341654080478902,
+        0.05348452562567514,
+        0.0595364676147086,
+        0.06297573192481659,
+        0.06417338462695774,
+        0.06487869953176076
+      ],
+      "candidate_median_ns": 519797.5,
+      "control_median_ns": 8565649.5,
+      "paired_median_peak_rss_ratio": 1.000378833798558
+    }
+  ],
+  "schedule_sha256": "2d1d66783bbc878c47264002dd4dd8d3e2869a9ec69511f4140270b4104dcd85"
+}

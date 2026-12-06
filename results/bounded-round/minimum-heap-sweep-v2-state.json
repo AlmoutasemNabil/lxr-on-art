@@ -1,0 +1,2940 @@
+{
+  "version": 2,
+  "status": "complete",
+  "started_utc": "2026-11-23T17:53:36.515750+00:00",
+  "prepared_utc": "2026-11-23T18:01:08.999126+00:00",
+  "deadline_utc": "2026-11-23T23:53:36.515750+00:00",
+  "resumed_from": "<WORKSPACE>/results/lxr-bounded-round-20261123/minimum-heap-sweep-state.json",
+  "migration_receipt": "minimum-heap-sweep-v2-migration.json",
+  "migration_sha256": "d5ab2f4e25f1d4bd5a92d839a7773d658ca19c715d82a610f57900433c26f1d4",
+  "basis_bytes": 4317184,
+  "quantum_bytes": 4096,
+  "seeds": {
+    "0": 579556872186,
+    "1": 305692840302,
+    "2": 869080318629
+  },
+  "limits": {
+    "hours": 6,
+    "distinct_caps_per_workload": 24,
+    "maximum_heap_ratio": 16
+  },
+  "source_sha256": {
+    "run_minimum_heap_sweep_v2.py": "bbd9166e257d3a902b74d915a5b869a9744f3c70a9b3897c3fda153a53b94aa6",
+    "capacity_failure.py": "5ccc26cec8528d952960579a68fe8763435ba2ccd7f5936413c69a6ccf65f1f8",
+    "sample_runner_pooled_v4.py": "6366de281df3cfff38b0209a45e871ad1328c375423dcc54095f914fb677c32e",
+    "sample_runner.py": "ec5317e1b3bf7ee35f4a9d0a4fbd5b0ef7f3ff912f03fe98ecf4335c2ad628ab",
+    "pooled_container.py": "8a86556a1a5da8869a7c8b36a7a1e5b6eadf1d66b85e8423278fcfebafe43737",
+    "runtime-context-candidate.json": "c85f8c3dfe00d4c38debcb375212b10ac3d8286b6fe69d2ecf01920e241ce0f5"
+  },
+  "preserved_evidence_sha256": {
+    "minimum-heap-sweep-state.json": "07d2a1eb892c25024b91943e294a6eac572d863287cd79f6b193083c269e864c",
+    "run_minimum_heap_sweep.py": "d5e33a68e31b4815ddaee7924968e04b1e18c05fe099f1e2488fd1da5b4fcdf6",
+    "runs/minheap-churn-p2108-r0/run.json": "0bf25260f0a7d2193ae28946e2ca847d1faf8bb4bd1e3d0bdb78906ed2a80b66",
+    "runs/minheap-churn-p2108-r0/stderr.log": "695414e641d148e063a3b14e46dc9835594de1d7f6bd07dd85eb75c03d05257d",
+    "runs/minheap-churn-p2108-r0/stdout.jsonl": "490cde2fa0f76d0ae3ea7a9d64bbc37d17d77986cc925291bc053b41daddda46",
+    "minheap-churn-p2108-r0-launch.json": "dffef970de8abe7bac60c85d0cd021d787bf2ae28f1286c1e9f193bf0d41b680",
+    "minheap-churn-p2108-r0-launch.log": "4fda6540ca95717565dadccac6c3acd0a83f4e0485fd02328df9313f50e5f572",
+    "runs/minheap-churn-p2108-r1/run.json": "f106a09182f4631e6db18d15adff2e8b043f3bd2e215f871f2897fe29b3855d9",
+    "runs/minheap-churn-p2108-r1/stderr.log": "69acc49b65925b0e74281d513eba9ced33e4828bc7e63f76d830f0d4b62a678e",
+    "runs/minheap-churn-p2108-r1/stdout.jsonl": "e575383739d87f24838e9e4b32f251fd988b1060875a3b5c2808ca7a80df94ad",
+    "minheap-churn-p2108-r1-launch.json": "3b29fa0fd690c869f3052b866896cbb6a06703f242e9d7ea4f844a56f46473a9",
+    "minheap-churn-p2108-r1-launch.log": "fb1f080926f60942add67b8eda84f103a307ca921114e84f89989067c068f515",
+    "runs/minheap-churn-p2108-r2/run.json": "c2cfbf80b84ae61aef71032f24045f23e079107fc5dbfd0dfe51ba9bffe63dd0",
+    "runs/minheap-churn-p2108-r2/stderr.log": "a6fb92e3553964b80f3624be964f403f589b22698a8e421afa46bfd2748fa2f9",
+    "runs/minheap-churn-p2108-r2/stdout.jsonl": "67802c6fda0ae45ddb55ca7f15e6f7eab4d0acd8b8491bc955ea1f091202861f",
+    "minheap-churn-p2108-r2-launch.json": "11721291a38e8b0ab4497628660055e1c24d69bac7d16d083e3d020ba01aa6de",
+    "minheap-churn-p2108-r2-launch.log": "aa197c7495d7605d998788913647268cfe0deaf71546a5242f07a46da1c90444",
+    "runs/minheap-list-p2108-r0/run.json": "ebe7784a9b2d8208afa62400e3015b4f964af9ff05c6075dbd1e59b62d9c6e05",
+    "runs/minheap-list-p2108-r0/stderr.log": "dcbf010724f3228a7cdd1e52a75bb5d7436ff604cc7b55f68a0eb699f267669e",
+    "runs/minheap-list-p2108-r0/stdout.jsonl": "16389f79289008b798c9a6244fce115f7d886b1a65a1cda2c0bbcf0f08413f51",
+    "minheap-list-p2108-r0-launch.json": "5707f32eff4d51968aafa67ce250229ec1e8e8a5b72fe1573552a83f900e092f",
+    "minheap-list-p2108-r0-launch.log": "3971d17988f156edd1cb8118e1fbc2c76768a34e68450e5ac266140067265ce9",
+    "runs/minheap-list-p2108-r1/run.json": "c403f7bc4bcbb5d91f96b81b5fbe583de93ffa57bf8e532dd2d81cf1d651f21d",
+    "runs/minheap-list-p2108-r1/stderr.log": "925e0ce578136333c510a69d20de138324d12448ea220eb1b79d72177f638957",
+    "runs/minheap-list-p2108-r1/stdout.jsonl": "1a92f4c110b6ca79a1e1970f847b8720eca49a9b7e50f7c7daf4ebd3dd503cce",
+    "minheap-list-p2108-r1-launch.json": "ea78c749fb0e21310c1dda0d240ff348a37f86ef2b22077f6455657474bbc656",
+    "minheap-list-p2108-r1-launch.log": "e4cfedd93e2268ec95413ad60c7b8d99bf756f9962aeddcae6c46cf413609ee8",
+    "runs/minheap-list-p2108-r2/run.json": "eb54c685f650170e3d69ef789ed4f7602461bf5c3bbef1144d817073ad18bc76",
+    "runs/minheap-list-p2108-r2/stderr.log": "dd14f2e84f4b070286335c1a9e02f239841f7af94d540a4addb6bdda2424a25f",
+    "runs/minheap-list-p2108-r2/stdout.jsonl": "f33814d55108f7bd770c47531e12bba54c435663f80a43611703115e3c8a1653",
+    "minheap-list-p2108-r2-launch.json": "49626659d165648ecd8d1fc9da831394156a59e7d2aa422f63bc296795cf4251",
+    "minheap-list-p2108-r2-launch.log": "cf2ecf39948a0ebd5e17d60596aaffeafde19d10384bacfc735147faa865def3",
+    "runs/minheap-cache-p2108-r0/run.json": "db3f3b0104853583922a3b1dd40d51e6bc258cec6ccee126d591c2e26f73154a",
+    "runs/minheap-cache-p2108-r0/stderr.log": "8359e934c33eba07bfbf5dbc538d3e7168af1e94d1f3ca80108942c507f946b3",
+    "runs/minheap-cache-p2108-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-cache-p2108-r0-launch.json": "6369c80785716d2dff725863f61e3088e873c90dcf07994d85707c8887de07be",
+    "minheap-cache-p2108-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p2108-r1/run.json": "6b365fdba5107c73ddc4bfdf6e573e86ce2eb81d6b0d608c33e9d09106f5b2c7",
+    "runs/minheap-v2-cache-p2108-r1/stderr.log": "c8d3981a3072957c4381cca60d4ee43f7e4b5ead9adaddd7c74a3ae7dd9c0aa6",
+    "runs/minheap-v2-cache-p2108-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-cache-p2108-r1-launch.json": "46a72ce52b2acea5fffed741897041c52090566111de5abdea6e02b470b9c9e7",
+    "minheap-v2-cache-p2108-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p2108-r2/run.json": "a198617e4f62847248f5b97d81d06572be3a22d539d85cd172433293735b800a",
+    "runs/minheap-v2-cache-p2108-r2/stderr.log": "4a84d7aff0c509b478ce07faba6084229afd3be3f8c9e125bb95072a2fa33b9b",
+    "runs/minheap-v2-cache-p2108-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-cache-p2108-r2-launch.json": "070785b4464341616c7366f119592b206bda6da918cba207474972031b7d694e",
+    "minheap-v2-cache-p2108-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1054-r0/run.json": "7bc3e849d8a26eb71e6624f33069cee62007da88f961b67645a2dafe93a5a2fd",
+    "runs/minheap-v2-churn-p1054-r0/stderr.log": "0dbbcbb48fc7e0c8c89f3384203b6c7294563f43c25e97d3b6a7b356a2c1e469",
+    "runs/minheap-v2-churn-p1054-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-churn-p1054-r0-launch.json": "e77067b1561678488795ce27f73defb11f80e32e9199e62008fed186a139d8ec",
+    "minheap-v2-churn-p1054-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1054-r1/run.json": "945bf218540c523fd62979bc3138c6fdbc4cd53f8ba94a7d2dbca024c21eca40",
+    "runs/minheap-v2-churn-p1054-r1/stderr.log": "4179b1f463267e6e73d5b69e3e7c25402f26309553a149912769b945e13c784f",
+    "runs/minheap-v2-churn-p1054-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-churn-p1054-r1-launch.json": "a6d6930e207b4b6be8367c5f4af288ca0aa495a75051b37c309eeb23d01e8b74",
+    "minheap-v2-churn-p1054-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1054-r2/run.json": "d030ad8f3242c92d307f0e6969f1f17790c2efd67b5459e837a8a71dab4536d2",
+    "runs/minheap-v2-churn-p1054-r2/stderr.log": "4dafb75e154ae4f7586fe38687e49830518632b6d8e27e9d9a8cb88993f1c179",
+    "runs/minheap-v2-churn-p1054-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-churn-p1054-r2-launch.json": "5271c5c439647de39434281e55a484d8ce543969900a31c20b81be1802e7ccdd",
+    "minheap-v2-churn-p1054-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1581-r0/run.json": "e966da69a0bea594f1de74ce9a10619828bd3d7475da5ed94706b6a7ff87b96c",
+    "runs/minheap-v2-churn-p1581-r0/stderr.log": "65bfb3c2e297f9ae13eb99606f8b3c528d8c902d7c449cd160e1406f26825ed4",
+    "runs/minheap-v2-churn-p1581-r0/stdout.jsonl": "e7c8b810533d864e2875eacdd6d76b354cefe335259080fec02a58703917eafe",
+    "minheap-v2-churn-p1581-r0-launch.json": "e1b6837db1b196d26a98006898cd41cdcd55db5e0bc8ae06bb7b857c048e567c",
+    "minheap-v2-churn-p1581-r0-launch.log": "0bc40330fb329dcc614bab9db12b9d4ebcd2c8c239a4fd232017902913a8797e",
+    "runs/minheap-v2-churn-p1581-r1/run.json": "64cd81191131b6f567312e365666532981ec86dc54a951da9e5f35812e4292d2",
+    "runs/minheap-v2-churn-p1581-r1/stderr.log": "8d74362a0da678d9736d17e726d41f9da1602e274a6acd29fb848715d8883c21",
+    "runs/minheap-v2-churn-p1581-r1/stdout.jsonl": "5181576fb0d1380e4096525b117e8dfeca716835d0c227814921bb652df56e1c",
+    "minheap-v2-churn-p1581-r1-launch.json": "3057bb4ec16a4ea6f61bc223691728e5d4a2f8b2ad723852382da2e545dbd36c",
+    "minheap-v2-churn-p1581-r1-launch.log": "726f32301b2792fb3dc1d6e01265d4d1a905e1fcdb4ac255a44313ee4453ba56",
+    "runs/minheap-v2-churn-p1581-r2/run.json": "a15ba61a8d41d182246bdc8b3b67cbb452726d1a1d3c59329b466324f24a97d0",
+    "runs/minheap-v2-churn-p1581-r2/stderr.log": "00424d0738dc671601ba1dfdfad467a872f3aad441e61a31ee8b3c205aa8ab13",
+    "runs/minheap-v2-churn-p1581-r2/stdout.jsonl": "b14f21f25ef0d4180d47e6f70edc082cc59e2aaafb030dd26c40cacca43ecfb8",
+    "minheap-v2-churn-p1581-r2-launch.json": "ef7949462793674056d95f569a9e052e925410c82a655cb42294825cd3abd2a5",
+    "minheap-v2-churn-p1581-r2-launch.log": "e8835b68690ce2feffc04c69ba1fbc76ff16943087d53a0a72b8370bf448b69c",
+    "runs/minheap-v2-churn-p1317-r0/run.json": "3c6fe234be6e4e99845fdca9f08b3c74f9b4ee8b0708cbc76186b5674a664eb4",
+    "runs/minheap-v2-churn-p1317-r0/stderr.log": "964f758ba3d717f12218a052bdf02957021a979f20c706c0e200690a5f3320b5",
+    "runs/minheap-v2-churn-p1317-r0/stdout.jsonl": "11356531f372f8a6d7cb6b58da97d8555cd4ba9b1a0e0cd27615aa5c34daa81c",
+    "minheap-v2-churn-p1317-r0-launch.json": "91dae3c52a0bd0ec31be0d2352f5de573038cfb5de71f51522ee47f9370f9846",
+    "minheap-v2-churn-p1317-r0-launch.log": "bee63dfb18da970b38928ffa8f2574708a634226a393776c91d31a0466c0be29",
+    "runs/minheap-v2-churn-p1317-r1/run.json": "4cfcad07242aa8379d9d9d28da024d610fd364b051e5a358481ba4da188e4bdd",
+    "runs/minheap-v2-churn-p1317-r1/stderr.log": "499c3474299646799d6c0162c0ddf4186c26fb7d364a0183657c9ed7cde74afd",
+    "runs/minheap-v2-churn-p1317-r1/stdout.jsonl": "26d673dfa443e4da86ce4e5a856c8403057237ecb91569c1800341e1f627b76b",
+    "minheap-v2-churn-p1317-r1-launch.json": "0b49a2dcfdbafbeafb3a10b8f5e7f465f2a797821d52fa63fa91f498ef43a9c5",
+    "minheap-v2-churn-p1317-r1-launch.log": "3419e40048493b7bd8e9d6c3c7e7e6a7bd064e12238c8e33563ee0e3b5f6da7a",
+    "runs/minheap-v2-churn-p1317-r2/run.json": "1600ec6de464b5020f387a23b5331b0b6fbd7dad2ed76c7f90df3a6cb7f94a72",
+    "runs/minheap-v2-churn-p1317-r2/stderr.log": "d944387ace2130beb40bc4c6e195ed610279a26cf017a22c22896e3c62bf9f6e",
+    "runs/minheap-v2-churn-p1317-r2/stdout.jsonl": "0879fe38fcf2b6de03302ba0a92901ff2e5dfa1bf6da793c601178fa13d6f955",
+    "minheap-v2-churn-p1317-r2-launch.json": "acb1734b6fb75c0d4e4cbc629da1f9b9779b66efee063e5f86de7002868fbca6",
+    "minheap-v2-churn-p1317-r2-launch.log": "de4dbc76a980892228b905a797f529d96c3d757790d319d85404624f3ff5f06a",
+    "runs/minheap-v2-churn-p1185-r0/run.json": "002555271b234944662a7d8515ca4acb037f8c134ba715812c76a08ca3151713",
+    "runs/minheap-v2-churn-p1185-r0/stderr.log": "b89297d1a0db2f9b9c11db0572591036cfaca2a5d602048a3b762b54d612efd6",
+    "runs/minheap-v2-churn-p1185-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-churn-p1185-r0-launch.json": "ab1809220c377090b4ab6e8a3d99df847a52de4b039a8bea7b0b73890d6299f3",
+    "minheap-v2-churn-p1185-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1185-r1/run.json": "a957ced91caec9a7a094ff9a910ef2ba19e174327c1e131c3a3cd25eae1d09ab",
+    "runs/minheap-v2-churn-p1185-r1/stderr.log": "c38b8d975fcc77b4e470132f98f9ed898260a7c5e01560c35feddb4752cbd267",
+    "runs/minheap-v2-churn-p1185-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-churn-p1185-r1-launch.json": "2ba9e356c0b7d6aa32dc45c4a0d6407f30f883d881737587f5a088a01365888a",
+    "minheap-v2-churn-p1185-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1185-r2/run.json": "010b275191146d4077c894d099654f97d3080ade4b4928c860b483b8afba028c",
+    "runs/minheap-v2-churn-p1185-r2/stderr.log": "73c277727cef6e0e2bf83bff8f4df01e72588f2a46ea864094a3cd852936c86e",
+    "runs/minheap-v2-churn-p1185-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-churn-p1185-r2-launch.json": "44bfa68068312e8ed7add7bb211a91a36ba1c0da3a63451632e706e8198aefd4",
+    "minheap-v2-churn-p1185-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1251-r0/run.json": "a83bf447dae883a1b250fe6260d2d7d8eca5c497f3504978c722d9816e9cc6a4",
+    "runs/minheap-v2-churn-p1251-r0/stderr.log": "a91c699f5791bf52f2f9aabc7a6d9f0c0b4d45a41d23f74b9825a371aeef015d",
+    "runs/minheap-v2-churn-p1251-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-churn-p1251-r0-launch.json": "a69744c32db708190e2050ac39d608b2886c2692ca779d78a785504287f8e6d1",
+    "minheap-v2-churn-p1251-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1251-r1/run.json": "beda6bccdbf3631f1f3f2f24ced7c5de9c6129c926f165dcf0edec94657ec07b",
+    "runs/minheap-v2-churn-p1251-r1/stderr.log": "a6096502312ec6ddecd70fbe12828e9b439248b8a084e288606ef05e258b8334",
+    "runs/minheap-v2-churn-p1251-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-churn-p1251-r1-launch.json": "fae740717fcc49c65c267102e8d268262ae57e49717585b3b3fbf209da85d6e7",
+    "minheap-v2-churn-p1251-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1251-r2/run.json": "cea31c79d6089b27f540dd2ee66ecf1eebac8d1dcff42b1754ded1db7def448b",
+    "runs/minheap-v2-churn-p1251-r2/stderr.log": "76869da2dd7e5d0b32625e705594438237de745cb6a11171e65e8d48c1eaa44a",
+    "runs/minheap-v2-churn-p1251-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-churn-p1251-r2-launch.json": "e2a3f8538c441e237052cb533072ff893b783e085bdcb720a3e3f11d5aa100a0",
+    "minheap-v2-churn-p1251-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1284-r0/run.json": "824ce7d6e9cc9a43db0ef4cce562c0bf9d5cfffeb5fad07d8f7d8f49168703b0",
+    "runs/minheap-v2-churn-p1284-r0/stderr.log": "f85f831f3ebec1fd98c28a4762abd7114ef437ad599d7ab0d1750d4e5686d6ee",
+    "runs/minheap-v2-churn-p1284-r0/stdout.jsonl": "2aeaa1628fa0affc601d60460e0268faf0aaa7db6d48907826242a7850607ca3",
+    "minheap-v2-churn-p1284-r0-launch.json": "27c7d97f4d0acbe91b77310cab22b3ef27c5c97523cfcdb383bcb95ca621ef01",
+    "minheap-v2-churn-p1284-r0-launch.log": "e2db390d2b60dc7352d1e57e8127c4c36faef6056444cbf8643e7e8949aae9e0",
+    "runs/minheap-v2-churn-p1284-r1/run.json": "b7bf761992b7bf832f178ac620b2122c8f20d34fb6ce42b41ae01ee5aebc2161",
+    "runs/minheap-v2-churn-p1284-r1/stderr.log": "bc2f76c00f66424098aa001f90a69d7c4b3c76455b1e95a23d250424f670697e",
+    "runs/minheap-v2-churn-p1284-r1/stdout.jsonl": "2c228e779773f5a15299397768ddc2763fe694aa4297f8193146356bb767d7c8",
+    "minheap-v2-churn-p1284-r1-launch.json": "01d130480d8d460f9f5d0ef00b2ada1fc6101a44e59677727e768fd8575fd2dc",
+    "minheap-v2-churn-p1284-r1-launch.log": "cab71e8c61977d15eb0bc168428e7b3cb6d3a694892a4893ee5700d9f85fb698",
+    "runs/minheap-v2-churn-p1284-r2/run.json": "eedf474e327a6769222edf05a43f1914294aabf3ef3336737957c2c3d839e17a",
+    "runs/minheap-v2-churn-p1284-r2/stderr.log": "0b2e7ce101d3cd7528b267ccfd0a5a8db3ebff2b7efe0ace1868b6019e2f5d77",
+    "runs/minheap-v2-churn-p1284-r2/stdout.jsonl": "7774cf4fd70ec1eaa06c50ddd115582f8f8cca5dca38cd79cff43e7cc1b40073",
+    "minheap-v2-churn-p1284-r2-launch.json": "f2f7039ad2b3681d49b794b41b0b85a3bb1ca77da2fb41792b6052256778fbfd",
+    "minheap-v2-churn-p1284-r2-launch.log": "13f3e5beb944d4591ec21c78c38f35a8dc55068a9d5b00bc4e55e6d7cca621e2",
+    "runs/minheap-v2-churn-p1267-r0/run.json": "d2d579214beeebbd2cd2e3bc13a38abff8d032a83340ae31fd83aafe64fdef24",
+    "runs/minheap-v2-churn-p1267-r0/stderr.log": "f3f34105d5f7bb02ee611bb8d595c75bec790de512a1206b6cbfda8bccc52476",
+    "runs/minheap-v2-churn-p1267-r0/stdout.jsonl": "241544918d1e8af3d7df91e2e6d52ca660a1c1dd6b8eebc6b3e0e458f7a4be24",
+    "minheap-v2-churn-p1267-r0-launch.json": "dae7d4e483ba9c37ebee75caa788e889f489331297c27f74248537c5d1aabe85",
+    "minheap-v2-churn-p1267-r0-launch.log": "e7b4e44013701d3b75bcbb4dd985656b580ece385adcd75dca8f7dde60ddee76",
+    "runs/minheap-v2-churn-p1267-r1/run.json": "8b862e6c345c4d8c93bcef43ecb781560cbdf9173848c8296a8ff5b3439e44a4",
+    "runs/minheap-v2-churn-p1267-r1/stderr.log": "447d10c9d0cea055c96699af9e139227cce80d2aa2730877012560a764ab81a3",
+    "runs/minheap-v2-churn-p1267-r1/stdout.jsonl": "43c0ab866d4c96534d9ee282ddf3da79b7863b926ce711385db4d520f8fca7f4",
+    "minheap-v2-churn-p1267-r1-launch.json": "5773e64082588b237de01c6c89c09d2ff16efbc965282e2d30186ee9758fe2ff",
+    "minheap-v2-churn-p1267-r1-launch.log": "4452b4212b4dd4977767c67087e6c4135c40983669216e679b7fd28afcb29010",
+    "runs/minheap-v2-churn-p1267-r2/run.json": "57734b53b95a7fd9ef168de93759be43b6c3b38136ab18195a7b0cd4bd41f00a",
+    "runs/minheap-v2-churn-p1267-r2/stderr.log": "07495cc11555b97420f23905dd724d65d76a40dcf57700356336e0d9b9224d21",
+    "runs/minheap-v2-churn-p1267-r2/stdout.jsonl": "98af463cedfb7575f43493c67fed68c009437cf7d233480393faf780ddb9363d",
+    "minheap-v2-churn-p1267-r2-launch.json": "b123420832bcc44b3b708c337fb74581010e6a135c95d9823b8e984e509e33a4",
+    "minheap-v2-churn-p1267-r2-launch.log": "ff9ce2d621f8c431709f1516644cbf1e4ae6beab0f97c3883195635565b88591",
+    "runs/minheap-v2-churn-p1259-r0/run.json": "5da1532023977c041343c3542653fe774d129ee80d38fd63684e3e3acdd9189d",
+    "runs/minheap-v2-churn-p1259-r0/stderr.log": "cb0298183555c1dd750815be5fe2889331e55b5d266d14dac25f547d64e66504",
+    "runs/minheap-v2-churn-p1259-r0/stdout.jsonl": "8899cbde28f4ee3cb2b13420f3d19b6c5aeeb8c868977982d96bbb8917c3cab8",
+    "minheap-v2-churn-p1259-r0-launch.json": "48c8928ca69cd490b615185bb73a3de08225a6ea476c913a35f22740502ad724",
+    "minheap-v2-churn-p1259-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1259-r1/run.json": "f3dc64e11c64b53606bd006ff5dc7506296cf69012510352bac5a84800abc442",
+    "runs/minheap-v2-churn-p1259-r1/stderr.log": "c650e24c73fb7beb66a340d77110169a931c30826b1b0effdc88a8e392e40831",
+    "runs/minheap-v2-churn-p1259-r1/stdout.jsonl": "13177144f2b431e17549728439e8bdbd999ac8c5c13d9df1fa4e3ca11e9386a3",
+    "minheap-v2-churn-p1259-r1-launch.json": "9cd35c22bc4fdb94983a3cf84006ffddb57569d9e0dd88f6d42885dc06c0f626",
+    "minheap-v2-churn-p1259-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1259-r2/run.json": "1448eb15251dcbf28111da0c007269ba43614d67b640ce3d04a1f1841beb6874",
+    "runs/minheap-v2-churn-p1259-r2/stderr.log": "4eec0ad2a052b26ccf985b60f88a43517f27e21fc7156b7bccadde6ee3120e1e",
+    "runs/minheap-v2-churn-p1259-r2/stdout.jsonl": "0d10156b3f831d973d5d4cf4d998cf48064bb57995341c5a77d6bc857307ea1f",
+    "minheap-v2-churn-p1259-r2-launch.json": "90c40c672f22e3c90955ba3f5b8fdbed941b0b652773fe8ef3e393eae8597683",
+    "minheap-v2-churn-p1259-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1263-r0/run.json": "0a796e6e33d0169f643984dcbd795bf14f02353e58aa42d16a2f51adc6207f98",
+    "runs/minheap-v2-churn-p1263-r0/stderr.log": "c3518d143b1a7efa65864c79ebfd02be39b1d54af4523de984c426375805066f",
+    "runs/minheap-v2-churn-p1263-r0/stdout.jsonl": "8899cbde28f4ee3cb2b13420f3d19b6c5aeeb8c868977982d96bbb8917c3cab8",
+    "minheap-v2-churn-p1263-r0-launch.json": "5f6df20a11b55828c3f698ff32220ff1100579be1bc0b5d634c4caa636386608",
+    "minheap-v2-churn-p1263-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1263-r1/run.json": "36d4cd22310d2d5f2c89d3c8e56acf3292acb09e6de46d725ec1ca313d33eaaa",
+    "runs/minheap-v2-churn-p1263-r1/stderr.log": "f9ed1f634006c4a6dc4d6d6f06cb0a253608c3c02803c2183c00b1ee4b175631",
+    "runs/minheap-v2-churn-p1263-r1/stdout.jsonl": "13177144f2b431e17549728439e8bdbd999ac8c5c13d9df1fa4e3ca11e9386a3",
+    "minheap-v2-churn-p1263-r1-launch.json": "f43a8eb924521ba5a54ce3b9f64f76f30a615b2d51a7b0c7357e9d616f271263",
+    "minheap-v2-churn-p1263-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1263-r2/run.json": "b383c653a57e91da0ec59f53dddd1da066a6c44f3ada0b1ba414e7d467fe0b87",
+    "runs/minheap-v2-churn-p1263-r2/stderr.log": "c4c2f7bad5821222e6c5b9fd2a1c827c003f2fdb8dad961f11d4df30ec436be6",
+    "runs/minheap-v2-churn-p1263-r2/stdout.jsonl": "0d10156b3f831d973d5d4cf4d998cf48064bb57995341c5a77d6bc857307ea1f",
+    "minheap-v2-churn-p1263-r2-launch.json": "8468f59be7bb7582225ced02394847aeb6cbad39196e720001cdfdaa6f962cf4",
+    "minheap-v2-churn-p1263-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1265-r0/run.json": "37877995c082cc5963705bcb0161c1f64419691c8f1d481e452c643b13693118",
+    "runs/minheap-v2-churn-p1265-r0/stderr.log": "d7d45831bbd7cc2d63838a69d89ce967d1209bfd47d4834afde55c4ee526f5af",
+    "runs/minheap-v2-churn-p1265-r0/stdout.jsonl": "aa3ae09719bc9fc58914a65352c803fee713cd38cb2a4ce591180f3b101bc758",
+    "minheap-v2-churn-p1265-r0-launch.json": "99e4ebc62a2a16200a69906d0ac5370a45bb0623cbbad3b7fa5e707710c7ef53",
+    "minheap-v2-churn-p1265-r0-launch.log": "0c69a13ead6e826927720e7c4fb10f32cc43f3ada30ece50253414580f60cd4b",
+    "runs/minheap-v2-churn-p1265-r1/run.json": "b6b47e8b4b23ed59a302a6895284b4be13efe764dfcbd25bba74756e97f76b7b",
+    "runs/minheap-v2-churn-p1265-r1/stderr.log": "3bb8a7189e05188c69844fd18ad1a3b40e1c68e0616214d1a45263c435f6220f",
+    "runs/minheap-v2-churn-p1265-r1/stdout.jsonl": "5900b6fe5444fea69eb1da630ddb03634e1026b013ca8c02ee9c3e91d9dd3aa3",
+    "minheap-v2-churn-p1265-r1-launch.json": "e2da39b72b7776a2fe7d07b6ac24d477cba3f1b253bad4ab224dc746ece12481",
+    "minheap-v2-churn-p1265-r1-launch.log": "51e079f61e63f900a0c2757d92ea7bd2dde2616fc3d3d2a3200ce68d37dda6c4",
+    "runs/minheap-v2-churn-p1265-r2/run.json": "094874fe7e7aaada14140b863852d0850b8bbf08cf7187b66b2677fad38f1ee7",
+    "runs/minheap-v2-churn-p1265-r2/stderr.log": "0f61945780dc38da3d7d300882f55fd66e2f6e20edd39a0e10b133847441b5d8",
+    "runs/minheap-v2-churn-p1265-r2/stdout.jsonl": "4740b28ea64ead61db7bda667f6bf8efb16eb753876562a7f49c3961ba5eb2a5",
+    "minheap-v2-churn-p1265-r2-launch.json": "02a32d81979545d1bb834a43427e3214d53dbd5f538cec3bbe8e6539d651358c",
+    "minheap-v2-churn-p1265-r2-launch.log": "704647099daec447281670ae71ffdd65bc0c9dc7e03f35d28084775777518c99",
+    "runs/minheap-v2-churn-p1264-r0/run.json": "f2519a988c3c3698d7095691bab534f61e09e0a6b23181ed67c250820e1e2fe0",
+    "runs/minheap-v2-churn-p1264-r0/stderr.log": "9189dfb6daaa05f2583cf78ced4e9e11cb55f35d0a5e6949c541004758a8ed01",
+    "runs/minheap-v2-churn-p1264-r0/stdout.jsonl": "8899cbde28f4ee3cb2b13420f3d19b6c5aeeb8c868977982d96bbb8917c3cab8",
+    "minheap-v2-churn-p1264-r0-launch.json": "3b2c8994999651057ab36bea3a037117253d4d56dfa3e7198d2b515267318087",
+    "minheap-v2-churn-p1264-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1264-r1/run.json": "074034524ebe79c2f1d9f59630168954ec3c93f1bc3dfac56e87d544c0a1c684",
+    "runs/minheap-v2-churn-p1264-r1/stderr.log": "1e89e1be2555ecdaeaedca4a9281e25d8ad171a003f8cb3c52153823258fb02f",
+    "runs/minheap-v2-churn-p1264-r1/stdout.jsonl": "13177144f2b431e17549728439e8bdbd999ac8c5c13d9df1fa4e3ca11e9386a3",
+    "minheap-v2-churn-p1264-r1-launch.json": "5e8cd31e8d532d3aaee3e303d24488b200a1d4fdfb73796562a2f7e20ec8f529",
+    "minheap-v2-churn-p1264-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-churn-p1264-r2/run.json": "9db6bb1ab3bc8a86a45fbbb87dfed7114b492b14c775ddc62695be84d3f127b1",
+    "runs/minheap-v2-churn-p1264-r2/stderr.log": "af612a20e2016e0ed5112573dec804c085f803dcc71cf61e852ccb7875998e32",
+    "runs/minheap-v2-churn-p1264-r2/stdout.jsonl": "0d10156b3f831d973d5d4cf4d998cf48064bb57995341c5a77d6bc857307ea1f",
+    "minheap-v2-churn-p1264-r2-launch.json": "841c8bc3f109041a7cd9cf09faf849e7bdb26db8dd37ce27061c5cc83bdcdda8",
+    "minheap-v2-churn-p1264-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1054-r0/run.json": "6ce1c51632a7b22c32cd2c173dac985001c4209b20b630de2b3615570670ed17",
+    "runs/minheap-v2-list-p1054-r0/stderr.log": "4684f502223f3a29e33879cdcee3520dee51fbbe23e939be86891a7fecd98663",
+    "runs/minheap-v2-list-p1054-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-list-p1054-r0-launch.json": "c8675e2ce3b7856fcaf176cfe26a27ad7e1406a6cfea057cac7683dc75accce2",
+    "minheap-v2-list-p1054-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1054-r1/run.json": "dee394f821bcb559e684f4e3a9e666bbaceb61d7bb2b8033eff6f8f7b0093c59",
+    "runs/minheap-v2-list-p1054-r1/stderr.log": "78007c68348315626fa1713f967508f89ceaaee29dc49da641ab3efbc0c41895",
+    "runs/minheap-v2-list-p1054-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-list-p1054-r1-launch.json": "8f55b05801289b1b6493de6204abfddea9cca895f81a903685112afb333360e6",
+    "minheap-v2-list-p1054-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1054-r2/run.json": "f4d5db3c198be873022ddc30d53229f7db30b9878016f3deb40b221d0cb0a134",
+    "runs/minheap-v2-list-p1054-r2/stderr.log": "4baf00570a964f6a14a7cd80fc6b7220a9b922b1511ce111e3a1535ff868fd16",
+    "runs/minheap-v2-list-p1054-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-list-p1054-r2-launch.json": "5f5b799cf229edd943895a239b93c2c589d4ced44ebf8ee3ed7a5a942a150ccd",
+    "minheap-v2-list-p1054-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1581-r0/run.json": "314aa86f8b2cf508f7d8ddae658d594273b544f20c0828a80f8a27df635a4df3",
+    "runs/minheap-v2-list-p1581-r0/stderr.log": "3b466d4eb852fc8518cab68e9abec0d8a12c4924aaa9a600a9e3405e571c7793",
+    "runs/minheap-v2-list-p1581-r0/stdout.jsonl": "f65be8835383d4acf4496cc61ac070e8020424d94a72e93f86fba37f2e1b0a4d",
+    "minheap-v2-list-p1581-r0-launch.json": "8f2e727a00e453c4a4ee3505fcfc7d4b5972bf633b4c9fa06a957bbe52cd7474",
+    "minheap-v2-list-p1581-r0-launch.log": "b97f4d7426fafa727e136b743eccf7d1ad1ef8aa468980b755c7b1687aa6e06c",
+    "runs/minheap-v2-list-p1581-r1/run.json": "e8ca4db0eff2926506fa4de53a8e9a14e33021515b4670088226c6cfad276c20",
+    "runs/minheap-v2-list-p1581-r1/stderr.log": "fcad7dd1bd9b4a47f76fac2bc2eb0038a8d4a7cd26a07b637c8bcbd860ba1f76",
+    "runs/minheap-v2-list-p1581-r1/stdout.jsonl": "68039e1d8392bc9f76e1d14dfbe3d3dc9106c2e44f799218bcfbb070ea8fec3b",
+    "minheap-v2-list-p1581-r1-launch.json": "122fbc5746744636a842868ca1308a8ccb6b91d4a4333b33fe8a001f9701e878",
+    "minheap-v2-list-p1581-r1-launch.log": "f448cb93eebcf5ba6953195b817cf71fbc37a7afe1bde33c9ff03abaed85e575",
+    "runs/minheap-v2-list-p1581-r2/run.json": "5ebbddfa455ac7b7c3e01f4534dbef6bbde1f6e14d421937c6926bb67b2bfff5",
+    "runs/minheap-v2-list-p1581-r2/stderr.log": "d76bd7c339c11b2c11adf9b5446a1fde48b3924f8b0877db35ca64a92a1d547b",
+    "runs/minheap-v2-list-p1581-r2/stdout.jsonl": "6e80fd8acb8fbe2034a8f63d87a6db903920e4dcf8315144eec543634fc43504",
+    "minheap-v2-list-p1581-r2-launch.json": "cc11af9df70dee4322796f5b4401eedcd42ec1c6c5435cd3239f17b337177420",
+    "minheap-v2-list-p1581-r2-launch.log": "b16e2e9a8721fc8960d762708b6464f10fb3c7773d066895bb98ce8c30db6ac0",
+    "runs/minheap-v2-list-p1317-r0/run.json": "f5f68720d6fc47cb856fb8980a7e6e642523cbde4e6d49be9dcd99c3c4fffafd",
+    "runs/minheap-v2-list-p1317-r0/stderr.log": "25765d31baf88c64fea1ca5b0a742d77974892d90c2c46a054eaf6e985c4b64f",
+    "runs/minheap-v2-list-p1317-r0/stdout.jsonl": "25d104fbd5c16d336a63a7101db56891706a688c3c7e9867d94371d361cdc6ca",
+    "minheap-v2-list-p1317-r0-launch.json": "a1cb47e9b1c88952df70798986d6d0c15fb6542dab098bc20b4aeebc7ccdb206",
+    "minheap-v2-list-p1317-r0-launch.log": "9e99610baaaff901ad2ddf8ea0d85d56158218d1b589b4382c9eef79c0e593fd",
+    "runs/minheap-v2-list-p1317-r1/run.json": "d7c152eeb4a00b45798f3aa6cae98deebf1da4819faa17289961a79dfed3ef1d",
+    "runs/minheap-v2-list-p1317-r1/stderr.log": "b7406b463a5d86ef2861db7a8482823f2b52d452eb815112210ad4aef3d8a5e8",
+    "runs/minheap-v2-list-p1317-r1/stdout.jsonl": "30d7b68540cec11699ebcb344f502074654af7dc6279df7f503f5fb4d848db67",
+    "minheap-v2-list-p1317-r1-launch.json": "df30e4637e6fb6fb6bf3d6d810630f176dcc6b24629d98c3169518c1ba1c9623",
+    "minheap-v2-list-p1317-r1-launch.log": "cbffb8d89849a51180cd9d4640bf3f90a228ba7e14cc018ce5cb9ceed1caa97d",
+    "runs/minheap-v2-list-p1317-r2/run.json": "bdc98acc411b14feb844d4822a5893910c39864fbfc963914ad87eb19de564bd",
+    "runs/minheap-v2-list-p1317-r2/stderr.log": "7a2c0b6ac2f59ea9fb58c4d5367e289f2dfb40998fcd353b89ea0e0bcaa5ceff",
+    "runs/minheap-v2-list-p1317-r2/stdout.jsonl": "34b979e05b6dd8cb56d0855897f85bc5110d90e1856eaf9389f9e1bee23f14d8",
+    "minheap-v2-list-p1317-r2-launch.json": "91664262a3d17364df080a89b78407f26f1d8484835656a330e96af88bff3b6a",
+    "minheap-v2-list-p1317-r2-launch.log": "3b4470aee427e3dd97f61b4e63932cd4a823d32b0a488041dd7979e09be890f5",
+    "runs/minheap-v2-list-p1185-r0/run.json": "abe6e05e7f594aa5c1415557e28ecb91b8b6d8e5dbeaf6a1f815e28b4e842177",
+    "runs/minheap-v2-list-p1185-r0/stderr.log": "9e227f09b76d7b0700e35663ada6b6dc1ff366d33ef221da9686207c82dfb9de",
+    "runs/minheap-v2-list-p1185-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-list-p1185-r0-launch.json": "eea8faddefef100542a447bf501530893fe45051855e7ced87bb42b84464ecb2",
+    "minheap-v2-list-p1185-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1185-r1/run.json": "62021a48c45295e2a51320a1d112aca92d9d6c0b64bac337402b1bd0e7f2f78c",
+    "runs/minheap-v2-list-p1185-r1/stderr.log": "315020d3b9c8a00901372ffe9ba12c0ea879f717414c42ab80ca1ab466e9e7f2",
+    "runs/minheap-v2-list-p1185-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-list-p1185-r1-launch.json": "f7da62b2c71f4b0df0048fd836f08df99c33e8e527be8bc93a239abf0c40c451",
+    "minheap-v2-list-p1185-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1185-r2/run.json": "e07a8fbb7616e2bb9d70ed08d26320b9507606bf1d89d2b63710b2ff8e8ba673",
+    "runs/minheap-v2-list-p1185-r2/stderr.log": "4f7f7d8fbc3ab5cb40b5e02b29aacf2ae69dea719c77109ce679c26e1ea72cb4",
+    "runs/minheap-v2-list-p1185-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-v2-list-p1185-r2-launch.json": "5214da3669d34d4175d9bf0108175c77d861088fc70c9119fa4b7b732e3ec571",
+    "minheap-v2-list-p1185-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1251-r0/run.json": "b94fab17a7c7a1b5432e5e51c193f19b471d1367d1cad420607d352191881d59",
+    "runs/minheap-v2-list-p1251-r0/stderr.log": "dbbbd3496f703e6e5ee9ac06bd791b0cd0f484bc2d88531e0522bba878430099",
+    "runs/minheap-v2-list-p1251-r0/stdout.jsonl": "c73e5f6e3da3177029a99bd77d09195d0149f538ca926d66123aa21761ad7a33",
+    "minheap-v2-list-p1251-r0-launch.json": "4da75d831af16aa35952fa564ff23823345cc017d28cc2df345e40048f8a0970",
+    "minheap-v2-list-p1251-r0-launch.log": "6e80ae71dbfe87ef7d01c5faf050481c35d6c88d2c07b0b12d2ecbd03a33786d",
+    "runs/minheap-v2-list-p1251-r1/run.json": "055e9e97984de46dce139b283ab30ba8613a96d5437a85c6a8e278d71ee56068",
+    "runs/minheap-v2-list-p1251-r1/stderr.log": "9ed89fd46ce884b2746bb40cd8237c1750056abd48376893985343c10ebcca43",
+    "runs/minheap-v2-list-p1251-r1/stdout.jsonl": "1886bbfa3c65946255a40333c015f9a042f83bc4e6635b3c00d65500bc1b255c",
+    "minheap-v2-list-p1251-r1-launch.json": "5b475d5dbfcf979050c58cb0527b3b8e8cfa0dbb3be88148b791b2e60f24a377",
+    "minheap-v2-list-p1251-r1-launch.log": "e3f59ed2e68e0b1c93411e8adb980f43ecdf2255e488df367d74c2a5246e127e",
+    "runs/minheap-v2-list-p1251-r2/run.json": "cac25a3b785c40b6ee698f2acec3e2bb90e29f497be68d8efdf68792e76e3620",
+    "runs/minheap-v2-list-p1251-r2/stderr.log": "e6b89a0ebb5b441fd5315bc37de6ef667280a11bdc17e3db8da273957b2ccfc8",
+    "runs/minheap-v2-list-p1251-r2/stdout.jsonl": "2eb19ab65b6d1027cfea27b1ed5a955728510eedeeee133931d96db5291d62f2",
+    "minheap-v2-list-p1251-r2-launch.json": "f87acb6c47745d095646f7947cb1a64ec0413fc62a2e9d5b13b269d3c6740b6e",
+    "minheap-v2-list-p1251-r2-launch.log": "19ae0e281f34b67c63ae9df4bd3c57e8e28cd8711b5cb388dadc1d1914741a67",
+    "runs/minheap-v2-list-p1218-r0/run.json": "8d22d63843b1ce912d813384a0eff38578499ac8c6880736b7d45701965361d8",
+    "runs/minheap-v2-list-p1218-r0/stderr.log": "81b1fe316bb2f350b17f6ece9c5ad45dcd3ed61a10f6622b77ce4cc2f14fc216",
+    "runs/minheap-v2-list-p1218-r0/stdout.jsonl": "a911fd5911c5942a580e338e4ebc4ebae01e2608e4ee4e9892753fa19d0d8a7e",
+    "minheap-v2-list-p1218-r0-launch.json": "d4bc481cc60156248ea35010d320aa812f78ec4e061bc01d1dc41e4a8bf4a366",
+    "minheap-v2-list-p1218-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1218-r1/run.json": "5f37f8d7b1f79fb01c2cea44ba669a2458a0d73341e4a9264353e573c6794984",
+    "runs/minheap-v2-list-p1218-r1/stderr.log": "46a0dbbdd6db4ff47de8e51ef3f415e05e4a2b4c77f85b78777c706c4b34397e",
+    "runs/minheap-v2-list-p1218-r1/stdout.jsonl": "7868a8d1e4387c253677a5c9e2ffc17f86d3988ac856f57b40073fb8e610442d",
+    "minheap-v2-list-p1218-r1-launch.json": "2b850199ae5f625b1f855768b03703973b7e484f90c7eb818581083c02ed3083",
+    "minheap-v2-list-p1218-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1218-r2/run.json": "8be871dbd05405d238cf734dee7c26a6b62700011792ea81f347e664e9578fbd",
+    "runs/minheap-v2-list-p1218-r2/stderr.log": "9b442d695098634c5f35d812154dad8d308706d19dd188c51651c11b7dfa90cf",
+    "runs/minheap-v2-list-p1218-r2/stdout.jsonl": "e4346aaf5b599bbe775d0412dd73a1b98002fdf1303c8e40cf7b404e622b7641",
+    "minheap-v2-list-p1218-r2-launch.json": "f8dae686e099d662ee52f729c84c245e1efb65e93721126113aec6530c36a63b",
+    "minheap-v2-list-p1218-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1234-r0/run.json": "c976696473911846aba09c8ddf89eb8cc897545961e90b0f7cf1ba4f8954f972",
+    "runs/minheap-v2-list-p1234-r0/stderr.log": "1bc61216bcc7fe8ec8afcdd8e09ec030b88cdb367af0017205098c96a79efac0",
+    "runs/minheap-v2-list-p1234-r0/stdout.jsonl": "e4a654069fe26807dae1d19588d31e80094130955e4dc92cbef7da3323c50e63",
+    "minheap-v2-list-p1234-r0-launch.json": "2d38a0d3178c6d61aba7959ddab04aab4d22bab10a78ceba06db541f2e205e7e",
+    "minheap-v2-list-p1234-r0-launch.log": "902bb84ed641c980f8260f8825132987f80bbdd50ca48d6b0c88108e10277d93",
+    "runs/minheap-v2-list-p1234-r1/run.json": "a1ecdb058b4d401d47a58f3a055f41331590cee943b4b2e3c8c155df73f8e42f",
+    "runs/minheap-v2-list-p1234-r1/stderr.log": "0a6a12183ea69e015677f7407026856711d52ae12bec988392ed4bf5f48220b0",
+    "runs/minheap-v2-list-p1234-r1/stdout.jsonl": "a78dd7aad90725667949879b2eeedc4529ea0fa9d162651666161cee0c58df13",
+    "minheap-v2-list-p1234-r1-launch.json": "b13ca9e72f769cb0cd5e04f65d22c684bc7680aa0764068754891b1245b671cb",
+    "minheap-v2-list-p1234-r1-launch.log": "8bac6e9aba92a8f556ec4d9c23f4936005b4a13832c533f0b51cb143a1e07835",
+    "runs/minheap-v2-list-p1234-r2/run.json": "dff9f8605272397f906ab9afe0ac4e87650e1fdc175f1e828f5f11ecd3563d0e",
+    "runs/minheap-v2-list-p1234-r2/stderr.log": "f91f55a873d7244c3864a6c73792c4f95d15b2e40952cbed61d7b9976d35f1bd",
+    "runs/minheap-v2-list-p1234-r2/stdout.jsonl": "4448f012d3c9807da9c5ff3b5af16d2cb19e35adfb1d6787c5f413843111cb97",
+    "minheap-v2-list-p1234-r2-launch.json": "b89200957396c6b6700005f9e74f60269839fd52f210691f17fc40db98756b48",
+    "minheap-v2-list-p1234-r2-launch.log": "55dd7a1a423f17fa7103c8e19fa48b31e99f818ad2debfb34f3cc993d6d369f0",
+    "runs/minheap-v2-list-p1226-r0/run.json": "cf320d20b2c3d443706b2f799b68a1f7f7d9a8cd98607b6d7ede7b13371105d3",
+    "runs/minheap-v2-list-p1226-r0/stderr.log": "701824958ba8c399dd207f53a0cd4d95a0d8dc7d2c21af1ec007b700e456543d",
+    "runs/minheap-v2-list-p1226-r0/stdout.jsonl": "23586af15f20717c034677853d2f63119aa88086079dcb1f2038ede146465336",
+    "minheap-v2-list-p1226-r0-launch.json": "72ab2f31cf0836541bfc0c517f8e97c1a3796c09a192f97babb9d5a87c4f0030",
+    "minheap-v2-list-p1226-r0-launch.log": "5e8180e4df8621741a6619d795c987e83e660f8f92fbfe4931584399b0daa845",
+    "runs/minheap-v2-list-p1226-r1/run.json": "b2d9ceafaa07752f03b7b7ea173eb9d2144676160e486c94ee1d6aa0aa7715f4",
+    "runs/minheap-v2-list-p1226-r1/stderr.log": "9ea458e7330cb80a62fe937b5854ebdefe2de06a9632f26c4ab86c2334e97d49",
+    "runs/minheap-v2-list-p1226-r1/stdout.jsonl": "5a670515c329ead98a402630fa6adb4d012ccdce487ea2dc22f80393e9b34538",
+    "minheap-v2-list-p1226-r1-launch.json": "1d8236aee208d5116b7ba08362b856cd7310b1eed61dcee3da76c6cebf946197",
+    "minheap-v2-list-p1226-r1-launch.log": "31c9284fd17307bc4076e710c4d42c0eb55bafdc3d50a8e44414d1ccf49eac65",
+    "runs/minheap-v2-list-p1226-r2/run.json": "51e93a33ad8c629b484d8999c394ba79304aff160c85ec61d70c90e452098a17",
+    "runs/minheap-v2-list-p1226-r2/stderr.log": "86e847045d345a733744aa39b8009ddbf7ab8f09846ade0b99db8ba6c74017b7",
+    "runs/minheap-v2-list-p1226-r2/stdout.jsonl": "113b5c0df6b8c1c64061319ed95602c8079a319118316508b4be228feef1fe01",
+    "minheap-v2-list-p1226-r2-launch.json": "71ae0770f2249291642a2c5a7ed3848fdf4612ef01c1495431ac4d4b8f4a884a",
+    "minheap-v2-list-p1226-r2-launch.log": "40c37fcbe7181425f3d1f4d1843896fb9fbbf546b814e856b37f1e0fd66c6fc1",
+    "runs/minheap-v2-list-p1222-r0/run.json": "3edbc9d87237b49bd67f0d8baa7100f6dbe8460557ab86cea7c148740670e373",
+    "runs/minheap-v2-list-p1222-r0/stderr.log": "f4001a10b0ccee569935815c88f37199605bfb9416c23f3897cf2d88f3b9b1ab",
+    "runs/minheap-v2-list-p1222-r0/stdout.jsonl": "a911fd5911c5942a580e338e4ebc4ebae01e2608e4ee4e9892753fa19d0d8a7e",
+    "minheap-v2-list-p1222-r0-launch.json": "5d5d0af2f919fda60931ee6ada7d539095a09943590b9773b12f9513c40ca30c",
+    "minheap-v2-list-p1222-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1222-r1/run.json": "ca506940b1eafaf899a9185f88682be63e07345dc309771c20f9546428499f37",
+    "runs/minheap-v2-list-p1222-r1/stderr.log": "ed963ef0076635a9b97d5f141dcceaf182a2198df810b5c80591c997dfb469c9",
+    "runs/minheap-v2-list-p1222-r1/stdout.jsonl": "7868a8d1e4387c253677a5c9e2ffc17f86d3988ac856f57b40073fb8e610442d",
+    "minheap-v2-list-p1222-r1-launch.json": "929424c342934448c2caab92943bbf6269c93e0e246c81bcc26ba0a89794eb8f",
+    "minheap-v2-list-p1222-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1222-r2/run.json": "5985baa490fedabb4f4241c6a14fa35d7d8183242eaf9f3504d21311cb101601",
+    "runs/minheap-v2-list-p1222-r2/stderr.log": "7586c214569f639df1112455948f29f9492361e6abce6fe5a2ff998e042226e2",
+    "runs/minheap-v2-list-p1222-r2/stdout.jsonl": "e4346aaf5b599bbe775d0412dd73a1b98002fdf1303c8e40cf7b404e622b7641",
+    "minheap-v2-list-p1222-r2-launch.json": "ee945dd06d4a8b05d98f8a0351fbfcb2f37b56ac19533ccdc1e8ea25fa042879",
+    "minheap-v2-list-p1222-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-list-p1224-r0/run.json": "370574fbec8d4a3eeae707f34e72db645fef79596b7a2f539fd16a06d2ffb5b4",
+    "runs/minheap-v2-list-p1224-r0/stderr.log": "1bfed40a1327b09c6ac11289c41dfadd7e9f81bcbab1881f17c7e7d0b0413c95",
+    "runs/minheap-v2-list-p1224-r0/stdout.jsonl": "c987cc71a91c8187ec82878ec262ead82a32da936058a5528af5e4dda41bd7f0",
+    "minheap-v2-list-p1224-r0-launch.json": "27e3037f9b37e7827c071288b8d3330d1ce0260fd47c01a1e5b373350524e658",
+    "minheap-v2-list-p1224-r0-launch.log": "f380b1c4252395e334a3b8f59aebe25535df4c61b39c9a7154d5dd253210063b",
+    "runs/minheap-v2-list-p1224-r1/run.json": "838bcde9dc1f8bb9da07189e7b9a0a1ebe059dd47fde5b0e1b5e1909289aa55e",
+    "runs/minheap-v2-list-p1224-r1/stderr.log": "43e6e15d2fb0dccf0f2aebcedba0638ab8e95b69b1e4222a53377fd4e6654683",
+    "runs/minheap-v2-list-p1224-r1/stdout.jsonl": "9a8b8ca6c5fb9e4ff37adfab6afbba89ad9f04b61c1f5fe865e1300812d88ebd",
+    "minheap-v2-list-p1224-r1-launch.json": "c1626e741e1f0c66d122b60add203cdb565b6dd7df24906836c968f2ebb88b39",
+    "minheap-v2-list-p1224-r1-launch.log": "c4e5645649267a5a9eb14f4dc668b7f9bcb337f618ef1c4cfb3ee27622f6a6f3",
+    "runs/minheap-v2-list-p1224-r2/run.json": "75d0370f52cace63fdca5b5512b069301cc280aa6b89535adeb912f7641a6f62",
+    "runs/minheap-v2-list-p1224-r2/stderr.log": "3463f9d071e4191659bdf49c89501e4f54fff892f199ab42dcfd4d8f7c629eb0",
+    "runs/minheap-v2-list-p1224-r2/stdout.jsonl": "2462e6f0581472c1b0f515cdf896dbab8ae02e2c904dc16dc68ebb776ba83e61",
+    "minheap-v2-list-p1224-r2-launch.json": "afb651760dd757144c8bbf53eff12a01780b02abcf67ea46c2569786b17a091c",
+    "minheap-v2-list-p1224-r2-launch.log": "a08d2244c94cd5d0001e5cff662d830a287ccffb6444127d3e08fd02f1697a3c",
+    "runs/minheap-v2-list-p1223-r0/run.json": "a3a4719b5147718b311e304310c854a7132701a68011a02f051792e7859cacf6",
+    "runs/minheap-v2-list-p1223-r0/stderr.log": "3b27244fca532fead04301a1ac9f545c7d25e24a0aae4f775bf3adfc6a3ba18c",
+    "runs/minheap-v2-list-p1223-r0/stdout.jsonl": "3acfa457fa02f7ae04a711f3e06aefca37ea4d7f366c6700ca77511d83d960d2",
+    "minheap-v2-list-p1223-r0-launch.json": "91ee59f812f8652113d2bd52789ab4565ab6122d5d1587e9de967f1956a34e2e",
+    "minheap-v2-list-p1223-r0-launch.log": "f158b9b94eae58fc1053ae84b7feea51f7c2f550219bb098087ac17d176a3eaf",
+    "runs/minheap-v2-list-p1223-r1/run.json": "db4802f6f85e7e554105eed2b9363526f2ce518551791f50bdf7545f253f3258",
+    "runs/minheap-v2-list-p1223-r1/stderr.log": "0cd5b9fe7b23e3c9413f1e35a0148d9fbe6121d489d86dc6ca1613e4ece0e7ee",
+    "runs/minheap-v2-list-p1223-r1/stdout.jsonl": "4ff6e5eaad900ce801e23385cf81990ca5448514e532d1ad67a0c5134d7d4637",
+    "minheap-v2-list-p1223-r1-launch.json": "84c0125b70f21790bea5b11db7e476e61526e43267acdbf207fe1b620bc3c2bc",
+    "minheap-v2-list-p1223-r1-launch.log": "9b1048c04d6430d8197214073684744d337093babda5d7276019cf39c24106ab",
+    "runs/minheap-v2-list-p1223-r2/run.json": "f35d4c63c9c3baf1d1d7bc311feb6f59cb192b714ff59009e5585cdafddf5916",
+    "runs/minheap-v2-list-p1223-r2/stderr.log": "662a238ad48a280f2e93e6b694768b1f4b754be9a4688d8af35dab0aaff18f80",
+    "runs/minheap-v2-list-p1223-r2/stdout.jsonl": "e38181c0fa90a4c2e43f420eea24f8d9aaf76b0c17512aa643b24e1ad0aa3413",
+    "minheap-v2-list-p1223-r2-launch.json": "816a83f0f284b9f087013ff30313a333ff3b7e33d4a4b25fa9b5dcfc721c99e0",
+    "minheap-v2-list-p1223-r2-launch.log": "b1d344d8ccf6db33dd1e51cbeec6dd8d921e45c920f15403624951701835f45a",
+    "runs/minheap-v2-cache-p4216-r0/run.json": "cb0206818108b8ae3c922270578e0ec19c3183a48e25048836047e68c77d0189",
+    "runs/minheap-v2-cache-p4216-r0/stderr.log": "d7cec4fdb1e526a2abbc34072b417b68f36260ae3edf2e00e8f95d90307f9efc",
+    "runs/minheap-v2-cache-p4216-r0/stdout.jsonl": "81c3b0189e4125cd96b8d95618e0ca3e34cf7b1610461e4b8db1e2d3d8930628",
+    "minheap-v2-cache-p4216-r0-launch.json": "e8b9f105d7c0a81cc486cf2d596a932cc3c18c67d9945763aa8fe3720c6ce5d9",
+    "minheap-v2-cache-p4216-r0-launch.log": "5e9cbc3da0254098377e4b7943e16b9fc127f24a2881fece5e6c68a94915eacc",
+    "runs/minheap-v2-cache-p4216-r1/run.json": "742adb924653de7c5485710f542051ca8d5fcf06869e1ed5364e83bf5dcdf737",
+    "runs/minheap-v2-cache-p4216-r1/stderr.log": "b1e23ce3f156b036559789b8b55de486b2954c6e73041e9d09d0e90377a73406",
+    "runs/minheap-v2-cache-p4216-r1/stdout.jsonl": "0db2b48e292bf920bd23b4bb3ee7256be205016d9fcb60f42155450cc4f4f666",
+    "minheap-v2-cache-p4216-r1-launch.json": "9a0e64dd9b2d3c0f624b8a42d677be5687ac8c161d64e05d211388fae23f31aa",
+    "minheap-v2-cache-p4216-r1-launch.log": "2a1f7ad390889749d81116a3129e445295f09dcbd2f9e0c3a3ccf9d93b61f24b",
+    "runs/minheap-v2-cache-p4216-r2/run.json": "5ddb578a24432537c84754cbb519303adbb4ff90dcbc7b3248749d3e0b9977d8",
+    "runs/minheap-v2-cache-p4216-r2/stderr.log": "86b9cef2d156a54c186968a37f59e803d738bd909cf26a13c6fcdb30f3551eaa",
+    "runs/minheap-v2-cache-p4216-r2/stdout.jsonl": "7ae8de7b3d0deb8bf4fed9989aa07de555b0459bcf6cc9dc72cd05d475047c14",
+    "minheap-v2-cache-p4216-r2-launch.json": "2f560addb3ebf0f1bd33f80c95b62df00cdcad4cebdf5cd4900b02e29bc8daa2",
+    "minheap-v2-cache-p4216-r2-launch.log": "c84917e724b41750b6918a765319dbc4659e30e89a8c50b49f560d2eae9aac0a",
+    "runs/minheap-v2-cache-p3162-r0/run.json": "017e1af1c640149249b89963fd45786816c1ec497395f217f5bb8b48e70f479b",
+    "runs/minheap-v2-cache-p3162-r0/stderr.log": "587dee69f169b552ba3667f107960b7e5e87584150bf2debaa31ccd1b2113250",
+    "runs/minheap-v2-cache-p3162-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+    "minheap-v2-cache-p3162-r0-launch.json": "084ac97178b458ab52afd23a290b04181c3649b1975029f00ceaa6106331aa56",
+    "minheap-v2-cache-p3162-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3162-r1/run.json": "a0546e517be6caab21e01a213e7ff53f094cb540b6bdc849682f3626026f73a1",
+    "runs/minheap-v2-cache-p3162-r1/stderr.log": "5202cd8699bf9d268edd754438c6907130453b4c90c02a516fefbb05cd6ef1cb",
+    "runs/minheap-v2-cache-p3162-r1/stdout.jsonl": "42603c9e6839753874dad253d2fa9d9a0fea4be77755f14f6b7dc02b32086174",
+    "minheap-v2-cache-p3162-r1-launch.json": "c3d02fb21096205bbeed54ff85f3645b1de66409d7a51801b0b962b6c65e4e6c",
+    "minheap-v2-cache-p3162-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3162-r2/run.json": "cdcdc55eeb27dac6952797ce61fc1ee1cc40930bf5ced031b49e3d835b1c534f",
+    "runs/minheap-v2-cache-p3162-r2/stderr.log": "4f3721b999093d9723315ef4529346e364215000d94aba573749494318f08baa",
+    "runs/minheap-v2-cache-p3162-r2/stdout.jsonl": "a7af052a77386ae53f521759c971b2fe65d05c045da494053698f3072408c424",
+    "minheap-v2-cache-p3162-r2-launch.json": "90a38822d0258b449cd8b15da0fe2640f832ff5b31710134375bbf84f65ee25e",
+    "minheap-v2-cache-p3162-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3689-r0/run.json": "8621b68f05bab48d1b9e1ac57c343568e8f49c4adc6cd227eab608e674350f0d",
+    "runs/minheap-v2-cache-p3689-r0/stderr.log": "3a42696d4c3b43ae683533a855b95255040930a98a43b4e6e3c8960c6914fbb7",
+    "runs/minheap-v2-cache-p3689-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+    "minheap-v2-cache-p3689-r0-launch.json": "2d2328bf3c6b06d8bb349ce9d02db442f5df55c6f56d745b38222a9d16a1f6dc",
+    "minheap-v2-cache-p3689-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3689-r1/run.json": "95fc92f864b36695a79dc4fde07cbb43122f01e9ebd16edad578df4111106b05",
+    "runs/minheap-v2-cache-p3689-r1/stderr.log": "ecbdc5b133d3eb46a3118e1e7e1bcd86c98b4d1f61ef38fcc2af693c47ee83d6",
+    "runs/minheap-v2-cache-p3689-r1/stdout.jsonl": "42603c9e6839753874dad253d2fa9d9a0fea4be77755f14f6b7dc02b32086174",
+    "minheap-v2-cache-p3689-r1-launch.json": "6393be5d08beb0422363adde299b6ab9ba05aa6ac2e4f27d3f5b5933f918c390",
+    "minheap-v2-cache-p3689-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3689-r2/run.json": "5880e280388a7574d149a29caead77b8840f7b6a955b8b5dd3ce39a37de3d897",
+    "runs/minheap-v2-cache-p3689-r2/stderr.log": "c517778c7bcc38db1b359cfa3f9e663d9db98db2b98caa939c0396496cd51b0b",
+    "runs/minheap-v2-cache-p3689-r2/stdout.jsonl": "a7af052a77386ae53f521759c971b2fe65d05c045da494053698f3072408c424",
+    "minheap-v2-cache-p3689-r2-launch.json": "294cedbe52c6768759f0a62e37dbf48fc4ad704e71d1db03e0f79c32464e84b8",
+    "minheap-v2-cache-p3689-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3952-r0/run.json": "34a63709cb13fff36be85e5277c7d0e60f5b9de02138b47098ac744d6b89c974",
+    "runs/minheap-v2-cache-p3952-r0/stderr.log": "4a4cc7aa38786286380fd7d89b1996103a3f6974a35b37902acada7cd5b94cd1",
+    "runs/minheap-v2-cache-p3952-r0/stdout.jsonl": "b275f1a80cf3401b82433a2a0b866c087f60481fb31810054320bba999551c82",
+    "minheap-v2-cache-p3952-r0-launch.json": "f79148c7fb193d26bb3bc26fc577def4ef48f03bb7382f9c1508b05fce8836f2",
+    "minheap-v2-cache-p3952-r0-launch.log": "9a93a086ce055cffe94f0e4aefdd6fc9f89e3098d63bf26e59273b5911dcb3f4",
+    "runs/minheap-v2-cache-p3952-r1/run.json": "2f0db00cebbcb3d4b3b7079cf13170b790cbfb8c34fdf48be11d65dd820ac0c2",
+    "runs/minheap-v2-cache-p3952-r1/stderr.log": "21f79695b1a32af1b00a320a7ad9a8e3a3dfb6e4bebeefb2320b6fd8dcc84a89",
+    "runs/minheap-v2-cache-p3952-r1/stdout.jsonl": "02cbb1bd50dcd33f766b9b609350c2834ee4064983dd36448ce9d75dfe11f82a",
+    "minheap-v2-cache-p3952-r1-launch.json": "96e944b15813a2cfcd7ba9e60b52639e3f0bf28376bc7a053f9f24f9ccc946ab",
+    "minheap-v2-cache-p3952-r1-launch.log": "fa7aa92b6b6a1c5fa915997d3eb2f44e298de5ea51c9cc6fc1160bc69970c3fa",
+    "runs/minheap-v2-cache-p3952-r2/run.json": "c222a7efef178147bb67627075722b213a3a0b2a58c0f1bb0d638cd64c7a3399",
+    "runs/minheap-v2-cache-p3952-r2/stderr.log": "c8bfcd89d07be50df5901835174437f8b8565ac820345fb7a8b6863bc84c3731",
+    "runs/minheap-v2-cache-p3952-r2/stdout.jsonl": "bd10d342d94b708ed6ecfca0614b59954258b9928af9d24f304e0777132cd9b1",
+    "minheap-v2-cache-p3952-r2-launch.json": "2b7aeee704bea545d0a81d3816cc778683dd6577c40d4be73a6243427196ae35",
+    "minheap-v2-cache-p3952-r2-launch.log": "5904555ee3093febd18e4a7fa6d02e57747d037899533db5b480e2d37a59a0aa",
+    "runs/minheap-v2-cache-p3820-r0/run.json": "4d86b03925339b22eafc85813c568399f0cf7e3532140f374ba8a4baada3d09a",
+    "runs/minheap-v2-cache-p3820-r0/stderr.log": "2c65b3989cf5685230b59b832ca04966516d8bb4127cf46c00293e6f76302e3e",
+    "runs/minheap-v2-cache-p3820-r0/stdout.jsonl": "9bc57a5e095f9870dfac37cd23ef69128cb42a330814d84f96ac365f0077796e",
+    "minheap-v2-cache-p3820-r0-launch.json": "bbbbbaee8c5abc239f0ea8012ba6f9c9d33a10cdc5d5707858c669ce070c8639",
+    "minheap-v2-cache-p3820-r0-launch.log": "eba7ff385341810683e963b93a4a89ee887bbe46f841e90a606d63206b7f90c8",
+    "runs/minheap-v2-cache-p3820-r1/run.json": "bacfa5a06a7ca9777e3d0b4c641d869ad43c45b90a4813565da4aa4d0cab3ead",
+    "runs/minheap-v2-cache-p3820-r1/stderr.log": "5f92376c1067a18798f7109117790870688e35a01ac67918880ad5d1643f9675",
+    "runs/minheap-v2-cache-p3820-r1/stdout.jsonl": "c04dc25aa21a300209d83422320b12e423dcd2f63b5557595fcc62e1d55f7d44",
+    "minheap-v2-cache-p3820-r1-launch.json": "e42e5fc73e226db306a10659f459b03d6730da5d24914227e7d448740341fc99",
+    "minheap-v2-cache-p3820-r1-launch.log": "d766cf3c942b0ce3cb5623e35ee6f4698b1fe333777ff29f076b1dc102d99a72",
+    "runs/minheap-v2-cache-p3820-r2/run.json": "a5407efe04fc6f098ef47147b7630c2fe6fc95df253ed0a7f4d3b7238f9b70f4",
+    "runs/minheap-v2-cache-p3820-r2/stderr.log": "b71a11c67bdbcba72b5cbc74c8c2d9dcc24f5c8b8c461b1a56e8101b8ce0ef8d",
+    "runs/minheap-v2-cache-p3820-r2/stdout.jsonl": "3ceb3ece6a5b988ace6f539c32931045319d18baa41504db98518b9f6ca7ce6e",
+    "minheap-v2-cache-p3820-r2-launch.json": "0f2665f87857842890600915e09ed197ac5ad6e850e78eee50c6f36a716c2774",
+    "minheap-v2-cache-p3820-r2-launch.log": "1e1da0c7b12b62b7dd215c299c931411688fdffedd1bbc25d9536d800d4a2d75",
+    "runs/minheap-v2-cache-p3754-r0/run.json": "15420a391e5e888420ce21986afe247a46f3ae0ab4eb3256c3880c8ae34fad46",
+    "runs/minheap-v2-cache-p3754-r0/stderr.log": "9a715273fb62de2a2db8496938fadac6d0a07a8447910ec5eb0625b1ca9c9ade",
+    "runs/minheap-v2-cache-p3754-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+    "minheap-v2-cache-p3754-r0-launch.json": "a80aeab039b6d16464f6ec06772b413d9e7224b9079fb565356d5323ad88b430",
+    "minheap-v2-cache-p3754-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3754-r1/run.json": "3438cf7137e16dc98a1b9177166fbf04b03641cffeb1d84c7f8925a492bc4b8e",
+    "runs/minheap-v2-cache-p3754-r1/stderr.log": "5d3ba57d5734ee1d2062c4fcf9e3780683d65a9d3e3a87d637f19e767cbb973b",
+    "runs/minheap-v2-cache-p3754-r1/stdout.jsonl": "42603c9e6839753874dad253d2fa9d9a0fea4be77755f14f6b7dc02b32086174",
+    "minheap-v2-cache-p3754-r1-launch.json": "0b7af5f4a9a65ff98a4972bf6c9dbf09d5ebe88d06564291d27f2c32cadf5c6a",
+    "minheap-v2-cache-p3754-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3754-r2/run.json": "15706173932ecfdaf252db79e54e9e3eb12217a5884679ffc07a680ee9b39b0d",
+    "runs/minheap-v2-cache-p3754-r2/stderr.log": "fc23099654c2d27cbd9fe398151514298ae2d96d3ceeb0b965417d55b564ea7c",
+    "runs/minheap-v2-cache-p3754-r2/stdout.jsonl": "a7af052a77386ae53f521759c971b2fe65d05c045da494053698f3072408c424",
+    "minheap-v2-cache-p3754-r2-launch.json": "cbca2a87b775a320c1571663144f634ae9ee07a247d10ea8ec8e908d1688274f",
+    "minheap-v2-cache-p3754-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3787-r0/run.json": "f0d07553f8c4626f3f60e62220b6abc86b96eabfbaa3ef855553b007665b5a98",
+    "runs/minheap-v2-cache-p3787-r0/stderr.log": "e31bbf88d21376560c2d0134b85ac1d807305bc3b7a32dece7f5e95efb76ae05",
+    "runs/minheap-v2-cache-p3787-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+    "minheap-v2-cache-p3787-r0-launch.json": "3edca3dfc9de96c60477fcaad36c9409221f7018e9ff99c57ba10841ba892378",
+    "minheap-v2-cache-p3787-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3787-r1/run.json": "86440984842409c1823391e0b5a910c5736a7fb90d0d9b0512f91d6d218069c9",
+    "runs/minheap-v2-cache-p3787-r1/stderr.log": "44be0701bdb814dc5878dc3024c0fc2e6ebfe7072215d7e81d8ea7017f444465",
+    "runs/minheap-v2-cache-p3787-r1/stdout.jsonl": "42603c9e6839753874dad253d2fa9d9a0fea4be77755f14f6b7dc02b32086174",
+    "minheap-v2-cache-p3787-r1-launch.json": "c8305f32b98ef97811da46157f526b6d47132953cbbd8eeceabc6bc6ee01cdf0",
+    "minheap-v2-cache-p3787-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3787-r2/run.json": "dcf872dc65a31507e21e2f901240ee1b7374d00a23bf3792b94d55bdb5026670",
+    "runs/minheap-v2-cache-p3787-r2/stderr.log": "79a815dd55897a2edd68320aa4b0c3bad0e2000cc1224a37e521fd041d177c15",
+    "runs/minheap-v2-cache-p3787-r2/stdout.jsonl": "a7af052a77386ae53f521759c971b2fe65d05c045da494053698f3072408c424",
+    "minheap-v2-cache-p3787-r2-launch.json": "4813212ebfa9c8ccacb854fb28c3c3f3e6e277263b2c1f9171ce6cbd902ea790",
+    "minheap-v2-cache-p3787-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3803-r0/run.json": "b772e51ea49592acda20248abe37a660e5a3f8a673e9ef5fab2de7cc95f104c6",
+    "runs/minheap-v2-cache-p3803-r0/stderr.log": "81f56cf758a3b62d5e17bff254b9bd36ae2cfff34694b031ac69befae93e125c",
+    "runs/minheap-v2-cache-p3803-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+    "minheap-v2-cache-p3803-r0-launch.json": "d69b6fdbea6b2a5e745772ae68e9db57e9334285614e06d468cbb7d5362da2ec",
+    "minheap-v2-cache-p3803-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3803-r1/run.json": "8da2e5badd77c0183ba1ae49b4cf0590df70dcf5154c82a1d3a7981e317cc886",
+    "runs/minheap-v2-cache-p3803-r1/stderr.log": "f0839d28b998dc0719de3d91496ba2148439a88d3d489a0fbaf2e9741258c3ad",
+    "runs/minheap-v2-cache-p3803-r1/stdout.jsonl": "c6740f2e86ff761b115466fce01eabb28ded77a9ddde54e8031e1268cc4bfe64",
+    "minheap-v2-cache-p3803-r1-launch.json": "51ecb29e1061f1f087f162a2c8bb01d847074b55e7f2660f65571c4cc9ba7908",
+    "minheap-v2-cache-p3803-r1-launch.log": "e44f502d31261dd95af9bb1147f3b2e4a45130047b070698f70e351382a37e00",
+    "runs/minheap-v2-cache-p3803-r2/run.json": "4851c41311c0c6652cba17e412e80ffbba700ee5251b4b37045facbefd96f265",
+    "runs/minheap-v2-cache-p3803-r2/stderr.log": "b2ca8a49721dda0786191ef1968334bd684ac70e863325a4596b3fcf98d8fa03",
+    "runs/minheap-v2-cache-p3803-r2/stdout.jsonl": "edfc2531a75cbbe268c63d4c253d3bebb2d2b43b1b7da557d91953a1ddf429ef",
+    "minheap-v2-cache-p3803-r2-launch.json": "eb6f8e61b0d6f3c04ee835767ac2e3604fe8c71d7c7995e3db6e29958b3d57e7",
+    "minheap-v2-cache-p3803-r2-launch.log": "0e9047306ea48a18bf26344f45d2030b156975897ab77db0ed4e62ff9a56b4e9",
+    "runs/minheap-v2-cache-p3811-r0/run.json": "aeb95bd265d3b47f0a8f3ef5a0252a8fac0b2c1c5e306896959476a2aa975fe7",
+    "runs/minheap-v2-cache-p3811-r0/stderr.log": "b1d0927aec79f2934c6fb04afce842bd72edc5543b5415b136efd68005ada077",
+    "runs/minheap-v2-cache-p3811-r0/stdout.jsonl": "eefda5653ffab8da503c2c47bf1b596b6b3ec77c1f736bc0165723369b2f4d89",
+    "minheap-v2-cache-p3811-r0-launch.json": "dbbae90748d45c0f334e69baa8b3ca4e8d751cca2b00503b8fd60be4a30165ce",
+    "minheap-v2-cache-p3811-r0-launch.log": "a478305e5c5355382ab969701b0f14bb5a4cfbbc8ecc65b093390f040759cb50",
+    "runs/minheap-v2-cache-p3811-r1/run.json": "56a8ec87ac58761533787cd1428b43c01a5783878f244ec31d02d87e3ba27aab",
+    "runs/minheap-v2-cache-p3811-r1/stderr.log": "eb116f010d62319626496a060d75d791267d7f6a17c69c45a45330119a284207",
+    "runs/minheap-v2-cache-p3811-r1/stdout.jsonl": "fbed2c26de788089dde6dea1325060901d62e6e4ac0cb5fed3de636f708976cd",
+    "minheap-v2-cache-p3811-r1-launch.json": "341f7432472b4ab0f16b3eb81569882925d8ee0ed7b6f43b771307c0a3d29bef",
+    "minheap-v2-cache-p3811-r1-launch.log": "f9f4276441a0144fe0028cc85ea5fd05e58d6c3830f12591c1620162fe25d828",
+    "runs/minheap-v2-cache-p3811-r2/run.json": "74a37688ef413929a39d8d438d90d90afc25956099a201e1bc74c2b6291ac55b",
+    "runs/minheap-v2-cache-p3811-r2/stderr.log": "1f9687002a0f40a145750f72f7c277d9ef6ebebd6c1a92b976ce5f4280f3e94a",
+    "runs/minheap-v2-cache-p3811-r2/stdout.jsonl": "2917804a5c0d592734ff2a8c77cc110001073888638ea52afd11c3a8251a6093",
+    "minheap-v2-cache-p3811-r2-launch.json": "6a843cb1531c747109d91100173b9ffaf206eea79e379956e71e5a26d01a3b75",
+    "minheap-v2-cache-p3811-r2-launch.log": "1c7dc1b144dfec46ab504f0277b9f20d718f05c2fdedd15cbb0a74d99931bbf6",
+    "runs/minheap-v2-cache-p3807-r0/run.json": "fad5bfcfc7f7d8199d87cffd583056d33ef7f77ee6120dd61e995cdad13bf020",
+    "runs/minheap-v2-cache-p3807-r0/stderr.log": "3709485a4e41a7ec1a4053a823be566646fc31676112770314e2062dcc51dbc8",
+    "runs/minheap-v2-cache-p3807-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+    "minheap-v2-cache-p3807-r0-launch.json": "0e30eb32a019723a02f14cd3023bbeab674a6657ab6b8600b2cd4fb25d2b789f",
+    "minheap-v2-cache-p3807-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3807-r1/run.json": "bb73a87993bdf63f908aaea35f735c09c3bcfa54691aeb8ab275dab0de7f2169",
+    "runs/minheap-v2-cache-p3807-r1/stderr.log": "7ecd656426fa94242a5e3e4143983fb88b0a9f53cde42f15877d4ec207b01c4e",
+    "runs/minheap-v2-cache-p3807-r1/stdout.jsonl": "42603c9e6839753874dad253d2fa9d9a0fea4be77755f14f6b7dc02b32086174",
+    "minheap-v2-cache-p3807-r1-launch.json": "3cc8b1c58ec7240fcba722450b5199e631386c35b54de81b2e5b7ef45e14bd70",
+    "minheap-v2-cache-p3807-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3807-r2/run.json": "b0ce70b475b2fecd19656fd9881342cdc0bf523872fff1c77e976777057ec7aa",
+    "runs/minheap-v2-cache-p3807-r2/stderr.log": "8013952b30194f0637bc1da6ca1cbe31a2d71803d69a7688341aa3109c623a94",
+    "runs/minheap-v2-cache-p3807-r2/stdout.jsonl": "9897968425eb844974c35d9040e95ea38bca779927c8787f871bb5c3bd21e9ea",
+    "minheap-v2-cache-p3807-r2-launch.json": "bf64bfe0de42e18a0b8a390ba86ee697dec513036ffea546d628d8a7d639c5ce",
+    "minheap-v2-cache-p3807-r2-launch.log": "c8333a54d6b9005f506cabee00831e0c14a8655e90396dbb6de7b6042dfa4e17",
+    "runs/minheap-v2-cache-p3809-r0/run.json": "df403dc3656e64ba85486c86d99e42a172770548fc4a8e7577c08a4108829557",
+    "runs/minheap-v2-cache-p3809-r0/stderr.log": "16e9396d63442003814428d0c9f3263b2c5e7b876e5a56d5974707e8e67dac8b",
+    "runs/minheap-v2-cache-p3809-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+    "minheap-v2-cache-p3809-r0-launch.json": "54d27535e2d41a35c7f98a16cbc967b490862255855e087ece4356a9ffbd49a2",
+    "minheap-v2-cache-p3809-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab",
+    "runs/minheap-v2-cache-p3809-r1/run.json": "586d69f712e306eb16d810f25b758c31e2bf4d24444656b318add76b46c6be3e",
+    "runs/minheap-v2-cache-p3809-r1/stderr.log": "600bd04378737cc69c2e69d6ddccb1d0483f5ded20eeed32ff1d95b366605392",
+    "runs/minheap-v2-cache-p3809-r1/stdout.jsonl": "ee33d9c0bdc511c0694f2b7fad23db547ba4f4f0090ebcd2060be756e45a2f23",
+    "minheap-v2-cache-p3809-r1-launch.json": "e831770fa77b11a58fa493a6a1133a4d37e40730115957877fa4c2fbd0e1787f",
+    "minheap-v2-cache-p3809-r1-launch.log": "1d93454994a484bbcad5fbc81190d968afb723ffe390c6d12705b2125f4b99a3",
+    "runs/minheap-v2-cache-p3809-r2/run.json": "e7407cf3c253542325b2fad30aff7aa0675dd857bfb1a744f77da4845a50d62a",
+    "runs/minheap-v2-cache-p3809-r2/stderr.log": "b581d18326e4e8428de0f359c430d65a4b5c74647f50b898a20bc5e84f1812bf",
+    "runs/minheap-v2-cache-p3809-r2/stdout.jsonl": "181b568c9f0cb510780fee9214cfae5d7e88b3b7d594de5a68d587fefaa37c99",
+    "minheap-v2-cache-p3809-r2-launch.json": "4da94694839eb2bd3ad646c70a1ed95f5ea9abd13faeccaf8d2d045eccc82454",
+    "minheap-v2-cache-p3809-r2-launch.log": "a307aca0fb658a4dd4d48997223dddf79eb515bf9b3d78b4b9ae54b217876919",
+    "runs/minheap-v2-cache-p3810-r0/run.json": "d883d6526130889f06829704131a463c998317fb605dc294ad23b503f5710008",
+    "runs/minheap-v2-cache-p3810-r0/stderr.log": "d62af6d48f830f79ad1cfab79d188da441443099dbaeabd3fc528133eab9d2a1",
+    "runs/minheap-v2-cache-p3810-r0/stdout.jsonl": "080d10af2ef5086d0ae8a9ed178f3391b40a0dbc47738b9420d73d597f038f66",
+    "minheap-v2-cache-p3810-r0-launch.json": "ba3533279556c3d6ab3c1dbf3bd249750f05d17ba7a04cfec9104b4a5a03dad6",
+    "minheap-v2-cache-p3810-r0-launch.log": "890e3b72bffaa84fce40778f2251665e109b576c4ad937d62c03bb41184567ad",
+    "runs/minheap-v2-cache-p3810-r1/run.json": "4d0fb2c6fa40c6e1ac524dd9e660595e37e9b83df52fdbbdba03de3c4f15fa9c",
+    "runs/minheap-v2-cache-p3810-r1/stderr.log": "d0de5973aae628abd2d1ac01766b15fb40fcdd2ba89f7078e2ad37e088614b2b",
+    "runs/minheap-v2-cache-p3810-r1/stdout.jsonl": "c8817a52f4aeec5071dce27a00b831c03a63c59beb701c64e5f72a252645edac",
+    "minheap-v2-cache-p3810-r1-launch.json": "31543f89de88919f7ad4750277a948b6f650ba4b062f47c21d2d7cd0fcb51042",
+    "minheap-v2-cache-p3810-r1-launch.log": "f1c61a8ac0161ed7c31400c8372f007d3267a4a34fda8f4de0df8d7124104f8f",
+    "runs/minheap-v2-cache-p3810-r2/run.json": "c1c8aaca8923bc02e231bf582ca5316eca4c2ef631ddf21a768737a540138474",
+    "runs/minheap-v2-cache-p3810-r2/stderr.log": "44d921fec1770aebf1c523dc45a4b79596c0d8ef1544d6d220a53bf122c96d66",
+    "runs/minheap-v2-cache-p3810-r2/stdout.jsonl": "4ca299a43cfd63af05d60eb0d52d7b227137bd44b72d30bc8785c434994a9834",
+    "minheap-v2-cache-p3810-r2-launch.json": "385ed8a22753072df0a6f435c0cdca5c0cfe36209866a9c73ba67d719c68a5b6",
+    "minheap-v2-cache-p3810-r2-launch.log": "afca8d09761f96df557c7e4d79869a749d38a9b185ae236ca26efa22fe68c56b"
+  },
+  "probes": [
+    {
+      "workload": "churn",
+      "pages": 2108,
+      "heap_bytes": 8634368,
+      "heap_ratio": 2.0,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-churn-p2108-r0",
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-churn-p2108-r0/run.json",
+          "replicate": 0,
+          "migrated": true,
+          "evidence_sha256": {
+            "runs/minheap-churn-p2108-r0/run.json": "0bf25260f0a7d2193ae28946e2ca847d1faf8bb4bd1e3d0bdb78906ed2a80b66",
+            "runs/minheap-churn-p2108-r0/stderr.log": "695414e641d148e063a3b14e46dc9835594de1d7f6bd07dd85eb75c03d05257d",
+            "runs/minheap-churn-p2108-r0/stdout.jsonl": "490cde2fa0f76d0ae3ea7a9d64bbc37d17d77986cc925291bc053b41daddda46",
+            "minheap-churn-p2108-r0-launch.json": "dffef970de8abe7bac60c85d0cd021d787bf2ae28f1286c1e9f193bf0d41b680",
+            "minheap-churn-p2108-r0-launch.log": "4fda6540ca95717565dadccac6c3acd0a83f4e0485fd02328df9313f50e5f572"
+          }
+        },
+        {
+          "label": "minheap-churn-p2108-r1",
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-churn-p2108-r1/run.json",
+          "replicate": 1,
+          "migrated": true,
+          "evidence_sha256": {
+            "runs/minheap-churn-p2108-r1/run.json": "f106a09182f4631e6db18d15adff2e8b043f3bd2e215f871f2897fe29b3855d9",
+            "runs/minheap-churn-p2108-r1/stderr.log": "69acc49b65925b0e74281d513eba9ced33e4828bc7e63f76d830f0d4b62a678e",
+            "runs/minheap-churn-p2108-r1/stdout.jsonl": "e575383739d87f24838e9e4b32f251fd988b1060875a3b5c2808ca7a80df94ad",
+            "minheap-churn-p2108-r1-launch.json": "3b29fa0fd690c869f3052b866896cbb6a06703f242e9d7ea4f844a56f46473a9",
+            "minheap-churn-p2108-r1-launch.log": "fb1f080926f60942add67b8eda84f103a307ca921114e84f89989067c068f515"
+          }
+        },
+        {
+          "label": "minheap-churn-p2108-r2",
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-churn-p2108-r2/run.json",
+          "replicate": 2,
+          "migrated": true,
+          "evidence_sha256": {
+            "runs/minheap-churn-p2108-r2/run.json": "c2cfbf80b84ae61aef71032f24045f23e079107fc5dbfd0dfe51ba9bffe63dd0",
+            "runs/minheap-churn-p2108-r2/stderr.log": "a6fb92e3553964b80f3624be964f403f589b22698a8e421afa46bfd2748fa2f9",
+            "runs/minheap-churn-p2108-r2/stdout.jsonl": "67802c6fda0ae45ddb55ca7f15e6f7eab4d0acd8b8491bc955ea1f091202861f",
+            "minheap-churn-p2108-r2-launch.json": "11721291a38e8b0ab4497628660055e1c24d69bac7d16d083e3d020ba01aa6de",
+            "minheap-churn-p2108-r2-launch.log": "aa197c7495d7605d998788913647268cfe0deaf71546a5242f07a46da1c90444"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "list",
+      "pages": 2108,
+      "heap_bytes": 8634368,
+      "heap_ratio": 2.0,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-list-p2108-r0",
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-list-p2108-r0/run.json",
+          "replicate": 0,
+          "migrated": true,
+          "evidence_sha256": {
+            "runs/minheap-list-p2108-r0/run.json": "ebe7784a9b2d8208afa62400e3015b4f964af9ff05c6075dbd1e59b62d9c6e05",
+            "runs/minheap-list-p2108-r0/stderr.log": "dcbf010724f3228a7cdd1e52a75bb5d7436ff604cc7b55f68a0eb699f267669e",
+            "runs/minheap-list-p2108-r0/stdout.jsonl": "16389f79289008b798c9a6244fce115f7d886b1a65a1cda2c0bbcf0f08413f51",
+            "minheap-list-p2108-r0-launch.json": "5707f32eff4d51968aafa67ce250229ec1e8e8a5b72fe1573552a83f900e092f",
+            "minheap-list-p2108-r0-launch.log": "3971d17988f156edd1cb8118e1fbc2c76768a34e68450e5ac266140067265ce9"
+          }
+        },
+        {
+          "label": "minheap-list-p2108-r1",
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-list-p2108-r1/run.json",
+          "replicate": 1,
+          "migrated": true,
+          "evidence_sha256": {
+            "runs/minheap-list-p2108-r1/run.json": "c403f7bc4bcbb5d91f96b81b5fbe583de93ffa57bf8e532dd2d81cf1d651f21d",
+            "runs/minheap-list-p2108-r1/stderr.log": "925e0ce578136333c510a69d20de138324d12448ea220eb1b79d72177f638957",
+            "runs/minheap-list-p2108-r1/stdout.jsonl": "1a92f4c110b6ca79a1e1970f847b8720eca49a9b7e50f7c7daf4ebd3dd503cce",
+            "minheap-list-p2108-r1-launch.json": "ea78c749fb0e21310c1dda0d240ff348a37f86ef2b22077f6455657474bbc656",
+            "minheap-list-p2108-r1-launch.log": "e4cfedd93e2268ec95413ad60c7b8d99bf756f9962aeddcae6c46cf413609ee8"
+          }
+        },
+        {
+          "label": "minheap-list-p2108-r2",
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-list-p2108-r2/run.json",
+          "replicate": 2,
+          "migrated": true,
+          "evidence_sha256": {
+            "runs/minheap-list-p2108-r2/run.json": "eb54c685f650170e3d69ef789ed4f7602461bf5c3bbef1144d817073ad18bc76",
+            "runs/minheap-list-p2108-r2/stderr.log": "dd14f2e84f4b070286335c1a9e02f239841f7af94d540a4addb6bdda2424a25f",
+            "runs/minheap-list-p2108-r2/stdout.jsonl": "f33814d55108f7bd770c47531e12bba54c435663f80a43611703115e3c8a1653",
+            "minheap-list-p2108-r2-launch.json": "49626659d165648ecd8d1fc9da831394156a59e7d2aa422f63bc296795cf4251",
+            "minheap-list-p2108-r2-launch.log": "cf2ecf39948a0ebd5e17d60596aaffeafde19d10384bacfc735147faa865def3"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "cache",
+      "pages": 2108,
+      "heap_bytes": 8634368,
+      "heap_ratio": 2.0,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-cache-p2108-r0",
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-cache-p2108-r0/run.json",
+          "replicate": 0,
+          "migrated": true,
+          "evidence_sha256": {
+            "runs/minheap-cache-p2108-r0/run.json": "db3f3b0104853583922a3b1dd40d51e6bc258cec6ccee126d591c2e26f73154a",
+            "runs/minheap-cache-p2108-r0/stderr.log": "8359e934c33eba07bfbf5dbc538d3e7168af1e94d1f3ca80108942c507f946b3",
+            "runs/minheap-cache-p2108-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-cache-p2108-r0-launch.json": "6369c80785716d2dff725863f61e3088e873c90dcf07994d85707c8887de07be",
+            "minheap-cache-p2108-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p2108-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p2108-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p2108-r1/run.json": "6b365fdba5107c73ddc4bfdf6e573e86ce2eb81d6b0d608c33e9d09106f5b2c7",
+            "runs/minheap-v2-cache-p2108-r1/stderr.log": "c8d3981a3072957c4381cca60d4ee43f7e4b5ead9adaddd7c74a3ae7dd9c0aa6",
+            "runs/minheap-v2-cache-p2108-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-cache-p2108-r1-launch.json": "46a72ce52b2acea5fffed741897041c52090566111de5abdea6e02b470b9c9e7",
+            "minheap-v2-cache-p2108-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p2108-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p2108-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p2108-r2/run.json": "a198617e4f62847248f5b97d81d06572be3a22d539d85cd172433293735b800a",
+            "runs/minheap-v2-cache-p2108-r2/stderr.log": "4a84d7aff0c509b478ce07faba6084229afd3be3f8c9e125bb95072a2fa33b9b",
+            "runs/minheap-v2-cache-p2108-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-cache-p2108-r2-launch.json": "070785b4464341616c7366f119592b206bda6da918cba207474972031b7d694e",
+            "minheap-v2-cache-p2108-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "churn",
+      "pages": 1054,
+      "heap_bytes": 4317184,
+      "heap_ratio": 1.0,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1054-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1054-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1054-r0/run.json": "7bc3e849d8a26eb71e6624f33069cee62007da88f961b67645a2dafe93a5a2fd",
+            "runs/minheap-v2-churn-p1054-r0/stderr.log": "0dbbcbb48fc7e0c8c89f3384203b6c7294563f43c25e97d3b6a7b356a2c1e469",
+            "runs/minheap-v2-churn-p1054-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-churn-p1054-r0-launch.json": "e77067b1561678488795ce27f73defb11f80e32e9199e62008fed186a139d8ec",
+            "minheap-v2-churn-p1054-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1054-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1054-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1054-r1/run.json": "945bf218540c523fd62979bc3138c6fdbc4cd53f8ba94a7d2dbca024c21eca40",
+            "runs/minheap-v2-churn-p1054-r1/stderr.log": "4179b1f463267e6e73d5b69e3e7c25402f26309553a149912769b945e13c784f",
+            "runs/minheap-v2-churn-p1054-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-churn-p1054-r1-launch.json": "a6d6930e207b4b6be8367c5f4af288ca0aa495a75051b37c309eeb23d01e8b74",
+            "minheap-v2-churn-p1054-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1054-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1054-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1054-r2/run.json": "d030ad8f3242c92d307f0e6969f1f17790c2efd67b5459e837a8a71dab4536d2",
+            "runs/minheap-v2-churn-p1054-r2/stderr.log": "4dafb75e154ae4f7586fe38687e49830518632b6d8e27e9d9a8cb88993f1c179",
+            "runs/minheap-v2-churn-p1054-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-churn-p1054-r2-launch.json": "5271c5c439647de39434281e55a484d8ce543969900a31c20b81be1802e7ccdd",
+            "minheap-v2-churn-p1054-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "churn",
+      "pages": 1581,
+      "heap_bytes": 6475776,
+      "heap_ratio": 1.5,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1581-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1581-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1581-r0/run.json": "e966da69a0bea594f1de74ce9a10619828bd3d7475da5ed94706b6a7ff87b96c",
+            "runs/minheap-v2-churn-p1581-r0/stderr.log": "65bfb3c2e297f9ae13eb99606f8b3c528d8c902d7c449cd160e1406f26825ed4",
+            "runs/minheap-v2-churn-p1581-r0/stdout.jsonl": "e7c8b810533d864e2875eacdd6d76b354cefe335259080fec02a58703917eafe",
+            "minheap-v2-churn-p1581-r0-launch.json": "e1b6837db1b196d26a98006898cd41cdcd55db5e0bc8ae06bb7b857c048e567c",
+            "minheap-v2-churn-p1581-r0-launch.log": "0bc40330fb329dcc614bab9db12b9d4ebcd2c8c239a4fd232017902913a8797e"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1581-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1581-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1581-r1/run.json": "64cd81191131b6f567312e365666532981ec86dc54a951da9e5f35812e4292d2",
+            "runs/minheap-v2-churn-p1581-r1/stderr.log": "8d74362a0da678d9736d17e726d41f9da1602e274a6acd29fb848715d8883c21",
+            "runs/minheap-v2-churn-p1581-r1/stdout.jsonl": "5181576fb0d1380e4096525b117e8dfeca716835d0c227814921bb652df56e1c",
+            "minheap-v2-churn-p1581-r1-launch.json": "3057bb4ec16a4ea6f61bc223691728e5d4a2f8b2ad723852382da2e545dbd36c",
+            "minheap-v2-churn-p1581-r1-launch.log": "726f32301b2792fb3dc1d6e01265d4d1a905e1fcdb4ac255a44313ee4453ba56"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1581-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1581-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1581-r2/run.json": "a15ba61a8d41d182246bdc8b3b67cbb452726d1a1d3c59329b466324f24a97d0",
+            "runs/minheap-v2-churn-p1581-r2/stderr.log": "00424d0738dc671601ba1dfdfad467a872f3aad441e61a31ee8b3c205aa8ab13",
+            "runs/minheap-v2-churn-p1581-r2/stdout.jsonl": "b14f21f25ef0d4180d47e6f70edc082cc59e2aaafb030dd26c40cacca43ecfb8",
+            "minheap-v2-churn-p1581-r2-launch.json": "ef7949462793674056d95f569a9e052e925410c82a655cb42294825cd3abd2a5",
+            "minheap-v2-churn-p1581-r2-launch.log": "e8835b68690ce2feffc04c69ba1fbc76ff16943087d53a0a72b8370bf448b69c"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "churn",
+      "pages": 1317,
+      "heap_bytes": 5394432,
+      "heap_ratio": 1.2495256166982922,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1317-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1317-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1317-r0/run.json": "3c6fe234be6e4e99845fdca9f08b3c74f9b4ee8b0708cbc76186b5674a664eb4",
+            "runs/minheap-v2-churn-p1317-r0/stderr.log": "964f758ba3d717f12218a052bdf02957021a979f20c706c0e200690a5f3320b5",
+            "runs/minheap-v2-churn-p1317-r0/stdout.jsonl": "11356531f372f8a6d7cb6b58da97d8555cd4ba9b1a0e0cd27615aa5c34daa81c",
+            "minheap-v2-churn-p1317-r0-launch.json": "91dae3c52a0bd0ec31be0d2352f5de573038cfb5de71f51522ee47f9370f9846",
+            "minheap-v2-churn-p1317-r0-launch.log": "bee63dfb18da970b38928ffa8f2574708a634226a393776c91d31a0466c0be29"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1317-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1317-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1317-r1/run.json": "4cfcad07242aa8379d9d9d28da024d610fd364b051e5a358481ba4da188e4bdd",
+            "runs/minheap-v2-churn-p1317-r1/stderr.log": "499c3474299646799d6c0162c0ddf4186c26fb7d364a0183657c9ed7cde74afd",
+            "runs/minheap-v2-churn-p1317-r1/stdout.jsonl": "26d673dfa443e4da86ce4e5a856c8403057237ecb91569c1800341e1f627b76b",
+            "minheap-v2-churn-p1317-r1-launch.json": "0b49a2dcfdbafbeafb3a10b8f5e7f465f2a797821d52fa63fa91f498ef43a9c5",
+            "minheap-v2-churn-p1317-r1-launch.log": "3419e40048493b7bd8e9d6c3c7e7e6a7bd064e12238c8e33563ee0e3b5f6da7a"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1317-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1317-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1317-r2/run.json": "1600ec6de464b5020f387a23b5331b0b6fbd7dad2ed76c7f90df3a6cb7f94a72",
+            "runs/minheap-v2-churn-p1317-r2/stderr.log": "d944387ace2130beb40bc4c6e195ed610279a26cf017a22c22896e3c62bf9f6e",
+            "runs/minheap-v2-churn-p1317-r2/stdout.jsonl": "0879fe38fcf2b6de03302ba0a92901ff2e5dfa1bf6da793c601178fa13d6f955",
+            "minheap-v2-churn-p1317-r2-launch.json": "acb1734b6fb75c0d4e4cbc629da1f9b9779b66efee063e5f86de7002868fbca6",
+            "minheap-v2-churn-p1317-r2-launch.log": "de4dbc76a980892228b905a797f529d96c3d757790d319d85404624f3ff5f06a"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "churn",
+      "pages": 1185,
+      "heap_bytes": 4853760,
+      "heap_ratio": 1.1242884250474383,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1185-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1185-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1185-r0/run.json": "002555271b234944662a7d8515ca4acb037f8c134ba715812c76a08ca3151713",
+            "runs/minheap-v2-churn-p1185-r0/stderr.log": "b89297d1a0db2f9b9c11db0572591036cfaca2a5d602048a3b762b54d612efd6",
+            "runs/minheap-v2-churn-p1185-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-churn-p1185-r0-launch.json": "ab1809220c377090b4ab6e8a3d99df847a52de4b039a8bea7b0b73890d6299f3",
+            "minheap-v2-churn-p1185-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1185-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1185-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1185-r1/run.json": "a957ced91caec9a7a094ff9a910ef2ba19e174327c1e131c3a3cd25eae1d09ab",
+            "runs/minheap-v2-churn-p1185-r1/stderr.log": "c38b8d975fcc77b4e470132f98f9ed898260a7c5e01560c35feddb4752cbd267",
+            "runs/minheap-v2-churn-p1185-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-churn-p1185-r1-launch.json": "2ba9e356c0b7d6aa32dc45c4a0d6407f30f883d881737587f5a088a01365888a",
+            "minheap-v2-churn-p1185-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1185-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1185-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1185-r2/run.json": "010b275191146d4077c894d099654f97d3080ade4b4928c860b483b8afba028c",
+            "runs/minheap-v2-churn-p1185-r2/stderr.log": "73c277727cef6e0e2bf83bff8f4df01e72588f2a46ea864094a3cd852936c86e",
+            "runs/minheap-v2-churn-p1185-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-churn-p1185-r2-launch.json": "44bfa68068312e8ed7add7bb211a91a36ba1c0da3a63451632e706e8198aefd4",
+            "minheap-v2-churn-p1185-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "churn",
+      "pages": 1251,
+      "heap_bytes": 5124096,
+      "heap_ratio": 1.1869070208728654,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1251-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1251-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1251-r0/run.json": "a83bf447dae883a1b250fe6260d2d7d8eca5c497f3504978c722d9816e9cc6a4",
+            "runs/minheap-v2-churn-p1251-r0/stderr.log": "a91c699f5791bf52f2f9aabc7a6d9f0c0b4d45a41d23f74b9825a371aeef015d",
+            "runs/minheap-v2-churn-p1251-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-churn-p1251-r0-launch.json": "a69744c32db708190e2050ac39d608b2886c2692ca779d78a785504287f8e6d1",
+            "minheap-v2-churn-p1251-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1251-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1251-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1251-r1/run.json": "beda6bccdbf3631f1f3f2f24ced7c5de9c6129c926f165dcf0edec94657ec07b",
+            "runs/minheap-v2-churn-p1251-r1/stderr.log": "a6096502312ec6ddecd70fbe12828e9b439248b8a084e288606ef05e258b8334",
+            "runs/minheap-v2-churn-p1251-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-churn-p1251-r1-launch.json": "fae740717fcc49c65c267102e8d268262ae57e49717585b3b3fbf209da85d6e7",
+            "minheap-v2-churn-p1251-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1251-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1251-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1251-r2/run.json": "cea31c79d6089b27f540dd2ee66ecf1eebac8d1dcff42b1754ded1db7def448b",
+            "runs/minheap-v2-churn-p1251-r2/stderr.log": "76869da2dd7e5d0b32625e705594438237de745cb6a11171e65e8d48c1eaa44a",
+            "runs/minheap-v2-churn-p1251-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-churn-p1251-r2-launch.json": "e2a3f8538c441e237052cb533072ff893b783e085bdcb720a3e3f11d5aa100a0",
+            "minheap-v2-churn-p1251-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "churn",
+      "pages": 1284,
+      "heap_bytes": 5259264,
+      "heap_ratio": 1.2182163187855788,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1284-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1284-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1284-r0/run.json": "824ce7d6e9cc9a43db0ef4cce562c0bf9d5cfffeb5fad07d8f7d8f49168703b0",
+            "runs/minheap-v2-churn-p1284-r0/stderr.log": "f85f831f3ebec1fd98c28a4762abd7114ef437ad599d7ab0d1750d4e5686d6ee",
+            "runs/minheap-v2-churn-p1284-r0/stdout.jsonl": "2aeaa1628fa0affc601d60460e0268faf0aaa7db6d48907826242a7850607ca3",
+            "minheap-v2-churn-p1284-r0-launch.json": "27c7d97f4d0acbe91b77310cab22b3ef27c5c97523cfcdb383bcb95ca621ef01",
+            "minheap-v2-churn-p1284-r0-launch.log": "e2db390d2b60dc7352d1e57e8127c4c36faef6056444cbf8643e7e8949aae9e0"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1284-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1284-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1284-r1/run.json": "b7bf761992b7bf832f178ac620b2122c8f20d34fb6ce42b41ae01ee5aebc2161",
+            "runs/minheap-v2-churn-p1284-r1/stderr.log": "bc2f76c00f66424098aa001f90a69d7c4b3c76455b1e95a23d250424f670697e",
+            "runs/minheap-v2-churn-p1284-r1/stdout.jsonl": "2c228e779773f5a15299397768ddc2763fe694aa4297f8193146356bb767d7c8",
+            "minheap-v2-churn-p1284-r1-launch.json": "01d130480d8d460f9f5d0ef00b2ada1fc6101a44e59677727e768fd8575fd2dc",
+            "minheap-v2-churn-p1284-r1-launch.log": "cab71e8c61977d15eb0bc168428e7b3cb6d3a694892a4893ee5700d9f85fb698"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1284-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1284-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1284-r2/run.json": "eedf474e327a6769222edf05a43f1914294aabf3ef3336737957c2c3d839e17a",
+            "runs/minheap-v2-churn-p1284-r2/stderr.log": "0b2e7ce101d3cd7528b267ccfd0a5a8db3ebff2b7efe0ace1868b6019e2f5d77",
+            "runs/minheap-v2-churn-p1284-r2/stdout.jsonl": "7774cf4fd70ec1eaa06c50ddd115582f8f8cca5dca38cd79cff43e7cc1b40073",
+            "minheap-v2-churn-p1284-r2-launch.json": "f2f7039ad2b3681d49b794b41b0b85a3bb1ca77da2fb41792b6052256778fbfd",
+            "minheap-v2-churn-p1284-r2-launch.log": "13f3e5beb944d4591ec21c78c38f35a8dc55068a9d5b00bc4e55e6d7cca621e2"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "churn",
+      "pages": 1267,
+      "heap_bytes": 5189632,
+      "heap_ratio": 1.2020872865275143,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1267-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1267-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1267-r0/run.json": "d2d579214beeebbd2cd2e3bc13a38abff8d032a83340ae31fd83aafe64fdef24",
+            "runs/minheap-v2-churn-p1267-r0/stderr.log": "f3f34105d5f7bb02ee611bb8d595c75bec790de512a1206b6cbfda8bccc52476",
+            "runs/minheap-v2-churn-p1267-r0/stdout.jsonl": "241544918d1e8af3d7df91e2e6d52ca660a1c1dd6b8eebc6b3e0e458f7a4be24",
+            "minheap-v2-churn-p1267-r0-launch.json": "dae7d4e483ba9c37ebee75caa788e889f489331297c27f74248537c5d1aabe85",
+            "minheap-v2-churn-p1267-r0-launch.log": "e7b4e44013701d3b75bcbb4dd985656b580ece385adcd75dca8f7dde60ddee76"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1267-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1267-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1267-r1/run.json": "8b862e6c345c4d8c93bcef43ecb781560cbdf9173848c8296a8ff5b3439e44a4",
+            "runs/minheap-v2-churn-p1267-r1/stderr.log": "447d10c9d0cea055c96699af9e139227cce80d2aa2730877012560a764ab81a3",
+            "runs/minheap-v2-churn-p1267-r1/stdout.jsonl": "43c0ab866d4c96534d9ee282ddf3da79b7863b926ce711385db4d520f8fca7f4",
+            "minheap-v2-churn-p1267-r1-launch.json": "5773e64082588b237de01c6c89c09d2ff16efbc965282e2d30186ee9758fe2ff",
+            "minheap-v2-churn-p1267-r1-launch.log": "4452b4212b4dd4977767c67087e6c4135c40983669216e679b7fd28afcb29010"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1267-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1267-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1267-r2/run.json": "57734b53b95a7fd9ef168de93759be43b6c3b38136ab18195a7b0cd4bd41f00a",
+            "runs/minheap-v2-churn-p1267-r2/stderr.log": "07495cc11555b97420f23905dd724d65d76a40dcf57700356336e0d9b9224d21",
+            "runs/minheap-v2-churn-p1267-r2/stdout.jsonl": "98af463cedfb7575f43493c67fed68c009437cf7d233480393faf780ddb9363d",
+            "minheap-v2-churn-p1267-r2-launch.json": "b123420832bcc44b3b708c337fb74581010e6a135c95d9823b8e984e509e33a4",
+            "minheap-v2-churn-p1267-r2-launch.log": "ff9ce2d621f8c431709f1516644cbf1e4ae6beab0f97c3883195635565b88591"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "churn",
+      "pages": 1259,
+      "heap_bytes": 5156864,
+      "heap_ratio": 1.1944971537001898,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1259-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1259-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1259-r0/run.json": "5da1532023977c041343c3542653fe774d129ee80d38fd63684e3e3acdd9189d",
+            "runs/minheap-v2-churn-p1259-r0/stderr.log": "cb0298183555c1dd750815be5fe2889331e55b5d266d14dac25f547d64e66504",
+            "runs/minheap-v2-churn-p1259-r0/stdout.jsonl": "8899cbde28f4ee3cb2b13420f3d19b6c5aeeb8c868977982d96bbb8917c3cab8",
+            "minheap-v2-churn-p1259-r0-launch.json": "48c8928ca69cd490b615185bb73a3de08225a6ea476c913a35f22740502ad724",
+            "minheap-v2-churn-p1259-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1259-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1259-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1259-r1/run.json": "f3dc64e11c64b53606bd006ff5dc7506296cf69012510352bac5a84800abc442",
+            "runs/minheap-v2-churn-p1259-r1/stderr.log": "c650e24c73fb7beb66a340d77110169a931c30826b1b0effdc88a8e392e40831",
+            "runs/minheap-v2-churn-p1259-r1/stdout.jsonl": "13177144f2b431e17549728439e8bdbd999ac8c5c13d9df1fa4e3ca11e9386a3",
+            "minheap-v2-churn-p1259-r1-launch.json": "9cd35c22bc4fdb94983a3cf84006ffddb57569d9e0dd88f6d42885dc06c0f626",
+            "minheap-v2-churn-p1259-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1259-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1259-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1259-r2/run.json": "1448eb15251dcbf28111da0c007269ba43614d67b640ce3d04a1f1841beb6874",
+            "runs/minheap-v2-churn-p1259-r2/stderr.log": "4eec0ad2a052b26ccf985b60f88a43517f27e21fc7156b7bccadde6ee3120e1e",
+            "runs/minheap-v2-churn-p1259-r2/stdout.jsonl": "0d10156b3f831d973d5d4cf4d998cf48064bb57995341c5a77d6bc857307ea1f",
+            "minheap-v2-churn-p1259-r2-launch.json": "90c40c672f22e3c90955ba3f5b8fdbed941b0b652773fe8ef3e393eae8597683",
+            "minheap-v2-churn-p1259-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "churn",
+      "pages": 1263,
+      "heap_bytes": 5173248,
+      "heap_ratio": 1.198292220113852,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1263-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1263-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1263-r0/run.json": "0a796e6e33d0169f643984dcbd795bf14f02353e58aa42d16a2f51adc6207f98",
+            "runs/minheap-v2-churn-p1263-r0/stderr.log": "c3518d143b1a7efa65864c79ebfd02be39b1d54af4523de984c426375805066f",
+            "runs/minheap-v2-churn-p1263-r0/stdout.jsonl": "8899cbde28f4ee3cb2b13420f3d19b6c5aeeb8c868977982d96bbb8917c3cab8",
+            "minheap-v2-churn-p1263-r0-launch.json": "5f6df20a11b55828c3f698ff32220ff1100579be1bc0b5d634c4caa636386608",
+            "minheap-v2-churn-p1263-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1263-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1263-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1263-r1/run.json": "36d4cd22310d2d5f2c89d3c8e56acf3292acb09e6de46d725ec1ca313d33eaaa",
+            "runs/minheap-v2-churn-p1263-r1/stderr.log": "f9ed1f634006c4a6dc4d6d6f06cb0a253608c3c02803c2183c00b1ee4b175631",
+            "runs/minheap-v2-churn-p1263-r1/stdout.jsonl": "13177144f2b431e17549728439e8bdbd999ac8c5c13d9df1fa4e3ca11e9386a3",
+            "minheap-v2-churn-p1263-r1-launch.json": "f43a8eb924521ba5a54ce3b9f64f76f30a615b2d51a7b0c7357e9d616f271263",
+            "minheap-v2-churn-p1263-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1263-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1263-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1263-r2/run.json": "b383c653a57e91da0ec59f53dddd1da066a6c44f3ada0b1ba414e7d467fe0b87",
+            "runs/minheap-v2-churn-p1263-r2/stderr.log": "c4c2f7bad5821222e6c5b9fd2a1c827c003f2fdb8dad961f11d4df30ec436be6",
+            "runs/minheap-v2-churn-p1263-r2/stdout.jsonl": "0d10156b3f831d973d5d4cf4d998cf48064bb57995341c5a77d6bc857307ea1f",
+            "minheap-v2-churn-p1263-r2-launch.json": "8468f59be7bb7582225ced02394847aeb6cbad39196e720001cdfdaa6f962cf4",
+            "minheap-v2-churn-p1263-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "churn",
+      "pages": 1265,
+      "heap_bytes": 5181440,
+      "heap_ratio": 1.2001897533206831,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1265-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1265-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1265-r0/run.json": "37877995c082cc5963705bcb0161c1f64419691c8f1d481e452c643b13693118",
+            "runs/minheap-v2-churn-p1265-r0/stderr.log": "d7d45831bbd7cc2d63838a69d89ce967d1209bfd47d4834afde55c4ee526f5af",
+            "runs/minheap-v2-churn-p1265-r0/stdout.jsonl": "aa3ae09719bc9fc58914a65352c803fee713cd38cb2a4ce591180f3b101bc758",
+            "minheap-v2-churn-p1265-r0-launch.json": "99e4ebc62a2a16200a69906d0ac5370a45bb0623cbbad3b7fa5e707710c7ef53",
+            "minheap-v2-churn-p1265-r0-launch.log": "0c69a13ead6e826927720e7c4fb10f32cc43f3ada30ece50253414580f60cd4b"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1265-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1265-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1265-r1/run.json": "b6b47e8b4b23ed59a302a6895284b4be13efe764dfcbd25bba74756e97f76b7b",
+            "runs/minheap-v2-churn-p1265-r1/stderr.log": "3bb8a7189e05188c69844fd18ad1a3b40e1c68e0616214d1a45263c435f6220f",
+            "runs/minheap-v2-churn-p1265-r1/stdout.jsonl": "5900b6fe5444fea69eb1da630ddb03634e1026b013ca8c02ee9c3e91d9dd3aa3",
+            "minheap-v2-churn-p1265-r1-launch.json": "e2da39b72b7776a2fe7d07b6ac24d477cba3f1b253bad4ab224dc746ece12481",
+            "minheap-v2-churn-p1265-r1-launch.log": "51e079f61e63f900a0c2757d92ea7bd2dde2616fc3d3d2a3200ce68d37dda6c4"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1265-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1265-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1265-r2/run.json": "094874fe7e7aaada14140b863852d0850b8bbf08cf7187b66b2677fad38f1ee7",
+            "runs/minheap-v2-churn-p1265-r2/stderr.log": "0f61945780dc38da3d7d300882f55fd66e2f6e20edd39a0e10b133847441b5d8",
+            "runs/minheap-v2-churn-p1265-r2/stdout.jsonl": "4740b28ea64ead61db7bda667f6bf8efb16eb753876562a7f49c3961ba5eb2a5",
+            "minheap-v2-churn-p1265-r2-launch.json": "02a32d81979545d1bb834a43427e3214d53dbd5f538cec3bbe8e6539d651358c",
+            "minheap-v2-churn-p1265-r2-launch.log": "704647099daec447281670ae71ffdd65bc0c9dc7e03f35d28084775777518c99"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "churn",
+      "pages": 1264,
+      "heap_bytes": 5177344,
+      "heap_ratio": 1.1992409867172675,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-churn-p1264-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1264-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1264-r0/run.json": "f2519a988c3c3698d7095691bab534f61e09e0a6b23181ed67c250820e1e2fe0",
+            "runs/minheap-v2-churn-p1264-r0/stderr.log": "9189dfb6daaa05f2583cf78ced4e9e11cb55f35d0a5e6949c541004758a8ed01",
+            "runs/minheap-v2-churn-p1264-r0/stdout.jsonl": "8899cbde28f4ee3cb2b13420f3d19b6c5aeeb8c868977982d96bbb8917c3cab8",
+            "minheap-v2-churn-p1264-r0-launch.json": "3b2c8994999651057ab36bea3a037117253d4d56dfa3e7198d2b515267318087",
+            "minheap-v2-churn-p1264-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1264-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1264-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1264-r1/run.json": "074034524ebe79c2f1d9f59630168954ec3c93f1bc3dfac56e87d544c0a1c684",
+            "runs/minheap-v2-churn-p1264-r1/stderr.log": "1e89e1be2555ecdaeaedca4a9281e25d8ad171a003f8cb3c52153823258fb02f",
+            "runs/minheap-v2-churn-p1264-r1/stdout.jsonl": "13177144f2b431e17549728439e8bdbd999ac8c5c13d9df1fa4e3ca11e9386a3",
+            "minheap-v2-churn-p1264-r1-launch.json": "5e8cd31e8d532d3aaee3e303d24488b200a1d4fdfb73796562a2f7e20ec8f529",
+            "minheap-v2-churn-p1264-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-churn-p1264-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-churn-p1264-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-churn-p1264-r2/run.json": "9db6bb1ab3bc8a86a45fbbb87dfed7114b492b14c775ddc62695be84d3f127b1",
+            "runs/minheap-v2-churn-p1264-r2/stderr.log": "af612a20e2016e0ed5112573dec804c085f803dcc71cf61e852ccb7875998e32",
+            "runs/minheap-v2-churn-p1264-r2/stdout.jsonl": "0d10156b3f831d973d5d4cf4d998cf48064bb57995341c5a77d6bc857307ea1f",
+            "minheap-v2-churn-p1264-r2-launch.json": "841c8bc3f109041a7cd9cf09faf849e7bdb26db8dd37ce27061c5cc83bdcdda8",
+            "minheap-v2-churn-p1264-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "list",
+      "pages": 1054,
+      "heap_bytes": 4317184,
+      "heap_ratio": 1.0,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1054-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1054-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1054-r0/run.json": "6ce1c51632a7b22c32cd2c173dac985001c4209b20b630de2b3615570670ed17",
+            "runs/minheap-v2-list-p1054-r0/stderr.log": "4684f502223f3a29e33879cdcee3520dee51fbbe23e939be86891a7fecd98663",
+            "runs/minheap-v2-list-p1054-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-list-p1054-r0-launch.json": "c8675e2ce3b7856fcaf176cfe26a27ad7e1406a6cfea057cac7683dc75accce2",
+            "minheap-v2-list-p1054-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1054-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1054-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1054-r1/run.json": "dee394f821bcb559e684f4e3a9e666bbaceb61d7bb2b8033eff6f8f7b0093c59",
+            "runs/minheap-v2-list-p1054-r1/stderr.log": "78007c68348315626fa1713f967508f89ceaaee29dc49da641ab3efbc0c41895",
+            "runs/minheap-v2-list-p1054-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-list-p1054-r1-launch.json": "8f55b05801289b1b6493de6204abfddea9cca895f81a903685112afb333360e6",
+            "minheap-v2-list-p1054-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1054-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1054-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1054-r2/run.json": "f4d5db3c198be873022ddc30d53229f7db30b9878016f3deb40b221d0cb0a134",
+            "runs/minheap-v2-list-p1054-r2/stderr.log": "4baf00570a964f6a14a7cd80fc6b7220a9b922b1511ce111e3a1535ff868fd16",
+            "runs/minheap-v2-list-p1054-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-list-p1054-r2-launch.json": "5f5b799cf229edd943895a239b93c2c589d4ced44ebf8ee3ed7a5a942a150ccd",
+            "minheap-v2-list-p1054-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "list",
+      "pages": 1581,
+      "heap_bytes": 6475776,
+      "heap_ratio": 1.5,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1581-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1581-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1581-r0/run.json": "314aa86f8b2cf508f7d8ddae658d594273b544f20c0828a80f8a27df635a4df3",
+            "runs/minheap-v2-list-p1581-r0/stderr.log": "3b466d4eb852fc8518cab68e9abec0d8a12c4924aaa9a600a9e3405e571c7793",
+            "runs/minheap-v2-list-p1581-r0/stdout.jsonl": "f65be8835383d4acf4496cc61ac070e8020424d94a72e93f86fba37f2e1b0a4d",
+            "minheap-v2-list-p1581-r0-launch.json": "8f2e727a00e453c4a4ee3505fcfc7d4b5972bf633b4c9fa06a957bbe52cd7474",
+            "minheap-v2-list-p1581-r0-launch.log": "b97f4d7426fafa727e136b743eccf7d1ad1ef8aa468980b755c7b1687aa6e06c"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1581-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1581-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1581-r1/run.json": "e8ca4db0eff2926506fa4de53a8e9a14e33021515b4670088226c6cfad276c20",
+            "runs/minheap-v2-list-p1581-r1/stderr.log": "fcad7dd1bd9b4a47f76fac2bc2eb0038a8d4a7cd26a07b637c8bcbd860ba1f76",
+            "runs/minheap-v2-list-p1581-r1/stdout.jsonl": "68039e1d8392bc9f76e1d14dfbe3d3dc9106c2e44f799218bcfbb070ea8fec3b",
+            "minheap-v2-list-p1581-r1-launch.json": "122fbc5746744636a842868ca1308a8ccb6b91d4a4333b33fe8a001f9701e878",
+            "minheap-v2-list-p1581-r1-launch.log": "f448cb93eebcf5ba6953195b817cf71fbc37a7afe1bde33c9ff03abaed85e575"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1581-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1581-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1581-r2/run.json": "5ebbddfa455ac7b7c3e01f4534dbef6bbde1f6e14d421937c6926bb67b2bfff5",
+            "runs/minheap-v2-list-p1581-r2/stderr.log": "d76bd7c339c11b2c11adf9b5446a1fde48b3924f8b0877db35ca64a92a1d547b",
+            "runs/minheap-v2-list-p1581-r2/stdout.jsonl": "6e80fd8acb8fbe2034a8f63d87a6db903920e4dcf8315144eec543634fc43504",
+            "minheap-v2-list-p1581-r2-launch.json": "cc11af9df70dee4322796f5b4401eedcd42ec1c6c5435cd3239f17b337177420",
+            "minheap-v2-list-p1581-r2-launch.log": "b16e2e9a8721fc8960d762708b6464f10fb3c7773d066895bb98ce8c30db6ac0"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "list",
+      "pages": 1317,
+      "heap_bytes": 5394432,
+      "heap_ratio": 1.2495256166982922,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1317-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1317-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1317-r0/run.json": "f5f68720d6fc47cb856fb8980a7e6e642523cbde4e6d49be9dcd99c3c4fffafd",
+            "runs/minheap-v2-list-p1317-r0/stderr.log": "25765d31baf88c64fea1ca5b0a742d77974892d90c2c46a054eaf6e985c4b64f",
+            "runs/minheap-v2-list-p1317-r0/stdout.jsonl": "25d104fbd5c16d336a63a7101db56891706a688c3c7e9867d94371d361cdc6ca",
+            "minheap-v2-list-p1317-r0-launch.json": "a1cb47e9b1c88952df70798986d6d0c15fb6542dab098bc20b4aeebc7ccdb206",
+            "minheap-v2-list-p1317-r0-launch.log": "9e99610baaaff901ad2ddf8ea0d85d56158218d1b589b4382c9eef79c0e593fd"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1317-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1317-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1317-r1/run.json": "d7c152eeb4a00b45798f3aa6cae98deebf1da4819faa17289961a79dfed3ef1d",
+            "runs/minheap-v2-list-p1317-r1/stderr.log": "b7406b463a5d86ef2861db7a8482823f2b52d452eb815112210ad4aef3d8a5e8",
+            "runs/minheap-v2-list-p1317-r1/stdout.jsonl": "30d7b68540cec11699ebcb344f502074654af7dc6279df7f503f5fb4d848db67",
+            "minheap-v2-list-p1317-r1-launch.json": "df30e4637e6fb6fb6bf3d6d810630f176dcc6b24629d98c3169518c1ba1c9623",
+            "minheap-v2-list-p1317-r1-launch.log": "cbffb8d89849a51180cd9d4640bf3f90a228ba7e14cc018ce5cb9ceed1caa97d"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1317-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1317-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1317-r2/run.json": "bdc98acc411b14feb844d4822a5893910c39864fbfc963914ad87eb19de564bd",
+            "runs/minheap-v2-list-p1317-r2/stderr.log": "7a2c0b6ac2f59ea9fb58c4d5367e289f2dfb40998fcd353b89ea0e0bcaa5ceff",
+            "runs/minheap-v2-list-p1317-r2/stdout.jsonl": "34b979e05b6dd8cb56d0855897f85bc5110d90e1856eaf9389f9e1bee23f14d8",
+            "minheap-v2-list-p1317-r2-launch.json": "91664262a3d17364df080a89b78407f26f1d8484835656a330e96af88bff3b6a",
+            "minheap-v2-list-p1317-r2-launch.log": "3b4470aee427e3dd97f61b4e63932cd4a823d32b0a488041dd7979e09be890f5"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "list",
+      "pages": 1185,
+      "heap_bytes": 4853760,
+      "heap_ratio": 1.1242884250474383,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1185-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1185-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1185-r0/run.json": "abe6e05e7f594aa5c1415557e28ecb91b8b6d8e5dbeaf6a1f815e28b4e842177",
+            "runs/minheap-v2-list-p1185-r0/stderr.log": "9e227f09b76d7b0700e35663ada6b6dc1ff366d33ef221da9686207c82dfb9de",
+            "runs/minheap-v2-list-p1185-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-list-p1185-r0-launch.json": "eea8faddefef100542a447bf501530893fe45051855e7ced87bb42b84464ecb2",
+            "minheap-v2-list-p1185-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1185-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1185-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1185-r1/run.json": "62021a48c45295e2a51320a1d112aca92d9d6c0b64bac337402b1bd0e7f2f78c",
+            "runs/minheap-v2-list-p1185-r1/stderr.log": "315020d3b9c8a00901372ffe9ba12c0ea879f717414c42ab80ca1ab466e9e7f2",
+            "runs/minheap-v2-list-p1185-r1/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-list-p1185-r1-launch.json": "f7da62b2c71f4b0df0048fd836f08df99c33e8e527be8bc93a239abf0c40c451",
+            "minheap-v2-list-p1185-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1185-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1185-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1185-r2/run.json": "e07a8fbb7616e2bb9d70ed08d26320b9507606bf1d89d2b63710b2ff8e8ba673",
+            "runs/minheap-v2-list-p1185-r2/stderr.log": "4f7f7d8fbc3ab5cb40b5e02b29aacf2ae69dea719c77109ce679c26e1ea72cb4",
+            "runs/minheap-v2-list-p1185-r2/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+            "minheap-v2-list-p1185-r2-launch.json": "5214da3669d34d4175d9bf0108175c77d861088fc70c9119fa4b7b732e3ec571",
+            "minheap-v2-list-p1185-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "list",
+      "pages": 1251,
+      "heap_bytes": 5124096,
+      "heap_ratio": 1.1869070208728654,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1251-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1251-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1251-r0/run.json": "b94fab17a7c7a1b5432e5e51c193f19b471d1367d1cad420607d352191881d59",
+            "runs/minheap-v2-list-p1251-r0/stderr.log": "dbbbd3496f703e6e5ee9ac06bd791b0cd0f484bc2d88531e0522bba878430099",
+            "runs/minheap-v2-list-p1251-r0/stdout.jsonl": "c73e5f6e3da3177029a99bd77d09195d0149f538ca926d66123aa21761ad7a33",
+            "minheap-v2-list-p1251-r0-launch.json": "4da75d831af16aa35952fa564ff23823345cc017d28cc2df345e40048f8a0970",
+            "minheap-v2-list-p1251-r0-launch.log": "6e80ae71dbfe87ef7d01c5faf050481c35d6c88d2c07b0b12d2ecbd03a33786d"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1251-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1251-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1251-r1/run.json": "055e9e97984de46dce139b283ab30ba8613a96d5437a85c6a8e278d71ee56068",
+            "runs/minheap-v2-list-p1251-r1/stderr.log": "9ed89fd46ce884b2746bb40cd8237c1750056abd48376893985343c10ebcca43",
+            "runs/minheap-v2-list-p1251-r1/stdout.jsonl": "1886bbfa3c65946255a40333c015f9a042f83bc4e6635b3c00d65500bc1b255c",
+            "minheap-v2-list-p1251-r1-launch.json": "5b475d5dbfcf979050c58cb0527b3b8e8cfa0dbb3be88148b791b2e60f24a377",
+            "minheap-v2-list-p1251-r1-launch.log": "e3f59ed2e68e0b1c93411e8adb980f43ecdf2255e488df367d74c2a5246e127e"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1251-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1251-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1251-r2/run.json": "cac25a3b785c40b6ee698f2acec3e2bb90e29f497be68d8efdf68792e76e3620",
+            "runs/minheap-v2-list-p1251-r2/stderr.log": "e6b89a0ebb5b441fd5315bc37de6ef667280a11bdc17e3db8da273957b2ccfc8",
+            "runs/minheap-v2-list-p1251-r2/stdout.jsonl": "2eb19ab65b6d1027cfea27b1ed5a955728510eedeeee133931d96db5291d62f2",
+            "minheap-v2-list-p1251-r2-launch.json": "f87acb6c47745d095646f7947cb1a64ec0413fc62a2e9d5b13b269d3c6740b6e",
+            "minheap-v2-list-p1251-r2-launch.log": "19ae0e281f34b67c63ae9df4bd3c57e8e28cd8711b5cb388dadc1d1914741a67"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "list",
+      "pages": 1218,
+      "heap_bytes": 4988928,
+      "heap_ratio": 1.1555977229601517,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1218-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1218-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1218-r0/run.json": "8d22d63843b1ce912d813384a0eff38578499ac8c6880736b7d45701965361d8",
+            "runs/minheap-v2-list-p1218-r0/stderr.log": "81b1fe316bb2f350b17f6ece9c5ad45dcd3ed61a10f6622b77ce4cc2f14fc216",
+            "runs/minheap-v2-list-p1218-r0/stdout.jsonl": "a911fd5911c5942a580e338e4ebc4ebae01e2608e4ee4e9892753fa19d0d8a7e",
+            "minheap-v2-list-p1218-r0-launch.json": "d4bc481cc60156248ea35010d320aa812f78ec4e061bc01d1dc41e4a8bf4a366",
+            "minheap-v2-list-p1218-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1218-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1218-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1218-r1/run.json": "5f37f8d7b1f79fb01c2cea44ba669a2458a0d73341e4a9264353e573c6794984",
+            "runs/minheap-v2-list-p1218-r1/stderr.log": "46a0dbbdd6db4ff47de8e51ef3f415e05e4a2b4c77f85b78777c706c4b34397e",
+            "runs/minheap-v2-list-p1218-r1/stdout.jsonl": "7868a8d1e4387c253677a5c9e2ffc17f86d3988ac856f57b40073fb8e610442d",
+            "minheap-v2-list-p1218-r1-launch.json": "2b850199ae5f625b1f855768b03703973b7e484f90c7eb818581083c02ed3083",
+            "minheap-v2-list-p1218-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1218-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1218-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1218-r2/run.json": "8be871dbd05405d238cf734dee7c26a6b62700011792ea81f347e664e9578fbd",
+            "runs/minheap-v2-list-p1218-r2/stderr.log": "9b442d695098634c5f35d812154dad8d308706d19dd188c51651c11b7dfa90cf",
+            "runs/minheap-v2-list-p1218-r2/stdout.jsonl": "e4346aaf5b599bbe775d0412dd73a1b98002fdf1303c8e40cf7b404e622b7641",
+            "minheap-v2-list-p1218-r2-launch.json": "f8dae686e099d662ee52f729c84c245e1efb65e93721126113aec6530c36a63b",
+            "minheap-v2-list-p1218-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "list",
+      "pages": 1234,
+      "heap_bytes": 5054464,
+      "heap_ratio": 1.1707779886148009,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1234-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1234-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1234-r0/run.json": "c976696473911846aba09c8ddf89eb8cc897545961e90b0f7cf1ba4f8954f972",
+            "runs/minheap-v2-list-p1234-r0/stderr.log": "1bc61216bcc7fe8ec8afcdd8e09ec030b88cdb367af0017205098c96a79efac0",
+            "runs/minheap-v2-list-p1234-r0/stdout.jsonl": "e4a654069fe26807dae1d19588d31e80094130955e4dc92cbef7da3323c50e63",
+            "minheap-v2-list-p1234-r0-launch.json": "2d38a0d3178c6d61aba7959ddab04aab4d22bab10a78ceba06db541f2e205e7e",
+            "minheap-v2-list-p1234-r0-launch.log": "902bb84ed641c980f8260f8825132987f80bbdd50ca48d6b0c88108e10277d93"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1234-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1234-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1234-r1/run.json": "a1ecdb058b4d401d47a58f3a055f41331590cee943b4b2e3c8c155df73f8e42f",
+            "runs/minheap-v2-list-p1234-r1/stderr.log": "0a6a12183ea69e015677f7407026856711d52ae12bec988392ed4bf5f48220b0",
+            "runs/minheap-v2-list-p1234-r1/stdout.jsonl": "a78dd7aad90725667949879b2eeedc4529ea0fa9d162651666161cee0c58df13",
+            "minheap-v2-list-p1234-r1-launch.json": "b13ca9e72f769cb0cd5e04f65d22c684bc7680aa0764068754891b1245b671cb",
+            "minheap-v2-list-p1234-r1-launch.log": "8bac6e9aba92a8f556ec4d9c23f4936005b4a13832c533f0b51cb143a1e07835"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1234-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1234-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1234-r2/run.json": "dff9f8605272397f906ab9afe0ac4e87650e1fdc175f1e828f5f11ecd3563d0e",
+            "runs/minheap-v2-list-p1234-r2/stderr.log": "f91f55a873d7244c3864a6c73792c4f95d15b2e40952cbed61d7b9976d35f1bd",
+            "runs/minheap-v2-list-p1234-r2/stdout.jsonl": "4448f012d3c9807da9c5ff3b5af16d2cb19e35adfb1d6787c5f413843111cb97",
+            "minheap-v2-list-p1234-r2-launch.json": "b89200957396c6b6700005f9e74f60269839fd52f210691f17fc40db98756b48",
+            "minheap-v2-list-p1234-r2-launch.log": "55dd7a1a423f17fa7103c8e19fa48b31e99f818ad2debfb34f3cc993d6d369f0"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "list",
+      "pages": 1226,
+      "heap_bytes": 5021696,
+      "heap_ratio": 1.1631878557874762,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1226-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1226-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1226-r0/run.json": "cf320d20b2c3d443706b2f799b68a1f7f7d9a8cd98607b6d7ede7b13371105d3",
+            "runs/minheap-v2-list-p1226-r0/stderr.log": "701824958ba8c399dd207f53a0cd4d95a0d8dc7d2c21af1ec007b700e456543d",
+            "runs/minheap-v2-list-p1226-r0/stdout.jsonl": "23586af15f20717c034677853d2f63119aa88086079dcb1f2038ede146465336",
+            "minheap-v2-list-p1226-r0-launch.json": "72ab2f31cf0836541bfc0c517f8e97c1a3796c09a192f97babb9d5a87c4f0030",
+            "minheap-v2-list-p1226-r0-launch.log": "5e8180e4df8621741a6619d795c987e83e660f8f92fbfe4931584399b0daa845"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1226-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1226-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1226-r1/run.json": "b2d9ceafaa07752f03b7b7ea173eb9d2144676160e486c94ee1d6aa0aa7715f4",
+            "runs/minheap-v2-list-p1226-r1/stderr.log": "9ea458e7330cb80a62fe937b5854ebdefe2de06a9632f26c4ab86c2334e97d49",
+            "runs/minheap-v2-list-p1226-r1/stdout.jsonl": "5a670515c329ead98a402630fa6adb4d012ccdce487ea2dc22f80393e9b34538",
+            "minheap-v2-list-p1226-r1-launch.json": "1d8236aee208d5116b7ba08362b856cd7310b1eed61dcee3da76c6cebf946197",
+            "minheap-v2-list-p1226-r1-launch.log": "31c9284fd17307bc4076e710c4d42c0eb55bafdc3d50a8e44414d1ccf49eac65"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1226-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1226-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1226-r2/run.json": "51e93a33ad8c629b484d8999c394ba79304aff160c85ec61d70c90e452098a17",
+            "runs/minheap-v2-list-p1226-r2/stderr.log": "86e847045d345a733744aa39b8009ddbf7ab8f09846ade0b99db8ba6c74017b7",
+            "runs/minheap-v2-list-p1226-r2/stdout.jsonl": "113b5c0df6b8c1c64061319ed95602c8079a319118316508b4be228feef1fe01",
+            "minheap-v2-list-p1226-r2-launch.json": "71ae0770f2249291642a2c5a7ed3848fdf4612ef01c1495431ac4d4b8f4a884a",
+            "minheap-v2-list-p1226-r2-launch.log": "40c37fcbe7181425f3d1f4d1843896fb9fbbf546b814e856b37f1e0fd66c6fc1"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "list",
+      "pages": 1222,
+      "heap_bytes": 5005312,
+      "heap_ratio": 1.159392789373814,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1222-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1222-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1222-r0/run.json": "3edbc9d87237b49bd67f0d8baa7100f6dbe8460557ab86cea7c148740670e373",
+            "runs/minheap-v2-list-p1222-r0/stderr.log": "f4001a10b0ccee569935815c88f37199605bfb9416c23f3897cf2d88f3b9b1ab",
+            "runs/minheap-v2-list-p1222-r0/stdout.jsonl": "a911fd5911c5942a580e338e4ebc4ebae01e2608e4ee4e9892753fa19d0d8a7e",
+            "minheap-v2-list-p1222-r0-launch.json": "5d5d0af2f919fda60931ee6ada7d539095a09943590b9773b12f9513c40ca30c",
+            "minheap-v2-list-p1222-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1222-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1222-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1222-r1/run.json": "ca506940b1eafaf899a9185f88682be63e07345dc309771c20f9546428499f37",
+            "runs/minheap-v2-list-p1222-r1/stderr.log": "ed963ef0076635a9b97d5f141dcceaf182a2198df810b5c80591c997dfb469c9",
+            "runs/minheap-v2-list-p1222-r1/stdout.jsonl": "7868a8d1e4387c253677a5c9e2ffc17f86d3988ac856f57b40073fb8e610442d",
+            "minheap-v2-list-p1222-r1-launch.json": "929424c342934448c2caab92943bbf6269c93e0e246c81bcc26ba0a89794eb8f",
+            "minheap-v2-list-p1222-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1222-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1222-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1222-r2/run.json": "5985baa490fedabb4f4241c6a14fa35d7d8183242eaf9f3504d21311cb101601",
+            "runs/minheap-v2-list-p1222-r2/stderr.log": "7586c214569f639df1112455948f29f9492361e6abce6fe5a2ff998e042226e2",
+            "runs/minheap-v2-list-p1222-r2/stdout.jsonl": "e4346aaf5b599bbe775d0412dd73a1b98002fdf1303c8e40cf7b404e622b7641",
+            "minheap-v2-list-p1222-r2-launch.json": "ee945dd06d4a8b05d98f8a0351fbfcb2f37b56ac19533ccdc1e8ea25fa042879",
+            "minheap-v2-list-p1222-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "list",
+      "pages": 1224,
+      "heap_bytes": 5013504,
+      "heap_ratio": 1.1612903225806452,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1224-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1224-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1224-r0/run.json": "370574fbec8d4a3eeae707f34e72db645fef79596b7a2f539fd16a06d2ffb5b4",
+            "runs/minheap-v2-list-p1224-r0/stderr.log": "1bfed40a1327b09c6ac11289c41dfadd7e9f81bcbab1881f17c7e7d0b0413c95",
+            "runs/minheap-v2-list-p1224-r0/stdout.jsonl": "c987cc71a91c8187ec82878ec262ead82a32da936058a5528af5e4dda41bd7f0",
+            "minheap-v2-list-p1224-r0-launch.json": "27e3037f9b37e7827c071288b8d3330d1ce0260fd47c01a1e5b373350524e658",
+            "minheap-v2-list-p1224-r0-launch.log": "f380b1c4252395e334a3b8f59aebe25535df4c61b39c9a7154d5dd253210063b"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1224-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1224-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1224-r1/run.json": "838bcde9dc1f8bb9da07189e7b9a0a1ebe059dd47fde5b0e1b5e1909289aa55e",
+            "runs/minheap-v2-list-p1224-r1/stderr.log": "43e6e15d2fb0dccf0f2aebcedba0638ab8e95b69b1e4222a53377fd4e6654683",
+            "runs/minheap-v2-list-p1224-r1/stdout.jsonl": "9a8b8ca6c5fb9e4ff37adfab6afbba89ad9f04b61c1f5fe865e1300812d88ebd",
+            "minheap-v2-list-p1224-r1-launch.json": "c1626e741e1f0c66d122b60add203cdb565b6dd7df24906836c968f2ebb88b39",
+            "minheap-v2-list-p1224-r1-launch.log": "c4e5645649267a5a9eb14f4dc668b7f9bcb337f618ef1c4cfb3ee27622f6a6f3"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1224-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1224-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1224-r2/run.json": "75d0370f52cace63fdca5b5512b069301cc280aa6b89535adeb912f7641a6f62",
+            "runs/minheap-v2-list-p1224-r2/stderr.log": "3463f9d071e4191659bdf49c89501e4f54fff892f199ab42dcfd4d8f7c629eb0",
+            "runs/minheap-v2-list-p1224-r2/stdout.jsonl": "2462e6f0581472c1b0f515cdf896dbab8ae02e2c904dc16dc68ebb776ba83e61",
+            "minheap-v2-list-p1224-r2-launch.json": "afb651760dd757144c8bbf53eff12a01780b02abcf67ea46c2569786b17a091c",
+            "minheap-v2-list-p1224-r2-launch.log": "a08d2244c94cd5d0001e5cff662d830a287ccffb6444127d3e08fd02f1697a3c"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "list",
+      "pages": 1223,
+      "heap_bytes": 5009408,
+      "heap_ratio": 1.1603415559772297,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-list-p1223-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1223-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1223-r0/run.json": "a3a4719b5147718b311e304310c854a7132701a68011a02f051792e7859cacf6",
+            "runs/minheap-v2-list-p1223-r0/stderr.log": "3b27244fca532fead04301a1ac9f545c7d25e24a0aae4f775bf3adfc6a3ba18c",
+            "runs/minheap-v2-list-p1223-r0/stdout.jsonl": "3acfa457fa02f7ae04a711f3e06aefca37ea4d7f366c6700ca77511d83d960d2",
+            "minheap-v2-list-p1223-r0-launch.json": "91ee59f812f8652113d2bd52789ab4565ab6122d5d1587e9de967f1956a34e2e",
+            "minheap-v2-list-p1223-r0-launch.log": "f158b9b94eae58fc1053ae84b7feea51f7c2f550219bb098087ac17d176a3eaf"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1223-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1223-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1223-r1/run.json": "db4802f6f85e7e554105eed2b9363526f2ce518551791f50bdf7545f253f3258",
+            "runs/minheap-v2-list-p1223-r1/stderr.log": "0cd5b9fe7b23e3c9413f1e35a0148d9fbe6121d489d86dc6ca1613e4ece0e7ee",
+            "runs/minheap-v2-list-p1223-r1/stdout.jsonl": "4ff6e5eaad900ce801e23385cf81990ca5448514e532d1ad67a0c5134d7d4637",
+            "minheap-v2-list-p1223-r1-launch.json": "84c0125b70f21790bea5b11db7e476e61526e43267acdbf207fe1b620bc3c2bc",
+            "minheap-v2-list-p1223-r1-launch.log": "9b1048c04d6430d8197214073684744d337093babda5d7276019cf39c24106ab"
+          }
+        },
+        {
+          "label": "minheap-v2-list-p1223-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-list-p1223-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-list-p1223-r2/run.json": "f35d4c63c9c3baf1d1d7bc311feb6f59cb192b714ff59009e5585cdafddf5916",
+            "runs/minheap-v2-list-p1223-r2/stderr.log": "662a238ad48a280f2e93e6b694768b1f4b754be9a4688d8af35dab0aaff18f80",
+            "runs/minheap-v2-list-p1223-r2/stdout.jsonl": "e38181c0fa90a4c2e43f420eea24f8d9aaf76b0c17512aa643b24e1ad0aa3413",
+            "minheap-v2-list-p1223-r2-launch.json": "816a83f0f284b9f087013ff30313a333ff3b7e33d4a4b25fa9b5dcfc721c99e0",
+            "minheap-v2-list-p1223-r2-launch.log": "b1d344d8ccf6db33dd1e51cbeec6dd8d921e45c920f15403624951701835f45a"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "cache",
+      "pages": 4216,
+      "heap_bytes": 17268736,
+      "heap_ratio": 4.0,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p4216-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p4216-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p4216-r0/run.json": "cb0206818108b8ae3c922270578e0ec19c3183a48e25048836047e68c77d0189",
+            "runs/minheap-v2-cache-p4216-r0/stderr.log": "d7cec4fdb1e526a2abbc34072b417b68f36260ae3edf2e00e8f95d90307f9efc",
+            "runs/minheap-v2-cache-p4216-r0/stdout.jsonl": "81c3b0189e4125cd96b8d95618e0ca3e34cf7b1610461e4b8db1e2d3d8930628",
+            "minheap-v2-cache-p4216-r0-launch.json": "e8b9f105d7c0a81cc486cf2d596a932cc3c18c67d9945763aa8fe3720c6ce5d9",
+            "minheap-v2-cache-p4216-r0-launch.log": "5e9cbc3da0254098377e4b7943e16b9fc127f24a2881fece5e6c68a94915eacc"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p4216-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p4216-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p4216-r1/run.json": "742adb924653de7c5485710f542051ca8d5fcf06869e1ed5364e83bf5dcdf737",
+            "runs/minheap-v2-cache-p4216-r1/stderr.log": "b1e23ce3f156b036559789b8b55de486b2954c6e73041e9d09d0e90377a73406",
+            "runs/minheap-v2-cache-p4216-r1/stdout.jsonl": "0db2b48e292bf920bd23b4bb3ee7256be205016d9fcb60f42155450cc4f4f666",
+            "minheap-v2-cache-p4216-r1-launch.json": "9a0e64dd9b2d3c0f624b8a42d677be5687ac8c161d64e05d211388fae23f31aa",
+            "minheap-v2-cache-p4216-r1-launch.log": "2a1f7ad390889749d81116a3129e445295f09dcbd2f9e0c3a3ccf9d93b61f24b"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p4216-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p4216-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p4216-r2/run.json": "5ddb578a24432537c84754cbb519303adbb4ff90dcbc7b3248749d3e0b9977d8",
+            "runs/minheap-v2-cache-p4216-r2/stderr.log": "86b9cef2d156a54c186968a37f59e803d738bd909cf26a13c6fcdb30f3551eaa",
+            "runs/minheap-v2-cache-p4216-r2/stdout.jsonl": "7ae8de7b3d0deb8bf4fed9989aa07de555b0459bcf6cc9dc72cd05d475047c14",
+            "minheap-v2-cache-p4216-r2-launch.json": "2f560addb3ebf0f1bd33f80c95b62df00cdcad4cebdf5cd4900b02e29bc8daa2",
+            "minheap-v2-cache-p4216-r2-launch.log": "c84917e724b41750b6918a765319dbc4659e30e89a8c50b49f560d2eae9aac0a"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "cache",
+      "pages": 3162,
+      "heap_bytes": 12951552,
+      "heap_ratio": 3.0,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3162-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3162-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3162-r0/run.json": "017e1af1c640149249b89963fd45786816c1ec497395f217f5bb8b48e70f479b",
+            "runs/minheap-v2-cache-p3162-r0/stderr.log": "587dee69f169b552ba3667f107960b7e5e87584150bf2debaa31ccd1b2113250",
+            "runs/minheap-v2-cache-p3162-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+            "minheap-v2-cache-p3162-r0-launch.json": "084ac97178b458ab52afd23a290b04181c3649b1975029f00ceaa6106331aa56",
+            "minheap-v2-cache-p3162-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3162-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3162-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3162-r1/run.json": "a0546e517be6caab21e01a213e7ff53f094cb540b6bdc849682f3626026f73a1",
+            "runs/minheap-v2-cache-p3162-r1/stderr.log": "5202cd8699bf9d268edd754438c6907130453b4c90c02a516fefbb05cd6ef1cb",
+            "runs/minheap-v2-cache-p3162-r1/stdout.jsonl": "42603c9e6839753874dad253d2fa9d9a0fea4be77755f14f6b7dc02b32086174",
+            "minheap-v2-cache-p3162-r1-launch.json": "c3d02fb21096205bbeed54ff85f3645b1de66409d7a51801b0b962b6c65e4e6c",
+            "minheap-v2-cache-p3162-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3162-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3162-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3162-r2/run.json": "cdcdc55eeb27dac6952797ce61fc1ee1cc40930bf5ced031b49e3d835b1c534f",
+            "runs/minheap-v2-cache-p3162-r2/stderr.log": "4f3721b999093d9723315ef4529346e364215000d94aba573749494318f08baa",
+            "runs/minheap-v2-cache-p3162-r2/stdout.jsonl": "a7af052a77386ae53f521759c971b2fe65d05c045da494053698f3072408c424",
+            "minheap-v2-cache-p3162-r2-launch.json": "90a38822d0258b449cd8b15da0fe2640f832ff5b31710134375bbf84f65ee25e",
+            "minheap-v2-cache-p3162-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "cache",
+      "pages": 3689,
+      "heap_bytes": 15110144,
+      "heap_ratio": 3.5,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3689-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3689-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3689-r0/run.json": "8621b68f05bab48d1b9e1ac57c343568e8f49c4adc6cd227eab608e674350f0d",
+            "runs/minheap-v2-cache-p3689-r0/stderr.log": "3a42696d4c3b43ae683533a855b95255040930a98a43b4e6e3c8960c6914fbb7",
+            "runs/minheap-v2-cache-p3689-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+            "minheap-v2-cache-p3689-r0-launch.json": "2d2328bf3c6b06d8bb349ce9d02db442f5df55c6f56d745b38222a9d16a1f6dc",
+            "minheap-v2-cache-p3689-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3689-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3689-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3689-r1/run.json": "95fc92f864b36695a79dc4fde07cbb43122f01e9ebd16edad578df4111106b05",
+            "runs/minheap-v2-cache-p3689-r1/stderr.log": "ecbdc5b133d3eb46a3118e1e7e1bcd86c98b4d1f61ef38fcc2af693c47ee83d6",
+            "runs/minheap-v2-cache-p3689-r1/stdout.jsonl": "42603c9e6839753874dad253d2fa9d9a0fea4be77755f14f6b7dc02b32086174",
+            "minheap-v2-cache-p3689-r1-launch.json": "6393be5d08beb0422363adde299b6ab9ba05aa6ac2e4f27d3f5b5933f918c390",
+            "minheap-v2-cache-p3689-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3689-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3689-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3689-r2/run.json": "5880e280388a7574d149a29caead77b8840f7b6a955b8b5dd3ce39a37de3d897",
+            "runs/minheap-v2-cache-p3689-r2/stderr.log": "c517778c7bcc38db1b359cfa3f9e663d9db98db2b98caa939c0396496cd51b0b",
+            "runs/minheap-v2-cache-p3689-r2/stdout.jsonl": "a7af052a77386ae53f521759c971b2fe65d05c045da494053698f3072408c424",
+            "minheap-v2-cache-p3689-r2-launch.json": "294cedbe52c6768759f0a62e37dbf48fc4ad704e71d1db03e0f79c32464e84b8",
+            "minheap-v2-cache-p3689-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "cache",
+      "pages": 3952,
+      "heap_bytes": 16187392,
+      "heap_ratio": 3.749525616698292,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3952-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3952-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3952-r0/run.json": "34a63709cb13fff36be85e5277c7d0e60f5b9de02138b47098ac744d6b89c974",
+            "runs/minheap-v2-cache-p3952-r0/stderr.log": "4a4cc7aa38786286380fd7d89b1996103a3f6974a35b37902acada7cd5b94cd1",
+            "runs/minheap-v2-cache-p3952-r0/stdout.jsonl": "b275f1a80cf3401b82433a2a0b866c087f60481fb31810054320bba999551c82",
+            "minheap-v2-cache-p3952-r0-launch.json": "f79148c7fb193d26bb3bc26fc577def4ef48f03bb7382f9c1508b05fce8836f2",
+            "minheap-v2-cache-p3952-r0-launch.log": "9a93a086ce055cffe94f0e4aefdd6fc9f89e3098d63bf26e59273b5911dcb3f4"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3952-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3952-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3952-r1/run.json": "2f0db00cebbcb3d4b3b7079cf13170b790cbfb8c34fdf48be11d65dd820ac0c2",
+            "runs/minheap-v2-cache-p3952-r1/stderr.log": "21f79695b1a32af1b00a320a7ad9a8e3a3dfb6e4bebeefb2320b6fd8dcc84a89",
+            "runs/minheap-v2-cache-p3952-r1/stdout.jsonl": "02cbb1bd50dcd33f766b9b609350c2834ee4064983dd36448ce9d75dfe11f82a",
+            "minheap-v2-cache-p3952-r1-launch.json": "96e944b15813a2cfcd7ba9e60b52639e3f0bf28376bc7a053f9f24f9ccc946ab",
+            "minheap-v2-cache-p3952-r1-launch.log": "fa7aa92b6b6a1c5fa915997d3eb2f44e298de5ea51c9cc6fc1160bc69970c3fa"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3952-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3952-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3952-r2/run.json": "c222a7efef178147bb67627075722b213a3a0b2a58c0f1bb0d638cd64c7a3399",
+            "runs/minheap-v2-cache-p3952-r2/stderr.log": "c8bfcd89d07be50df5901835174437f8b8565ac820345fb7a8b6863bc84c3731",
+            "runs/minheap-v2-cache-p3952-r2/stdout.jsonl": "bd10d342d94b708ed6ecfca0614b59954258b9928af9d24f304e0777132cd9b1",
+            "minheap-v2-cache-p3952-r2-launch.json": "2b7aeee704bea545d0a81d3816cc778683dd6577c40d4be73a6243427196ae35",
+            "minheap-v2-cache-p3952-r2-launch.log": "5904555ee3093febd18e4a7fa6d02e57747d037899533db5b480e2d37a59a0aa"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "cache",
+      "pages": 3820,
+      "heap_bytes": 15646720,
+      "heap_ratio": 3.6242884250474385,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3820-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3820-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3820-r0/run.json": "4d86b03925339b22eafc85813c568399f0cf7e3532140f374ba8a4baada3d09a",
+            "runs/minheap-v2-cache-p3820-r0/stderr.log": "2c65b3989cf5685230b59b832ca04966516d8bb4127cf46c00293e6f76302e3e",
+            "runs/minheap-v2-cache-p3820-r0/stdout.jsonl": "9bc57a5e095f9870dfac37cd23ef69128cb42a330814d84f96ac365f0077796e",
+            "minheap-v2-cache-p3820-r0-launch.json": "bbbbbaee8c5abc239f0ea8012ba6f9c9d33a10cdc5d5707858c669ce070c8639",
+            "minheap-v2-cache-p3820-r0-launch.log": "eba7ff385341810683e963b93a4a89ee887bbe46f841e90a606d63206b7f90c8"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3820-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3820-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3820-r1/run.json": "bacfa5a06a7ca9777e3d0b4c641d869ad43c45b90a4813565da4aa4d0cab3ead",
+            "runs/minheap-v2-cache-p3820-r1/stderr.log": "5f92376c1067a18798f7109117790870688e35a01ac67918880ad5d1643f9675",
+            "runs/minheap-v2-cache-p3820-r1/stdout.jsonl": "c04dc25aa21a300209d83422320b12e423dcd2f63b5557595fcc62e1d55f7d44",
+            "minheap-v2-cache-p3820-r1-launch.json": "e42e5fc73e226db306a10659f459b03d6730da5d24914227e7d448740341fc99",
+            "minheap-v2-cache-p3820-r1-launch.log": "d766cf3c942b0ce3cb5623e35ee6f4698b1fe333777ff29f076b1dc102d99a72"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3820-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3820-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3820-r2/run.json": "a5407efe04fc6f098ef47147b7630c2fe6fc95df253ed0a7f4d3b7238f9b70f4",
+            "runs/minheap-v2-cache-p3820-r2/stderr.log": "b71a11c67bdbcba72b5cbc74c8c2d9dcc24f5c8b8c461b1a56e8101b8ce0ef8d",
+            "runs/minheap-v2-cache-p3820-r2/stdout.jsonl": "3ceb3ece6a5b988ace6f539c32931045319d18baa41504db98518b9f6ca7ce6e",
+            "minheap-v2-cache-p3820-r2-launch.json": "0f2665f87857842890600915e09ed197ac5ad6e850e78eee50c6f36a716c2774",
+            "minheap-v2-cache-p3820-r2-launch.log": "1e1da0c7b12b62b7dd215c299c931411688fdffedd1bbc25d9536d800d4a2d75"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "cache",
+      "pages": 3754,
+      "heap_bytes": 15376384,
+      "heap_ratio": 3.5616698292220113,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3754-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3754-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3754-r0/run.json": "15420a391e5e888420ce21986afe247a46f3ae0ab4eb3256c3880c8ae34fad46",
+            "runs/minheap-v2-cache-p3754-r0/stderr.log": "9a715273fb62de2a2db8496938fadac6d0a07a8447910ec5eb0625b1ca9c9ade",
+            "runs/minheap-v2-cache-p3754-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+            "minheap-v2-cache-p3754-r0-launch.json": "a80aeab039b6d16464f6ec06772b413d9e7224b9079fb565356d5323ad88b430",
+            "minheap-v2-cache-p3754-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3754-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3754-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3754-r1/run.json": "3438cf7137e16dc98a1b9177166fbf04b03641cffeb1d84c7f8925a492bc4b8e",
+            "runs/minheap-v2-cache-p3754-r1/stderr.log": "5d3ba57d5734ee1d2062c4fcf9e3780683d65a9d3e3a87d637f19e767cbb973b",
+            "runs/minheap-v2-cache-p3754-r1/stdout.jsonl": "42603c9e6839753874dad253d2fa9d9a0fea4be77755f14f6b7dc02b32086174",
+            "minheap-v2-cache-p3754-r1-launch.json": "0b7af5f4a9a65ff98a4972bf6c9dbf09d5ebe88d06564291d27f2c32cadf5c6a",
+            "minheap-v2-cache-p3754-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3754-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3754-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3754-r2/run.json": "15706173932ecfdaf252db79e54e9e3eb12217a5884679ffc07a680ee9b39b0d",
+            "runs/minheap-v2-cache-p3754-r2/stderr.log": "fc23099654c2d27cbd9fe398151514298ae2d96d3ceeb0b965417d55b564ea7c",
+            "runs/minheap-v2-cache-p3754-r2/stdout.jsonl": "a7af052a77386ae53f521759c971b2fe65d05c045da494053698f3072408c424",
+            "minheap-v2-cache-p3754-r2-launch.json": "cbca2a87b775a320c1571663144f634ae9ee07a247d10ea8ec8e908d1688274f",
+            "minheap-v2-cache-p3754-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "cache",
+      "pages": 3787,
+      "heap_bytes": 15511552,
+      "heap_ratio": 3.5929791271347247,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3787-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3787-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3787-r0/run.json": "f0d07553f8c4626f3f60e62220b6abc86b96eabfbaa3ef855553b007665b5a98",
+            "runs/minheap-v2-cache-p3787-r0/stderr.log": "e31bbf88d21376560c2d0134b85ac1d807305bc3b7a32dece7f5e95efb76ae05",
+            "runs/minheap-v2-cache-p3787-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+            "minheap-v2-cache-p3787-r0-launch.json": "3edca3dfc9de96c60477fcaad36c9409221f7018e9ff99c57ba10841ba892378",
+            "minheap-v2-cache-p3787-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3787-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3787-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3787-r1/run.json": "86440984842409c1823391e0b5a910c5736a7fb90d0d9b0512f91d6d218069c9",
+            "runs/minheap-v2-cache-p3787-r1/stderr.log": "44be0701bdb814dc5878dc3024c0fc2e6ebfe7072215d7e81d8ea7017f444465",
+            "runs/minheap-v2-cache-p3787-r1/stdout.jsonl": "42603c9e6839753874dad253d2fa9d9a0fea4be77755f14f6b7dc02b32086174",
+            "minheap-v2-cache-p3787-r1-launch.json": "c8305f32b98ef97811da46157f526b6d47132953cbbd8eeceabc6bc6ee01cdf0",
+            "minheap-v2-cache-p3787-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3787-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3787-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3787-r2/run.json": "dcf872dc65a31507e21e2f901240ee1b7374d00a23bf3792b94d55bdb5026670",
+            "runs/minheap-v2-cache-p3787-r2/stderr.log": "79a815dd55897a2edd68320aa4b0c3bad0e2000cc1224a37e521fd041d177c15",
+            "runs/minheap-v2-cache-p3787-r2/stdout.jsonl": "a7af052a77386ae53f521759c971b2fe65d05c045da494053698f3072408c424",
+            "minheap-v2-cache-p3787-r2-launch.json": "4813212ebfa9c8ccacb854fb28c3c3f3e6e277263b2c1f9171ce6cbd902ea790",
+            "minheap-v2-cache-p3787-r2-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        }
+      ],
+      "passes": 0
+    },
+    {
+      "workload": "cache",
+      "pages": 3803,
+      "heap_bytes": 15577088,
+      "heap_ratio": 3.608159392789374,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3803-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3803-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3803-r0/run.json": "b772e51ea49592acda20248abe37a660e5a3f8a673e9ef5fab2de7cc95f104c6",
+            "runs/minheap-v2-cache-p3803-r0/stderr.log": "81f56cf758a3b62d5e17bff254b9bd36ae2cfff34694b031ac69befae93e125c",
+            "runs/minheap-v2-cache-p3803-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+            "minheap-v2-cache-p3803-r0-launch.json": "d69b6fdbea6b2a5e745772ae68e9db57e9334285614e06d468cbb7d5362da2ec",
+            "minheap-v2-cache-p3803-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3803-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3803-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3803-r1/run.json": "8da2e5badd77c0183ba1ae49b4cf0590df70dcf5154c82a1d3a7981e317cc886",
+            "runs/minheap-v2-cache-p3803-r1/stderr.log": "f0839d28b998dc0719de3d91496ba2148439a88d3d489a0fbaf2e9741258c3ad",
+            "runs/minheap-v2-cache-p3803-r1/stdout.jsonl": "c6740f2e86ff761b115466fce01eabb28ded77a9ddde54e8031e1268cc4bfe64",
+            "minheap-v2-cache-p3803-r1-launch.json": "51ecb29e1061f1f087f162a2c8bb01d847074b55e7f2660f65571c4cc9ba7908",
+            "minheap-v2-cache-p3803-r1-launch.log": "e44f502d31261dd95af9bb1147f3b2e4a45130047b070698f70e351382a37e00"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3803-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3803-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3803-r2/run.json": "4851c41311c0c6652cba17e412e80ffbba700ee5251b4b37045facbefd96f265",
+            "runs/minheap-v2-cache-p3803-r2/stderr.log": "b2ca8a49721dda0786191ef1968334bd684ac70e863325a4596b3fcf98d8fa03",
+            "runs/minheap-v2-cache-p3803-r2/stdout.jsonl": "edfc2531a75cbbe268c63d4c253d3bebb2d2b43b1b7da557d91953a1ddf429ef",
+            "minheap-v2-cache-p3803-r2-launch.json": "eb6f8e61b0d6f3c04ee835767ac2e3604fe8c71d7c7995e3db6e29958b3d57e7",
+            "minheap-v2-cache-p3803-r2-launch.log": "0e9047306ea48a18bf26344f45d2030b156975897ab77db0ed4e62ff9a56b4e9"
+          }
+        }
+      ],
+      "passes": 2
+    },
+    {
+      "workload": "cache",
+      "pages": 3811,
+      "heap_bytes": 15609856,
+      "heap_ratio": 3.6157495256166983,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3811-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3811-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3811-r0/run.json": "aeb95bd265d3b47f0a8f3ef5a0252a8fac0b2c1c5e306896959476a2aa975fe7",
+            "runs/minheap-v2-cache-p3811-r0/stderr.log": "b1d0927aec79f2934c6fb04afce842bd72edc5543b5415b136efd68005ada077",
+            "runs/minheap-v2-cache-p3811-r0/stdout.jsonl": "eefda5653ffab8da503c2c47bf1b596b6b3ec77c1f736bc0165723369b2f4d89",
+            "minheap-v2-cache-p3811-r0-launch.json": "dbbae90748d45c0f334e69baa8b3ca4e8d751cca2b00503b8fd60be4a30165ce",
+            "minheap-v2-cache-p3811-r0-launch.log": "a478305e5c5355382ab969701b0f14bb5a4cfbbc8ecc65b093390f040759cb50"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3811-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3811-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3811-r1/run.json": "56a8ec87ac58761533787cd1428b43c01a5783878f244ec31d02d87e3ba27aab",
+            "runs/minheap-v2-cache-p3811-r1/stderr.log": "eb116f010d62319626496a060d75d791267d7f6a17c69c45a45330119a284207",
+            "runs/minheap-v2-cache-p3811-r1/stdout.jsonl": "fbed2c26de788089dde6dea1325060901d62e6e4ac0cb5fed3de636f708976cd",
+            "minheap-v2-cache-p3811-r1-launch.json": "341f7432472b4ab0f16b3eb81569882925d8ee0ed7b6f43b771307c0a3d29bef",
+            "minheap-v2-cache-p3811-r1-launch.log": "f9f4276441a0144fe0028cc85ea5fd05e58d6c3830f12591c1620162fe25d828"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3811-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3811-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3811-r2/run.json": "74a37688ef413929a39d8d438d90d90afc25956099a201e1bc74c2b6291ac55b",
+            "runs/minheap-v2-cache-p3811-r2/stderr.log": "1f9687002a0f40a145750f72f7c277d9ef6ebebd6c1a92b976ce5f4280f3e94a",
+            "runs/minheap-v2-cache-p3811-r2/stdout.jsonl": "2917804a5c0d592734ff2a8c77cc110001073888638ea52afd11c3a8251a6093",
+            "minheap-v2-cache-p3811-r2-launch.json": "6a843cb1531c747109d91100173b9ffaf206eea79e379956e71e5a26d01a3b75",
+            "minheap-v2-cache-p3811-r2-launch.log": "1c7dc1b144dfec46ab504f0277b9f20d718f05c2fdedd15cbb0a74d99931bbf6"
+          }
+        }
+      ],
+      "passes": 3
+    },
+    {
+      "workload": "cache",
+      "pages": 3807,
+      "heap_bytes": 15593472,
+      "heap_ratio": 3.611954459203036,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3807-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3807-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3807-r0/run.json": "fad5bfcfc7f7d8199d87cffd583056d33ef7f77ee6120dd61e995cdad13bf020",
+            "runs/minheap-v2-cache-p3807-r0/stderr.log": "3709485a4e41a7ec1a4053a823be566646fc31676112770314e2062dcc51dbc8",
+            "runs/minheap-v2-cache-p3807-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+            "minheap-v2-cache-p3807-r0-launch.json": "0e30eb32a019723a02f14cd3023bbeab674a6657ab6b8600b2cd4fb25d2b789f",
+            "minheap-v2-cache-p3807-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3807-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3807-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3807-r1/run.json": "bb73a87993bdf63f908aaea35f735c09c3bcfa54691aeb8ab275dab0de7f2169",
+            "runs/minheap-v2-cache-p3807-r1/stderr.log": "7ecd656426fa94242a5e3e4143983fb88b0a9f53cde42f15877d4ec207b01c4e",
+            "runs/minheap-v2-cache-p3807-r1/stdout.jsonl": "42603c9e6839753874dad253d2fa9d9a0fea4be77755f14f6b7dc02b32086174",
+            "minheap-v2-cache-p3807-r1-launch.json": "3cc8b1c58ec7240fcba722450b5199e631386c35b54de81b2e5b7ef45e14bd70",
+            "minheap-v2-cache-p3807-r1-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3807-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3807-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3807-r2/run.json": "b0ce70b475b2fecd19656fd9881342cdc0bf523872fff1c77e976777057ec7aa",
+            "runs/minheap-v2-cache-p3807-r2/stderr.log": "8013952b30194f0637bc1da6ca1cbe31a2d71803d69a7688341aa3109c623a94",
+            "runs/minheap-v2-cache-p3807-r2/stdout.jsonl": "9897968425eb844974c35d9040e95ea38bca779927c8787f871bb5c3bd21e9ea",
+            "minheap-v2-cache-p3807-r2-launch.json": "bf64bfe0de42e18a0b8a390ba86ee697dec513036ffea546d628d8a7d639c5ce",
+            "minheap-v2-cache-p3807-r2-launch.log": "c8333a54d6b9005f506cabee00831e0c14a8655e90396dbb6de7b6042dfa4e17"
+          }
+        }
+      ],
+      "passes": 1
+    },
+    {
+      "workload": "cache",
+      "pages": 3809,
+      "heap_bytes": 15601664,
+      "heap_ratio": 3.613851992409867,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3809-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": false,
+          "oom": true,
+          "process_exit": 1,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3809-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3809-r0/run.json": "df403dc3656e64ba85486c86d99e42a172770548fc4a8e7577c08a4108829557",
+            "runs/minheap-v2-cache-p3809-r0/stderr.log": "16e9396d63442003814428d0c9f3263b2c5e7b876e5a56d5974707e8e67dac8b",
+            "runs/minheap-v2-cache-p3809-r0/stdout.jsonl": "d76ecf0bafbe14a98369fa9024f3e047a7cabd470920f66a3b827cb9c5cefc07",
+            "minheap-v2-cache-p3809-r0-launch.json": "54d27535e2d41a35c7f98a16cbc967b490862255855e087ece4356a9ffbd49a2",
+            "minheap-v2-cache-p3809-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3809-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3809-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3809-r1/run.json": "586d69f712e306eb16d810f25b758c31e2bf4d24444656b318add76b46c6be3e",
+            "runs/minheap-v2-cache-p3809-r1/stderr.log": "600bd04378737cc69c2e69d6ddccb1d0483f5ded20eeed32ff1d95b366605392",
+            "runs/minheap-v2-cache-p3809-r1/stdout.jsonl": "ee33d9c0bdc511c0694f2b7fad23db547ba4f4f0090ebcd2060be756e45a2f23",
+            "minheap-v2-cache-p3809-r1-launch.json": "e831770fa77b11a58fa493a6a1133a4d37e40730115957877fa4c2fbd0e1787f",
+            "minheap-v2-cache-p3809-r1-launch.log": "1d93454994a484bbcad5fbc81190d968afb723ffe390c6d12705b2125f4b99a3"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3809-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3809-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3809-r2/run.json": "e7407cf3c253542325b2fad30aff7aa0675dd857bfb1a744f77da4845a50d62a",
+            "runs/minheap-v2-cache-p3809-r2/stderr.log": "b581d18326e4e8428de0f359c430d65a4b5c74647f50b898a20bc5e84f1812bf",
+            "runs/minheap-v2-cache-p3809-r2/stdout.jsonl": "181b568c9f0cb510780fee9214cfae5d7e88b3b7d594de5a68d587fefaa37c99",
+            "minheap-v2-cache-p3809-r2-launch.json": "4da94694839eb2bd3ad646c70a1ed95f5ea9abd13faeccaf8d2d045eccc82454",
+            "minheap-v2-cache-p3809-r2-launch.log": "a307aca0fb658a4dd4d48997223dddf79eb515bf9b3d78b4b9ae54b217876919"
+          }
+        }
+      ],
+      "passes": 2
+    },
+    {
+      "workload": "cache",
+      "pages": 3810,
+      "heap_bytes": 15605760,
+      "heap_ratio": 3.6148007590132827,
+      "status": "complete",
+      "runs": [
+        {
+          "label": "minheap-v2-cache-p3810-r0",
+          "replicate": 0,
+          "seed": 579556872186,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3810-r0/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3810-r0/run.json": "d883d6526130889f06829704131a463c998317fb605dc294ad23b503f5710008",
+            "runs/minheap-v2-cache-p3810-r0/stderr.log": "d62af6d48f830f79ad1cfab79d188da441443099dbaeabd3fc528133eab9d2a1",
+            "runs/minheap-v2-cache-p3810-r0/stdout.jsonl": "080d10af2ef5086d0ae8a9ed178f3391b40a0dbc47738b9420d73d597f038f66",
+            "minheap-v2-cache-p3810-r0-launch.json": "ba3533279556c3d6ab3c1dbf3bd249750f05d17ba7a04cfec9104b4a5a03dad6",
+            "minheap-v2-cache-p3810-r0-launch.log": "890e3b72bffaa84fce40778f2251665e109b576c4ad937d62c03bb41184567ad"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3810-r1",
+          "replicate": 1,
+          "seed": 305692840302,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3810-r1/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3810-r1/run.json": "4d0fb2c6fa40c6e1ac524dd9e660595e37e9b83df52fdbbdba03de3c4f15fa9c",
+            "runs/minheap-v2-cache-p3810-r1/stderr.log": "d0de5973aae628abd2d1ac01766b15fb40fcdd2ba89f7078e2ad37e088614b2b",
+            "runs/minheap-v2-cache-p3810-r1/stdout.jsonl": "c8817a52f4aeec5071dce27a00b831c03a63c59beb701c64e5f72a252645edac",
+            "minheap-v2-cache-p3810-r1-launch.json": "31543f89de88919f7ad4750277a948b6f650ba4b062f47c21d2d7cd0fcb51042",
+            "minheap-v2-cache-p3810-r1-launch.log": "f1c61a8ac0161ed7c31400c8372f007d3267a4a34fda8f4de0df8d7124104f8f"
+          }
+        },
+        {
+          "label": "minheap-v2-cache-p3810-r2",
+          "replicate": 2,
+          "seed": 869080318629,
+          "passed": true,
+          "oom": false,
+          "process_exit": 0,
+          "raw_run": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs/minheap-v2-cache-p3810-r2/run.json",
+          "migrated": false,
+          "evidence_sha256": {
+            "runs/minheap-v2-cache-p3810-r2/run.json": "c1c8aaca8923bc02e231bf582ca5316eca4c2ef631ddf21a768737a540138474",
+            "runs/minheap-v2-cache-p3810-r2/stderr.log": "44d921fec1770aebf1c523dc45a4b79596c0d8ef1544d6d220a53bf122c96d66",
+            "runs/minheap-v2-cache-p3810-r2/stdout.jsonl": "4ca299a43cfd63af05d60eb0d52d7b227137bd44b72d30bc8785c434994a9834",
+            "minheap-v2-cache-p3810-r2-launch.json": "385ed8a22753072df0a6f435c0cdca5c0cfe36209866a9c73ba67d719c68a5b6",
+            "minheap-v2-cache-p3810-r2-launch.log": "afca8d09761f96df557c7e4d79869a749d38a9b185ae236ca26efa22fe68c56b"
+          }
+        }
+      ],
+      "passes": 3
+    }
+  ],
+  "results": {
+    "churn": {
+      "status": "adjacent_empirical_bracket",
+      "minimum_tested_bytes": 5181440,
+      "minimum_tested_ratio": 1.2001897533206831,
+      "adjacent_noncompleting_bytes": 5177344,
+      "adjacent_noncompleting_ratio": 1.1992409867172675,
+      "resolution_bytes": 4096,
+      "confirmation": "3 fresh processes per tested cap (including explicitly migrated processes)"
+    },
+    "list": {
+      "status": "adjacent_empirical_bracket",
+      "minimum_tested_bytes": 5009408,
+      "minimum_tested_ratio": 1.1603415559772297,
+      "adjacent_noncompleting_bytes": 5005312,
+      "adjacent_noncompleting_ratio": 1.159392789373814,
+      "resolution_bytes": 4096,
+      "confirmation": "3 fresh processes per tested cap (including explicitly migrated processes)"
+    },
+    "cache": {
+      "status": "adjacent_empirical_bracket",
+      "minimum_tested_bytes": 15605760,
+      "minimum_tested_ratio": 3.6148007590132827,
+      "adjacent_noncompleting_bytes": 15601664,
+      "adjacent_noncompleting_ratio": 3.613851992409867,
+      "resolution_bytes": 4096,
+      "confirmation": "3 fresh processes per tested cap (including explicitly migrated processes)"
+    }
+  },
+  "scope": "Minimum tested 3/3-completing cap; empirical, not a mathematical minimum",
+  "elapsed_seconds": 7998.440069,
+  "new_runtime_processes": 104,
+  "container": "lxr-minheap-v2-b83079099e2149ffaf085ac50fbda808",
+  "pool_token": "b83079099e2149ffaf085ac50fbda808",
+  "resumed_utc": "2026-11-23T18:04:38.986065+00:00",
+  "container_argv": [
+    "docker",
+    "run",
+    "--detach",
+    "--init",
+    "--pull=never",
+    "--network=none",
+    "--ulimit",
+    "core=0",
+    "--name",
+    "lxr-minheap-v2-b83079099e2149ffaf085ac50fbda808",
+    "--label",
+    "androidarc.signal.pool=b83079099e2149ffaf085ac50fbda808",
+    "--label",
+    "androidarc.signal.collector=LXR",
+    "--cpuset-cpus",
+    "0,1",
+    "--memory=4g",
+    "--memory-swap=4g",
+    "--tmpfs",
+    "/tmp:rw,exec,size=512m",
+    "--workdir",
+    "/src",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>,dst=/src,readonly",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>/out/lxr-bounded-round-20261123/art,dst=/src/art,readonly",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>/out/lxr-bounded-round-20261123/build,dst=/src/out/mmtk-headless-v2,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93,dst=/record,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/measurement",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/tools,dst=/tools,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/boot-images-v4/generated/javalib,dst=/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/round",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120/benchmark-v4,dst=/measurement/benchmark-v4,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120/native-metrics/stock,dst=/measurement/native-metrics/stock,readonly",
+    "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+    "sleep",
+    "infinity"
+  ],
+  "creation": {
+    "exit_code": 0,
+    "stdout": "b4d42ee74bd60fc8b48c86453510ce0879739fc0bcc9ad95f09b13e11c2faff0\n",
+    "stderr": ""
+  },
+  "cleanup": {
+    "exit_code": 0,
+    "stdout": "lxr-minheap-v2-b83079099e2149ffaf085ac50fbda808\n",
+    "stderr": ""
+  }
+}

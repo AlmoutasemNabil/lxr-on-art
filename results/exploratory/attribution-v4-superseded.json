@@ -1,0 +1,6 @@
+{
+  "status": "superseded_unmeasured",
+  "attempt": "attribution-v4",
+  "reason": "Root requested combined attribution v5 with whole native-owner refresh and FinalMark discovery timers. Stopped v4 before Rust completion/link; source/build logs preserved; no runtime verification.",
+  "time_utc": "2026-11-20T21:23:13.470827+00:00"
+}

@@ -1,0 +1,5 @@
+{"event":"compiled","method":"single","bytes":349}
+{"event":"compiled","method":"clearSource","bytes":253}
+{"event":"start","profile":"pilot","duration_seconds":120,"seed":835029184671,"derived_seeds":[-7244202131164145358,8485009562637504716,-2708157298291625881,3234368588064259283],"workers":4,"ballast_bytes":16777216,"completed":[0,0,0,0]}
+{"event":"progress","elapsed_ns":1727855,"ops":0,"allocations":0,"allocated_payload_bytes":0,"stores":0,"reads":0,"weak_reads":0,"drops":0,"completed":[0,0,0,0],"compiled_prewrites":0}
+{"event":"progress","elapsed_ns":10075657673,"ops":95005,"allocations":190429,"allocated_payload_bytes":228840960,"stores":103482,"reads":35766,"weak_reads":17666,"drops":53154,"completed":[23,2,2,1],"compiled_prewrites":1271}

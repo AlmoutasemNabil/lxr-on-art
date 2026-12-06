@@ -1,0 +1,278 @@
+diff --git a/openjdkjvmti/ti_redefine.cc b/openjdkjvmti/ti_redefine.cc
+index 8e7885a..fbd9b34 100644
+--- a/openjdkjvmti/ti_redefine.cc
++++ b/openjdkjvmti/ti_redefine.cc
+@@ -33,0 +34,4 @@
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++#include "mmtk/host_barrier.h"
++#endif
++
+@@ -570,0 +575,7 @@ jvmtiError Redefiner::RedefineClassesGeneric(jvmtiEnv* jenv,
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++  // Restricted dirty-owner tracking does not support obsolete-method/field aliases.
++  // Reject before class bytes, load hooks, or any redefinition state can change.
++  if (art::mmtk::HasHostHeap()) {
++    return ERR(NOT_AVAILABLE);
++  }
++#endif
+@@ -641,0 +653,7 @@ jvmtiError Redefiner::RedefineClassesDirect(ArtJvmTiEnv* env,
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++  // Restricted dirty-owner tracking does not support obsolete-method/field aliases.
++  // Reject before class bytes, load hooks, or any redefinition state can change.
++  if (art::mmtk::HasHostHeap()) {
++    return ERR(NOT_AVAILABLE);
++  }
++#endif
+diff --git a/openjdkjvmti/transform.cc b/openjdkjvmti/transform.cc
+index 1e5378d..c6ec00b 100644
+--- a/openjdkjvmti/transform.cc
++++ b/openjdkjvmti/transform.cc
+@@ -33,0 +34,4 @@
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++#include "mmtk/host_barrier.h"
++#endif
++
+@@ -159,0 +164,7 @@ jvmtiError Transformer::RetransformClasses(jvmtiEnv* env,
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++  // Restricted dirty-owner tracking does not support obsolete-method/field aliases.
++  // Reject before class bytes, load hooks, or any redefinition state can change.
++  if (art::mmtk::HasHostHeap()) {
++    return ERR(NOT_AVAILABLE);
++  }
++#endif
+diff --git a/runtime/class_linker.cc b/runtime/class_linker.cc
+index b14eaae..b3fd61d 100644
+--- a/runtime/class_linker.cc
++++ b/runtime/class_linker.cc
+@@ -18,0 +19,4 @@
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++#include "mmtk/host_barrier.h"
++#endif
++
+@@ -2452,0 +2457,8 @@ bool ClassLinker::AddImageSpace(gc::space::ImageSpace* space,
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++  // Bulk image publication changes native edges in an existing loader's class table.
++  // Cover both the added classes and the OAT .bss roots after publication completes.
++  if (mmtk::HasHostHeap() && class_loader != nullptr) {
++    WriteBarrier::ForEveryFieldWrite(class_loader.Get());
++  }
++#endif
++
+@@ -6623,0 +6636,7 @@ bool ClassLinker::LinkClass(Thread* self,
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++    // Retiring the old owner removes its native edges, even if CopyOf failed.
++    // Refresh its snapshot rather than retaining obsolete field/method roots.
++    if (mmtk::HasHostHeap()) {
++      WriteBarrier::ForEveryFieldWrite(klass.Get());
++    }
++#endif
+diff --git a/runtime/gc/heap-inl.h b/runtime/gc/heap-inl.h
+index 0e935be..6909316 100644
+--- a/runtime/gc/heap-inl.h
++++ b/runtime/gc/heap-inl.h
+@@ -21,0 +22 @@
++#include <cstdio>
+@@ -22,0 +24 @@
++#include <string>
+@@ -100,0 +103,16 @@ inline mirror::Object* Heap::AllocObjectWithAllocator(Thread* self,
++      if (mmtk_headless_oom_diagnostics_enabled()) {
++        // Class remains rooted across the blocking allocation/OOM upcall above.
++        // Emit identity first; descriptor storage uses only native std::string,
++        // never a Java String or managed exception/stack-trace allocation.
++        const uint64_t request_id = mmtk_headless_last_failed_allocation_id();
++        std::fprintf(stderr,
++                     "LXR_OOM_NATIVE_CLASS seq=%llu tid=%d bytes=%zu klass=%p\n",
++                     static_cast<unsigned long long>(request_id), self->GetTid(),
++                     byte_count, static_cast<void*>(rooted_class.Get()));
++        std::string descriptor_storage;
++        const char* descriptor = rooted_class->GetDescriptor(&descriptor_storage);
++        std::fprintf(stderr,
++                     "LXR_OOM_NATIVE_DESCRIPTOR seq=%llu tid=%d descriptor=%s\n",
++                     static_cast<unsigned long long>(request_id), self->GetTid(),
++                     descriptor != nullptr ? descriptor : "<unavailable>");
++      }
+diff --git a/runtime/jit/jit_code_cache.cc b/runtime/jit/jit_code_cache.cc
+index 022532a..1816a24 100644
+--- a/runtime/jit/jit_code_cache.cc
++++ b/runtime/jit/jit_code_cache.cc
+@@ -18,0 +19,5 @@
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++#include "mmtk/host_barrier.h"
++#include "class_linker.h"
++#endif
++
+@@ -547,0 +553,14 @@ void JitCodeCache::FreeAllMethodHeaders(
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++void JitCodeCache::NotifyMmtkNativeRootRemoval(ArtMethod* method) {
++  if (!mmtk::HasHostHeap()) return;
++  auto owner = mmtk_native_root_owners_.find(method);
++  if (owner == mmtk_native_root_owners_.end()) {
++    CHECK(method_code_map_reversed_.find(method) == method_code_map_reversed_.end());
++    return;
++  }
++  // No class-linker lookup under JIT locks. The class/method metadata is still
++  // valid here; collector-native cleanup may enqueue the same dirty owner.
++  WriteBarrier::ForEveryFieldWrite(owner->second);
++}
++#endif
++
+@@ -584,0 +604,4 @@ void JitCodeCache::RemoveMethodsIn(Thread* self, const LinearAlloc& alloc) {
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++        NotifyMmtkNativeRootRemoval(it->second);
++        mmtk_native_root_owners_.erase(it->second);
++#endif
+@@ -704,0 +728,20 @@ bool JitCodeCache::Commit(Thread* self,
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++  StackHandleScope<1> mmtk_owner_handles(self);
++  MutableHandle<mirror::Class> mmtk_root_owner(mmtk_owner_handles.NewHandle<mirror::Class>(nullptr));
++  if (mmtk::HasHostHeap() && !method->IsNative()) {
++    ObjPtr<mirror::Class> method_type_class =
++        WellKnownClasses::java_lang_invoke_MethodType.Get<kWithoutReadBarrier>();
++    for (const Handle<mirror::Object>& root : roots) {
++      if (root->GetClass<kDefaultVerifyFlags, kWithoutReadBarrier>() == method_type_class) {
++        // Copied methods belong to a holder different from their declaring interface.
++        // Resolve while no JIT lock is held to preserve class-linker/JIT lock order.
++        mmtk_root_owner.Assign(method->IsCopied()
++            ? Runtime::Current()->GetClassLinker()->GetHoldingClassOfCopiedMethod(method)
++            : method->GetDeclaringClass<kWithoutReadBarrier>());
++        CHECK(mmtk_root_owner != nullptr);
++        break;
++      }
++    }
++  }
++#endif
++
+@@ -811 +854,11 @@ bool JitCodeCache::Commit(Thread* self,
+-            WriteBarrier::ForEveryFieldWrite(method->GetDeclaringClass<kWithoutReadBarrier>());
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++            if (mmtk::HasHostHeap()) {
++              CHECK(mmtk_root_owner != nullptr);
++              auto owner = mmtk_native_root_owners_.FindOrAdd(method, mmtk_root_owner.Get());
++              CHECK_EQ(owner->second, mmtk_root_owner.Get());
++              WriteBarrier::ForEveryFieldWrite(mmtk_root_owner.Get());
++            } else
++#endif
++            {
++              WriteBarrier::ForEveryFieldWrite(method->GetDeclaringClass<kWithoutReadBarrier>());
++            }
+@@ -904,0 +958,4 @@ bool JitCodeCache::RemoveMethodLocked(ArtMethod* method, bool release_memory) {
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++    NotifyMmtkNativeRootRemoval(method);
++    mmtk_native_root_owners_.erase(method);
++#endif
+@@ -944,0 +1002,5 @@ void JitCodeCache::MoveObsoleteMethod(ArtMethod* old_method, ArtMethod* new_meth
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++  // Class redefinition is unavailable in the MMTk host trial.
++  // Reject before moving metadata keys or resetting executable/data regions.
++  CHECK(!mmtk::HasHostHeap());
++#endif
+@@ -1184,0 +1247,3 @@ void JitCodeCache::RemoveUnmarkedCode(Thread* self) {
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++            NotifyMmtkNativeRootRemoval(method);
++#endif
+@@ -1187,0 +1253,3 @@ void JitCodeCache::RemoveUnmarkedCode(Thread* self) {
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++              mmtk_native_root_owners_.erase(method);
++#endif
+@@ -1892,0 +1961,5 @@ void JitCodeCache::PostForkChildAction(bool is_system_server, bool is_zygote) {
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++  // Managed zygote/fork transitions are unsupported in the MMTk host trial.
++  // Reject before moving metadata keys or resetting executable/data regions.
++  CHECK(!mmtk::HasHostHeap());
++#endif
+diff --git a/runtime/jit/jit_code_cache.h b/runtime/jit/jit_code_cache.h
+index 84b56f1..b021a96 100644
+--- a/runtime/jit/jit_code_cache.h
++++ b/runtime/jit/jit_code_cache.h
+@@ -562,0 +563,9 @@ class JitCodeCache {
++#if defined(MMTK_ART_HEADLESS_HOST_TRIAL)
++  // Nonmoving host-trial owner identity, not an additional GC root. Resolved before
++  // JIT locks; removed with the reverse map before class-loader metadata is freed.
++  SafeMap<ArtMethod*, mirror::Class*> mmtk_native_root_owners_
++      GUARDED_BY(Locks::jit_mutator_lock_);
++  void NotifyMmtkNativeRootRemoval(ArtMethod* method)
++      REQUIRES(Locks::jit_mutator_lock_) REQUIRES_SHARED(Locks::mutator_lock_);
++#endif
++
+diff --git a/runtime/mmtk/host_barrier.cc b/runtime/mmtk/host_barrier.cc
+index a10e2ca..1c7157f 100644
+--- a/runtime/mmtk/host_barrier.cc
++++ b/runtime/mmtk/host_barrier.cc
+@@ -163 +163,6 @@ void PreReferenceWrite(mirror::Object* owner, void* slot, mirror::Object* target
+-    if (klass != nullptr && klass->IsTypeOfReferenceClass()) return;
++    if (klass != nullptr && klass->IsTypeOfReferenceClass()) {
++      // This is still a weak store. Only the synthetic RC lease is dirtied;
++      // it must never enter the strong field/SATB barrier.
++      mmtk_headless_native_owner_dirty(owner);
++      return;
++    }
+@@ -229,0 +235,8 @@ void RequireInitializingObject(mirror::Object* object) {
++uint32_t NativeOwnerKind(mirror::Object* object) {
++  CHECK(object != nullptr);
++  auto klass = object->GetClass<kVerifyNone, kWithoutReadBarrier>();
++  CHECK(klass != nullptr);
++  if (klass->IsTypeOfReferenceClass()) return 2u;
++  if (klass->IsClassClass() || klass->IsDexCacheClass() || klass->IsClassLoaderClass()) return 1u;
++  return 0u;
++}
+@@ -232,3 +245,2 @@ void CheckWholeObjectWrite(mirror::Object* object) {
+-  // Native-owned values are refreshed per owner at every Full-only pause. No
+-  // stock card table can substitute for that ownership policy. Stable heap
+-  // fields have already passed their scalar/bulk prebarriers at the setter.
++  // Native postwrite and notification must have no intervening GC safepoint.
++  // Tracing boundaries refresh all capable owners; RC refreshes dirty owners.
+@@ -237,0 +250 @@ void CheckWholeObjectWrite(mirror::Object* object) {
++  if (NativeOwnerKind(object) != 0u) mmtk_headless_native_owner_dirty(object);
+diff --git a/runtime/mmtk/host_barrier.h b/runtime/mmtk/host_barrier.h
+index de308ef..edf28e7 100644
+--- a/runtime/mmtk/host_barrier.h
++++ b/runtime/mmtk/host_barrier.h
+@@ -57,2 +57,5 @@ EXPORT void RequireInitializingObject(mirror::Object* object)
+-// Native-owned values are refreshed by the opt-in Full-only per-owner policy;
+-// stable heap slots still require their own scalar or bulk prebarrier.
++// Native-reference capability, independent of the current contents.
++EXPORT uint32_t NativeOwnerKind(mirror::Object* object)
++    REQUIRES_SHARED(Locks::mutator_lock_);
++// Record native-owned value changes for the next stopped RC refresh. Stable
++// heap slots still require their own scalar or bulk prebarrier.
+diff --git a/runtime/mmtk/host_heap.cc b/runtime/mmtk/host_heap.cc
+index 62a6987..c8eb5c5 100644
+--- a/runtime/mmtk/host_heap.cc
++++ b/runtime/mmtk/host_heap.cc
+@@ -28 +28 @@ static_assert(sizeof(MmtkHeadlessHostConfig) == 16);
+-static_assert(sizeof(ArtUpcalls) == 192);
++static_assert(sizeof(ArtUpcalls) == 200);
+@@ -32,0 +33 @@ static_assert(offsetof(ArtUpcalls, scan_deferred_system_weak_values) == 184);
++static_assert(offsetof(ArtUpcalls, native_owner_kind) == 192);
+diff --git a/runtime/mmtk/host_upcalls.cc b/runtime/mmtk/host_upcalls.cc
+index b7f1678..aad163f 100644
+--- a/runtime/mmtk/host_upcalls.cc
++++ b/runtime/mmtk/host_upcalls.cc
+@@ -9,0 +10 @@
++#include "host_barrier.h"
+@@ -102,0 +104,7 @@ void ScanNativeStrongValues(void* tls, void* object, HeadlessNativeEdgeClosure c
++uint32_t NativeOwnerCapability(void* tls, void* object) NO_THREAD_SAFETY_ANALYSIS {
++  Thread* self = CheckedThread(tls);
++  CHECK(self->IsMmtkCollector());
++  Locks::mutator_lock_->AssertExclusiveHeld(self);
++  return NativeOwnerKind(static_cast<mirror::Object*>(object));
++}
++
+@@ -297,0 +306 @@ const ArtUpcalls* HostUpcalls() {
++      .native_owner_kind = NativeOwnerCapability,
+diff --git a/tools/mmtk-headless-prebuilt/include/mmtk.h b/tools/mmtk-headless-prebuilt/include/mmtk.h
+index 5beae57..fe7f7a0 100644
+--- a/tools/mmtk-headless-prebuilt/include/mmtk.h
++++ b/tools/mmtk-headless-prebuilt/include/mmtk.h
+@@ -236,0 +237,2 @@ typedef struct {
++  // Stable capability: 0 ordinary owner, 1 native strong values, 2 weak lease.
++  uint32_t (*native_owner_kind)(void* tls, void* owner);
+@@ -253,2 +255,2 @@ enum : uint32_t {
+-  MMTK_HEADLESS_ABI_VERSION = 8,
+-  MMTK_HEADLESS_RESTRICTED_JIT_ABI_VERSION = 9,
++  MMTK_HEADLESS_ABI_VERSION = 10,
++  MMTK_HEADLESS_RESTRICTED_JIT_ABI_VERSION = 11,
+@@ -297,0 +300,3 @@ void mmtk_headless_collector_write_pre(void* tls, void* owner, void* slot);
++void mmtk_headless_native_owner_dirty(void* owner);
++bool mmtk_headless_oom_diagnostics_enabled(void);
++uint64_t mmtk_headless_last_failed_allocation_id(void);

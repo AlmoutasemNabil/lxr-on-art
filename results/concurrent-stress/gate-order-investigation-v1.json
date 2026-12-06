@@ -1,0 +1,36 @@
+{
+  "scope": "Phase1 correctness evidence; no performance or Phase2",
+  "created_utc": "2026-11-15T02:00:04.557520+00:00",
+  "observed_run": "seed-stress-v7-native/0528-weak-jni-conservative-release-none-s7331744187912558326",
+  "seed": 7331744187912558326,
+  "campaign_original": {
+    "completed": 25380,
+    "matched_original_validator": 25379,
+    "unexpected_original_validator": 1,
+    "status": "failed_partial"
+  },
+  "hypothesis": "The parked flag is published with AcqRel after ART shared heap access is dropped, before the parked log is emitted. An Acquire gate=7 snapshot can legally precede that log while proving the required scan/park/source state. The original validator falsely treated output order as synchronization order.",
+  "falsifiers": [
+    "Any path publishes WORKER_PARKED before owner completion or heap-access release",
+    "Worker can resume tracing before the mutator releases the gate",
+    "Corrected validator accepts missing parked/source-order/active-mark/target-publication state",
+    "Any clean completed native run violates live-target or genuine sanity checks under the corrected causal predicate",
+    "An omission control loses premature-reclamation detection"
+  ],
+  "source_evidence": [
+    "core-cm-staging/src/util/lxr_audit.rs:59",
+    "core-cm-staging/src/util/lxr_audit.rs:86",
+    "core-cm-staging/src/plan/lxr/gc_work/tracing.rs:240"
+  ],
+  "change": "Validator only: owner<stage0<stage1<release and owner<parked note; atomic snapshot bits continue proving post-unlock gate state. Do not require parked note before either snapshot or release note.",
+  "validation_plan": [
+    "Preserve frozen harness-v4 and all original run records",
+    "Versioned validator v5 with causal-order positive/negative evidence selfchecks",
+    "Replay all25380 completed raw logs; record original vs revalidated classifications separately",
+    "Run an explicit clean/omitted pair for failed seed with unchanged native/Java artifacts",
+    "Declare exact unexecuted seed remainder from original manifest; run only that remainder",
+    "Final audit merges every distinct planned seed once, includes original harness failure in report and ledger"
+  ],
+  "native_receipt_sha256": "4e323581b632aa2b61c8609d6d73c757050810ce7124e947e90d7f8e014ca790",
+  "old_validator_sha256": "83ed811166d6fa9c1654e812830061ff35d0252a7e99af4e1ba6e796f0947f0a"
+}

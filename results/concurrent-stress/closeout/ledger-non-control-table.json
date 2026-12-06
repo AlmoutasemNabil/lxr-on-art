@@ -1,0 +1,4077 @@
+{
+  "schema_version": 1,
+  "definition": {
+    "accepted_current_prefix_rows": 22240,
+    "accepted_current_prefix_sha256": "2cbe4e63bb95f53525dd543d0883f8395549be44ea6db3dbe23936e5355b1289",
+    "physical_current_ledger_rows_at_capture": 22251,
+    "post_cutoff_rows_excluded": 11,
+    "planned_negative_control_exclusion_categories": {
+      "intentional_marking_omission": 22069,
+      "offline_validator_mutation": 8,
+      "offline_validator_selfcheck": 62
+    },
+    "planned_negative_controls_excluded": 22139,
+    "criterion": "Exclude every planned negative control: collector intentional_marking_omission records plus offline validator self-check and mutation records. Keep all other journal rows, including validator bug reports, historical classifications, and ordinary failures. Rows count journal entries, not distinct bugs or unique runs.",
+    "baseline_control_check": "Inspected all 70 baseline rows; none has an excluded planned-negative-control category. Keep baseline separate."
+  },
+  "sources": {
+    "current": {
+      "path": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/failures.jsonl",
+      "sha256": "2a845a8faa8987f14d019fe009efd413612d679758f9eab1e000466012764e7b",
+      "accepted_prefix_sha256": "2cbe4e63bb95f53525dd543d0883f8395549be44ea6db3dbe23936e5355b1289",
+      "accepted_prefix_rows": 22240
+    },
+    "baseline": {
+      "path": "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/failures.jsonl",
+      "sha256": "3e4e2c02417d67507e6ebafac489c523183856113a5b479aa7cd542b25813ab7",
+      "rows": 70
+    },
+    "prior_scoped_mapping": "ledger-non-injection-table.json; used only to preserve explicit same-ID status mappings, not to collapse records."
+  },
+  "reconciliation": {
+    "current_prefix_rows": 22240,
+    "collector_negative_controls_excluded": 22069,
+    "offline_validator_negative_controls_excluded": 70,
+    "current_prefix_planned_negative_controls_excluded": 22139,
+    "current_prefix_included_rows": 101,
+    "baseline_rows_kept_separate": 70,
+    "combined_appendix_records": 171
+  },
+  "current_prefix_category_family_mapping": [
+    {
+      "family": "Native and fixture run records",
+      "categories": [
+        "execution",
+        "seeded_concurrent_correctness",
+        "native_collector_correctness",
+        "test_validator"
+      ],
+      "count": 36
+    },
+    {
+      "family": "Infrastructure and lookup",
+      "categories": [
+        "infrastructure",
+        "agent_execution",
+        "source_lookup",
+        "read_only_lookup",
+        "tool_dispatch",
+        "inspection_race"
+      ],
+      "count": 13
+    },
+    {
+      "family": "Harness, fixture, and setup",
+      "categories": [
+        "setup",
+        "test_validity",
+        "fixture_defect",
+        "build_harness",
+        "sanity-coverage",
+        "source-preflight",
+        "test_harness"
+      ],
+      "count": 7
+    },
+    {
+      "family": "Review and reporting",
+      "categories": [
+        "review_correction",
+        "review_defect",
+        "report_review"
+      ],
+      "count": 10
+    },
+    {
+      "family": "Coverage and open design",
+      "categories": [
+        "correctness_coverage",
+        "test_instrumentation",
+        "validator_coverage",
+        "test_coverage",
+        "validation",
+        "open_correctness_gap"
+      ],
+      "count": 6
+    },
+    {
+      "family": "Historical classification annotations",
+      "categories": [
+        "historical_failure_classification"
+      ],
+      "count": 20
+    },
+    {
+      "family": "Artifact and source review",
+      "categories": [
+        "source_review",
+        "artifact_packaging"
+      ],
+      "count": 2
+    },
+    {
+      "family": "Category missing in source row",
+      "categories": [
+        "(missing)"
+      ],
+      "count": 7
+    }
+  ],
+  "category_status_counts": [
+    {
+      "source": "current-prefix",
+      "category": "(missing)",
+      "original_status": "drain_hypothesis_falsified",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "(missing)",
+      "original_status": "fixed_pending_native",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "(missing)",
+      "original_status": "investigating_fixture",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "(missing)",
+      "original_status": "open",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "(missing)",
+      "original_status": "resolved",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "(missing)",
+      "original_status": "resolved_driver_import",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "(missing)",
+      "original_status": "resolved_native_reproduction",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "agent_execution",
+      "original_status": "resolved_by_narrowed_task",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "artifact_packaging",
+      "original_status": "stopped_before_archive_for_streamlined_verification",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "build_harness",
+      "original_status": "fixed_pending_build",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "correctness_coverage",
+      "original_status": "fixed_native_validated",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "execution",
+      "original_status": "explained_stop_after_validator_failure",
+      "count": 2
+    },
+    {
+      "source": "current-prefix",
+      "category": "execution",
+      "original_status": "open",
+      "count": 17
+    },
+    {
+      "source": "current-prefix",
+      "category": "fixture_defect",
+      "original_status": "fixed_before_native_run",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "historical_failure_classification",
+      "original_status": "aborted_incremental_build_replaced",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "historical_failure_classification",
+      "original_status": "aborted_infrastructure_attempt",
+      "count": 4
+    },
+    {
+      "source": "current-prefix",
+      "category": "historical_failure_classification",
+      "original_status": "expected_negative_regression_failure",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "historical_failure_classification",
+      "original_status": "fixed_audit_gate_instrumentation",
+      "count": 2
+    },
+    {
+      "source": "current-prefix",
+      "category": "historical_failure_classification",
+      "original_status": "fixed_binding_compile_defect_verified",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "historical_failure_classification",
+      "original_status": "fixed_collector_defect_reproduced",
+      "count": 2
+    },
+    {
+      "source": "current-prefix",
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_controlled_fixture_setup",
+      "count": 8
+    },
+    {
+      "source": "current-prefix",
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_source_freeze",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "infrastructure",
+      "original_status": "aborted_infrastructure_attempt",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "infrastructure",
+      "original_status": "idle_recovery_pending",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "infrastructure",
+      "original_status": "recovered_idle_restart_retry_passed",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "infrastructure",
+      "original_status": "recovery_in_progress",
+      "count": 2
+    },
+    {
+      "source": "current-prefix",
+      "category": "inspection_race",
+      "original_status": "documented",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "native_collector_correctness",
+      "original_status": "open",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "native_collector_correctness",
+      "original_status": "resolved_native_reproduction",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "open_correctness_gap",
+      "original_status": "OPEN",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "read_only_lookup",
+      "original_status": "corrected_path",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "report_review",
+      "original_status": "fix_requested_before_execution",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "report_review",
+      "original_status": "fixed_offline_validated",
+      "count": 2
+    },
+    {
+      "source": "current-prefix",
+      "category": "report_review",
+      "original_status": "fixed_reviewed",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "review_correction",
+      "original_status": "documented_pending_mutation_evidence",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "review_correction",
+      "original_status": "fixed_before_execution",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "review_correction",
+      "original_status": "fixed_before_generation",
+      "count": 2
+    },
+    {
+      "source": "current-prefix",
+      "category": "review_correction",
+      "original_status": "tail_pin_fixed_before_launch",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "review_defect",
+      "original_status": "fixed_before_native_run",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "sanity-coverage",
+      "original_status": "open",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "seeded_concurrent_correctness",
+      "original_status": "open",
+      "count": 8
+    },
+    {
+      "source": "current-prefix",
+      "category": "setup",
+      "original_status": "resolved",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "source-preflight",
+      "original_status": "closed",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "source_lookup",
+      "original_status": "documented",
+      "count": 4
+    },
+    {
+      "source": "current-prefix",
+      "category": "source_review",
+      "original_status": "fixed_before_build",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "test_coverage",
+      "original_status": "fixed_offline_validated",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "test_harness",
+      "original_status": "fixed_before_execution",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "test_instrumentation",
+      "original_status": "fixed_native_validated",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "test_validator",
+      "original_status": "diagnosed_fix_pending_validation",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "test_validator",
+      "original_status": "fixed_revalidated_native_diagnostics_passed",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "test_validator",
+      "original_status": "investigating_validator",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "test_validator",
+      "original_status": "resolved_validator_false_positive",
+      "count": 2
+    },
+    {
+      "source": "current-prefix",
+      "category": "test_validator",
+      "original_status": "v6_selfchecked_prefix_replay_pending",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "test_validator",
+      "original_status": "validator_fixed_selfchecked_revalidation_running",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "test_validity",
+      "original_status": "open",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "tool_dispatch",
+      "original_status": "documented",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "validation",
+      "original_status": "fixed_revalidated_native_pair_passed",
+      "count": 1
+    },
+    {
+      "source": "current-prefix",
+      "category": "validator_coverage",
+      "original_status": "open",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "artifact_integrity",
+      "original_status": "fixed_in_fresh_v3_artifact",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "artifact_lookup",
+      "original_status": "resolved_before_build",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "artifact_verification",
+      "original_status": "resolved_with_original_toolchain",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "build_harness",
+      "original_status": "diagnosed",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "concurrent_bringup_blocker",
+      "original_status": "OPEN",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "controlled_abort",
+      "original_status": "aborted_unpassed",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "controlled_abort",
+      "original_status": "resume_pending",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "edit_context",
+      "original_status": "resolved",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "execution",
+      "original_status": "open",
+      "count": 26
+    },
+    {
+      "source": "baseline-70",
+      "category": "harness_design_review",
+      "original_status": "resolved_in_draft",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "harness_review",
+      "original_status": "fix_in_progress",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "harness_review",
+      "original_status": "fixed_before_execution",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "harness_review",
+      "original_status": "fixed_before_test",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "harness_scope",
+      "original_status": "documented_out_of_scope",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "ledger_correction",
+      "original_status": "resolved",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "native_concurrent_correctness",
+      "original_status": "open",
+      "count": 5
+    },
+    {
+      "source": "baseline-70",
+      "category": "native_concurrent_reference_correctness",
+      "original_status": "open",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "native_precompile",
+      "original_status": "fix_prepared_unapplied",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "open_correctness_gap",
+      "original_status": "OPEN",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "open_coverage_gap",
+      "original_status": "OPEN",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "read_only_tooling",
+      "original_status": "documented",
+      "count": 3
+    },
+    {
+      "source": "baseline-70",
+      "category": "receipt_validation",
+      "original_status": "resolved",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "resolution",
+      "original_status": "resolved_build_harness",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "resolution",
+      "original_status": "resolved_build_only",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "resolution",
+      "original_status": "resolved_gate_only",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "resolution",
+      "original_status": "resolved_startup_only",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "resolution",
+      "original_status": "reviewed_scoped_resolution",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "review_defect",
+      "original_status": "fix_in_progress",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "review_defect",
+      "original_status": "fixed_before_build",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "review_defect",
+      "original_status": "fixed_in_stage_pending_validation",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "review_defect",
+      "original_status": "open_staging",
+      "count": 2
+    },
+    {
+      "source": "baseline-70",
+      "category": "review_defect",
+      "original_status": "resolved_in_stage_unbuilt",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "source_lookup",
+      "original_status": "resolved",
+      "count": 2
+    },
+    {
+      "source": "baseline-70",
+      "category": "test_selection",
+      "original_status": "open",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "tool_exit_classification",
+      "original_status": "documented_expected_help_exit",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "verification_harness",
+      "original_status": "fixed_before_build",
+      "count": 1
+    },
+    {
+      "source": "baseline-70",
+      "category": "verification_scope",
+      "original_status": "resolved",
+      "count": 1
+    }
+  ],
+  "appendix": [
+    {
+      "source": "current-prefix",
+      "source_line": 1,
+      "category": "setup",
+      "original_status": "resolved",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-SETUP-001",
+        "status": "resolved",
+        "category": "setup",
+        "time_utc": "2026-11-14T19:00:51.043867+00:00",
+        "summary": "git clone --shared did not create an alternate object store in this environment; unreferenced frozen tree missing in new clone. Added explicit alternate to immutable baseline objects and checked tree before materializing. No tests ran."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 2,
+      "category": "source_review",
+      "original_status": "fixed_before_build",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-JNI-REVIEW-001",
+        "time_utc": "2026-11-14T19:07:57.650653+00:00",
+        "category": "source_review",
+        "status": "fixed_before_build",
+        "summary": "A broad apply_patch context placed local bool nonempty in RcBringupFixture_counts instead of ConcurrentMutationFixture_prepareStoreGraph; removed wrong declaration and placed it in intended function. No build or run occurred before correction."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 3,
+      "category": "inspection_race",
+      "original_status": "documented",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-INSPECT-001",
+        "status": "documented",
+        "category": "inspection_race",
+        "summary": "Root tried to read final-only-debug-v1-native before the container driver created the directory; ls/cat returned1. No runtime conclusion. Subsequent monitoring checks existence first.",
+        "time_utc": "2026-11-14T19:09:05.148021+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 4,
+      "category": "test_validity",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "invalidated_source_freeze",
+      "mapped_by_line": 12398,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "CORE-STRESS-V1-IMMUTABILITY",
+        "time_utc": "2026-11-14T19:11:17.551865+00:00",
+        "category": "test_validity",
+        "run": "core-stress-primitives-v1",
+        "summary": "Invalid source freeze: headless_sanity forwarding and audit gate/sanity changes were staged after the Docker run was submitted but before it started; result cannot validate a single immutable source version.",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 5,
+      "category": "infrastructure",
+      "original_status": "recovery_in_progress",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-DOCKER-START-001",
+        "status": "recovery_in_progress",
+        "category": "infrastructure",
+        "time_utc": "2026-11-14T19:11:54.094169+00:00",
+        "summary": "Docker ping/info respond but both owned docker run clients stalled before container creation; no test processes launched, ps -a had only unrelated stopped/created containers. Terminated owned pending clients before idle engine restart.",
+        "terminated_client_pids": [
+          11403,
+          11416
+        ]
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 6,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "aborted_infrastructure_attempt",
+      "mapped_by_line": 12399,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-core-stress-primitives-v1",
+        "time_utc": "2026-11-14T19:11:54.114700+00:00",
+        "category": "execution",
+        "run": "core-stress-primitives-v1",
+        "summary": "Process exited 143; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 7,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "aborted_infrastructure_attempt",
+      "mapped_by_line": 12400,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-final-only-debug-v1",
+        "time_utc": "2026-11-14T19:11:54.148951+00:00",
+        "category": "execution",
+        "run": "final-only-debug-v1",
+        "summary": "Process exited 143; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 8,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "fixed_binding_compile_defect_verified",
+      "mapped_by_line": 12403,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-rust-stress-binding-sanity-v2",
+        "time_utc": "2026-11-14T19:16:29.324533+00:00",
+        "category": "execution",
+        "run": "rust-stress-binding-sanity-v2",
+        "summary": "Process exited 101; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 9,
+      "category": "agent_execution",
+      "original_status": "resolved_by_narrowed_task",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-AGENT-001",
+        "status": "resolved_by_narrowed_task",
+        "category": "agent_execution",
+        "time_utc": "2026-11-14T19:17:08.610846+00:00",
+        "summary": "Compiler helper turn stopped with a content-filter error while preparing benign local collector tests. Partial edits reviewed; helper resumed ordinary JNI wrappers and completed. Root/core own intentional collector fault controls. No build or native runtime failure from this interruption."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 10,
+      "category": "source_lookup",
+      "original_status": "documented",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-INSPECT-002",
+        "status": "documented",
+        "category": "source_lookup",
+        "summary": "Root guessed core-stress-cycle-sanity-v4.log; actual summary names core-stress-cm-lifecycle-sanity-v4.log. Read-only lookup error, no source or runtime effect.",
+        "time_utc": "2026-11-14T20:26:12.045129+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 11,
+      "category": "review_defect",
+      "original_status": "fixed_before_native_run",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-ROOT-REVIEW-001",
+        "category": "review_defect",
+        "status": "fixed_before_native_run",
+        "summary": "Initial core gate would suppress SATB in clean runs too. v4 adds explicit suppression opt-in and a clean/mutant exact unit test; 1/1 passed. Native passes true only ART_LXR_AUDIT_MUTATION=compiled-satb.",
+        "time_utc": "2026-11-14T20:28:14.554854+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12,
+      "category": "fixture_defect",
+      "original_status": "fixed_before_native_run",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-FIXTURE-REVIEW-002",
+        "category": "fixture_defect",
+        "status": "fixed_before_native_run",
+        "summary": "Gate-held invokeStore allocated a Java long[] and JSON printing allocated strings, risking GC while worker parked. Candidate v2 uses direct precompiled static calls, primitive prewrite counts, and native recordGateSnapshot without Java allocation. JSON output is after release. Duplicate release in finally removed.",
+        "time_utc": "2026-11-14T20:28:14.554854+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 13,
+      "category": "review_correction",
+      "original_status": "documented_pending_mutation_evidence",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-REVIEW-CORRECTION-003",
+        "category": "review_correction",
+        "status": "documented_pending_mutation_evidence",
+        "summary": "Reviewer initially claimed compiled weak staging clearSource would independently shadeT and S later scan would rescueT. Corrected after tracing interpreter APUT->PreReferenceWrite->field CAS: first S0=T logs oldnull; subsequent clearSource coalesces; S0 null before worker resumes. Earlier concern withdrawn; actual weak-hook omission must still cause premature retirement.",
+        "time_utc": "2026-11-14T20:28:14.554854+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 14,
+      "category": "infrastructure",
+      "original_status": "recovery_in_progress",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-DOCKER-START-002",
+        "status": "recovery_in_progress",
+        "category": "infrastructure",
+        "time_utc": "2026-11-14T20:29:30.856130+00:00",
+        "summary": "Repeated create/mount stall before native or core test execution. Read-only diagnosis found create requests but no completed container creation; resource saver off. Cancelled owned pending clients, restarting then exact mount isolation probes; serialize future Docker launches.",
+        "terminated_client_pids": [
+          14202,
+          14240
+        ]
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "aborted_infrastructure_attempt",
+      "mapped_by_line": 12401,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-native-precompile-stress-v1",
+        "time_utc": "2026-11-14T20:29:30.890150+00:00",
+        "category": "execution",
+        "run": "native-precompile-stress-v1",
+        "summary": "Process exited 143; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 16,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "aborted_infrastructure_attempt",
+      "mapped_by_line": 12402,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-core-stress-snapshot-v4",
+        "time_utc": "2026-11-14T20:29:30.890166+00:00",
+        "category": "execution",
+        "run": "core-stress-snapshot-v4",
+        "summary": "Process exited 143; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 17,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "aborted_incremental_build_replaced",
+      "mapped_by_line": 12404,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-native-precompile-stress-v2",
+        "time_utc": "2026-11-14T20:36:14.196330+00:00",
+        "category": "execution",
+        "run": "native-precompile-stress-v2",
+        "summary": "Process exited 2; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 18,
+      "category": "build_harness",
+      "original_status": "fixed_pending_build",
+      "current_status_if_explicitly_mapped": "resolved",
+      "mapped_by_line": 19,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "STRESS-INCREMENTAL-001",
+        "time_utc": "2026-11-14T20:37:49.521348+00:00",
+        "category": "build_harness",
+        "status": "fixed_pending_build",
+        "summary": "Native static v2 queued645 actions after fresh checkout timestamps and new audit declarations in ubiquitous host_barrier.h dirtied broad dependency graph. Interrupted owned build with SIGINT; moved audit declarations to dedicated host_audit.h, restored mtimes only for hash-identical unchanged ART files. No runtime test ran."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 19,
+      "category": "(missing)",
+      "original_status": "resolved",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-INCREMENTAL-001",
+        "status": "resolved",
+        "time_utc": "2026-11-14T20:54:27.220043+00:00",
+        "summary": "Static native v3 completed exit0,164/164 actions. Valid source manifest b730906545a0b2b475234941c0fb056408c531b2f4bfa09c9033f99e9f2679c2. Earlier interrupted or Docker-stalled executions remain in ledger and are not test passes."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 20,
+      "category": "seeded_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "fixed_collector_defect_reproduced",
+      "mapped_by_line": 12405,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "NATIVE-sanity-smoke-cycle-debug-v1-native",
+        "status": "open",
+        "category": "seeded_concurrent_correctness",
+        "time_utc": "2026-11-14T20:55:52.271709+00:00",
+        "run": "sanity-smoke-cycle-debug-v1-native",
+        "seed": 113110,
+        "case": "cycle",
+        "mode": "interpreted",
+        "variant": "debug",
+        "mutation": "none",
+        "summary": "AssertionError('legacy concurrent process failed')"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 21,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "fixed_collector_defect_reproduced",
+      "mapped_by_line": 12406,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-sanity-smoke-cycle-debug-v1",
+        "time_utc": "2026-11-14T20:55:53.242744+00:00",
+        "category": "execution",
+        "run": "sanity-smoke-cycle-debug-v1",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 22,
+      "category": "native_collector_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "resolved_native_reproduction",
+      "mapped_by_line": 448,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "SANITY-NATIVE-SEED113110-FINAL-SWEEP",
+        "time_utc": "2026-11-14T20:57:52.310078+00:00",
+        "category": "native_collector_correctness",
+        "status": "open",
+        "run": "sanity-smoke-cycle-debug-v1-native",
+        "seed": 113110,
+        "summary": "FinalMark SweepDeadCycles poisoned object header before RefCountHelper::unmark_straddle_object queried VM size; ART ObjectSize read class 0xdead and process exited 139. Candidate fix moves poison after VO clear, straddle metadata clear, RC reset and audit event; native retest pending.",
+        "evidence": "sanity-smoke-cycle-debug-v1-native/stderr.log"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 23,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "expected_negative_regression_failure",
+      "mapped_by_line": 12407,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-core-sanity-poison-negative-v5",
+        "time_utc": "2026-11-14T21:01:23.382164+00:00",
+        "category": "execution",
+        "run": "core-sanity-poison-negative-v5",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 24,
+      "category": "(missing)",
+      "original_status": "resolved_native_reproduction",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "SANITY-NATIVE-SEED113110-FINAL-SWEEP",
+        "status": "resolved_native_reproduction",
+        "time_utc": "2026-11-14T21:12:33.984884+00:00",
+        "seed": 113110,
+        "before": "sanity-smoke-cycle-debug-v1-native",
+        "after": "sanity-smoke-cycle-debug-v2-native",
+        "summary": "Same ART debug seed now passes with Rust release+sanity v5; complete genuine sanity traversal at FinalMark, counts RC4 Initial1 Final1 Full0. Header-sensitive core regression passes new ordering and fails old ordering. Full debug collector and stress campaign remain pending."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 25,
+      "category": "seeded_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "invalidated_controlled_fixture_setup",
+      "mapped_by_line": 12408,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "NATIVE-control-first-pair-v1-native/debug-satb-conservative-none",
+        "status": "open",
+        "category": "seeded_concurrent_correctness",
+        "time_utc": "2026-11-14T21:13:43.873260+00:00",
+        "run": "control-first-pair-v1-native/debug-satb-conservative-none",
+        "seed": 113200,
+        "case": "satb",
+        "mode": "conservative",
+        "variant": "debug",
+        "mutation": "none",
+        "summary": "AssertionError('missing controlled snapshots')"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 26,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "invalidated_controlled_fixture_setup",
+      "mapped_by_line": 12409,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-control-first-pair-v1",
+        "time_utc": "2026-11-14T21:13:44.923470+00:00",
+        "category": "execution",
+        "run": "control-first-pair-v1",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 27,
+      "category": "(missing)",
+      "original_status": "investigating_fixture",
+      "current_status_if_explicitly_mapped": "drain_hypothesis_falsified",
+      "mapped_by_line": 33,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "CONTROL-SETUP-SEED113200-FULL",
+        "status": "investigating_fixture",
+        "time_utc": "2026-11-14T21:16:00.368049+00:00",
+        "seed": 113200,
+        "run": "control-first-pair-v1-native/debug-satb-conservative-none",
+        "summary": "Clean controlled case failed before marking: RC1 promotion, RC2 then Full3 with hint_cycle and hint_emergency true. No gate snapshots, no marking mutation ran. Hypothesis: two additional natural RC drains before retained ballast avoid emergency threshold, matching existing cycle setup. Testing Java candidatev4 at same seed; no collector policy changes."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 28,
+      "category": "seeded_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "invalidated_controlled_fixture_setup",
+      "mapped_by_line": 12410,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "NATIVE-control-first-pair-v2-native/debug-satb-conservative-none",
+        "status": "open",
+        "category": "seeded_concurrent_correctness",
+        "time_utc": "2026-11-14T21:17:18.419145+00:00",
+        "run": "control-first-pair-v2-native/debug-satb-conservative-none",
+        "seed": 113200,
+        "case": "satb",
+        "mode": "conservative",
+        "variant": "debug",
+        "mutation": "none",
+        "summary": "AssertionError('missing controlled snapshots')"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 29,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "invalidated_controlled_fixture_setup",
+      "mapped_by_line": 12411,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-control-first-pair-v2",
+        "time_utc": "2026-11-14T21:17:19.425880+00:00",
+        "category": "execution",
+        "run": "control-first-pair-v2",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 30,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "resolved_driver_import",
+      "mapped_by_line": 34,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-policy-profile-isolation-v1",
+        "time_utc": "2026-11-14T21:19:31.329694+00:00",
+        "category": "execution",
+        "run": "policy-profile-isolation-v1",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 31,
+      "category": "seeded_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "invalidated_controlled_fixture_setup",
+      "mapped_by_line": 12412,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "NATIVE-policy-profile-isolation-v2-release-satb",
+        "status": "open",
+        "category": "seeded_concurrent_correctness",
+        "time_utc": "2026-11-14T21:19:58.972442+00:00",
+        "run": "policy-profile-isolation-v2-release-satb",
+        "seed": 113200,
+        "case": "satb",
+        "mode": "conservative",
+        "variant": "release",
+        "mutation": "none",
+        "summary": "AssertionError('missing controlled snapshots')"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 32,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "invalidated_controlled_fixture_setup",
+      "mapped_by_line": 12413,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-policy-profile-isolation-v2",
+        "time_utc": "2026-11-14T21:20:00.054136+00:00",
+        "category": "execution",
+        "run": "policy-profile-isolation-v2",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 33,
+      "category": "(missing)",
+      "original_status": "drain_hypothesis_falsified",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CONTROL-SETUP-SEED113200-FULL",
+        "status": "drain_hypothesis_falsified",
+        "seed": 113200,
+        "runs": [
+          "control-first-pair-v2-native/debug-satb-conservative-none",
+          "policy-profile-isolation-v2-release-satb"
+        ],
+        "summary": "Two additional RC drains did not avoid Full. Both ART/Rust debug and release controlled setup select emergency-hinted Full before Initial. Independent originalcycle passes with full Rustdebug at seed113110; debug profile alone is not cause. Need policy accounting counters; no marking mutation executed in failed controlled tests.",
+        "time_utc": "2026-11-14T21:24:45.801606+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 34,
+      "category": "(missing)",
+      "original_status": "resolved_driver_import",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-policy-profile-isolation-v1",
+        "status": "resolved_driver_import",
+        "summary": "Python -c lacked /record in sys.path, so no ART process ran. v2 adds path explicitly; executed both diagnostic processes and kept the controlled-test failure separate.",
+        "time_utc": "2026-11-14T21:24:45.802196+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 35,
+      "category": "seeded_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "invalidated_controlled_fixture_setup",
+      "mapped_by_line": 12414,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "NATIVE-policy-counter-satb-v6-native",
+        "status": "open",
+        "category": "seeded_concurrent_correctness",
+        "time_utc": "2026-11-14T21:32:24.247218+00:00",
+        "run": "policy-counter-satb-v6-native",
+        "seed": 113200,
+        "case": "satb",
+        "mode": "conservative",
+        "variant": "debug",
+        "mutation": "none",
+        "summary": "AssertionError('missing controlled snapshots')",
+        "observed_failure": [
+          "Exception in thread \"main\" java.lang.AssertionError: tracing ended before controlled mutation"
+        ],
+        "exit_code": 1,
+        "selected_collections": {
+          "RefCount": 4,
+          "InitialMark": 0,
+          "FinalMark": 0,
+          "Full": 1
+        },
+        "completed_collections": {
+          "RefCount": 4,
+          "Initial": 0,
+          "Final": 0,
+          "Full": 1
+        }
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 36,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "invalidated_controlled_fixture_setup",
+      "mapped_by_line": 12415,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-policy-counter-satb-v6",
+        "time_utc": "2026-11-14T21:32:25.231962+00:00",
+        "category": "execution",
+        "run": "policy-counter-satb-v6",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 37,
+      "category": "sanity-coverage",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "fixed_native_validated",
+      "mapped_by_line": 45,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "SANITY-EMPTY-LXR-ROOTS",
+        "time_utc": "2026-11-14T21:34:05.139208+00:00",
+        "category": "sanity-coverage",
+        "status": "open",
+        "summary": "LXR custom root factory did not populate sanity root cache; SanityClosure could visit zero objects and still emit scanned/completed",
+        "evidence": "weak-java-interpreted-omission-v1-native/stderr.log:138-144; core-cm-staging/src/plan/lxr/gc_work/mod.rs:128-151; core-cm-staging/src/util/sanity/sanity_checker.rs:160-203"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 38,
+      "category": "(missing)",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "fixed_native_validated",
+      "mapped_by_line": 45,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "SANITY-EMPTY-LXR-ROOTS",
+        "status": "open",
+        "time_utc": "2026-11-14T21:37:41.045453+00:00",
+        "summary": "Weak Java exposure omission retired strongly published T and fixture caught it, while old sanity logged completion. Source audit proves LXR custom roots factory did not feed SanityClosure root cache; old begin/scanned/completed events can represent zero visited objects. Earlier native logs are NOT valid nonempty sanity evidence; fixture identity results remain independently recorded. v7 will refresh stopped strong roots and traverse managed/native strong edges, logging counts; validator now rejects missing/zero counts."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 39,
+      "category": "seeded_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "fixed_audit_gate_instrumentation",
+      "mapped_by_line": 12416,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "NATIVE-satb-sensitivity-v6-v5-native",
+        "status": "open",
+        "category": "seeded_concurrent_correctness",
+        "time_utc": "2026-11-14T21:38:10.833991+00:00",
+        "run": "satb-sensitivity-v6-v5-native",
+        "seed": 113200,
+        "case": "satb",
+        "mode": "conservative",
+        "variant": "debug",
+        "mutation": "compiled-satb",
+        "summary": "AssertionError('missing controlled snapshots')",
+        "observed_failure": [
+          "Exception in thread \"main\" LXR_AUDIT {\"pause\":3,\"event\":\"concurrent_packet\",\"packet\":3,\"mutators_running\":true,\"scanned\":54}"
+        ],
+        "exit_code": 1,
+        "selected_collections": {
+          "RefCount": 2,
+          "InitialMark": 1,
+          "FinalMark": 1,
+          "Full": 0
+        },
+        "completed_collections": {
+          "RefCount": 2,
+          "Initial": 1,
+          "Final": 1,
+          "Full": 0
+        }
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 40,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "fixed_audit_gate_instrumentation",
+      "mapped_by_line": 12417,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-satb-sensitivity-v6-v5",
+        "time_utc": "2026-11-14T21:38:11.797320+00:00",
+        "category": "execution",
+        "run": "satb-sensitivity-v6-v5",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 41,
+      "category": "source-preflight",
+      "original_status": "closed",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "SANITY-V7-MANIFEST-DRIFT",
+        "time_utc": "2026-11-14T21:38:55.074734+00:00",
+        "category": "source-preflight",
+        "status": "closed",
+        "summary": "V7 manifest preflight detected one extra blank line in restored LXR root factory; removed before freezing or testing final v7 source",
+        "evidence": "core-cm-staging/src/plan/lxr/gc_work/mod.rs"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 42,
+      "category": "(missing)",
+      "original_status": "fixed_pending_native",
+      "current_status_if_explicitly_mapped": "fixed_native_validated",
+      "mapped_by_line": 46,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "AUDIT-GATE-DESCENDANT-DRAIN",
+        "status": "fixed_pending_native",
+        "time_utc": "2026-11-14T21:39:17.365048+00:00",
+        "run": "satb-sensitivity-v6-v5-native",
+        "seed": 113200,
+        "summary": "With20MiBballast, naturalInitial succeeds but Bscan thenSscan occursbeforeworkerpark. Auditgate earlyyieldintrace_objects was defeatedby outerdescendantwhile using stale drain_pending. Addedaudit-onlybreak afterdescendanttracewhenwatchedownerfound; pendingworkisstillflushedforresume. Productionnon-auditbehaviorunchanged. Finalv7manifestmustincludechange."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 45,
+      "category": "correctness_coverage",
+      "original_status": "fixed_native_validated",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "SANITY-EMPTY-LXR-ROOTS",
+        "status": "fixed_native_validated",
+        "category": "correctness_coverage",
+        "summary": "V7 rescans stopped post-closure strong roots and follows native strong edges. Native cycle visited 45,215 objects. Clean compiled SATB run visited 57,571 objects; paired omission retired the published target and actual sanity rejected that exact address. Earlier empty-root runs remain invalid as sanity evidence.",
+        "evidence": [
+          "nonempty-sanity-cycle-v7-native/stderr.log",
+          "control-first-pair-v7-native/debug-satb-conservative-none/stderr.log",
+          "control-first-pair-v7-native/debug-satb-conservative-compiled-satb/stderr.log"
+        ],
+        "time_utc": "2026-11-14T22:00:03.362260+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 46,
+      "category": "test_instrumentation",
+      "original_status": "fixed_native_validated",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "AUDIT-GATE-DESCENDANT-DRAIN",
+        "status": "fixed_native_validated",
+        "category": "test_instrumentation",
+        "summary": "V7 yields outer descendant drain at watched owner. Native conservative SATB clean/omitted pair proves owner scanned and worker parked while source unscanned, target white, then strong publication and source removal.",
+        "evidence": [
+          "control-first-pair-v7-native/summary.json"
+        ],
+        "time_utc": "2026-11-14T22:00:03.362554+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 69,
+      "category": "validator_coverage",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "fixed_offline_validated",
+      "mapped_by_line": 80,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "candidate": "validate_stress_case_v4.py",
+        "category": "validator_coverage",
+        "id": "VALIDATOR-COVERAGE-STRESS-V4-001",
+        "status": "open",
+        "summary": "Active controlled-case validator accepted a positive compiled-prewrite count without proving exact S[0] old-target logging, and did not reconcile winning trigger, selected pause, and completion records. Versioned validate_stress_case_v4.py adds these checks; active validator and running matrix remain unchanged.",
+        "time_utc": "2026-11-14T22:03:26.767788+00:00",
+        "validation": "syntax_only; offline evidence revalidation pending root review"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 70,
+      "category": "test_harness",
+      "original_status": "fixed_before_execution",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "DIAGNOSTIC-STALE-BASELINE-GUARD",
+        "status": "fixed_before_execution",
+        "category": "test_harness",
+        "time_utc": "2026-11-14T22:03:33.999948+00:00",
+        "summary": "Read-only review found inherited RC diagnostic harness expects absent source-before.json. New run_audit_cases_stress.py uses existing frozen baseline-native-receipt.json and its tree key; same differing-tree guard retained. No native attempt failed from this issue.",
+        "driver_sha256": "57dcba6c669bc973edd256c473ce639731f69b07e9623f829b4cca1647a44d0a"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 71,
+      "category": "source_lookup",
+      "original_status": "documented",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "LOOKUP-JNI-FILENAME-V4-REVIEW",
+        "status": "documented",
+        "category": "source_lookup",
+        "time_utc": "2026-11-14T22:04:07.806840+00:00",
+        "summary": "Read-only rg used nonexistent headless_smoke_jni.cc while checking validator slot offset; no source edit or test failure. Correct source discovered with rg --files."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 80,
+      "category": "test_coverage",
+      "original_status": "fixed_offline_validated",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "VALIDATOR-COVERAGE-STRESS-V4-001",
+        "status": "fixed_offline_validated",
+        "category": "test_coverage",
+        "summary": "Root reviewed exact source-slot proof (ART Array kFirstElementOffset=12, compressed reference size4), added completion-before-next-trigger and publication-before-retirement ordering. All48 native records pass stronger validator. Eight evidence corruptions rejected; no new ART executions inferred.",
+        "evidence": "validator-v4-evidence-check/revalidation.json",
+        "time_utc": "2026-11-14T22:04:54.345310+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 81,
+      "category": "source_lookup",
+      "original_status": "documented",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "LOOKUP-SELFCHECK-CWD",
+        "status": "documented",
+        "category": "source_lookup",
+        "summary": "Read-only sed for prior selfcheck receipt ran from default workspace cwd and reported missing relative path; no test failure or source mutation. New selfcheck uses explicit results cwd.",
+        "time_utc": "2026-11-14T22:04:54.345753+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 126,
+      "category": "source_lookup",
+      "original_status": "documented",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "LOOKUP-REGRESSION-BEFORE-DIRECTORY",
+        "status": "documented",
+        "category": "source_lookup",
+        "time_utc": "2026-11-14T22:13:28.821099+00:00",
+        "summary": "Read-only rg attempted legacy-v7-regression directory before container preflight created it. No native or harness failure inferred."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 448,
+      "category": "native_collector_correctness",
+      "original_status": "resolved_native_reproduction",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "SANITY-NATIVE-SEED113110-FINAL-SWEEP",
+        "status": "resolved_native_reproduction",
+        "category": "native_collector_correctness",
+        "seed": 113110,
+        "summary": "Header-poison ordering crash fixed and same seed passed in v5. Correction to earlier resolution wording: v5 sanity traversal was empty and was NOT genuine heap-validation evidence. V7 nonempty-sanity-cycle-v7-native same seed subsequently visited45,215 objects, with RC4 Initial1 Final1 Full0. v7 control matrix and seed pilots also validate nonempty sanity.",
+        "evidence": [
+          "sanity-smoke-cycle-debug-v1-native/stderr.log",
+          "sanity-smoke-cycle-debug-v2-native/stderr.log",
+          "nonempty-sanity-cycle-v7-native/stderr.log"
+        ],
+        "time_utc": "2026-11-14T22:20:20.262651+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 449,
+      "category": "report_review",
+      "original_status": "fix_requested_before_execution",
+      "current_status_if_explicitly_mapped": "fixed_reviewed",
+      "mapped_by_line": 744,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "REPORT-GENERATOR-STALE-RUST-RECEIPT",
+        "status": "fix_requested_before_execution",
+        "category": "report_review",
+        "summary": "Root review caught generator reading obsolete Rustv4 receipt despite native stress-v4 linking Rustv7. No report generated. Requested current v7 release/debug + supplemental test receipt and actual linked DSO hashes; also stronger raw ordering excerpts.",
+        "time_utc": "2026-11-14T22:20:20.263109+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 744,
+      "category": "report_review",
+      "original_status": "fixed_reviewed",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "REPORT-GENERATOR-STALE-RUST-RECEIPT",
+        "status": "fixed_reviewed",
+        "category": "report_review",
+        "summary": "Root reviewed v7 release/debug/supplemental receipts, matching linked collector identities, native and Java hashes. Generator corrected before any final report output.",
+        "time_utc": "2026-11-14T22:25:51.996602+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 745,
+      "category": "report_review",
+      "original_status": "fixed_offline_validated",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "REPORT-EXCERPT-CLEAN-MUTANT-EVENT",
+        "status": "fixed_offline_validated",
+        "category": "report_review",
+        "summary": "Root caught clean SATB excerpt requiring mutant-only old-value-selected event. Removed that predicate, extracted standalone excerpt selector, and verified all12 excerpt blocks against actual retained logs. No final report generated.",
+        "time_utc": "2026-11-14T22:25:51.996992+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 753,
+      "category": "report_review",
+      "original_status": "fixed_offline_validated",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "REPORT-EXCERPT-CLEAN-MUTANT-EVENT",
+        "status": "fixed_offline_validated",
+        "category": "report_review",
+        "time_utc": "2026-11-14T22:26:01.313042+00:00",
+        "summary": "Count correction: the successful offline check verified11 excerpt blocks, as recorded in report-excerpt-review-v1.json. Previous resolution text mistakenly said12. All11 selectors passed; no final report generated."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 11759,
+      "category": "seeded_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "resolved_validator_false_positive",
+      "mapped_by_line": 11858,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "NATIVE-seed-stress-v7-native/0528-weak-jni-conservative-release-none-s7331744187912558326",
+        "status": "open",
+        "category": "seeded_concurrent_correctness",
+        "time_utc": "2026-11-15T01:55:13.892959+00:00",
+        "run": "seed-stress-v7-native/0528-weak-jni-conservative-release-none-s7331744187912558326",
+        "seed": 7331744187912558326,
+        "case": "weak-jni",
+        "mode": "conservative",
+        "variant": "release",
+        "mutation": "none",
+        "summary": "AssertionError('gate/native observation ordering')",
+        "observed_failure": [],
+        "exit_code": 0,
+        "selected_collections": {
+          "RefCount": 2,
+          "InitialMark": 1,
+          "FinalMark": 1,
+          "Full": 0
+        },
+        "completed_collections": {
+          "RefCount": 2,
+          "Initial": 1,
+          "Final": 1,
+          "Full": 0
+        }
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 11765,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "explained_stop_after_validator_failure",
+      "mapped_by_line": 11859,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-seed-stress-v7",
+        "time_utc": "2026-11-15T01:55:19.101829+00:00",
+        "category": "execution",
+        "run": "seed-stress-v7",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 11766,
+      "category": "test_validator",
+      "original_status": "diagnosed_fix_pending_validation",
+      "current_status_if_explicitly_mapped": "fixed_revalidated_native_pair_passed",
+      "mapped_by_line": 11785,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "GATE-LOG-PUBLICATION-RACE",
+        "status": "diagnosed_fix_pending_validation",
+        "category": "test_validator",
+        "time_utc": "2026-11-15T02:00:04.557520+00:00",
+        "run": "seed-stress-v7-native/0528-weak-jni-conservative-release-none-s7331744187912558326",
+        "seed": 7331744187912558326,
+        "summary": "Original validator rejected stage0 before parked log. Native process exited0, retained exact published target, and nonempty sanity visited41188 objects. Source and independent review show AcqRel parked-bit publication occurs after ART unlock but before log emission; snapshot Acquire state7 proves gate despite later note. Original failed run and campaign remain immutable.",
+        "evidence": "gate-order-investigation-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 11782,
+      "category": "test_validator",
+      "original_status": "validator_fixed_selfchecked_revalidation_running",
+      "current_status_if_explicitly_mapped": "fixed_revalidated_native_pair_passed",
+      "mapped_by_line": 11785,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "GATE-LOG-PUBLICATION-RACE",
+        "status": "validator_fixed_selfchecked_revalidation_running",
+        "category": "test_validator",
+        "summary": "Root reviewed v5 sole causal-order predicate change.67 offline checks passed, including all48 controls and15 rejected evidence corruptions. All25380 old records are being revalidated without overwriting them. Runtime source/binaries andJava unchanged; v5 active for explicit paired check and future remainder.",
+        "time_utc": "2026-11-15T02:07:34.768323+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 11783,
+      "category": "tool_dispatch",
+      "original_status": "documented",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "TOOL-DISPATCH-GATE-REVIEW",
+        "status": "documented",
+        "category": "tool_dispatch",
+        "summary": "One source-review/integrity toolcall was aborted before dispatch. Read-only review and uniquely named integrity check were then executed successfully. No native test ran in the aborted call.",
+        "time_utc": "2026-11-15T02:07:34.768588+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 11785,
+      "category": "validation",
+      "original_status": "fixed_revalidated_native_pair_passed",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "GATE-LOG-PUBLICATION-RACE",
+        "time_utc": "2026-11-15T02:16:00.702499+00:00",
+        "category": "validation",
+        "status": "fixed_revalidated_native_pair_passed",
+        "summary": "Validator v5 retains atomic gate checks and requires only source-backed log ordering. All 25380 saved runs revalidated, including the one original validator failure; explicit same-seed clean/JNI-omission pair passes expected outcomes. Original failed run and failed_partial campaign retained. Remaining22620 original seeds next.",
+        "evidence": [
+          "partial-v7-revalidation-v5/summary.json",
+          "validator-v5-order-selfcheck/summary.json",
+          "gate-order-v5-pair-native/summary.json"
+        ]
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 11858,
+      "category": "test_validator",
+      "original_status": "resolved_validator_false_positive",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "NATIVE-seed-stress-v7-native/0528-weak-jni-conservative-release-none-s7331744187912558326",
+        "status": "resolved_validator_false_positive",
+        "category": "test_validator",
+        "run": "seed-stress-v7-native/0528-weak-jni-conservative-release-none-s7331744187912558326",
+        "seed": 7331744187912558326,
+        "summary": "Original failure preserved. Native exit0 and object survival remain unchanged. Source-backed causal ordering correction v5 passes all25380 saved outcomes,67 validator checks and the explicit same-seed native clean/omission pair. See GATE-LOG-PUBLICATION-RACE; this correction does not mark originalcampaignpassed.",
+        "time_utc": "2026-11-15T02:18:12.449252+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 11859,
+      "category": "execution",
+      "original_status": "explained_stop_after_validator_failure",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-seed-stress-v7",
+        "status": "explained_stop_after_validator_failure",
+        "category": "execution",
+        "run": "seed-stress-v7",
+        "summary": "Original outer exit1 and failed_partial25380 retained. Campaign stopped correctly after the documented validator false positive. Revalidated prefix retained and onlyunused22620 seeds scheduled under new run label; originalfailurecount remainsone.",
+        "time_utc": "2026-11-15T02:18:12.449662+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12036,
+      "category": "review_correction",
+      "original_status": "fixed_before_execution",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "COMBINED-AUDIT-RECEIPT-SCHEMA",
+        "category": "review_correction",
+        "status": "fixed_before_execution",
+        "summary": "Root review found draft combined audit records lacked the full-path files hash map needed by the backup, and groups lacked expected_status needed by the report. Added both without changing replay predicates; also bound active and frozen v5 validators to the run receipt. No native test failure or audit execution occurred.",
+        "time_utc": "2026-11-15T02:21:32.693604+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12170,
+      "category": "read_only_lookup",
+      "original_status": "corrected_path",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "TOOL-LEDGER-BASELINE-LOOKUP",
+        "category": "read_only_lookup",
+        "status": "corrected_path",
+        "summary": "Root read-only ledger inventory used relative Path.parent and missed sibling baseline ledger. Corrected to resolved absolute parent. No test, code or evidence altered.",
+        "time_utc": "2026-11-15T02:24:04.332415+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12214,
+      "category": "review_correction",
+      "original_status": "fixed_before_generation",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "REPORT-V5-SPLIT-SCHEMA-REVIEW",
+        "category": "review_correction",
+        "status": "fixed_before_generation",
+        "summary": "Root review caught a stale remainder success status in the draft report gate, an aggregate check using the wrong collector-failure key, and a raw ordering excerpt that omitted snapshots. Updated to actual passed status and collector_failures schema, included owner/snapshots/exposure/release in original log excerpt, and clarified the 26 clean/22 omission groups and target survival. Added explicit selfcheck/pair guards. No report had been generated.",
+        "time_utc": "2026-11-15T02:24:52.288174+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12398,
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_source_freeze",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CORE-STRESS-V1-IMMUTABILITY",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "invalidated_source_freeze",
+        "run": "core-stress-primitives-v1",
+        "seed": null,
+        "summary": "The submitted Docker command had no immutable source snapshot: audit/sanity source changed before container start. Exit143 and empty log provide no test result. Do not count v1 as a pass or a collector failure; later v4 tests use a separately frozen source manifest.",
+        "evidence": [
+          "core-stress-primitives-v1.json",
+          "core-stress-primitives-v1.log",
+          "stress-core-binding-summary-v4.json"
+        ],
+        "cross_reference_ids": [
+          "RUN-core-stress-primitives-v1"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12399,
+      "category": "historical_failure_classification",
+      "original_status": "aborted_infrastructure_attempt",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-stress-primitives-v1",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "aborted_infrastructure_attempt",
+        "run": "core-stress-primitives-v1",
+        "seed": null,
+        "summary": "Docker create/mount stall ended with exit143 and zero-byte run log; no test or native binary result can be inferred. Later receipts cover different attempts. Later success is not a retroactive pass for this aborted attempt.",
+        "evidence": [
+          "core-stress-primitives-v1.json",
+          "core-stress-primitives-v1.log",
+          "core-stress-primitives-sanity-v2.json"
+        ],
+        "cross_reference_ids": [
+          "STRESS-DOCKER-START-001",
+          "STRESS-DOCKER-START-002"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12400,
+      "category": "historical_failure_classification",
+      "original_status": "aborted_infrastructure_attempt",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-final-only-debug-v1",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "aborted_infrastructure_attempt",
+        "run": "final-only-debug-v1",
+        "seed": null,
+        "summary": "Docker create/mount stall ended with exit143 and zero-byte run log; no test or native binary result can be inferred. Later receipts cover different attempts. Later success is not a retroactive pass for this aborted attempt.",
+        "evidence": [
+          "final-only-debug-v1.json",
+          "final-only-debug-v1.log",
+          "control-matrix-v7-native/debug-references-interpreted-none/run.json"
+        ],
+        "cross_reference_ids": [
+          "STRESS-DOCKER-START-001",
+          "STRESS-DOCKER-START-002"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12401,
+      "category": "historical_failure_classification",
+      "original_status": "aborted_infrastructure_attempt",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-native-precompile-stress-v1",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "aborted_infrastructure_attempt",
+        "run": "native-precompile-stress-v1",
+        "seed": null,
+        "summary": "Docker create/mount stall ended with exit143 and zero-byte run log; no test or native binary result can be inferred. Later receipts cover different attempts. Later success is not a retroactive pass for this aborted attempt.",
+        "evidence": [
+          "native-precompile-stress-v1.json",
+          "native-precompile-stress-v1.log",
+          "native-precompile-stress-v3-receipt.json"
+        ],
+        "cross_reference_ids": [
+          "STRESS-DOCKER-START-001",
+          "STRESS-DOCKER-START-002"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12402,
+      "category": "historical_failure_classification",
+      "original_status": "aborted_infrastructure_attempt",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-stress-snapshot-v4",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "aborted_infrastructure_attempt",
+        "run": "core-stress-snapshot-v4",
+        "seed": null,
+        "summary": "Docker create/mount stall ended with exit143 and zero-byte run log; no test or native binary result can be inferred. Later receipts cover different attempts. Later success is not a retroactive pass for this aborted attempt.",
+        "evidence": [
+          "core-stress-snapshot-v4.json",
+          "core-stress-snapshot-v4.log",
+          "core-stress-snapshot-v4r-validated.json"
+        ],
+        "cross_reference_ids": [
+          "STRESS-DOCKER-START-001",
+          "STRESS-DOCKER-START-002"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12403,
+      "category": "historical_failure_classification",
+      "original_status": "fixed_binding_compile_defect_verified",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-rust-stress-binding-sanity-v2",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "fixed_binding_compile_defect_verified",
+        "run": "rust-stress-binding-sanity-v2",
+        "seed": null,
+        "summary": "The v2 binding test failed to compile (E0133: Address::from_usize required unsafe). Frozen v4 binding tests selected and passed 55/55; v7 Rust build receipt exists. The v2 compile failed; v4/v7 are separate corrected source versions.",
+        "evidence": [
+          "rust-stress-binding-sanity-v2.log",
+          "stress-core-binding-summary-v4.json",
+          "rust-stress-binding-sanity-v4.log",
+          "rust-build-receipt-stress-v7.json"
+        ],
+        "cross_reference_ids": [],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12404,
+      "category": "historical_failure_classification",
+      "original_status": "aborted_incremental_build_replaced",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-native-precompile-stress-v2",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "aborted_incremental_build_replaced",
+        "run": "native-precompile-stress-v2",
+        "seed": null,
+        "summary": "The 645-action static build was interrupted after broad header dependencies were narrowed; v3 static native precompile passed 164/164 under its own manifest. Exit2 is an interrupted build, not a successful v2 artifact or a tested collector.",
+        "evidence": [
+          "native-precompile-stress-v2.json",
+          "native-precompile-stress-v2.log",
+          "native-precompile-stress-v3-receipt.json",
+          "failures.jsonl:18-19"
+        ],
+        "cross_reference_ids": [
+          "STRESS-INCREMENTAL-001"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12405,
+      "category": "historical_failure_classification",
+      "original_status": "fixed_collector_defect_reproduced",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "NATIVE-sanity-smoke-cycle-debug-v1-native",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "fixed_collector_defect_reproduced",
+        "run": "sanity-smoke-cycle-debug-v1-native",
+        "seed": 113110,
+        "summary": "Seed113110 crashed at FinalMark because header poisoning preceded a later ObjectSize query. The ordering fix passed the same seed in v2 and focused core regression; v7 strict core suite passed. The v2 traversal was empty and is not genuine sanity evidence; the same seed later passed nonempty-sanity-cycle-v7-native with45215 visited objects, RC4 Initial1 Final1 Full0. The original v1 native crash remains a genuine collector failure; the fix is established by later distinct runs.",
+        "evidence": [
+          "sanity-smoke-cycle-debug-v1-native/stderr.log",
+          "sanity-smoke-cycle-debug-v2-native/run.json",
+          "core-stress-sanity-poison-focused-v5.log",
+          "core-cm-test-summary-stress-v7.json",
+          "failures.jsonl:22-24",
+          "nonempty-sanity-cycle-v7-native/stderr.log"
+        ],
+        "cross_reference_ids": [
+          "SANITY-NATIVE-SEED113110-FINAL-SWEEP"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12406,
+      "category": "historical_failure_classification",
+      "original_status": "fixed_collector_defect_reproduced",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-sanity-smoke-cycle-debug-v1",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "fixed_collector_defect_reproduced",
+        "run": "sanity-smoke-cycle-debug-v1",
+        "seed": 113110,
+        "summary": "Seed113110 crashed at FinalMark because header poisoning preceded a later ObjectSize query. The ordering fix passed the same seed in v2 and focused core regression; v7 strict core suite passed. The v2 traversal was empty and is not genuine sanity evidence; the same seed later passed nonempty-sanity-cycle-v7-native with45215 visited objects, RC4 Initial1 Final1 Full0. The original v1 native crash remains a genuine collector failure; the fix is established by later distinct runs.",
+        "evidence": [
+          "sanity-smoke-cycle-debug-v1-native/stderr.log",
+          "sanity-smoke-cycle-debug-v2-native/run.json",
+          "core-stress-sanity-poison-focused-v5.log",
+          "core-cm-test-summary-stress-v7.json",
+          "failures.jsonl:22-24",
+          "nonempty-sanity-cycle-v7-native/stderr.log"
+        ],
+        "cross_reference_ids": [
+          "SANITY-NATIVE-SEED113110-FINAL-SWEEP"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12407,
+      "category": "historical_failure_classification",
+      "original_status": "expected_negative_regression_failure",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-sanity-poison-negative-v5",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "expected_negative_regression_failure",
+        "run": "core-sanity-poison-negative-v5",
+        "seed": null,
+        "summary": "This targeted negative run deliberately retained the old poison-before-size ordering and failed at the explicit poisoned-header assertion. The corrected focused selector passed 1/1. Classify as expected negative sensitivity, not a passing test or an unresolved production collector failure.",
+        "evidence": [
+          "core-sanity-poison-negative-v5.log",
+          "core-stress-sanity-poison-focused-v5.log",
+          "core-stress-sanity-poison-focused-v5.json"
+        ],
+        "cross_reference_ids": [
+          "SANITY-NATIVE-SEED113110-FINAL-SWEEP"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12408,
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_controlled_fixture_setup",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "NATIVE-control-first-pair-v1-native/debug-satb-conservative-none",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "invalidated_controlled_fixture_setup",
+        "run": "control-first-pair-v1-native/debug-satb-conservative-none",
+        "seed": 113200,
+        "summary": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected. v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+        "evidence": [
+          "control-first-pair-v1-native/debug-satb-conservative-none/stderr.log",
+          "control-first-pair-v1-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+          "control-matrix-v7-native/summary.json",
+          "failures.jsonl:27,33"
+        ],
+        "cross_reference_ids": [
+          "CONTROL-SETUP-SEED113200-FULL"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12409,
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_controlled_fixture_setup",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-control-first-pair-v1",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "invalidated_controlled_fixture_setup",
+        "run": "control-first-pair-v1",
+        "seed": 113200,
+        "summary": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected. v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+        "evidence": [
+          "control-first-pair-v1-native/debug-satb-conservative-none/stderr.log",
+          "control-first-pair-v1-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+          "control-matrix-v7-native/summary.json",
+          "failures.jsonl:27,33"
+        ],
+        "cross_reference_ids": [
+          "CONTROL-SETUP-SEED113200-FULL"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12410,
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_controlled_fixture_setup",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "NATIVE-control-first-pair-v2-native/debug-satb-conservative-none",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "invalidated_controlled_fixture_setup",
+        "run": "control-first-pair-v2-native/debug-satb-conservative-none",
+        "seed": 113200,
+        "summary": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected. v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+        "evidence": [
+          "control-first-pair-v2-native/debug-satb-conservative-none/stderr.log",
+          "control-first-pair-v2-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+          "control-matrix-v7-native/summary.json",
+          "failures.jsonl:27,33"
+        ],
+        "cross_reference_ids": [
+          "CONTROL-SETUP-SEED113200-FULL"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12411,
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_controlled_fixture_setup",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-control-first-pair-v2",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "invalidated_controlled_fixture_setup",
+        "run": "control-first-pair-v2",
+        "seed": 113200,
+        "summary": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected. v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+        "evidence": [
+          "control-first-pair-v2-native/debug-satb-conservative-none/stderr.log",
+          "control-first-pair-v2-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+          "control-matrix-v7-native/summary.json",
+          "failures.jsonl:27,33"
+        ],
+        "cross_reference_ids": [
+          "CONTROL-SETUP-SEED113200-FULL"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12412,
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_controlled_fixture_setup",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "NATIVE-policy-profile-isolation-v2-release-satb",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "invalidated_controlled_fixture_setup",
+        "run": "policy-profile-isolation-v2-release-satb",
+        "seed": 113200,
+        "summary": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected. v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+        "evidence": [
+          "policy-profile-isolation-v2-release-satb/stderr.log",
+          "policy-profile-isolation-v2-release-satb/run.json",
+          "control-matrix-v7-native/release-satb-conservative-none/run.json",
+          "control-matrix-v7-native/release-satb-conservative-compiled-satb/run.json",
+          "control-matrix-v7-native/summary.json",
+          "failures.jsonl:27,33"
+        ],
+        "cross_reference_ids": [
+          "CONTROL-SETUP-SEED113200-FULL"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12413,
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_controlled_fixture_setup",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-policy-profile-isolation-v2",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "invalidated_controlled_fixture_setup",
+        "run": "policy-profile-isolation-v2",
+        "seed": 113200,
+        "summary": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected. v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+        "evidence": [
+          "policy-profile-isolation-v2-release-satb/stderr.log",
+          "policy-profile-isolation-v2-release-satb/run.json",
+          "control-matrix-v7-native/release-satb-conservative-none/run.json",
+          "control-matrix-v7-native/release-satb-conservative-compiled-satb/run.json",
+          "control-matrix-v7-native/summary.json",
+          "failures.jsonl:27,33"
+        ],
+        "cross_reference_ids": [
+          "CONTROL-SETUP-SEED113200-FULL"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12414,
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_controlled_fixture_setup",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "NATIVE-policy-counter-satb-v6-native",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "invalidated_controlled_fixture_setup",
+        "run": "policy-counter-satb-v6-native",
+        "seed": 113200,
+        "summary": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected. v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+        "evidence": [
+          "policy-counter-satb-v6-native/stderr.log",
+          "policy-counter-satb-v6-native/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+          "control-matrix-v7-native/summary.json",
+          "failures.jsonl:27,33"
+        ],
+        "cross_reference_ids": [
+          "CONTROL-SETUP-SEED113200-FULL"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12415,
+      "category": "historical_failure_classification",
+      "original_status": "invalidated_controlled_fixture_setup",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-policy-counter-satb-v6",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "invalidated_controlled_fixture_setup",
+        "run": "policy-counter-satb-v6",
+        "seed": 113200,
+        "summary": "The retained run ended before the watched mutation gate: natural RC pressure selected emergency-hinted Full before Initial. It provides policy/setup diagnostics, not a failed SATB barrier. Revised v7 fixture/setup at the same seed reached Initial/Final and passed clean, with a paired omission detected. v1/v2/v6 experiments remain failed or invalidated; v7 changed fixture and audit-gate setup, so it is a separate positive test.",
+        "evidence": [
+          "policy-counter-satb-v6-native/stderr.log",
+          "policy-counter-satb-v6-native/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+          "control-matrix-v7-native/summary.json",
+          "failures.jsonl:27,33"
+        ],
+        "cross_reference_ids": [
+          "CONTROL-SETUP-SEED113200-FULL"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12416,
+      "category": "historical_failure_classification",
+      "original_status": "fixed_audit_gate_instrumentation",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "NATIVE-satb-sensitivity-v6-v5-native",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "fixed_audit_gate_instrumentation",
+        "run": "satb-sensitivity-v6-v5-native",
+        "seed": 113200,
+        "summary": "The v6 collector reached Initial, but watched source S was scanned before the gate parked after B; Java rejected the ordering and no SATB omission was exercised. V7 audit-only descendant-drain break preserved pending work and the same seed clean/omission pair reached the intended gate. The v6 process remains a failed ordering test; the production non-audit tracing path was not changed by this gate fix.",
+        "evidence": [
+          "satb-sensitivity-v6-v5-native/stderr.log",
+          "control-first-pair-v7-native/summary.json",
+          "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+          "failures.jsonl:42,46"
+        ],
+        "cross_reference_ids": [
+          "AUDIT-GATE-DESCENDANT-DRAIN"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12417,
+      "category": "historical_failure_classification",
+      "original_status": "fixed_audit_gate_instrumentation",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-satb-sensitivity-v6-v5",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "historical_failure_classification",
+        "status": "fixed_audit_gate_instrumentation",
+        "run": "satb-sensitivity-v6-v5",
+        "seed": 113200,
+        "summary": "The v6 collector reached Initial, but watched source S was scanned before the gate parked after B; Java rejected the ordering and no SATB omission was exercised. V7 audit-only descendant-drain break preserved pending work and the same seed clean/omission pair reached the intended gate. The v6 process remains a failed ordering test; the production non-audit tracing path was not changed by this gate fix.",
+        "evidence": [
+          "satb-sensitivity-v6-v5-native/stderr.log",
+          "control-first-pair-v7-native/summary.json",
+          "control-matrix-v7-native/debug-satb-conservative-none/run.json",
+          "control-matrix-v7-native/debug-satb-conservative-compiled-satb/run.json",
+          "failures.jsonl:42,46"
+        ],
+        "cross_reference_ids": [
+          "AUDIT-GATE-DESCENDANT-DRAIN"
+        ],
+        "review": "ledger-history-review-v1.json"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 12418,
+      "category": "open_correctness_gap",
+      "original_status": "OPEN",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "GAP-REF-001",
+        "time_utc": "2026-11-15T02:28:25.659734+00:00",
+        "category": "open_correctness_gap",
+        "status": "OPEN",
+        "carried_from": "../lxr-concurrent-7wfxhngl/failures.jsonl",
+        "summary": "Current v7 debug/release RC-only diagnostics reproduce weak/soft get nonnull, empty reference queue and zero finalizers after six RC pauses with no Initial, Final or Full. FinalMark reference processing is separately validated; this does not close RC-only semantics.",
+        "plan": "Implement pre-retirement zero-count retention fixpoint with ART soft/weak/finalizer/phantom ordering, recursive decrements and late retention before freeing; validate memory-pressure soft policy, clear/enqueue, holder death, resurrection/exactly-once finalization, phantom ordering, JNI weak references and cycles.",
+        "evidence": [
+          "diagnostics-v7-debug-reference_gap/stdout.jsonl",
+          "diagnostics-v7-release-reference_gap/stdout.jsonl"
+        ],
+        "performance_blocker_for_general_java_semantics": true
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15710,
+      "category": "seeded_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "resolved_validator_false_positive",
+      "mapped_by_line": 15771,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "NATIVE-seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093",
+        "status": "open",
+        "category": "seeded_concurrent_correctness",
+        "time_utc": "2026-11-15T03:30:22.143499+00:00",
+        "run": "seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093",
+        "seed": 6583112403117397093,
+        "case": "cycle",
+        "mode": "interpreted",
+        "variant": "release",
+        "mutation": "none",
+        "summary": "AssertionError('missing completed Initial/Final pair or Full fallback')",
+        "observed_failure": [],
+        "exit_code": 0,
+        "selected_collections": {
+          "RefCount": 4,
+          "InitialMark": 2,
+          "FinalMark": 2,
+          "Full": 0
+        },
+        "completed_collections": {
+          "RefCount": 4,
+          "Initial": 2,
+          "Final": 2,
+          "Full": 0
+        }
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15714,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "explained_stop_after_validator_failure",
+      "mapped_by_line": 15772,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-seed-remainder-v7-v5",
+        "time_utc": "2026-11-15T03:30:28.616025+00:00",
+        "category": "execution",
+        "run": "seed-remainder-v7-v5",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15715,
+      "category": "test_validator",
+      "original_status": "investigating_validator",
+      "current_status_if_explicitly_mapped": "fixed_revalidated_native_diagnostics_passed",
+      "mapped_by_line": 15770,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "CYCLE-ENDPOINT-QUIESCENCE-ASSUMPTION",
+        "status": "investigating_validator",
+        "category": "test_validator",
+        "time_utc": "2026-11-15T03:32:34.440252+00:00",
+        "run": "seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093",
+        "seed": 6583112403117397093,
+        "summary": "The cycle validator incorrectly requires the Java endpoint to be globally quiescent and equal to the end-of-process native count vector. The allocation thread can start a second Initial before its stop is observed. Java joins that thread but does not wait for the independent marking worker; a second Final can finish after the Java endpoint. Separate completed() calls in counts() also are not an atomic snapshot. The retained run already shows the watched cycle reclaimed during the first completed Final and nonempty sanity after both Finals.",
+        "evidence": [
+          "cycle-endpoint-investigation-v1.json",
+          "seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093/stdout.jsonl",
+          "seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093/stderr.log"
+        ]
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15763,
+      "category": "test_validator",
+      "original_status": "v6_selfchecked_prefix_replay_pending",
+      "current_status_if_explicitly_mapped": "fixed_revalidated_native_diagnostics_passed",
+      "mapped_by_line": 15770,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "CYCLE-ENDPOINT-QUIESCENCE-ASSUMPTION",
+        "time_utc": "2026-11-15T03:39:59.304834+00:00",
+        "category": "test_validator",
+        "status": "v6_selfchecked_prefix_replay_pending",
+        "summary": "Root reviewed source-backed native timeline and sequential Java reads.67 offline checks pass:48 unchanged controls, original raw corrected, valid torn read accepted,17 corruptions rejected. Canonical v6 activated; old v4/v5 validators and cycle dependency preserved. Native/Java unchanged. All33893 raw runs will replay before exact unused tail.",
+        "evidence": [
+          "validator-v6-cycle-selfcheck-v3/summary.json",
+          "harness-candidate-v6/manifest.json",
+          "cycle-endpoint-investigation-v1.json"
+        ]
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15764,
+      "category": "review_correction",
+      "original_status": "tail_pin_fixed_before_launch",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "V6-VALIDATOR-DEPENDENCY-PROVENANCE",
+        "category": "review_correction",
+        "status": "tail_pin_fixed_before_launch",
+        "time_utc": "2026-11-15T03:43:19.910354+00:00",
+        "summary": "Independent review found wrapper-only hashes do not bind the newly imported cycle validator. Tail driver now pins all validator modules in protocol and summary and rechecks them at completion. Frozen harness6 is preserved; a new harness7 will record this pre-launch provenance fix. Current v6 replay and diagnostic use unchanged modules loaded once; post-replay guard will compare start/summary/current/frozen hashes. No native or Java change."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15765,
+      "category": "review_correction",
+      "original_status": "fixed_before_generation",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "REPORT-V6-RECEIPT-REVIEW",
+        "category": "review_correction",
+        "status": "fixed_before_generation",
+        "time_utc": "2026-11-15T03:47:00.572975+00:00",
+        "summary": "Root review reconciled new generator output filename with canonical REPORT-STRESS.md expected by backup, bound both selfcheck receipts to the actual reviewed counts, required validator module hashes in final audit and replay guard, and added the native intermediate I2/F1 record to the raw endpoint excerpt. No report generated."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15766,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "aborted_infrastructure_attempt",
+      "mapped_by_line": 15769,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "RUN-cycle-endpoint-v6-pair",
+        "time_utc": "2026-11-15T03:51:03.454581+00:00",
+        "category": "execution",
+        "run": "cycle-endpoint-v6-pair",
+        "summary": "TimeoutExpired(['docker', 'run', '--rm', '--init', '--pull=never', '--network=none', '--ulimit', 'core=0', '--name', 'lxr-concurrent-stress-s7yyir93-cycle-endpoint-v6-pair', '--workdir', '/src', '--mount', 'type=bind,src=<AOSP_ROOT>,dst=/src,readonly', '--mount', 'type=bind,src=<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/art,dst=/src/art,readonly', '--mount', 'type=bind,src=<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/build,dst=/src/out/mmtk-headless-v2,readonly', '--mount', 'type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93,dst=/record', '--mount', 'type=bind,src=<WORKSPACE>/tools,dst=/tools,readonly', '--mount', 'type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/boot-images-v4/generated/javalib,dst=/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib,readonly', 'sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7', 'timeout', '--kill-after=10s', '600s', 'python3', '/record/run_cycle_endpoint_pair_v6.py'], 659.999927775003)",
+        "status": "open"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15767,
+      "category": "infrastructure",
+      "original_status": "idle_recovery_pending",
+      "current_status_if_explicitly_mapped": "recovered_idle_restart_retry_passed",
+      "mapped_by_line": 15768,
+      "mapping_basis": "later row with the same literal ID and a different explicit status",
+      "record": {
+        "id": "STRESS-DOCKER-START-003",
+        "status": "idle_recovery_pending",
+        "category": "infrastructure",
+        "time_utc": "2026-11-15T03:51:32.759664+00:00",
+        "summary": "Owned diagnostic Docker run timed out after660s before ART launch. Inventory confirms owned container remains Created, no running containers, native output folder absent. Preserve failed attempt; recover idle Docker, remove only owned stale container, then new outer label.",
+        "evidence": [
+          "cycle-endpoint-v6-pair.json",
+          "docker-v6-timeout-inventory.json"
+        ]
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15768,
+      "category": "infrastructure",
+      "original_status": "recovered_idle_restart_retry_passed",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "STRESS-DOCKER-START-003",
+        "status": "recovered_idle_restart_retry_passed",
+        "category": "infrastructure",
+        "time_utc": "2026-11-15T03:57:07.896764+00:00",
+        "summary": "Idle Docker restart succeeded. Original owned Created container disappeared; no ART output existed for timed-out attempt. New outer cycle-endpoint-v6-pair-r2 exited0 and both matched debug/release cycle diagnostic runs passed. Original timeout retained.",
+        "evidence": [
+          "docker-v6-idle-restart.json",
+          "cycle-endpoint-v6-pair-r2.json",
+          "cycle-endpoint-v6-pair-native/summary.json"
+        ]
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15769,
+      "category": "infrastructure",
+      "original_status": "aborted_infrastructure_attempt",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-cycle-endpoint-v6-pair",
+        "status": "aborted_infrastructure_attempt",
+        "category": "infrastructure",
+        "time_utc": "2026-11-15T03:57:07.896764+00:00",
+        "summary": "Original timeout happened before ART launch; inventory confirmed Created state and no native output folder. Kept as failed infrastructure attempt. Distinct retry-r2 passed after idle engine restart; this does not change original result."
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15770,
+      "category": "test_validator",
+      "original_status": "fixed_revalidated_native_diagnostics_passed",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CYCLE-ENDPOINT-QUIESCENCE-ASSUMPTION",
+        "status": "fixed_revalidated_native_diagnostics_passed",
+        "category": "test_validator",
+        "summary": "Source-backed v6 native timeline and ordered Java counter reads pass67 selfchecks, all33893 saved runs, and same-seed debug/release diagnostic repeats. Both original failures remain recorded. No runtime/Java changes. Original endpoint I2/F1 is correctly distinguished from later terminal I2/F2.",
+        "evidence": [
+          "partial-v7-revalidation-v6/summary.json",
+          "validator-v6-cycle-selfcheck-v3/summary.json",
+          "cycle-endpoint-v6-pair-native/summary.json",
+          "v6-validator-integrity-after-replay.json"
+        ],
+        "time_utc": "2026-11-15T03:59:47.073991+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15771,
+      "category": "test_validator",
+      "original_status": "resolved_validator_false_positive",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "NATIVE-seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093",
+        "run": "seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093",
+        "seed": 6583112403117397093,
+        "status": "resolved_validator_false_positive",
+        "category": "test_validator",
+        "summary": "Original raw exit0 failure retained. First Final reclaimed both watched cycle identities and completed nonempty sanity; Java endpoint observed second Initial with first Final, then second Final completed later. V6 validates complete native timeline and ordered Java observations. All33893 saved outcomes replayed; same-seed debug/release diagnostic passed. See CYCLE-ENDPOINT-QUIESCENCE-ASSUMPTION.",
+        "time_utc": "2026-11-15T03:59:47.073991+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 15772,
+      "category": "execution",
+      "original_status": "explained_stop_after_validator_failure",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-seed-remainder-v7-v5",
+        "run": "seed-remainder-v7-v5",
+        "status": "explained_stop_after_validator_failure",
+        "category": "execution",
+        "summary": "Original exit1 and failed_partial8513 retained. Correctly stopped after second validator assumption failed. V6 replay validates both prefixes33893; only14107 unused original seeds scheduled next. Original harness-failure total remains2.",
+        "time_utc": "2026-11-15T03:59:47.073991+00:00"
+      }
+    },
+    {
+      "source": "current-prefix",
+      "source_line": 22240,
+      "category": "artifact_packaging",
+      "original_status": "stopped_before_archive_for_streamlined_verification",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "BACKUP-V7-REDUNDANT-READ-PASS",
+        "status": "stopped_before_archive_for_streamlined_verification",
+        "category": "artifact_packaging",
+        "time_utc": "2026-11-15T07:12:39.990497+00:00",
+        "summary": "Stopped the owned source-backup preparation before any archive existed: it was rehashing every raw file already verified by the completed combined audit, then would reread them for archiving and verification. Replacement uses the audited SHA256 manifest for raw evidence and still verifies every archived member against those digests, removing redundant prehash/stat passes. No native test or scientific result changed.",
+        "evidence": [
+          "campaign-combined-audit-v3/summary.json"
+        ],
+        "stopped_pid": 45703
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 1,
+      "category": "edit_context",
+      "original_status": "resolved",
+      "current_status_if_explicitly_mapped": "resolved_or_administrative",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "COMP-001",
+        "time_utc": "2026-11-14T15:29:40.168973+00:00",
+        "category": "edit_context",
+        "status": "resolved",
+        "summary": "Initial lib.rs patch anchor assumed a VMMutatorThread out-of-memory callback; actual signature uses VMThread. Reapplied at verified location. No build or source behavior affected."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 2,
+      "category": "verification_scope",
+      "original_status": "resolved",
+      "current_status_if_explicitly_mapped": "resolved_or_administrative",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "COMP-002",
+        "time_utc": "2026-11-14T15:30:05.925740+00:00",
+        "category": "verification_scope",
+        "status": "resolved",
+        "summary": "Repository-wide git diff --check from O/rust surfaced existing whitespace in unrelated retained patch evidence under the shared AndroidARC repository. ART scoped check passed; no new source whitespace issue was identified. No build run."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 3,
+      "category": "review_defect",
+      "original_status": "fixed_before_build",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-REVIEW-001",
+        "category": "review_defect",
+        "status": "fixed_before_build",
+        "time_utc": "2026-11-14T15:31:33.507937+00:00",
+        "summary": "Root review added the explicit RC/Full pause-kind gate to the new native strong callback, and routed the two Full marking consumers through the strong view instead of leaving counted-view access available to marking. Full multiset equality preserves behavior."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 4,
+      "category": "concurrent_bringup_blocker",
+      "original_status": "OPEN",
+      "current_status_if_explicitly_mapped": "OPEN",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-DESIGN-002",
+        "status": "OPEN",
+        "category": "concurrent_bringup_blocker",
+        "time_utc": "2026-11-14T15:34:05.226580+00:00",
+        "summary": "Core LXR provides load_weak_reference/SATB keepalive, but current ART trial does not wire Java Reference.get/JNI weak resolution into it. Newly exposed weak targets stored in already marked owners could escape snapshot reachability without this coverage. Concurrent gate remains closed.",
+        "plan": "Wire actual Java weak/soft get and JNI weak materialization into keepalive before exposure; test exposure during marking, store into black owner, and survival across FinalMark without falsely strongly tracing every weak referent."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 5,
+      "category": "harness_review",
+      "original_status": "fixed_before_test",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-REVIEW-002",
+        "category": "harness_review",
+        "status": "fixed_before_test",
+        "time_utc": "2026-11-14T15:34:34.626395+00:00",
+        "summary": "Corrected a drafted Full mock test selector to the actual function found by rg before executing the test driver."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 6,
+      "category": "review_defect",
+      "original_status": "fix_in_progress",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-REVIEW-002",
+        "time_utc": "2026-11-14T15:49:28.140924+00:00",
+        "category": "review_defect",
+        "status": "fix_in_progress",
+        "summary": "Initial CM staging put system-weak targets into ScanAllRoots node callback. Initial SATB tracing would mark weak targets strong and prevent clearing at Final. Moving weak values to a distinct counted-only snapshot upcall; no build or runtime execution occurred."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 7,
+      "category": "review_defect",
+      "original_status": "resolved_in_stage_unbuilt",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-REVIEW-002",
+        "time_utc": "2026-11-14T15:51:26.658823+00:00",
+        "category": "review_defect",
+        "status": "resolved_in_stage_unbuilt",
+        "summary": "Removed system-weak targets from ScanAllRoots and added stopped counted-only scan_deferred_system_weak_values upcall with duplicate-preserving closure. Core stage consumes this separately; image Reference referents use separate owner-specific counted-only snapshots. No build or runtime test yet."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 8,
+      "category": "ledger_correction",
+      "original_status": "resolved",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "LEDGER-ALIAS-001",
+        "category": "ledger_correction",
+        "status": "resolved",
+        "summary": "Prior CM-REVIEW-002 ID was reused. Row at 15:34:34 is CM-HARNESS-002; rows at 15:49:28 and 15:51:26 are CM-WEAKROOT-002. Original rows remain intact for audit.",
+        "time_utc": "2026-11-14T16:00:18.977392+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 9,
+      "category": "review_defect",
+      "original_status": "open_staging",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-REVIEW-003",
+        "category": "review_defect",
+        "status": "open_staging",
+        "summary": "RefreshNative seeds strong targets for every owner at Initial/Final, so unreachable native cycles can be marked every epoch. Require phase/owner-reachability-aware SATB seeding and a native-cycle regression.",
+        "time_utc": "2026-11-14T16:00:18.977776+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 10,
+      "category": "review_defect",
+      "original_status": "open_staging",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-REVIEW-004",
+        "category": "review_defect",
+        "status": "open_staging",
+        "summary": "Final reference discovery lists only scanned identities plus images; CM-born premarked Reference holders may never be scanned. Require complete marked-live-object discovery or creation tracking and CM-born Reference regression before native CM execution.",
+        "time_utc": "2026-11-14T16:00:18.977798+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 11,
+      "category": "source_lookup",
+      "original_status": "resolved",
+      "current_status_if_explicitly_mapped": "resolved_or_administrative",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-HARNESS-LOOKUP-001",
+        "time_utc": "2026-11-14T16:01:13.560268+00:00",
+        "category": "source_lookup",
+        "status": "resolved",
+        "summary": "Initial observer source lookup guessed nonexistent fixture/JNI paths; rg --files found actual RcBringupFixture.java and tools/headless-java-smoke/headless_reference_smoke_jni.cc. No source or execution affected."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 12,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_rust_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-rust-contracts-cm-stage-v1",
+        "time_utc": "2026-11-14T16:03:57.944218+00:00",
+        "category": "execution",
+        "run": "rust-contracts-cm-stage-v1",
+        "summary": "Process exited 101; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 13,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_rust_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-rust-cm-stage-v1-driver",
+        "time_utc": "2026-11-14T16:03:58.058156+00:00",
+        "category": "execution",
+        "run": "rust-cm-stage-v1-driver",
+        "summary": "RuntimeError('rust-contracts-cm-stage-v1 failed')",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 14,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-snapshot-v1",
+        "time_utc": "2026-11-14T16:04:18.781081+00:00",
+        "category": "execution",
+        "run": "core-cm-snapshot-v1",
+        "summary": "Process exited 101; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 15,
+      "category": "source_lookup",
+      "original_status": "resolved",
+      "current_status_if_explicitly_mapped": "resolved_or_administrative",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-HARNESS-LOOKUP-002",
+        "time_utc": "2026-11-14T16:07:44.991311+00:00",
+        "category": "source_lookup",
+        "status": "resolved",
+        "summary": "Read-only lookups initially guessed libartbase mutex path, build_rust_cm_stage_v1.py, and heuristics.rs. Actual paths located via rg: runtime/base/mutex*, test_rust_cm_stage_v1.py, global.rs. No source/build behavior affected."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 16,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-snapshot-v2",
+        "time_utc": "2026-11-14T16:07:48.338086+00:00",
+        "category": "execution",
+        "run": "core-cm-snapshot-v2",
+        "summary": "Process exited 101; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 17,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_rust_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-rust-contracts-cm-stage-v2",
+        "time_utc": "2026-11-14T16:09:53.831929+00:00",
+        "category": "execution",
+        "run": "rust-contracts-cm-stage-v2",
+        "summary": "Process exited 143; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 18,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_rust_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-rust-cm-stage-v2-driver",
+        "time_utc": "2026-11-14T16:09:53.833488+00:00",
+        "category": "execution",
+        "run": "rust-cm-stage-v2-driver",
+        "summary": "RuntimeError('rust-contracts-cm-stage-v2 failed')",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 19,
+      "category": "controlled_abort",
+      "original_status": "aborted_unpassed",
+      "current_status_if_explicitly_mapped": "historical_failure_superseded",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-RUST-V2-ABORT",
+        "time_utc": "2026-11-14T16:10:06.379947+00:00",
+        "category": "controlled_abort",
+        "status": "aborted_unpassed",
+        "summary": "Stopped only owned rust-contracts-cm-stage-v2 Docker container with SIGTERM (exit143) after independent core-stage compile proved E0271 in vmspace image callback. V2 source manifest/protocol/log retained; binding/release not run; no live install."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 20,
+      "category": "receipt_validation",
+      "original_status": "resolved",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-SPLIT-RECEIPT-001",
+        "time_utc": "2026-11-14T16:10:56.734552+00:00",
+        "category": "receipt_validation",
+        "status": "resolved",
+        "summary": "First aggregate receipt writer expected regression status passed; actual successful regression schema is passed_all_regressions. Stopped before writing aggregate. Corrected to exact actual success value; native tests unaffected."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 21,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-cycle-v3",
+        "time_utc": "2026-11-14T16:12:09.872545+00:00",
+        "category": "execution",
+        "run": "core-cm-cycle-v3",
+        "summary": "Process exited 101; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 22,
+      "category": "harness_review",
+      "original_status": "fixed_before_execution",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-FIXTURE-REVIEW-002",
+        "time_utc": "2026-11-14T16:17:25.266462+00:00",
+        "category": "harness_review",
+        "status": "fixed_before_execution",
+        "summary": "Agent cycle draft dropped graph before any RC promotion; nursery cycles can legitimately die at first RC. Root fixture now promotes while rooted, drops last root, proves survival through two RC pauses, then drives allocation-policy Initial/Final. Also replaced stale-address final allocation check with sticky first-identity retirement; validator must accept empty/nonoverlap packets and require at least one positive real overlap."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 23,
+      "category": "test_selection",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "invalidated_zero_test_claim",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "TEST-SELECTION-core-cm-atomic-v3",
+        "time_utc": "2026-11-14T16:22:43.480944+00:00",
+        "category": "test_selection",
+        "run": "core-cm-atomic-v3",
+        "summary": "Exit 0 selected zero tests because barrier::atomic_log_tests is cfg-gated on lxr_no_cm; earlier 1/1 CM pass claim retracted",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 24,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-cycle-v4",
+        "time_utc": "2026-11-14T16:26:37.673301+00:00",
+        "category": "execution",
+        "run": "core-cm-cycle-v4",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 25,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-cycle-v5",
+        "time_utc": "2026-11-14T16:30:51.997204+00:00",
+        "category": "execution",
+        "run": "core-cm-cycle-v5",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 26,
+      "category": "review_defect",
+      "original_status": "fixed_in_stage_pending_validation",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-REVIEW-005",
+        "category": "review_defect",
+        "status": "fixed_in_stage_pending_validation",
+        "summary": "Independent review found native edges first captured from a CM-born black owner could miss Final tracing. Stage now queues true-strong target closure after RC accounting, at VMRefClosure for Final, and bumps late_work; never seeds counted-only referents.",
+        "time_utc": "2026-11-14T16:32:27.893922+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 27,
+      "category": "harness_review",
+      "original_status": "fix_in_progress",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-HARNESS-RACE-001",
+        "category": "harness_review",
+        "status": "fix_in_progress",
+        "summary": "Mock lifecycle let the concurrent marker fully drain before adding its synthetic pending-packet sentinel; automatic Final could finish before supposed mid-cycle object creation. V5 logged increment of a retired referent. Move sentinel before Initial and wait for actual packets to drain down to that sentinel; verify outcome before closing as a harness race.",
+        "time_utc": "2026-11-14T16:32:27.893922+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 28,
+      "category": "harness_design_review",
+      "original_status": "resolved_in_draft",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-PREEXEC-REVIEW-001",
+        "category": "harness_design_review",
+        "status": "resolved_in_draft",
+        "runtime_failure": false,
+        "issues": [
+          "cycle root was dropped after rather than before the RC-only checkpoint",
+          "weak test used an already-rooted SATB-live target and expected same-cycle reclamation",
+          "CM validator rejected intervening RefCount deltas",
+          "mutator start was asserted without waiting and could race thread startup",
+          "InitialMark count was treated as proof an object was black",
+          "mutator cleanup was not protected by finally/join"
+        ],
+        "resolution": "First fixture now drops cycle root before RC; tests only cycle; allows RC delta while requiring Full unchanged; waits for actual InitialMark with a 60s bound; uses existing watched-identity lifecycle evidence; stops and joins mutator in finally. Weak-load cases deferred until a black-state diagnostic and correct weak-only-to-black-holder test are staged.",
+        "time_utc": "2026-11-14T16:32:27.893922+00:00",
+        "source_ledger": "cm-fixture-staging/failures.jsonl"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 29,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-cycle-v6",
+        "time_utc": "2026-11-14T16:32:32.984544+00:00",
+        "category": "execution",
+        "run": "core-cm-cycle-v6",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 30,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-cycle-v7",
+        "time_utc": "2026-11-14T16:34:23.646214+00:00",
+        "category": "execution",
+        "run": "core-cm-cycle-v7",
+        "summary": "Process exited 101; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 31,
+      "category": "native_precompile",
+      "original_status": "fix_prepared_unapplied",
+      "current_status_if_explicitly_mapped": "resolved_build_only",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-NATIVE-V1-001",
+        "time_utc": "2026-11-14T16:35:04.293615+00:00",
+        "category": "native_precompile",
+        "status": "fix_prepared_unapplied",
+        "summary": "Native static precompile v1 reported Clang -Wthread-safety-analysis at host_collection.cc:266 for conditional shared lock acquisition in EnterConcurrentHeapAccess. Prepared one-file v2 copy and git-apply-checked patch adding NO_THREAD_SAFETY_ANALYSIS to Enter/Leave with explicit dynamic lock assertions retained. Active A/stage source not edited during v1 build."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 32,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_native_build",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-native-precompile-cm-v1",
+        "time_utc": "2026-11-14T16:35:28.685704+00:00",
+        "category": "execution",
+        "run": "native-precompile-cm-v1",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 33,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-cycle-v8",
+        "time_utc": "2026-11-14T16:35:39.316624+00:00",
+        "category": "execution",
+        "run": "core-cm-cycle-v8",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 34,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-cycle-v9",
+        "time_utc": "2026-11-14T16:37:37.904127+00:00",
+        "category": "execution",
+        "run": "core-cm-cycle-v9",
+        "summary": "Process exited 101; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 35,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-cycle-v10",
+        "time_utc": "2026-11-14T16:38:42.794702+00:00",
+        "category": "execution",
+        "run": "core-cm-cycle-v10",
+        "summary": "Process exited 101; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 36,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "interrupted_incomplete_experiment",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-compiler-precompile-cm-v1",
+        "time_utc": "2026-11-14T16:45:02.486666+00:00",
+        "category": "execution",
+        "run": "compiler-precompile-cm-v1",
+        "summary": "Process exited 2; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 37,
+      "category": "artifact_lookup",
+      "original_status": "resolved_before_build",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-LINK-PREFLIGHT-001",
+        "category": "artifact_lookup",
+        "status": "resolved_before_build",
+        "summary": "Interpreter link preflight assumed the v1 Cargo target path; v4 receipt command uses rust-cm-target-binding-v2. No archive was copied and no build started. Driver now derives exact target path from preserved release command and verifies SHA256.",
+        "time_utc": "2026-11-14T16:46:14.694030+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 38,
+      "category": "controlled_abort",
+      "original_status": "resume_pending",
+      "current_status_if_explicitly_mapped": "historical_failure_superseded",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-COMPILER-PAUSE-001",
+        "category": "controlled_abort",
+        "status": "resume_pending",
+        "summary": "Interrupted only compiler-precompile-cm-v1 with SIGINT after60/232 actions (exit2) to link/test validated interpreter runtime first. Completed objects retained; compiler build will resume under a new run label. No compiler defect observed.",
+        "time_utc": "2026-11-14T16:46:14.694272+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 39,
+      "category": "native_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_scoped_native_cycle",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-NATIVE-cm-cycle-debug-v1-native",
+        "time_utc": "2026-11-14T16:54:46.943922+00:00",
+        "category": "native_concurrent_correctness",
+        "status": "open",
+        "run": "cm-cycle-debug-v1-native",
+        "summary": "AssertionError('ART exited 134')"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 40,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_scoped_native_cycle",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-cm-cycle-debug-v1",
+        "time_utc": "2026-11-14T16:54:47.067284+00:00",
+        "category": "execution",
+        "run": "cm-cycle-debug-v1",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 41,
+      "category": "read_only_tooling",
+      "original_status": "documented",
+      "current_status_if_explicitly_mapped": "resolved_or_administrative",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-INSPECT-ROOT-002",
+        "time_utc": "2026-11-14T16:55:41.714125+00:00",
+        "category": "read_only_tooling",
+        "status": "documented",
+        "summary": "rg included nonexistent rust-cm-staging/src/headless_bridge.rs while inspecting actual startup panic; exit2. No files changed; correct binding path is elsewhere in staged Rust tree."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 42,
+      "category": "read_only_tooling",
+      "original_status": "documented",
+      "current_status_if_explicitly_mapped": "resolved_or_administrative",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-INSPECT-ROOT-003",
+        "time_utc": "2026-11-14T16:56:50.462686+00:00",
+        "status": "documented",
+        "category": "read_only_tooling",
+        "summary": "Read-only rg guessed rust-cm-staging/mmtk and core plan/lxr/rc_work.rs paths; errors retained in conversation, no changes. Subsequent rg --files found binding-src and gc_work locations; successful inspection followed."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 43,
+      "category": "read_only_tooling",
+      "original_status": "documented",
+      "current_status_if_explicitly_mapped": "resolved_or_administrative",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-INSPECT-ROOT-004",
+        "time_utc": "2026-11-14T16:57:40.060253+00:00",
+        "category": "read_only_tooling",
+        "status": "documented",
+        "summary": "Tried cat of guessed build_rust_cm_stage.py after successful inventory; nonexistent path exited1. Read actual listed test_rust_cm_stage_v4.py next; no source changes."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 44,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "later_scoped_core_validation",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-core-cm-image-cycle-v13",
+        "time_utc": "2026-11-14T17:00:38.768224+00:00",
+        "category": "execution",
+        "run": "core-cm-image-cycle-v13",
+        "summary": "Process exited 101; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 45,
+      "category": "verification_harness",
+      "original_status": "fixed_before_build",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-ROOT-RECEIPT-001",
+        "time_utc": "2026-11-14T17:05:19.451814+00:00",
+        "category": "verification_harness",
+        "status": "fixed_before_build",
+        "summary": "Root compared parsed JSON result arrays with Python tuple values from validator and rejected equal data. Exact field inspection confirmed only [[3,0]] vs [(3,0)]. Canonical JSON conversion corrects structural comparison; no test outcome changed."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 46,
+      "category": "resolution",
+      "original_status": "resolved_build_only",
+      "current_status_if_explicitly_mapped": "historical_failure_superseded",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-COMPILER-PAUSE-001-RESOLUTION",
+        "time_utc": "2026-11-14T17:13:46.401159+00:00",
+        "category": "resolution",
+        "resolves": [
+          "CM-COMPILER-PAUSE-001",
+          "RUN-compiler-precompile-cm-v1"
+        ],
+        "status": "resolved_build_only",
+        "summary": "Deferred compiler tool dependencies completed56/56 successfully in compiler-tools-cm-v2 after interpreterlinkv1; no ART runtime claim. Finalcollectorv5link pending.",
+        "evidence": [
+          "compiler-tools-cm-v2.json",
+          "compiler-tools-cm-v2.log"
+        ]
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 47,
+      "category": "native_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_scoped_native_cycle",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-NATIVE-cm-cycle-debug-v2-native",
+        "time_utc": "2026-11-14T17:20:36.564814+00:00",
+        "category": "native_concurrent_correctness",
+        "status": "open",
+        "run": "cm-cycle-debug-v2-native",
+        "summary": "AssertionError('ART exited 134')"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 48,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_scoped_native_cycle",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-cm-cycle-debug-v2",
+        "time_utc": "2026-11-14T17:20:36.658046+00:00",
+        "category": "execution",
+        "run": "cm-cycle-debug-v2",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 49,
+      "category": "resolution",
+      "original_status": "resolved_startup_only",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-STARTUP-IMAGE-RESOLUTION",
+        "time_utc": "2026-11-14T17:22:36.671507+00:00",
+        "category": "resolution",
+        "resolves": [
+          "CM-NATIVE-cm-cycle-debug-v1-native",
+          "RUN-cm-cycle-debug-v1"
+        ],
+        "status": "resolved_startup_only",
+        "summary": "Corev14restrictedimagegate passesconstructedtests; ARTcm-v2 progressedthrough4RC+Initial+actualconcurrentpackets. LaterFinalbindinggatefailed separately.",
+        "evidence": [
+          "core-cm-test-summary-v14.json",
+          "cm-cycle-debug-v2-partial-observations.json"
+        ]
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 50,
+      "category": "native_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_scoped_native_cycle",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-NATIVE-cm-cycle-debug-v3-native",
+        "time_utc": "2026-11-14T17:30:56.878408+00:00",
+        "category": "native_concurrent_correctness",
+        "status": "open",
+        "run": "cm-cycle-debug-v3-native",
+        "summary": "AssertionError('ART exited 134')"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 51,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_scoped_native_cycle",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-cm-cycle-debug-v3",
+        "time_utc": "2026-11-14T17:30:57.037523+00:00",
+        "category": "execution",
+        "run": "cm-cycle-debug-v3",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 52,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "resolved_build_harness_diagnostic",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-native-dry-explain-v1",
+        "time_utc": "2026-11-14T17:33:07.141505+00:00",
+        "category": "execution",
+        "run": "native-dry-explain-v1",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 53,
+      "category": "build_harness",
+      "original_status": "diagnosed",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-INCREMENTAL-001",
+        "time_utc": "2026-11-14T17:34:07.772090+00:00",
+        "category": "build_harness",
+        "status": "diagnosed",
+        "summary": "Read-only Ninja dry-run found two generated Rust proto depfiles missing, causing aconfig and ART flags regeneration on each link. Dry-run itself attempted an rsp write and was rejected by readonly mount; preserved as RUN-native-dry-explain-v1. Checking keepdepfile option before next build; no artifact files changed by diagnostic."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 54,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "documented_expected_help_exit",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-ninja-debug-options-v1",
+        "time_utc": "2026-11-14T17:34:10.948519+00:00",
+        "category": "execution",
+        "run": "ninja-debug-options-v1",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 55,
+      "category": "tool_exit_classification",
+      "original_status": "documented_expected_help_exit",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-NINJA-HELP-RESOLUTION",
+        "category": "tool_exit_classification",
+        "resolves": [
+          "RUN-ninja-debug-options-v1"
+        ],
+        "status": "documented_expected_help_exit",
+        "summary": "Bundled Ninja -d list prints supported debug modes and returns1 by design. Captured output explicitly lists keepdepfile. This was a capability query, not a failed build.",
+        "time_utc": "2026-11-14T17:34:57.564719+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 56,
+      "category": "resolution",
+      "original_status": "resolved_gate_only",
+      "current_status_if_explicitly_mapped": "historical_failure_superseded",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-FINAL-GATE-RESOLUTION",
+        "category": "resolution",
+        "resolves": [
+          "CM-NATIVE-cm-cycle-debug-v2-native",
+          "RUN-cm-cycle-debug-v2"
+        ],
+        "status": "resolved_gate_only",
+        "summary": "Rustv6 permits FinalMark only in concurrent profile; 55CM binding plus1stopped gate tests passed. ART cm-v3 progressed into reference rounds/system-weak sweep before a distinct collector JNI weak-read classification abort. Cycle correctness still not passed.",
+        "time_utc": "2026-11-14T17:34:57.564980+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 57,
+      "category": "native_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_scoped_native_cycle",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-NATIVE-cm-cycle-debug-v4-native",
+        "time_utc": "2026-11-14T17:38:49.683661+00:00",
+        "category": "native_concurrent_correctness",
+        "status": "open",
+        "run": "cm-cycle-debug-v4-native",
+        "summary": "AssertionError('ART exited 1')"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 58,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_scoped_native_cycle",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-cm-cycle-debug-v4",
+        "time_utc": "2026-11-14T17:38:49.836641+00:00",
+        "category": "execution",
+        "run": "cm-cycle-debug-v4",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 59,
+      "category": "native_concurrent_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_scoped_native_cycle",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-NATIVE-cm-cycle-debug-v4-diagnostic-native",
+        "time_utc": "2026-11-14T17:42:54.087766+00:00",
+        "category": "native_concurrent_correctness",
+        "status": "open",
+        "run": "cm-cycle-debug-v4-diagnostic-native",
+        "summary": "AssertionError('ART exited 1')"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 60,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_scoped_native_cycle",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-cm-cycle-debug-v4-diagnostic",
+        "time_utc": "2026-11-14T17:42:54.205761+00:00",
+        "category": "execution",
+        "run": "cm-cycle-debug-v4-diagnostic",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 61,
+      "category": "resolution",
+      "original_status": "resolved_build_harness",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-INCREMENTAL-001-RESOLUTION",
+        "time_utc": "2026-11-14T17:45:21.922356+00:00",
+        "category": "resolution",
+        "resolves": [
+          "CM-INCREMENTAL-001",
+          "RUN-native-dry-explain-v1"
+        ],
+        "status": "resolved_build_harness",
+        "summary": "Build with -d keepdepfile retained both generated Rust proto depfiles. Subsequent identical-target read-only Ninja dry-run returned0 and exactly no work to do. This avoids unrelated flag regeneration; no collector behavior changed.",
+        "evidence": [
+          "native-build-cm-v4.json",
+          "native-dry-explain-v2.json",
+          "native-dry-explain-v2.log"
+        ]
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 62,
+      "category": "native_concurrent_reference_correctness",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_reference_artifact_pipeline",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-NATIVE-cm-reference-debug-v1-native",
+        "time_utc": "2026-11-14T17:54:30.608905+00:00",
+        "category": "native_concurrent_reference_correctness",
+        "status": "open",
+        "run": "cm-reference-debug-v1-native",
+        "summary": "AssertionError('validate_reference_v1.py')"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 63,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_reference_artifact_pipeline",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-cm-reference-debug-v1",
+        "time_utc": "2026-11-14T17:54:30.713569+00:00",
+        "category": "execution",
+        "run": "cm-reference-debug-v1",
+        "summary": "Process exited 1; see retained log",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 64,
+      "category": "execution",
+      "original_status": "open",
+      "current_status_if_explicitly_mapped": "superseded_reference_artifact_pipeline",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "RUN-reference-java-v2",
+        "time_utc": "2026-11-14T17:56:39.574259+00:00",
+        "category": "execution",
+        "run": "reference-java-v2",
+        "summary": "AssertionError('dex/classes.dex')",
+        "status": "open"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 65,
+      "category": "artifact_integrity",
+      "original_status": "fixed_in_fresh_v3_artifact",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-REF-ARTIFACT-001",
+        "category": "artifact_integrity",
+        "status": "fixed_in_fresh_v3_artifact",
+        "summary": "V1 preflight caught validator file changed after its manifest was frozen. Original validator bytes were not retained; old mismatch remains documented. Fresh v3 manifest hashes the actual v2 validator used by runner. Java/JNI/pretest inputs remained identical.",
+        "evidence": [
+          "cm-reference-staging/reference-v1-preflight-diagnostic.json",
+          "cm-reference-staging/reference-java-v3-source.json"
+        ],
+        "time_utc": "2026-11-14T18:01:12.258558+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 66,
+      "category": "artifact_verification",
+      "original_status": "resolved_with_original_toolchain",
+      "current_status_if_explicitly_mapped": "resolved_or_superseded_scoped",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-REF-DEX-001",
+        "category": "artifact_verification",
+        "resolves": [
+          "RUN-reference-java-v2"
+        ],
+        "status": "resolved_with_original_toolchain",
+        "summary": "Root v2 used SDK36.0 D8 8.10.9-dev rather than original host framework D8 8.11.6-dev. Class files matched; exact DEX byte comparison found differences only in integrity header[8:32] and compiler marker[8050:8207]. V3 rebuilt with original host d8.jar and matches every original class and DEX hash. V2 failed assumption and files remain retained; no ART ran under v1/v2 failed preflights.",
+        "evidence": [
+          "cm-reference-staging/reference-java-v3/build-receipt.json",
+          "cm-reference-staging/reference-java-v3/toolchain.json"
+        ],
+        "time_utc": "2026-11-14T18:01:12.258843+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 67,
+      "category": "harness_scope",
+      "original_status": "documented_out_of_scope",
+      "current_status_if_explicitly_mapped": "documented_out_of_scope",
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-FINAL-DOC-CHECK-001",
+        "status": "documented_out_of_scope",
+        "category": "harness_scope",
+        "time_utc": "2026-11-14T18:13:42.077610+00:00",
+        "summary": "Report generation succeeded. A following git diff --check from the results directory resolved to the shared AndroidARC parent repository and returned2 for pre-existing retained patch-evidence whitespace (same class as COMP-002). No current collector source change or failure; original root index left unchanged. Scoped ART delta check follows."
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 68,
+      "category": "resolution",
+      "original_status": "reviewed_scoped_resolution",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-FINAL-SCOPED-RESOLUTIONS",
+        "category": "resolution",
+        "status": "reviewed_scoped_resolution",
+        "resolves_ledger_lines": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67
+        ],
+        "evidence": [
+          "failure-resolution-final.json",
+          "compatibility-cm-v5.json",
+          "final-source-integrity.json"
+        ],
+        "summary": "Final strict core/Rust/native validation supersedes the listed historical failures only within the documented restricted scope. Original outcomes and interrupted jobs remain retained. Native v1 startup, v2 Final gate, v3 collector weak-read gate, v4 missing mature-retirement audit event fixed; artifact preflight failures fixed with frozen fixture v3. See per-row dispositions; no broad correctness or performance claim.",
+        "time_utc": "2026-11-14T18:14:46.946518+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 69,
+      "category": "open_correctness_gap",
+      "original_status": "OPEN",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "GAP-REF-001",
+        "category": "open_correctness_gap",
+        "status": "OPEN",
+        "carried_from": "../lxr-rc-audit-k7z4z8bi/failures.jsonl",
+        "summary": "RC-only surviving weak/soft/phantom/finalizer holders conservatively retain referents; no new GC clearing/enqueue or finalizer discovery. Current debug/release diagnostic reproduces six RC, zero tracing, weak/soft accessible, empty queue, zero finalizers. FinalMark support does not close this.",
+        "plan": "Implement zero-count retention fixpoint with soft→weak→finalizer→phantom order, late retention before free and recursive decrements. Test soft pressure, clear, unrooted holders, resurrection/exactly-once finalization, phantom ordering, queues, JNI weak and cycles.",
+        "evidence": [
+          "cm-diagnostic-v5-debug-reference_gap/stdout.jsonl",
+          "cm-diagnostic-v5-release-reference_gap/stdout.jsonl"
+        ],
+        "time_utc": "2026-11-14T18:14:46.946518+00:00"
+      }
+    },
+    {
+      "source": "baseline-70",
+      "source_line": 70,
+      "category": "open_coverage_gap",
+      "original_status": "OPEN",
+      "current_status_if_explicitly_mapped": null,
+      "mapped_by_line": null,
+      "mapping_basis": null,
+      "record": {
+        "id": "CM-DESIGN-002-UPDATE",
+        "category": "open_coverage_gap",
+        "status": "OPEN",
+        "updates_ledger_lines": [
+          4
+        ],
+        "summary": "Java/JNI mutator weak-read hooks now implemented and ordinary reference fixtures pass. Ordered exposure into an already scanned owner during CM and separate bypass mutations remain unimplemented; no claim that current tests establish this path.",
+        "plan": "Implement bounded packet-end gate after shared-lock release, verify owner scan complete and white live target, expose via Java get or JNI NewLocalRef then store, remove temporary locals before continuation; hook-bypass mutant must fail.",
+        "evidence": [
+          "weak-exposure-test-design.json",
+          "cm-reference-debug-v2-native/evidence.json",
+          "cm-reference-release-v2-native/evidence.json"
+        ],
+        "time_utc": "2026-11-14T18:14:46.946518+00:00"
+      }
+    }
+  ]
+}

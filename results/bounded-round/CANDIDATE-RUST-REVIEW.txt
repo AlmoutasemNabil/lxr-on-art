@@ -1,0 +1,64 @@
+Pre-metadata candidate Rust review — no native runtime approval
+
+No blocking Rust algorithm issue found under the required native contracts:
+- Native mutations hold mutator exclusion, retain a live capable owner, and cannot
+  reach a safepoint between mutation and notification. Tracing boundaries still
+  refresh every tracked native owner.
+- Young native-capable IDs are drained/dropped while untracked before reclamation;
+  promotion captures their latest native views. Ordinary incapable objects create
+  no snapshot and must never emit native-owner notifications.
+- Dirty RC selection coalesces tracked identities. Full/Initial/Final selection
+  cannot skip clean tracked owners. Existing strong/count-multiplicity and SATB
+  accounting ordering remains unchanged by this optimization.
+- Full/Final remove synthetic weak leases. The first retaining pause restores
+  surviving unchanged Reference leases, before old root/field decrements.
+- Tracked owner retirement removes snapshot, dirty identity and referent-owner
+  identity before address reuse. The conditional cleanup avoids extra mutexes on
+  ordinary-object death; it relies on the preceding young-dirty drain ordering.
+
+Reviewer changed tests and diagnostic compilation guards only, not GC algorithms.
+Native mutation coverage/capability stability, actual C++ ABI initialization,
+Phase1 controls and stress remain separate required evidence.
+
+Positive tests (8 passed):
+- Five new tests directly exercise FullReferences capture/refresh/retirement:
+  dirty coalescing plus trace-boundary selection; incapable-owner skip;
+  young-untracked dirty drain followed by promotion; unchanged weak lease after
+  Full and Final selected exactly once; tracked retirement and address reuse.
+- Existing real STW RC checkpoint now opts into remembered mode and notifies native
+  mutations. It additionally proves an unchanged Reference referent survives the
+  first RC after Full when its independent strong root is removed: actual RCcount1,
+  then both holder/referent retire when ownership is removed.
+- Existing interrupted Initial/RC/Final native and weak ordering mock passes with
+  remembered mode enabled, audit and sanity enabled.
+- Binding layout test executed: ArtUpcalls size200 and native_owner_kind offset192.
+
+Meaningful sensitivity check:
+In a separate immutable disposable snapshot, native_owner_dirty alone was replaced
+by a no-op. The actual mature native-edge replacement RC checkpoint then failed at
+mock_test_lxr_rc_checkpoint.rs:293: assertion failed: !is_vo_bit_set(native_old).
+Exit101,0passed/1failed. This proves lost notification causes a real stale native
+ownership/reclamation failure in the regression, not merely a set-membership
+mismatch. Expected failure, source snapshot, patch and ledger entry are preserved.
+
+OOM diagnostics now have empty compile-time binding feature headless_oom_diagnostics.
+Request/null-return/capture/before-throw callsites are cfg guarded. Both native getter
+symbols remain exported; the enabled getter returns constantfalse without the feature.
+Final measurement must omit this feature; these pre-metadata diagnostic archives
+include it plus headless_audit and headless_sanity, and omit all detail timer features.
+
+Archive builds:
+- Separate immutable per-profile snapshots, mounted read-only at /candidate.
+- Both share source-manifest SHA256:
+  4763b746f7cf1df24bcfbf0fd6a2169990e042519ea37af6ff2fdc3ee92ad402
+- Release archive SHA256:
+  e1827b08014d7122b9edd4467e068e0e98608e52104e5dc653ea4b9b2012c871
+- Debug archive SHA256:
+  1baeedf222abed54c9d66a64461eb8101b4a9e803839df6f3bbb0103bf3f7e49
+- Actual fresh Cargo fingerprints verify audit/sanity/OOM on, detail off; exact
+  binding artifact inode matched each final archive. Archive hashes rechecked after
+  binding tests. Metadata removal is not included. No linking against old native ABI.
+
+Evidence: candidate-pre-metadata-rust-review.json and per-build receipts;
+candidate-review-tests-summary.json; candidate-binding-layout.json;
+candidate-negative-no-dirty.{json,log,patch}; source snapshots under candidate-snapshots/.

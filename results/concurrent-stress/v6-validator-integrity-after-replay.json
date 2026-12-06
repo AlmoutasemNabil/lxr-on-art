@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "validator_modules_sha256": {
+    "validate_stress_case.py": "2a7838da0ba318ecf9fdcfa56d7071d1bb1ea5c3e886c3ec93be35ded141febe",
+    "validate_stress_case_v6.py": "2a7838da0ba318ecf9fdcfa56d7071d1bb1ea5c3e886c3ec93be35ded141febe",
+    "validate_cm_cycle_v6.py": "d1c85ad6b9969ca1e7c0c3cc91c1f03f0d29b6f73e607728c8afb98c107929bd",
+    "cm_reference_validator.py": "1658a5cd45ae9b618f12e12d8b34810df7b1f3df2b06440b54cb7eaaf72b7c7a"
+  },
+  "revalidation_protocol_sha256": "d047fe4f41489fa631cca55314414c6f065b733997e48bda03a69155f50bee38",
+  "revalidation_summary_sha256": "58c3dd1ecb1c0869001d266e22eba2c3a91d12e12eb7a087f35fd207047d9007",
+  "scope": "start/end/current/frozen module identities agree; replay imported modules once and no source changes were made during execution",
+  "verified_utc": "2026-11-15T03:59:30.490504+00:00"
+}

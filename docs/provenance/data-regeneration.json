@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scope": "Saved-data and source-patch verification only; no new runtime experiment or build.",
+  "facts_compared": 285,
+  "all_numeric_fact_values_and_displays_identical": true,
+  "abstract_byte_identical": true,
+  "campaign_counts_cells_checksum_pairs_regenerated_identically": true,
+  "aggregation_inputs": "Compact JSON plus the separately archived scrubbed logs. JSON alone is sufficient for paper generation but not for reclassifying OOMs or counting stock GC kinds.",
+  "rc_gate_regenerated_identically": true,
+  "patch_sequences_checked": [
+    "art",
+    "mmtk-core",
+    "mmtk-art"
+  ],
+  "paper_prose_change": "Distribution paragraph updated for patches-only Git repository and separately archived raw logs.",
+  "quantitative_facts_sha256": "0c86313f4c81f503909d6ef8eeab466964159436fe773c5ecb063b1bee97cb89"
+}

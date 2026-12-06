@@ -1,0 +1,19 @@
+{
+  "run": "core-stress-image-cycle-cm-v7",
+  "profile": "cm",
+  "selector": "plan::lxr::mock_test_lxr_image_roots::mock_test_lxr_concurrent_image_strong_and_counted_only_edges",
+  "expected": 1,
+  "selected": [
+    1
+  ],
+  "results": [
+    [
+      1,
+      0
+    ]
+  ],
+  "names": [
+    "plan::lxr::mock_test_lxr_image_roots::mock_test_lxr_concurrent_image_strong_and_counted_only_edges"
+  ],
+  "valid": true
+}

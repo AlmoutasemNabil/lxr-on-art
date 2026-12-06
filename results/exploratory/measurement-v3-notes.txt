@@ -1,0 +1,40 @@
+v3 changes are isolated to measurement-src-v3 and new scripts/artifacts.
+v2 source, binaries, diagnostic controls, receipts, and failed attempts remain preserved.
+
+Pause metric scope: immediately before native suspend upcall through immediately
+before native resume upcall. Capture endpoint before resume, emit saved record after
+resume. This matches ART ScopedPause's pre-SuspendAll to pre-ResumeAll wall scope.
+Last-pause classification must use saved end_wall_ns, not metric emission order.
+Single buffered libc::write per record; short/error writes abort explicitly.
+
+Normal measurement: LXR_MEASUREMENT_METRICS=1; LXR_MEASUREMENT_DETAIL unset or0.
+Separate attribution-v3 DSO: headless_measurement_detail feature forwards to core
+measurement_detail, and LXR_MEASUREMENT_DETAIL=1 arms this diagnostic run.
+measurement-v3 features: headless_host_trial,headless_concurrent only.
+Detail enabled() is inline constantfalse without compile-time feature; barrier_call
+is inline and its body is compiled out without the forwarding binding feature.
+No headless_audit/headless_sanity/lxr_audit/sanity instrumentation is enabled.
+
+Detail scopes:
+- scan_all_roots: duration/workerCPU around the complete native upcall from binding
+  scan_vm_specific_roots, including its managed/native root callback work. Count
+  denotes one callback invocation, not root count or native-only cost.
+- finalmark_all_object_enumeration: core DiscoverMarkedReferences work building the
+  existing candidates vector from Immix, LOS and optional VM-space enumeration.
+  Count is existing candidates.len() before dedup/filter/notify. The cost excludes
+  later seen-set filtering and notify_reachable_object. No per-object logging or
+  extra object iteration is added.
+- barrier_abi_cumulative: counters at Rust mmtk_object_reference_write_pre,
+  mmtk_array_copy_pre, and mmtk_headless_load_weak_reference ABI entries. These are
+  partial call-entry counters; native/inlined fast paths bypassing these functions
+  are excluded. They do not measure barrier CPU time or total barrier activity.
+  Snapshot timestamps describe post-resume reads, not pre-resume pause endpoints.
+  Counters are atomically sampled separately, not one simultaneous global snapshot.
+  Per-pause snapshots plus worker-end snapshot use cumulative values.
+
+RCtotal CPU is the worker CPU delta of pauses labeled kind=1. It is not detailed
+RC subphase attribution and excludes other runtime threads.
+
+Native integrity: inherit v2's successful pre/post artifact hashes in this session;
+validate parent receipt identities and native artifact sizes/mtime before and after
+v3 linking. Native mounts remain read-only. No repeated346MB baseline digest pass.

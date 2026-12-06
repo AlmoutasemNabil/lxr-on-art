@@ -1,0 +1,12 @@
+{
+  "root": "<WORKSPACE>",
+  "source": "<AOSP_ROOT>",
+  "record": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93",
+  "art": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/art",
+  "output": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/build",
+  "container_output": "/src/out/mmtk-headless-v2",
+  "image": "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+  "baseline_record": "<WORKSPACE>/results/lxr-concurrent-7wfxhngl",
+  "baseline_art": "<AOSP_ROOT>/out/lxr-concurrent-7wfxhngl/art",
+  "baseline_output": "<AOSP_ROOT>/out/lxr-concurrent-7wfxhngl/build"
+}

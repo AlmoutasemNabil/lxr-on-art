@@ -1,0 +1,19 @@
+{
+  "scope": "offline_revalidation_only_no_new_ART_runs",
+  "original_results_sha256": {
+    "seed-stress-v7-native": "b7b02d4559cf63c7d3b81c55bafbc5692fb0fc8bef4ee9fcaaf0ae1c309a938c",
+    "seed-remainder-v7-v5-native": "68278c5a3ee639ce3e3ebc385988313c116538ee7a87574c69f4a8b208735e74"
+  },
+  "original_summaries_sha256": {
+    "seed-stress-v7-native": "0b07fc0b4e9ab0afc04c9c58497d00bfb9048f0863846f8ea8d3b4facfe84300",
+    "seed-remainder-v7-v5-native": "542920380f02bdbfab091614210deac8381569de0c4bb4a74040ebd52d63f98a"
+  },
+  "known_original_failures": {
+    "seed-stress-v7-native/0528-weak-jni-conservative-release-none-s7331744187912558326": "AssertionError('gate/native observation ordering')",
+    "seed-remainder-v7-v5-native/0706-cycle-interpreted-release-none-s6583112403117397093": "AssertionError('missing completed Initial/Final pair or Full fallback')"
+  },
+  "validator_sha256": "2a7838da0ba318ecf9fdcfa56d7071d1bb1ea5c3e886c3ec93be35ded141febe",
+  "cycle_validator_sha256": "d1c85ad6b9969ca1e7c0c3cc91c1f03f0d29b6f73e607728c8afb98c107929bd",
+  "hypothesis_protocol": "cycle-endpoint-investigation-v1.json",
+  "started_utc": "2026-11-15T03:42:10.168840+00:00"
+}

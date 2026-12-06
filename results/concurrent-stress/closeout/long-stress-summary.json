@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "scope": "container correctness only",
+  "cycle_definition": "Completed tracing cycles = Final + Full; every such cycle had a nonempty native sanity traversal. RC pauses and Initial pauses are separately reported.",
+  "profiles": [
+    {
+      "profile": "release",
+      "status": "passed",
+      "duration_seconds": 28808.713044829,
+      "seed": 1837649152041,
+      "pass_cycles": 54141,
+      "fail_cycles": 0,
+      "pass_per_1000_cycles": 1000,
+      "fail_per_1000_cycles": 0,
+      "collections": {
+        "RefCount": 216571,
+        "Initial": 50243,
+        "Final": 50243,
+        "Full": 3898
+      },
+      "trigger_reasons": {
+        "allocation_policy_poll": 320955
+      },
+      "concurrent_packets": 2110193,
+      "overlap_packets": 66039,
+      "raw_directory": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/closeout/ungated-reuse-v2-long-release-native",
+      "native_receipt_sha256": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878",
+      "collector_sha256": "2caf45d6c3a79ab5c3f91dbfc1ef674e49230f19b659f83b121c6b135f3b71a7",
+      "dex_sha256": "64e6fe4359b90fb50e1abc259560e1cff5d62e8c716436ae80a6e8d4e0735697",
+      "files": {
+        "stdout.jsonl": "0075785c1e75636144a28e0d289af1b76fa6d86c6cd906a5fb0e13bcb59266cf",
+        "stderr.log": "9bf72e6fb76d028918faef5af28ac336996bc5889cd0b9e4d67c5bfe2c83d3fb"
+      },
+      "endpoint": {
+        "event": "free_running_endpoint",
+        "elapsed_ns": 28808713044829,
+        "ops": 1002477463,
+        "allocations": 2004921291,
+        "allocated_payload_bytes": 2419340459232,
+        "stores": 1089204404,
+        "reads": 375929965,
+        "weak_reads": 187974188,
+        "drops": 563887059,
+        "completed": [
+          216571,
+          50243,
+          50243,
+          3898
+        ],
+        "compiled_prewrites": 15239835
+      }
+    },
+    {
+      "profile": "debug",
+      "status": "passed",
+      "duration_seconds": 7202.025170762,
+      "seed": 835029184671,
+      "pass_cycles": 2939,
+      "fail_cycles": 0,
+      "pass_per_1000_cycles": 1000,
+      "fail_per_1000_cycles": 0,
+      "collections": {
+        "RefCount": 11734,
+        "Initial": 2725,
+        "Final": 2725,
+        "Full": 214
+      },
+      "trigger_reasons": {
+        "allocation_policy_poll": 17398
+      },
+      "concurrent_packets": 114450,
+      "overlap_packets": 3348,
+      "raw_directory": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/closeout/ungated-reuse-v2-long-debug-native",
+      "native_receipt_sha256": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878",
+      "collector_sha256": "a7945e4030ac283ab7a804fe00a45ca0435555cf31e899d77db27b21cd7c419c",
+      "dex_sha256": "64e6fe4359b90fb50e1abc259560e1cff5d62e8c716436ae80a6e8d4e0735697",
+      "files": {
+        "stdout.jsonl": "408a16dad3ab9ff1ef24df288d688a942e0c6f7529c3b8be933ad4c5ad3e750e",
+        "stderr.log": "088ceed90078abc15e3022c206d913768e3213e487cae770109fc5089512699d"
+      },
+      "endpoint": {
+        "event": "free_running_endpoint",
+        "elapsed_ns": 7202025170762,
+        "ops": 54223235,
+        "allocations": 108442927,
+        "allocated_payload_bytes": 130871115808,
+        "stores": 58907014,
+        "reads": 20335345,
+        "weak_reads": 10161544,
+        "drops": 30514269,
+        "completed": [
+          11734,
+          2725,
+          2725,
+          214
+        ],
+        "compiled_prewrites": 825563
+      }
+    }
+  ],
+  "total_pass_cycles": 57080,
+  "total_fail_cycles": 0,
+  "prior_failures": "Three native pilot failures and a malformed-log pilot remain failed in their original records. See CORRECTIONS.md and ledger-closeout-addendum.md.",
+  "limits": "Four mutators per process, one GC worker, nonmoving x86_64 LXR; restricted compiled single/clearSource array stores, other Java interpreted. Seeds reproduce random choices, not operating-system schedules. No performance or exhaustive correctness claim."
+}

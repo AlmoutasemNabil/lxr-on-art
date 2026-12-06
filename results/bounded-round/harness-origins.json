@@ -1,0 +1,22 @@
+{
+  "harness-record/run_stress_case.py": {
+    "origin": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/run_stress_case.py",
+    "sha256": "80979edae9d2f20abf8890337e769acb34f71c124609188f74b1e338064a0e59"
+  },
+  "harness-record/validate_stress_case.py": {
+    "origin": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/validate_stress_case.py",
+    "sha256": "2a7838da0ba318ecf9fdcfa56d7071d1bb1ea5c3e886c3ec93be35ded141febe"
+  },
+  "harness-record/closeout/run_fixture.py": {
+    "origin": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/closeout/run_fixture.py",
+    "sha256": "bd1f9b0464a57ccfe41d037d3c5bd90276b3749835e8307e7ad35710b668a061"
+  },
+  "harness-record/validate_cm_cycle_v6.py": {
+    "origin": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/validate_cm_cycle_v6.py",
+    "sha256": "d1c85ad6b9969ca1e7c0c3cc91c1f03f0d29b6f73e607728c8afb98c107929bd"
+  },
+  "harness-record/cm_reference_validator.py": {
+    "origin": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/cm_reference_validator.py",
+    "sha256": "1658a5cd45ae9b618f12e12d8b34810df7b1f3df2b06440b54cb7eaaf72b7c7a"
+  }
+}

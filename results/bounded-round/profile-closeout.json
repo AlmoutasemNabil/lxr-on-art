@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "diagnostic_attribution_only",
+  "timed_rc_pauses": 136,
+  "processes": 4,
+  "all_pause_cpu_wall_conserved": true,
+  "baseline_checksums_match": true,
+  "ranking": "profile-ranking.json",
+  "findings": "PROFILE-FINDINGS.txt",
+  "profiler_receipt": "collector-profile-release/receipt.json",
+  "candidate_modified": false,
+  "previous_round_modified": false,
+  "builds_or_runs_active": false
+}

@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "cargo_fingerprints": [
+    {
+      "path": "<WORKSPACE>/results/lxr-exploratory-20261120/rust-target-attribution-v5/release/.fingerprint/mmtk-20149f77be8c425a/lib-mmtk.json",
+      "sha256": "0d786adca55708976e52cfb21e6ac23af58a7b92ecd3ca4f5c61c8ea369a4fee",
+      "features": [
+        "eager_sweeping",
+        "immix_non_moving",
+        "lxr_no_evac",
+        "lxr_no_lazy",
+        "lxr_no_mature_evac",
+        "lxr_no_nursery_evac",
+        "measurement_detail",
+        "non_moving_root",
+        "object_pinning",
+        "side_metadata_32bit",
+        "single_worker",
+        "vm_space",
+        "vo_bit"
+      ]
+    },
+    {
+      "path": "<WORKSPACE>/results/lxr-exploratory-20261120/rust-target-attribution-v5/release/.fingerprint/mmtk-art-headless-host-3f497683000477e5/lib-mmtk_art_headless_host.json",
+      "sha256": "70de7022d8a557f652b0750b2a6b437927410a04c18ad7684c4b255f2e1a921d",
+      "features": [
+        "headless_concurrent",
+        "headless_host_trial",
+        "headless_immix_non_moving",
+        "headless_measurement_detail",
+        "headless_metadata_32bit",
+        "headless_no_evac",
+        "headless_vo_bit",
+        "simple_scan_object"
+      ]
+    }
+  ]
+}

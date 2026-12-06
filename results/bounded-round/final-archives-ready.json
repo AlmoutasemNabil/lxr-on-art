@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "source_freeze": "final-metadata-v1-freeze.json",
+  "focused_tests": 10,
+  "receipts": [
+    "<WORKSPACE>/results/lxr-bounded-round-20261123/final-metadata-v1-diagnostic-release-receipt.json",
+    "<WORKSPACE>/results/lxr-bounded-round-20261123/final-metadata-v1-diagnostic-debug-receipt.json",
+    "<WORKSPACE>/results/lxr-bounded-round-20261123/final-metadata-v1-measurement-release-receipt.json"
+  ],
+  "metadata_change_applied": true,
+  "native_cpp_rebuilt": false,
+  "native_linked": false
+}

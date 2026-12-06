@@ -1,0 +1,109 @@
+{
+  "written_utc": "2026-11-19T22:26:05.109272+00:00",
+  "status": "exploratory_check_finished_with_unmet_requirements",
+  "label": "EXPLORATORY / HANDICAPPED / Docker Desktop Linux VM",
+  "authorization": "User authorizes one-day container signal check; does not establish bare-metal performance or supersede production-evaluation prerequisites.",
+  "hypothesis": "On the same container and equal requested heaps, restricted nonmoving one-worker LXR may reduce GC pauses or peak RSS versus stock ART CMC enough to justify further engineering, despite higher mutator/GC CPU cost.",
+  "falsifiers": [
+    "No reproducible pause or RSS advantage against CMC across the measured allocating workloads and both heap ratios.",
+    "Any apparent advantage disappears across fresh processes or comes from unequal work/live set, missing timed GC, failed correctness, wrong collector, or unavailable measurement.",
+    "CMC cannot actually initialize: report CMC unavailable, never substitute CC or call MS a production baseline."
+  ],
+  "design": {
+    "workloads": [
+      "object churn",
+      "linked structure turnover",
+      "bounded cache eviction"
+    ],
+    "heap_ratios": [
+      2,
+      4
+    ],
+    "fresh_processes_per_cell": 10,
+    "collectors": [
+      "restricted LXR",
+      "stock CMC",
+      "stock MS"
+    ],
+    "planned_processes": 180,
+    "minimum_live_heap": "Define and calibrate before measured runs; use one common workload live-set basis across collectors and disclose object/boot-image/metadata accounting. Do not use collector-specific heap minima as equal heaps.",
+    "timing": "Warm-up and initial population outside timing; fixed identical operations inside timing; require at least one actual GC inside every accepted timed sample.",
+    "measurement_build": "sanity off, lxr_audit off; must demonstrate all 48 existing control outcomes or explicitly report why their dependence on audit gates makes this unsatisfied.",
+    "metrics": [
+      "timed wall seconds",
+      "GC CPU / process CPU over timed interval",
+      "GC pause p50/p99/max",
+      "peak RSS (report sampling/window scope)",
+      "RC work",
+      "native root rescan",
+      "FinalMark heap walk",
+      "barrier slow-path calls/cost"
+    ],
+    "rules": [
+      "Serialize measured processes; record randomized cell order and seeds.",
+      "No fake zeros for unsupported metrics; mark unavailable.",
+      "Separate diagnostic attribution runs from measurement runs where hooks affect cost.",
+      "Performance comparison must disclose compilation differences and restricted interpreted code.",
+      "Report per-process values and summarize 10 fresh processes; no extrapolation to Android devices."
+    ]
+  },
+  "present_blockers": [
+    "Production CMC unavailable: kernelCONFIG_USERFAULTFD disabled. Fresh CMC request selectedCMC, fell back toSTWcompaction afteruserfaultfdrejection, thenSIGSEGV(139), no successfulGC.",
+    "Exact48gate-dependent controls cannot run on audit-off measurement artifact;48diagnostic outcomespassed separately."
+  ],
+  "pending_user_input": null,
+  "phase1_evidence": "Earlier completed scoped correctness runs remain historical evidence, not a measurement-build control pass.",
+  "kernel_probe": {
+    "hypothesis": "The existing Docker Linux VM can supply user-mode userfaultfd with SIGBUS and MREMAP_DONTUNMAP needed by the pinned stock CMC source.",
+    "falsifier": "Required syscall or feature unavailable; success does not establish stock ART initialization.",
+    "configurations": [
+      "default Docker seccomp",
+      "seccomp unconfined, no capabilities, no network, read-only filesystem (only if default denied)"
+    ],
+    "scope": "kernel feasibility only; no performance measurement"
+  },
+  "work_completed": [
+    "Recovered and independently recounted checkpoint ledger and older70; classified all7 missing categories.",
+    "Implemented3 bounded allocating workloads; Java8 compilation and18 host functional checks passed,6 invalid-input controls rejected.",
+    "Probed CMC kernel requirements; userfaultfd unavailable, mremap supported."
+  ],
+  "resumed_utc": "2026-11-20T20:30:51.895439+00:00",
+  "authorization_update": "User reconnected project drive and instructed keep going.",
+  "execution_configuration": {
+    "compilation": "all workloads interpreted (-Xint -Xusejit:false) on both collectors, to match the restricted LXR executable subset; no compiler-integration speed claim",
+    "ms_workers": "ParallelGCThreads=0, ConcGCThreads=0 so ART caller-thread GC CPU accounts for all MS collector work",
+    "lxr_workers": 1,
+    "sanity": "compiled out of measurement Rust",
+    "audit": "compiled out of measurement Rust; native per-object audit environment disabled",
+    "diagnostic_controls": "same corrected source, separate audit-on/sanity-off binaries; exact measurement-binary48 remains unmet and will not be relabeled",
+    "heap_calibration": "Estimated live-heap basis: per-object shallow managed graph size rounded to ART8-byte alignment, plus a conservative bootstrap allowance from the maximum empty post-Full charged occupancy across tested runtimes, rounded up to4KiB page precision. Use one common maximum across workloads and collectors; requested heaps2x/4x this estimate. This is not a proven minimum executable heap or mathematical lower bound. Record exact graph bytes, bootstrap allowance and populated charged occupancy separately; retain all capacity failures.",
+    "metrics": "minimal per-pause native clocks and preallocated boundary snapshots; process-lifetime peakRSS labeled; per-worker LXR CPU includes concurrent work",
+    "process_isolation": "Fresh Python and ART processes per sample, two persistent per-collector containers, one active sample at a time. Fresh writable ANDROID_DATA per process. Pooled native smoke passed with matching endpoint checksums and timed GC."
+  },
+  "calibration_amendment_reason": "Before accepted measurements: the native BytesAllocated value includes collector occupancy/fragmentation, so using maximum populated post-Full occupancy as live bytes would conceal that overhead. Exact lower-bound accounting and all capacity failures will be disclosed.",
+  "heap_accounting_caveat": "LXR charges estimated side metadata to its fixed heap budget; stock MS growth-limit checks managed allocation footprint and maps bitmap/card metadata separately. Equal requested -Xmx therefore does not establish equal available object capacity or equal RSS.",
+  "pre_campaign_amendments": [
+    {
+      "time_utc": "2026-11-20T22:16:25.990631+00:00",
+      "change": "Use4KiB page precision for common live estimate and heap flags, instead of rounding the live estimate towholeMiB. Runtime flags use integerKiB; assert exact Runtime.maxMemory match.",
+      "reason": "WholeMiB rounding wouldinflate a roughly4.05MiB live estimate to5MiB (~23%), masking tight-heap failures. No accepted comparison samples have run; retain pilots at10/20MiB as distinct pilot configurations."
+    }
+  ],
+  "calibration_manifest": "campaign-v4/manifest.json",
+  "harness_correction": {
+    "time_utc": "2026-11-20T23:36:27.377433+00:00",
+    "superseded_campaign": "campaign/manifest.json",
+    "reason": "Lazy first PrintStream encoder allocation after warmup caused MS cache2x OOM; previous LXR OOM reasons are not established. Preserve all records; use no previous timings in corrected aggregates.",
+    "change": "benchmark-v4 uses an ASCII byte buffer and digit scratch space initialized before population, direct byte writes, no StringBuilder or Arrays.toString for result emission. Recalibrate all6 collector/workload configurations; exact same operation schedule and seeds.",
+    "regression_hypothesis": "Removing measurement-output allocations allows MS cache at previous2x heap to finish with timedGC, without changing workload endpoint checksums. LXR cache may or may not finish; classify only actual new evidence.",
+    "regression_falsifier": "MS cache still fails in logging/formatting, malformed output, differing workload endpoints, or missing timedGC. Preserve failures and diagnose before restarting full matrix.",
+    "regression_result": {
+      "MS_cache_old2x": "passed,23timedGC",
+      "LXR_cache_old4x": "OOMbeforetimingaftersetup;exactallocationsiteunavailable",
+      "evidence": "v4-calibration-regression.json"
+    }
+  },
+  "completed_utc": "2026-11-21T00:11:09.676222+00:00",
+  "results_report": "EXPLORATORY-RESULTS.md",
+  "results_review": "campaign-v4/report-rendered.json"
+}

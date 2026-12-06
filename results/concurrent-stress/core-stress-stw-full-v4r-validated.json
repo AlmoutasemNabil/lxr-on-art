@@ -1,0 +1,19 @@
+{
+  "run": "core-stress-stw-full-v4r",
+  "profile": "stw",
+  "selector": "plan::lxr::mock_test_lxr_full_references::mock_test_lxr_full_reference_retention_and_native_owners",
+  "expected": 1,
+  "selected": [
+    1
+  ],
+  "results": [
+    [
+      1,
+      0
+    ]
+  ],
+  "names": [
+    "plan::lxr::mock_test_lxr_full_references::mock_test_lxr_full_reference_retention_and_native_owners"
+  ],
+  "valid": true
+}

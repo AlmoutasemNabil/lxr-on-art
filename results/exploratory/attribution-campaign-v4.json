@@ -1,0 +1,92 @@
+{
+  "status": "complete",
+  "started_utc": "2026-11-21T00:07:38.616771+00:00",
+  "scope": "separate instrumented diagnostics, not measurement samples",
+  "seed": 579556872186,
+  "container": "lxr-signal-attribution-fc7b18a05d1142708188f464b415816e",
+  "token": "fc7b18a05d1142708188f464b415816e",
+  "runs": [
+    {
+      "label": "attribution-v5-benchmark-v4-churn-2x",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "attribution-v5-benchmark-v4-churn-4x",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "attribution-v5-benchmark-v4-list-2x",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "attribution-v5-benchmark-v4-list-4x",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "attribution-v5-benchmark-v4-cache-2x",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "attribution-v5-benchmark-v4-cache-4x",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    }
+  ],
+  "creation_command": [
+    "docker",
+    "run",
+    "--detach",
+    "--init",
+    "--pull=never",
+    "--network=none",
+    "--ulimit",
+    "core=0",
+    "--name",
+    "lxr-signal-attribution-fc7b18a05d1142708188f464b415816e",
+    "--label",
+    "androidarc.signal.pool=fc7b18a05d1142708188f464b415816e",
+    "--label",
+    "androidarc.signal.collector=LXR",
+    "--cpuset-cpus",
+    "0,1",
+    "--memory=4g",
+    "--memory-swap=4g",
+    "--tmpfs",
+    "/tmp:rw,exec,size=512m",
+    "--workdir",
+    "/src",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>,dst=/src,readonly",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>/out/lxr-phase1-closeout-v2/art,dst=/src/art,readonly",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build,dst=/src/out/mmtk-headless-v2,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93,dst=/record,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120,dst=/measurement",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/tools,dst=/tools,readonly",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/boot-images-v4/generated/javalib,dst=/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib,readonly",
+    "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+    "sleep",
+    "infinity"
+  ],
+  "creation_result": {
+    "exit_code": 0,
+    "stdout": "4ca652be001e5e11d0a469bfb10d0207974d5898404b13d80afe7fa32fab857d\n",
+    "stderr": ""
+  }
+}

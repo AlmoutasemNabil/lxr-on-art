@@ -1,0 +1,64 @@
+"""Isolated concurrent binding contract, unit, and release build; no ART install."""
+import json
+from pathlib import Path
+import runner as r
+
+O = r.O
+LABEL = 'cm-stage-v3'
+manifest = O / f'rust-source-{LABEL}.json'
+protocol = O / f'rust-protocol-{LABEL}.json'
+receipt = O / f'rust-build-receipt-{LABEL}.json'
+assert not any(p.exists() for p in (manifest, protocol, receipt)), 'versioned CM run already exists'
+assert r.sha(O / "core-cm-source-manifest-v3.json") == "dddea6f3db6a31dd16a9a0d9207e404b5c925208e8b17950bcf36a9b18a9ce80"
+sources = {str(p.relative_to(O)): r.sha(p)
+           for folder in ('core-cm-staging', 'rust-cm-staging')
+           for p in (O / folder).rglob('*') if p.is_file()}
+r.save(protocol, {
+    'label': LABEL, 'isolated': True, 'live_art_untouched': True,
+    'core': '/record/core-cm-staging', 'binding': '/record/rust-cm-staging',
+    'features': ['headless_host_trial', 'headless_concurrent', 'headless_audit'],
+    'default_features': False, 'source_count': len(sources),
+    'target_dirs': ['/record/rust-cm-target-contracts-v2', '/record/rust-cm-target-binding-v2'],
+    'steps': ['contracts', 'binding', 'release'],
+})
+r.save(manifest, sources)
+
+base = ['env',
+        'PATH=/work/experimental/lxr-art/toolchain/rust-1.92.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
+        'CARGO_HOME=/work/experimental/lxr-art/cargo-home',
+        'CARGO_BUILD_JOBS=2', 'CARGO_NET_OFFLINE=true',
+        'CARGO_ENCODED_RUSTFLAGS=-Crelocation-model=pic',
+        'CC=/usr/bin/cc', 'CXX=/usr/bin/c++',
+        'GIT_DIR=/work/experimental/lxr-art/upstream/mmtk-core/.git/worktrees/mmtk-core-lxr-atomic-log',
+        'GIT_WORK_TREE=/record/core-cm-staging']
+manifest_arg = ['--manifest-path', '/record/rust-cm-staging/Cargo.toml', '--locked', '--offline']
+
+def run(step, target, args):
+    r.run(f'rust-{step}-{LABEL}', base + [f'CARGO_TARGET_DIR=/record/{target}',
+                                  'cargo', *args], seconds=1200, rust=True)
+    for name, digest in sources.items():
+        assert r.sha(O / name) == digest, f'source changed during {step}: {name}'
+
+try:
+    run('contracts', 'rust-cm-target-contracts-v2',
+        ['test', *manifest_arg, '--no-default-features',
+         '-p', 'art-headless-mode-check', '-p', 'art-headless-gate-default-check',
+         '--', '--test-threads=1'])
+    run('binding', 'rust-cm-target-binding-v2',
+        ['test', *manifest_arg, '--no-default-features', '-p', 'mmtk-art-headless-host',
+         '--features', 'headless_host_trial,headless_concurrent,headless_audit',
+         '--lib', '--', '--test-threads=1'])
+    run('release', 'rust-cm-target-binding-v2',
+        ['build', *manifest_arg, '--release', '--no-default-features',
+         '-p', 'mmtk-art-headless-host',
+         '--features', 'headless_host_trial,headless_concurrent,headless_audit'])
+    archive = O / 'rust-cm-target-binding-v2/release/libmmtk_art_headless_host.a'
+    assert archive.is_file(), 'CM archive missing'
+    r.save(receipt, {'label': LABEL, 'source_manifest_sha256': r.sha(manifest),
+                     'archive_sha256': r.sha(archive), 'archive_bytes': archive.stat().st_size,
+                     'tests': [f'rust-contracts-{LABEL}', f'rust-binding-{LABEL}'],
+                     'build': f'rust-release-{LABEL}', 'installed': False})
+    print('RUST CM STAGE READY', r.sha(archive), flush=True)
+except BaseException as error:
+    r.failure(f'rust-{LABEL}-driver', repr(error))
+    raise

@@ -1,0 +1,173 @@
+{
+  "completed_kinds": [
+    {
+      "Final": 0,
+      "Full": 0,
+      "Initial": 0,
+      "RefCount": 1
+    },
+    {
+      "Final": 0,
+      "Full": 0,
+      "Initial": 0,
+      "RefCount": 2
+    },
+    {
+      "Final": 0,
+      "Full": 0,
+      "Initial": 0,
+      "RefCount": 3
+    },
+    {
+      "Final": 0,
+      "Full": 0,
+      "Initial": 0,
+      "RefCount": 4
+    },
+    {
+      "Final": 0,
+      "Full": 0,
+      "Initial": 0,
+      "RefCount": 5
+    },
+    {
+      "Final": 0,
+      "Full": 0,
+      "Initial": 0,
+      "RefCount": 6
+    }
+  ],
+  "counts": [
+    {
+      "event": "counts",
+      "final_mark": 0,
+      "fixture": "lxr_rc_bringup",
+      "full": 0,
+      "initial_mark": 0,
+      "pressure_bytes": 292552704,
+      "refcount": 6,
+      "stage": "reference-gap-observed"
+    }
+  ],
+  "open_reference_gap": {
+    "event": "open_reference_gap",
+    "finalizers_run": 0,
+    "phantom_get_null": true,
+    "queue_empty": true,
+    "rc": 6,
+    "soft_get_nonnull": true,
+    "weak_get_nonnull": true
+  },
+  "selected_pauses": [
+    {
+      "emergency": false,
+      "event": "pause_selected",
+      "hint_cycle": false,
+      "hint_emergency": false,
+      "kind": "RefCount",
+      "pause": 1,
+      "user": false
+    },
+    {
+      "emergency": false,
+      "event": "pause_selected",
+      "hint_cycle": false,
+      "hint_emergency": false,
+      "kind": "RefCount",
+      "pause": 2,
+      "user": false
+    },
+    {
+      "emergency": false,
+      "event": "pause_selected",
+      "hint_cycle": false,
+      "hint_emergency": false,
+      "kind": "RefCount",
+      "pause": 3,
+      "user": false
+    },
+    {
+      "emergency": false,
+      "event": "pause_selected",
+      "hint_cycle": false,
+      "hint_emergency": false,
+      "kind": "RefCount",
+      "pause": 4,
+      "user": false
+    },
+    {
+      "emergency": false,
+      "event": "pause_selected",
+      "hint_cycle": false,
+      "hint_emergency": false,
+      "kind": "RefCount",
+      "pause": 5,
+      "user": false
+    },
+    {
+      "emergency": false,
+      "event": "pause_selected",
+      "hint_cycle": false,
+      "hint_emergency": false,
+      "kind": "RefCount",
+      "pause": 6,
+      "user": false
+    }
+  ],
+  "winning_triggers": [
+    {
+      "event": "trigger",
+      "pause": 1,
+      "reason": "allocation_policy_poll",
+      "reserved_pages": 16387,
+      "space": "los",
+      "space_full": false,
+      "total_pages": 16384
+    },
+    {
+      "event": "trigger",
+      "pause": 2,
+      "reason": "allocation_policy_poll",
+      "reserved_pages": 16386,
+      "space": "los",
+      "space_full": false,
+      "total_pages": 16384
+    },
+    {
+      "event": "trigger",
+      "pause": 3,
+      "reason": "allocation_policy_poll",
+      "reserved_pages": 16386,
+      "space": "los",
+      "space_full": false,
+      "total_pages": 16384
+    },
+    {
+      "event": "trigger",
+      "pause": 4,
+      "reason": "allocation_policy_poll",
+      "reserved_pages": 16386,
+      "space": "los",
+      "space_full": false,
+      "total_pages": 16384
+    },
+    {
+      "event": "trigger",
+      "pause": 5,
+      "reason": "allocation_policy_poll",
+      "reserved_pages": 16386,
+      "space": "los",
+      "space_full": false,
+      "total_pages": 16384
+    },
+    {
+      "event": "trigger",
+      "pause": 6,
+      "reason": "allocation_policy_poll",
+      "reserved_pages": 16386,
+      "space": "los",
+      "space_full": false,
+      "total_pages": 16384
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "verified_checkpoint_backup",
+  "scope": "Phase1 scoped correctness checkpoint; GAP-REF-001 open",
+  "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-phase1-stress-v7-final.tar.gz",
+  "archive_sha256": "c7c5be5542d0794068d4c71195a5a3319e420750712cfe420f76d72b9f9d37c9",
+  "archive_bytes": 247451588,
+  "files_verified": 266015,
+  "seed_records": 48000,
+  "combined_audit_sha256": "bba6c9f87fe394e6be20fcc5b37afcdfdc0d5bfc0b849ea35f93e0baea043e8a",
+  "report_sha256": "8c34cd63423c22a1d56dae005802c7dadb69d34e0981c3477e52e83dc153c501",
+  "all_archive_files_verified": true,
+  "raw_hash_source": "completed campaign-combined-audit-v3; every archived member reverified",
+  "packaging_script_sha256": "77fb030d319138b5ac783c33371bce99fdff9a42299eb5ee4a5171868908810f",
+  "completed_utc": "2026-11-15T07:42:43.732113+00:00"
+}

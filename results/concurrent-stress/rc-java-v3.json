@@ -1,0 +1,26 @@
+{
+  "commands": [
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+      "--release",
+      "11",
+      "-Xlint:all",
+      "-d",
+      "<WORKSPACE>/results/lxr-rc-bringup-0ruzd3mb/rc-classes-v3",
+      "<AOSP_ROOT>/out/lxr-rc-bringup-0ruzd3mb/art/tools/headless-java-smoke/RcBringupFixture.java"
+    ],
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+      "-cp",
+      "<USER_HOME><ANDROID_SDK>/sdk/build-tools/36.0.0/lib/d8.jar",
+      "com.android.tools.r8.D8",
+      "--min-api",
+      "28",
+      "--output",
+      "<WORKSPACE>/results/lxr-rc-bringup-0ruzd3mb/rc-dex-v3",
+      "<WORKSPACE>/results/lxr-rc-bringup-0ruzd3mb/rc-classes-v3/RcBringupFixture.class"
+    ]
+  ],
+  "source_sha256": "fabab8b151f38512b39ea51289c4b29196b67883a3a82fe7566610459c65bc4a",
+  "dex_sha256": "e330f9bcab5686403fea84d5e50b87cd066696d3ac3cb3139ff161bf4627a4fe"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "CONTROL-SETUP-SEED113200-FULL",
+  "status": "investigating_fixture",
+  "time_utc": "2026-11-14T21:16:00.368049+00:00",
+  "seed": 113200,
+  "run": "control-first-pair-v1-native/debug-satb-conservative-none",
+  "summary": "Clean controlled case failed before marking: RC1 promotion, RC2 then Full3 with hint_cycle and hint_emergency true. No gate snapshots, no marking mutation ran. Hypothesis: two additional natural RC drains before retained ballast avoid emergency threshold, matching existing cycle setup. Testing Java candidatev4 at same seed; no collector policy changes."
+}

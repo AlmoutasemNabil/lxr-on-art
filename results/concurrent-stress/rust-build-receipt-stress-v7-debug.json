@@ -1,0 +1,43 @@
+{
+  "label": "stress-v7-debug",
+  "profile": "debug",
+  "source_manifest_sha256": "06d7d54a1286afd923b1e07c7ebb93167b30d2313d475f0cdf149cfec3fdeb83",
+  "core_manifest_sha256": "d4b5c327f0c3e04bacf8d52f9ecd97b91699f7b4a5fb159dc9512828a183a546",
+  "archive_path": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/rust-cm-target-debug-v7/debug/libmmtk_art_headless_host.a",
+  "archive_sha256": "5e67e61d8ab850586d223d432ae42ee8074bda26fe67cd2320625a3c107c1c0f",
+  "archive_bytes": 140045012,
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_audit",
+    "headless_sanity"
+  ],
+  "sanity_enabled": true,
+  "debug_no_default_features": true,
+  "build": "rust-sanity-debug-v7",
+  "debug_clean": "rust-sanity-debug-clean-v7",
+  "tests": [
+    "core-cm-test-summary-stress-v7",
+    "core-sanity-focused-v7",
+    "core-sanity-clean-mutant-v7",
+    "rust-test-receipt-stress-v7"
+  ],
+  "test_counts": {
+    "core_selected": 12,
+    "core_audit_sanity": 2,
+    "contracts": 20,
+    "binding_concurrent_sanity": 55,
+    "binding_stopped_gate": 1
+  },
+  "exported_audit_symbols": [
+    "mmtk_headless_audit_arm_scan_gate",
+    "mmtk_headless_audit_scan_gate_state",
+    "mmtk_headless_audit_release_scan_gate",
+    "mmtk_headless_audit_target_status",
+    "mmtk_headless_audit_enter_compiled_store",
+    "mmtk_headless_audit_leave_compiled_store",
+    "mmtk_headless_audit_is_stress_target"
+  ],
+  "installed": false,
+  "source_snapshot": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/stress-v7-source-snapshot"
+}

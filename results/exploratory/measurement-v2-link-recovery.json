@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "phase": "link_recovered_after_host_timeout",
+  "docker_wait_exit_code": 0,
+  "collector_receipt": "<WORKSPACE>/results/lxr-exploratory-20261120/collector-measurement-v2-release/receipt.json",
+  "collector_receipt_sha256": "43e7005212d5ada6fae4c2ee793420285ae6ead2b015f89d3f1a50be21b2e202",
+  "collector_sha256": "56d221860a568e82aa829f5825b571605869e44b04fead5ab7c2b0ce279f9c1f",
+  "original_build_receipt": "<WORKSPACE>/results/lxr-exploratory-20261120/measurement-v2-build.json",
+  "original_timeout_preserved": true,
+  "verified_ns": 1795207864738978000
+}

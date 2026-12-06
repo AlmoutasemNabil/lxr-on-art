@@ -1,0 +1,290 @@
+{
+  "verified_date": "2026-12-06",
+  "scope": "Primary-source related work for a restricted LXR/ART integration and correctness case study, with negative exploratory performance; not an algorithm novelty review.",
+  "entries": [
+    {
+      "key": "zhao2022lxr",
+      "title": "Low-Latency, High-Throughput Garbage Collection",
+      "authors": [
+        "Wenyu Zhao",
+        "Stephen M. Blackburn",
+        "Kathryn S. McKinley"
+      ],
+      "year": 2022,
+      "url": "https://www.steveblackburn.org/pubs/papers/lxr-pldi-2022.pdf",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "published algorithm paper, PLDI 2022",
+      "supporting_claims": [
+        "LXR combines deferred/coalescing reference counting, Immix storage, occasional concurrent SATB tracing, lazy decrements and selective copying.",
+        "Implementation and performance evaluation are in OpenJDK; published results are not ART results."
+      ],
+      "short_excerpt": "Occasional concurrent tracing identifies cyclic garbage.",
+      "relation_to_our_case": "Algorithmic foundation, not our contribution. A nonmoving, one-worker ART restriction does not reproduce the published algorithm configuration or substantiate general LXR claims.",
+      "doi": "10.1145/3519939.3523440",
+      "locations": [
+        "abstract",
+        "sections 3.2\u20133.4",
+        "evaluation"
+      ]
+    },
+    {
+      "key": "lxr2022artifact",
+      "title": "[PLDI\u201922 Artifact] #132 Low-Latency, High-Throughput Garbage Collection",
+      "authors": [
+        "Wenyu Zhao",
+        "Stephen M. Blackburn",
+        "Kathryn S. McKinley"
+      ],
+      "year": 2022,
+      "url": "https://zenodo.org/records/6501899",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "archived research software artifact",
+      "supporting_claims": [
+        "Version v5 published April 29, 2022 archives mmtk-core and mmtk-openjdk source packages."
+      ],
+      "short_excerpt": "Artifact for PLDI 2022 paper: Low-Latency, High-Throughput Garbage Collection",
+      "relation_to_our_case": "Establishes reusable implementation provenance; archive existence is distinct from our integration correctness or performance.",
+      "doi": "10.5281/zenodo.6501899"
+    },
+    {
+      "key": "sareen_mmtk_art",
+      "title": "MMTk ART Binding",
+      "authors": [
+        "k-sareen and repository contributors"
+      ],
+      "year": null,
+      "url": "https://github.com/k-sareen/mmtk-art",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "primary repository and self-reported capability",
+      "supporting_claims": [
+        "README describes an existing MMTk binding for ART with separate ART and MMTk forks.",
+        "Supported plans listed: NoGC, SemiSpace, Immix, StickyImmix, GenImmix, GenCopy.",
+        "README reports headless x86_64/aarch64 builds and AOSP boot on Cuttlefish and an arm64 device; does not list LXR."
+      ],
+      "short_excerpt": "This repository allows MMTk to work with the Android Runtime (ART).",
+      "relation_to_our_case": "Direct preceding integration. Cite and acknowledge dependence. It rules out presenting MMTk-on-ART integration itself as new; missing LXR from README does not prove no LXR branch or prior project.",
+      "year_note": "Undated living repository; do not invent publication year."
+    },
+    {
+      "key": "sareen2026energy",
+      "title": "Reclaiming Energy: Quantifying the Energy Overheads of Garbage Collection on Mobile Devices",
+      "authors": [
+        "Kunal Sareen",
+        "Stephen M. Blackburn"
+      ],
+      "year": 2026,
+      "url": "https://www.steveblackburn.org/pubs/papers/artenergy-ispass-2026.pdf",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "published paper, ISPASS 2026",
+      "supporting_claims": [
+        "Uses an ART fork based on 451cfcf9d09515ef60d76bd8551fc68c6e3bf621 and MMTk 0.30.0 with PGO.",
+        "Evaluates MMTk Immix and SemiSpace versus ART CC and CMC on Android applications and Java workloads.",
+        "Discusses heap-size accounting differences and AOT/JIT controls; LXR is not named in the opened full text."
+      ],
+      "short_excerpt": "We use version 0.30.0 of MMTk.",
+      "relation_to_our_case": "Closest verified published MMTk/ART evaluation. Physical devices, real applications, controlled compilation and energy evaluation are much stronger/different evidence than our interpreted Docker-VM exploratory measurements.",
+      "doi": "10.1109/ISPASS69572.2026.00058",
+      "locations": [
+        "section IV, methodology",
+        "section IV-E, collectors"
+      ]
+    },
+    {
+      "key": "sareen2024mobile",
+      "title": "Memory Management on Mobile Devices",
+      "authors": [
+        "Kunal Sareen",
+        "Stephen M. Blackburn",
+        "Sara S. Hamouda",
+        "Lokesh Gidra"
+      ],
+      "year": 2024,
+      "url": "https://www.steveblackburn.org/pubs/papers/android-ismm-2024.pdf",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "published paper, ISMM 2024",
+      "supporting_claims": [
+        "Studies ART memory management with mobile-specific evaluation methodology and benchmarks.",
+        "Identifies CC and CMC as production collectors as of Android 14 QPR1; explains mobile multi-tenancy and measurement challenges."
+      ],
+      "short_excerpt": "The performance of mobile devices directly affects billions of people worldwide.",
+      "relation_to_our_case": "Prior ART evaluation methodology. Use to justify modest external-validity claims; our synthetic VM workloads cannot stand in for device/app latency or energy.",
+      "doi": "10.1145/3652024.3665510"
+    },
+    {
+      "key": "zhao2025productization",
+      "title": "Advancing Performance via a Systematic Application of Research and Industrial Best Practice",
+      "authors": [
+        "Wenyu Zhao",
+        "Stephen M. Blackburn",
+        "Kathryn S. McKinley",
+        "Man Cao",
+        "Sara S. Hamouda"
+      ],
+      "year": 2025,
+      "url": "https://www.steveblackburn.org/pubs/papers/prod-oopsla-2025.pdf",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "published experience paper, OOPSLA 2025",
+      "supporting_claims": [
+        "Documents translating LXR into an industrial OpenJDK workload and lessons about research/production evaluation.",
+        "The paper explicitly states that the collector is not yet in production; successful benchmark adaptation is not evidence of deployment."
+      ],
+      "short_excerpt": "Key to our success was a new process that dovetails best practice research methodology with industrial processes",
+      "relation_to_our_case": "Precedent for an integration/experience paper; reports adaptation to industrial workload requirements and explicitly says the collector was not yet in production. Its performance evidence must not be borrowed for our restricted negative case.",
+      "doi": "10.1145/3764118"
+    },
+    {
+      "key": "blackburn2008immix",
+      "title": "Immix: A Mark-Region Garbage Collector with Space Efficiency, Fast Collection, and Mutator Performance",
+      "authors": [
+        "Stephen M. Blackburn",
+        "Kathryn S. McKinley"
+      ],
+      "year": 2008,
+      "url": "https://www.steveblackburn.org/pubs/papers/immix-pldi-2008.pdf",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "published algorithm paper, PLDI 2008",
+      "supporting_claims": [
+        "Defines the mark-region heap organization underlying LXR."
+      ],
+      "short_excerpt": "Immix: A Mark-Region Garbage Collector",
+      "relation_to_our_case": "Background for block/line reuse and fragmentation; storage policy is inherited rather than a new collector design.",
+      "doi": "10.1145/1375581.1375586"
+    },
+    {
+      "key": "aosp_gc_debug",
+      "title": "Debug ART garbage collection",
+      "authors": [
+        "Android Open Source Project"
+      ],
+      "year": null,
+      "url": "https://source.android.com/docs/core/runtime/gc-debug",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "official living documentation",
+      "supporting_claims": [
+        "Documents heap<ROOT_HOME> verification and diagnosing GC correctness/performance.",
+        "Overview describes CC/CMS and is incomplete for modern CMC history; do not infer current default from this page alone."
+      ],
+      "short_excerpt": "Heap verification is probably the most useful GC option for debugging GC-related errors or heap corruption.",
+      "relation_to_our_case": "Supports verification practice and distinction between pause statistics and other performance metrics. Baseline must be named from the exact tested build.",
+      "year_note": "Undated living documentation."
+    },
+    {
+      "key": "aosp_collector_types",
+      "title": "ART runtime/gc/collector_type.h",
+      "authors": [
+        "Android Open Source Project contributors"
+      ],
+      "year": null,
+      "url": "https://android.googlesource.com/platform/art/+/master/runtime/gc/collector_type.h",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "official source file",
+      "supporting_claims": [
+        "Opened page resolves to refs/heads/main, blob 4267a7763c8757784cf5898af978ef7d85f2e2e9.",
+        "Includes CMC and conditional build-time default selection."
+      ],
+      "short_excerpt": "Concurrent mark-compact.",
+      "relation_to_our_case": "Avoid obsolete statement that CC is universally the current default. Source existence is not a benchmark comparison or a claim about our tested revision.",
+      "year_note": "Living source; blob recorded for audit."
+    },
+    {
+      "key": "mmtk_porting_nogc",
+      "title": "Starting a Port: NoGC",
+      "authors": [
+        "MMTk contributors"
+      ],
+      "year": null,
+      "url": "https://docs.mmtk.io/portingguide/howto/nogc.html",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "official porting documentation",
+      "supporting_claims": [
+        "Describes runtime-specific integration work, including ART inflated-lock deflation before boot-image writing."
+      ],
+      "short_excerpt": "there is no real magic bullet here.",
+      "relation_to_our_case": "Prior documented ART integration pitfalls; our native-owner/reference exposure failures fit runtime-specific binding obligations rather than algorithm novelty.",
+      "year_note": "Undated living documentation."
+    },
+    {
+      "key": "mmtk_status",
+      "title": "MMTk Features and Status",
+      "authors": [
+        "MMTk contributors"
+      ],
+      "year": null,
+      "url": "https://www.mmtk.io/status",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "official living project status",
+      "supporting_claims": [
+        "States that LXR has merged into master while some OpenJDK-specific optimizations remain in forks.",
+        "Each binding supports a subset of core plans."
+      ],
+      "short_excerpt": "Each VM binding supports a subset of collectors",
+      "relation_to_our_case": "Core LXR availability does not establish LXR support in ART; repository capability must be checked separately.",
+      "year_note": "Status as opened 2026-12-06; temporally unstable."
+    },
+    {
+      "key": "levanoni2001rc",
+      "title": "An On-the-Fly Reference Counting Garbage Collector for Java",
+      "authors": [
+        "Yossi Levanoni",
+        "Erez Petrank"
+      ],
+      "year": 2001,
+      "url": "https://csaws.cs.technion.ac.il/~erez/Papers/refcount-oopsla.pdf",
+      "verified_date": "2026-12-06",
+      "verification": "Opened primary page or author-hosted full text with web tool",
+      "source_kind": "author-hosted published paper, OOPSLA 2001",
+      "supporting_claims": [
+        "Earlier reference-counting algorithm with a write barrier avoiding synchronized operations; LXR cites it for coalescing."
+      ],
+      "short_excerpt": "An on-the-fly Reference Counting Garbage Collector for Java",
+      "relation_to_our_case": "Algorithmic lineage for coalescing; our binding does not invent coalescing reference counting.",
+      "doi": "10.1145/504282.504309",
+      "verification_note": "Primary PDF opened; text extraction is partly garbled, with metadata/abstract also visible in search. No detailed proof claims extracted."
+    }
+  ],
+  "search_coverage": {
+    "queries": [
+      "LXR garbage collector ART MMTk thesis",
+      "mmtk-art",
+      "LXR Android Runtime",
+      "MMTk ART thesis",
+      "Kunal Sareen garbage thesis Android",
+      "LXR ART garbage collection Android",
+      "LXR ART thesis collector"
+    ],
+    "primary_sources_examined": [
+      "Original LXR paper/artifact",
+      "k-sareen/mmtk-art README",
+      "MMTk official status and porting documentation",
+      "Sareen et al. ISMM 2024",
+      "Sareen and Blackburn ISPASS 2026",
+      "LXR productization OOPSLA 2025",
+      "AOSP GC documentation/source",
+      "Immix PLDI 2008"
+    ],
+    "findings": [
+      "Existing MMTk-on-ART repository and published 2026 evaluation verified.",
+      "No specific LXR-on-ART paper or thesis was verified during this bounded search. This is not evidence that none exists, and must not support a first/novel claim.",
+      "No dissertation directly implementing LXR on ART was verified. Search results included unrelated LXR acronyms and older theses outside this scope."
+    ],
+    "caveats": [
+      "Public indexed web and accessible primary pages only; no exhaustive citation database, private branches, unindexed theses or historical branch audit.",
+      "Mutable repository READMEs/status are capability descriptions, not independently reproduced results.",
+      "Yuasa 1990 DOI and publisher page appeared in search and LXR bibliography, but opening failed; retain as a bibliographic lead, not verified full-text evidence.",
+      "DOI opens for some ACM pages failed; author-hosted full texts were opened instead.",
+      "The 2001 coalescing RC PDF extraction is partly garbled.",
+      "No broad ARC claim, production readiness claim, or absence-based novelty claim is supported."
+    ]
+  }
+}

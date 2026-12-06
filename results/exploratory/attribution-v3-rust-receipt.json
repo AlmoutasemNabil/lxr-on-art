@@ -1,0 +1,14 @@
+{
+  "profile": "release",
+  "archive_path": "<WORKSPACE>/results/lxr-exploratory-20261120/rust-target-attribution-v3/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "2144d13d71d2aa696bdb615141417165b23efed5b131bf3e4a80e02b8d760a32",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent",
+    "headless_measurement_detail"
+  ],
+  "sanity_enabled": false,
+  "audit_enabled": false,
+  "source_manifest_sha256": "c061391bef8d697c4fad622568878d6c4321d78ef1f83d94adeab2307099294a",
+  "source_manifest": "<WORKSPACE>/results/lxr-exploratory-20261120/attribution-v3-sources.json"
+}

@@ -1,0 +1,774 @@
+{
+  "generated_utc": "2026-11-16T21:50:19.378191+00:00",
+  "accepted_cutoff": 22240,
+  "physical_rows_at_capture": 22367,
+  "non_control_closeout_rows": 39,
+  "excluded_closeout_control_rows": 88,
+  "category_status_counts": [
+    {
+      "category": "agent_execution",
+      "status": "covered_by_root_and_second_reviewer",
+      "rows": 1
+    },
+    {
+      "category": "collector_correctness",
+      "status": "fixed_scoped_long_stress_passed",
+      "rows": 9
+    },
+    {
+      "category": "collector_correctness",
+      "status": "investigating",
+      "rows": 1
+    },
+    {
+      "category": "collector_correctness",
+      "status": "open",
+      "rows": 1
+    },
+    {
+      "category": "design_limitation",
+      "status": "documented_design_limitation",
+      "rows": 1
+    },
+    {
+      "category": "execution",
+      "status": "open",
+      "rows": 5
+    },
+    {
+      "category": "native_build",
+      "status": "fixed_build_passed",
+      "rows": 2
+    },
+    {
+      "category": "native_build",
+      "status": "fixed_pending_rebuild",
+      "rows": 1
+    },
+    {
+      "category": "native_build",
+      "status": "open",
+      "rows": 1
+    },
+    {
+      "category": "native_collector_correctness",
+      "status": "fix_prepared_unvalidated",
+      "rows": 1
+    },
+    {
+      "category": "reference_policy",
+      "status": "documented_design_limitation",
+      "rows": 1
+    },
+    {
+      "category": "regression",
+      "status": "open",
+      "rows": 1
+    },
+    {
+      "category": "report_generation",
+      "status": "fixed_report_only",
+      "rows": 1
+    },
+    {
+      "category": "report_generation",
+      "status": "fixed_rerun",
+      "rows": 1
+    },
+    {
+      "category": "runner_configuration",
+      "status": "fixed_native_rerun_passed",
+      "rows": 2
+    },
+    {
+      "category": "soft_before_oom",
+      "status": "open",
+      "rows": 1
+    },
+    {
+      "category": "test_harness",
+      "status": "fixed_native_rerun_passed",
+      "rows": 1
+    },
+    {
+      "category": "test_instrumentation",
+      "status": "fixed_pending_rebuild",
+      "rows": 1
+    },
+    {
+      "category": "test_instrumentation",
+      "status": "fixed_rerun_passed",
+      "rows": 3
+    },
+    {
+      "category": "ungated_stress",
+      "status": "open",
+      "rows": 4
+    }
+  ],
+  "rows": [
+    {
+      "ledger_row": 22241,
+      "record": {
+        "id": "GAP-REF-001",
+        "category": "reference_policy",
+        "status": "documented_design_limitation",
+        "time_utc": "2026-11-16T11:54:55.064097+00:00",
+        "summary": "User accepted tracing-time reference processing as the design: referents retained through RC pauses until tracing reference closure (Final/Full). No RC-time processing implementation planned. Soft-before-OOM pressure test is the remaining required safety check. This does not retroactively change historical run outcomes.",
+        "evidence": "closeout/protocol.json"
+      }
+    },
+    {
+      "ledger_row": 22242,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-soft-debug-v1",
+        "category": "soft_before_oom",
+        "status": "open",
+        "seed": 1,
+        "profile": "debug",
+        "run": "closeout/soft-debug-v1-native",
+        "summary": "AssertionError(('native fixture exited', 1))",
+        "time_utc": "2026-11-16T12:01:47.296640+00:00"
+      }
+    },
+    {
+      "ledger_row": 22243,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-soft-debug-v1",
+        "category": "execution",
+        "status": "open",
+        "summary": "RuntimeError('container exit 1')",
+        "run": "closeout/soft-debug-v1",
+        "time_utc": "2026-11-16T12:01:47.458800+00:00"
+      }
+    },
+    {
+      "ledger_row": 22244,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-soft-debug-v1",
+        "category": "runner_configuration",
+        "status": "fixed_native_rerun_passed",
+        "summary": "Soft fixture launch erroneously combined Xint with JIT enabled without the restricted compiler gate. VM rejected options before executing Java. Soft case now disables JIT; same build-v1 soft-debug-v2 passed. Native binaries unchanged.",
+        "evidence": "closeout/soft-debug-v2-native/run.json",
+        "time_utc": "2026-11-16T12:03:30.979154+00:00"
+      }
+    },
+    {
+      "ledger_row": 22245,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-soft-debug-v1",
+        "category": "runner_configuration",
+        "status": "fixed_native_rerun_passed",
+        "summary": "Soft fixture launch erroneously combined Xint with JIT enabled without the restricted compiler gate. VM rejected options before executing Java. Soft case now disables JIT; same build-v1 soft-debug-v2 passed. Native binaries unchanged.",
+        "evidence": "closeout/soft-debug-v2-native/run.json",
+        "time_utc": "2026-11-16T12:03:30.979781+00:00"
+      }
+    },
+    {
+      "ledger_row": 22246,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-debug-pilot-v1",
+        "category": "ungated_stress",
+        "status": "open",
+        "seed": 835029184671,
+        "profile": "debug",
+        "run": "closeout/free-debug-pilot-v1-native",
+        "summary": "AssertionError(('native fixture exited', 134))",
+        "time_utc": "2026-11-16T12:05:05.717190+00:00"
+      }
+    },
+    {
+      "ledger_row": 22247,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-debug-pilot-v1",
+        "category": "execution",
+        "status": "open",
+        "summary": "RuntimeError('container exit 1')",
+        "run": "closeout/free-debug-pilot-v1",
+        "time_utc": "2026-11-16T12:05:05.923807+00:00"
+      }
+    },
+    {
+      "ledger_row": 22248,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-debug-pilot-v1-r2",
+        "category": "ungated_stress",
+        "status": "open",
+        "seed": 835029184671,
+        "profile": "debug",
+        "run": "closeout/free-debug-pilot-v1-r2-native",
+        "summary": "AssertionError(('native fixture exited', 134))",
+        "time_utc": "2026-11-16T12:08:05.840059+00:00"
+      }
+    },
+    {
+      "ledger_row": 22249,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-debug-pilot-v1-r2",
+        "category": "execution",
+        "status": "open",
+        "summary": "RuntimeError('container exit 1')",
+        "run": "closeout/free-debug-pilot-v1-r2",
+        "time_utc": "2026-11-16T12:08:06.025161+00:00"
+      }
+    },
+    {
+      "ledger_row": 22250,
+      "record": {
+        "id": "CLOSEOUT-KEPT-REFERENT-LEASE",
+        "category": "native_collector_correctness",
+        "status": "fix_prepared_unvalidated",
+        "summary": "Source review found Final/Full removes referent RC leases while DiscoverHeadlessReference skips already-marked values. Kept weak referents can reach RC zero after tracing. Two ungated debug runs failed after third Final, once at Reference.get and once at RefreshNative. Prepared queue-based balanced retention correction; native build and tests pending.",
+        "evidence": "closeout/retained-reference-fix-v1.patch",
+        "time_utc": "2026-11-16T12:17:21.232298+00:00"
+      }
+    },
+    {
+      "ledger_row": 22251,
+      "record": {
+        "id": "CLOSEOUT-AGENT-REVIEW-001",
+        "category": "agent_execution",
+        "status": "covered_by_root_and_second_reviewer",
+        "summary": "One helper turn was refused by its provider as possible cybersecurity risk while reviewing ordinary Java GC correctness. No source changes from that turn. Root and another small reviewer completed the code review.",
+        "time_utc": "2026-11-16T12:17:21.234964+00:00"
+      }
+    },
+    {
+      "ledger_row": 22252,
+      "record": {
+        "id": "CLOSEOUT-CONTROLS-V1",
+        "category": "regression",
+        "status": "open",
+        "summary": "AssertionError('regression controls failed')",
+        "time_utc": "2026-11-16T12:43:39.580637+00:00"
+      }
+    },
+    {
+      "ledger_row": 22275,
+      "record": {
+        "id": "CLOSEOUT-SYSTEM-WEAK-LEASE",
+        "category": "collector_correctness",
+        "status": "open",
+        "summary": "Source review: Final/Full replaces deferred system weak counts with empty; SystemWeakVisitor preserves marked values without a new counted lease. Same premature retirement mechanism as kept Java referents; no standalone observed crash attributed uniquely to this path.",
+        "time_utc": "2026-11-16T12:52:31.906871+00:00"
+      }
+    },
+    {
+      "ledger_row": 22276,
+      "record": {
+        "id": "CLOSEOUT-CONTROLS-V1",
+        "category": "test_harness",
+        "status": "fixed_native_rerun_passed",
+        "summary": "Missing driver_sha256 context field fixed; reference-fix-controls-v2 completed all 48 cases (26 clean, 22 expected omissions).",
+        "evidence": "closeout/reference-fix-controls-v2/summary.json",
+        "time_utc": "2026-11-16T12:53:49.711611+00:00"
+      }
+    },
+    {
+      "ledger_row": 22277,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-FIX-BUILD-V1",
+        "category": "native_build",
+        "status": "open",
+        "summary": "AssertionError('native build failed')",
+        "time_utc": "2026-11-16T12:59:12.630642+00:00"
+      }
+    },
+    {
+      "ledger_row": 22278,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-FIX-BUILD-V2",
+        "category": "native_build",
+        "status": "fixed_pending_rebuild",
+        "summary": "First v2 build rejected missing mutator-lock annotation in new IsMarkedVisitor. Added shared-lock requirement plus runtime exclusive-lock assertion; old build log, driver and patch preserved in closeout/native-fix-v2-attempt1.",
+        "time_utc": "2026-11-16T13:00:32.602791+00:00"
+      }
+    },
+    {
+      "ledger_row": 22279,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-FIX-BUILD-V2",
+        "category": "native_build",
+        "status": "fixed_build_passed",
+        "summary": "Mutator-lock annotation and exclusive-lock assertion fixed; corrected native-fix-v2 build completed successfully. Runtime validation follows.",
+        "evidence": "closeout/native-fix-v2-build.json",
+        "time_utc": "2026-11-16T13:03:57.408431+00:00"
+      }
+    },
+    {
+      "ledger_row": 22285,
+      "record": {
+        "id": "GAP-REF-001",
+        "category": "design_limitation",
+        "status": "documented_design_limitation",
+        "summary": "RC defers reference processing to Final/Full. Requested single soft-before-OOME fixture passed both corrected native v2 debug/release profiles; no RC-time reference processing added.",
+        "evidence": "closeout/reference-design-limitation.md",
+        "time_utc": "2026-11-16T13:05:14.084613+00:00"
+      }
+    },
+    {
+      "ledger_row": 22293,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-debug-fix-v2-pilot",
+        "category": "ungated_stress",
+        "status": "open",
+        "seed": 835029184671,
+        "profile": "debug",
+        "run": "closeout/free-debug-fix-v2-pilot-native",
+        "summary": "AssertionError(('native fixture exited', 134))",
+        "time_utc": "2026-11-16T13:06:21.757142+00:00"
+      }
+    },
+    {
+      "ledger_row": 22295,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-debug-fix-v2-pilot",
+        "category": "execution",
+        "status": "open",
+        "summary": "RuntimeError('container exit 1')",
+        "run": "closeout/free-debug-fix-v2-pilot",
+        "time_utc": "2026-11-16T13:06:21.965559+00:00"
+      }
+    },
+    {
+      "ledger_row": 22305,
+      "record": {
+        "id": "CLOSEOUT-ALLOCATOR-VO-REUSE",
+        "category": "collector_correctness",
+        "status": "investigating",
+        "summary": "Native v2 debug ungated pilot aborted around75s: VO bit already set for address0x2428070 during post_alloc after Initial26. Prior completed counts RC123 Initial26 Final25 Full2. Could be stale identity metadata or live-range reuse; root cause not yet established.",
+        "seed": 835029184671,
+        "evidence": "closeout/allocator-failure-excerpt.log",
+        "time_utc": "2026-11-16T13:11:31.441143+00:00"
+      }
+    },
+    {
+      "ledger_row": 22328,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-release-reuse-v1-pilot",
+        "category": "ungated_stress",
+        "status": "open",
+        "seed": 1837649152041,
+        "profile": "release",
+        "run": "closeout/free-release-reuse-v1-pilot-native",
+        "summary": "JSONDecodeError(\"Expecting ',' delimiter: line 1 column 49 (char 48)\")",
+        "time_utc": "2026-11-16T13:23:55.527761+00:00"
+      }
+    },
+    {
+      "ledger_row": 22329,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-release-reuse-v1-pilot",
+        "category": "execution",
+        "status": "open",
+        "summary": "RuntimeError('container exit 1')",
+        "run": "closeout/free-release-reuse-v1-pilot",
+        "time_utc": "2026-11-16T13:23:55.730058+00:00"
+      }
+    },
+    {
+      "ledger_row": 22330,
+      "record": {
+        "id": "CLOSEOUT-REUSE-LOG-INTERLEAVING",
+        "category": "test_instrumentation",
+        "status": "fixed_pending_rebuild",
+        "summary": "Release reuse-v1 pilot native endpoint passed but eprintln stale-range diagnostic interleaved with concurrent log; unchanged checker rejected malformed JSON. Use existing atomic Line.emit logging; preserve failed run and rerun, no validator relaxation.",
+        "evidence": "closeout/reuse-logging-correction.md",
+        "time_utc": "2026-11-16T13:26:36.942071+00:00"
+      }
+    },
+    {
+      "ledger_row": 22353,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-FIX-BUILD-V1",
+        "category": "native_build",
+        "status": "fixed_build_passed",
+        "summary": "This original failure row inherited the literal V1 ID from the build driver, but the failed build was native fix v2 attempt1 (missing lock annotation). v1 build succeeded. v2 rebuild passed; raw failed attempt is preserved.",
+        "evidence": "closeout/native-fix-v2-attempt1/native-fix-v2-build.log",
+        "time_utc": "2026-11-16T13:41:38.809933+00:00"
+      }
+    },
+    {
+      "ledger_row": 22354,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-release-reuse-v1-pilot",
+        "category": "test_instrumentation",
+        "status": "fixed_rerun_passed",
+        "summary": "The old run remains failed due to malformed concurrent diagnostic logging. Core reuse v2 emits complete buffered records; unchanged checker accepted both rerun pilots and48 existing controls. Long-duration validation now running.",
+        "evidence": "closeout/reuse-logging-correction.md",
+        "time_utc": "2026-11-16T13:41:38.810304+00:00"
+      }
+    },
+    {
+      "ledger_row": 22355,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-release-reuse-v1-pilot",
+        "category": "test_instrumentation",
+        "status": "fixed_rerun_passed",
+        "summary": "The old run remains failed due to malformed concurrent diagnostic logging. Core reuse v2 emits complete buffered records; unchanged checker accepted both rerun pilots and48 existing controls. Long-duration validation now running.",
+        "evidence": "closeout/reuse-logging-correction.md",
+        "time_utc": "2026-11-16T13:41:38.810322+00:00"
+      }
+    },
+    {
+      "ledger_row": 22356,
+      "record": {
+        "id": "CLOSEOUT-REUSE-LOG-INTERLEAVING",
+        "category": "test_instrumentation",
+        "status": "fixed_rerun_passed",
+        "summary": "The old run remains failed due to malformed concurrent diagnostic logging. Core reuse v2 emits complete buffered records; unchanged checker accepted both rerun pilots and48 existing controls. Long-duration validation now running.",
+        "evidence": "closeout/reuse-logging-correction.md",
+        "time_utc": "2026-11-16T13:41:38.810332+00:00"
+      }
+    },
+    {
+      "ledger_row": 22357,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-debug-pilot-v1",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    {
+      "ledger_row": 22358,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-debug-pilot-v1",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    {
+      "ledger_row": 22359,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-debug-pilot-v1-r2",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    {
+      "ledger_row": 22360,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-debug-pilot-v1-r2",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    {
+      "ledger_row": 22361,
+      "record": {
+        "id": "CLOSEOUT-KEPT-REFERENT-LEASE",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    {
+      "ledger_row": 22362,
+      "record": {
+        "id": "CLOSEOUT-SYSTEM-WEAK-LEASE",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    {
+      "ledger_row": 22363,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-debug-fix-v2-pilot",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    {
+      "ledger_row": 22364,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-debug-fix-v2-pilot",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    {
+      "ledger_row": 22365,
+      "record": {
+        "id": "CLOSEOUT-ALLOCATOR-VO-REUSE",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    {
+      "ledger_row": 22366,
+      "record": {
+        "id": "CLOSEOUT-REPORT-ADDENDUM-CWD",
+        "category": "report_generation",
+        "status": "fixed_rerun",
+        "summary": "Close-out reports were written successfully; following addendum command used a relative path from the wrong working directory and did not run. Reinvoked by absolute path. No native results changed.",
+        "time_utc": "2026-11-16T21:39:48.771171+00:00"
+      }
+    },
+    {
+      "ledger_row": 22367,
+      "record": {
+        "id": "CLOSEOUT-REPORT-STALE-STATUS",
+        "category": "report_generation",
+        "status": "fixed_report_only",
+        "time_utc": "2026-11-16T21:50:18.880303+00:00",
+        "summary": "Final report review found inherited feature-matrix status/scope still called GAP-REF-001 open and ACTIVE-STATE retained an old debug-only progress note. Updated to scoped Phase1 closure, documented reference limitation and Phase2 target requirement. CORRECTIONS long-run prerequisite paragraph updated after both runs passed. Original native logs/outcomes unchanged."
+      }
+    }
+  ],
+  "latest_per_id": {
+    "GAP-REF-001": {
+      "ledger_row": 22285,
+      "record": {
+        "id": "GAP-REF-001",
+        "category": "design_limitation",
+        "status": "documented_design_limitation",
+        "summary": "RC defers reference processing to Final/Full. Requested single soft-before-OOME fixture passed both corrected native v2 debug/release profiles; no RC-time reference processing added.",
+        "evidence": "closeout/reference-design-limitation.md",
+        "time_utc": "2026-11-16T13:05:14.084613+00:00"
+      }
+    },
+    "CLOSEOUT-NATIVE-soft-debug-v1": {
+      "ledger_row": 22244,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-soft-debug-v1",
+        "category": "runner_configuration",
+        "status": "fixed_native_rerun_passed",
+        "summary": "Soft fixture launch erroneously combined Xint with JIT enabled without the restricted compiler gate. VM rejected options before executing Java. Soft case now disables JIT; same build-v1 soft-debug-v2 passed. Native binaries unchanged.",
+        "evidence": "closeout/soft-debug-v2-native/run.json",
+        "time_utc": "2026-11-16T12:03:30.979154+00:00"
+      }
+    },
+    "CLOSEOUT-LAUNCH-soft-debug-v1": {
+      "ledger_row": 22245,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-soft-debug-v1",
+        "category": "runner_configuration",
+        "status": "fixed_native_rerun_passed",
+        "summary": "Soft fixture launch erroneously combined Xint with JIT enabled without the restricted compiler gate. VM rejected options before executing Java. Soft case now disables JIT; same build-v1 soft-debug-v2 passed. Native binaries unchanged.",
+        "evidence": "closeout/soft-debug-v2-native/run.json",
+        "time_utc": "2026-11-16T12:03:30.979781+00:00"
+      }
+    },
+    "CLOSEOUT-NATIVE-free-debug-pilot-v1": {
+      "ledger_row": 22357,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-debug-pilot-v1",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    "CLOSEOUT-LAUNCH-free-debug-pilot-v1": {
+      "ledger_row": 22358,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-debug-pilot-v1",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    "CLOSEOUT-NATIVE-free-debug-pilot-v1-r2": {
+      "ledger_row": 22359,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-debug-pilot-v1-r2",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    "CLOSEOUT-LAUNCH-free-debug-pilot-v1-r2": {
+      "ledger_row": 22360,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-debug-pilot-v1-r2",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    "CLOSEOUT-KEPT-REFERENT-LEASE": {
+      "ledger_row": 22361,
+      "record": {
+        "id": "CLOSEOUT-KEPT-REFERENT-LEASE",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    "CLOSEOUT-AGENT-REVIEW-001": {
+      "ledger_row": 22251,
+      "record": {
+        "id": "CLOSEOUT-AGENT-REVIEW-001",
+        "category": "agent_execution",
+        "status": "covered_by_root_and_second_reviewer",
+        "summary": "One helper turn was refused by its provider as possible cybersecurity risk while reviewing ordinary Java GC correctness. No source changes from that turn. Root and another small reviewer completed the code review.",
+        "time_utc": "2026-11-16T12:17:21.234964+00:00"
+      }
+    },
+    "CLOSEOUT-CONTROLS-V1": {
+      "ledger_row": 22276,
+      "record": {
+        "id": "CLOSEOUT-CONTROLS-V1",
+        "category": "test_harness",
+        "status": "fixed_native_rerun_passed",
+        "summary": "Missing driver_sha256 context field fixed; reference-fix-controls-v2 completed all 48 cases (26 clean, 22 expected omissions).",
+        "evidence": "closeout/reference-fix-controls-v2/summary.json",
+        "time_utc": "2026-11-16T12:53:49.711611+00:00"
+      }
+    },
+    "CLOSEOUT-SYSTEM-WEAK-LEASE": {
+      "ledger_row": 22362,
+      "record": {
+        "id": "CLOSEOUT-SYSTEM-WEAK-LEASE",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    "CLOSEOUT-NATIVE-FIX-BUILD-V1": {
+      "ledger_row": 22353,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-FIX-BUILD-V1",
+        "category": "native_build",
+        "status": "fixed_build_passed",
+        "summary": "This original failure row inherited the literal V1 ID from the build driver, but the failed build was native fix v2 attempt1 (missing lock annotation). v1 build succeeded. v2 rebuild passed; raw failed attempt is preserved.",
+        "evidence": "closeout/native-fix-v2-attempt1/native-fix-v2-build.log",
+        "time_utc": "2026-11-16T13:41:38.809933+00:00"
+      }
+    },
+    "CLOSEOUT-NATIVE-FIX-BUILD-V2": {
+      "ledger_row": 22279,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-FIX-BUILD-V2",
+        "category": "native_build",
+        "status": "fixed_build_passed",
+        "summary": "Mutator-lock annotation and exclusive-lock assertion fixed; corrected native-fix-v2 build completed successfully. Runtime validation follows.",
+        "evidence": "closeout/native-fix-v2-build.json",
+        "time_utc": "2026-11-16T13:03:57.408431+00:00"
+      }
+    },
+    "CLOSEOUT-NATIVE-free-debug-fix-v2-pilot": {
+      "ledger_row": 22363,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-debug-fix-v2-pilot",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    "CLOSEOUT-LAUNCH-free-debug-fix-v2-pilot": {
+      "ledger_row": 22364,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-debug-fix-v2-pilot",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    "CLOSEOUT-ALLOCATOR-VO-REUSE": {
+      "ledger_row": 22365,
+      "record": {
+        "id": "CLOSEOUT-ALLOCATOR-VO-REUSE",
+        "category": "collector_correctness",
+        "status": "fixed_scoped_long_stress_passed",
+        "summary": "Original failure/source finding remains preserved. Corrected native reference v2 + core reuse v2 passed both required long runs (8h release,2h debug), all48 existing control outcomes and soft-before-OOME in both profiles. Validation is limited to the documented one-worker nonmoving configuration.",
+        "evidence": "closeout/LONG-STRESS.md",
+        "time_utc": "2026-11-16T21:39:20.637655+00:00"
+      }
+    },
+    "CLOSEOUT-NATIVE-free-release-reuse-v1-pilot": {
+      "ledger_row": 22354,
+      "record": {
+        "id": "CLOSEOUT-NATIVE-free-release-reuse-v1-pilot",
+        "category": "test_instrumentation",
+        "status": "fixed_rerun_passed",
+        "summary": "The old run remains failed due to malformed concurrent diagnostic logging. Core reuse v2 emits complete buffered records; unchanged checker accepted both rerun pilots and48 existing controls. Long-duration validation now running.",
+        "evidence": "closeout/reuse-logging-correction.md",
+        "time_utc": "2026-11-16T13:41:38.810304+00:00"
+      }
+    },
+    "CLOSEOUT-LAUNCH-free-release-reuse-v1-pilot": {
+      "ledger_row": 22355,
+      "record": {
+        "id": "CLOSEOUT-LAUNCH-free-release-reuse-v1-pilot",
+        "category": "test_instrumentation",
+        "status": "fixed_rerun_passed",
+        "summary": "The old run remains failed due to malformed concurrent diagnostic logging. Core reuse v2 emits complete buffered records; unchanged checker accepted both rerun pilots and48 existing controls. Long-duration validation now running.",
+        "evidence": "closeout/reuse-logging-correction.md",
+        "time_utc": "2026-11-16T13:41:38.810322+00:00"
+      }
+    },
+    "CLOSEOUT-REUSE-LOG-INTERLEAVING": {
+      "ledger_row": 22356,
+      "record": {
+        "id": "CLOSEOUT-REUSE-LOG-INTERLEAVING",
+        "category": "test_instrumentation",
+        "status": "fixed_rerun_passed",
+        "summary": "The old run remains failed due to malformed concurrent diagnostic logging. Core reuse v2 emits complete buffered records; unchanged checker accepted both rerun pilots and48 existing controls. Long-duration validation now running.",
+        "evidence": "closeout/reuse-logging-correction.md",
+        "time_utc": "2026-11-16T13:41:38.810332+00:00"
+      }
+    },
+    "CLOSEOUT-REPORT-ADDENDUM-CWD": {
+      "ledger_row": 22366,
+      "record": {
+        "id": "CLOSEOUT-REPORT-ADDENDUM-CWD",
+        "category": "report_generation",
+        "status": "fixed_rerun",
+        "summary": "Close-out reports were written successfully; following addendum command used a relative path from the wrong working directory and did not run. Reinvoked by absolute path. No native results changed.",
+        "time_utc": "2026-11-16T21:39:48.771171+00:00"
+      }
+    },
+    "CLOSEOUT-REPORT-STALE-STATUS": {
+      "ledger_row": 22367,
+      "record": {
+        "id": "CLOSEOUT-REPORT-STALE-STATUS",
+        "category": "report_generation",
+        "status": "fixed_report_only",
+        "time_utc": "2026-11-16T21:50:18.880303+00:00",
+        "summary": "Final report review found inherited feature-matrix status/scope still called GAP-REF-001 open and ACTIVE-STATE retained an old debug-only progress note. Updated to scoped Phase1 closure, documented reference limitation and Phase2 target requirement. CORRECTIONS long-run prerequisite paragraph updated after both runs passed. Original native logs/outcomes unchanged."
+      }
+    }
+  }
+}

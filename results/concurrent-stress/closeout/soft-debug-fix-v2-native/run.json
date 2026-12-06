@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "case": "soft",
+  "profile": "debug",
+  "seconds_requested": 120,
+  "seed": 1,
+  "started_utc": "2026-11-16T13:04:07.363603+00:00",
+  "argv": [
+    "bash",
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/art",
+    "--64",
+    "--no-compile",
+    "--debug",
+    "--invoke-with",
+    "/record/collector-profiles-stress-v7/debug/launch.sh",
+    "-Xbootclasspath:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Xbootclasspath-locations:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Ximage:/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/boot.art",
+    "-Xint",
+    "-Xusejit:false",
+    "-Xjitthreshold:65535",
+    "-Xgc:MS",
+    "-XX:BackgroundGC=MS",
+    "-Xms64m",
+    "-Xmx64m",
+    "-XX:MMTkHostTrial",
+    "-cp",
+    "/record/dex/classes.dex",
+    "SoftBeforeOom",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so"
+  ],
+  "environment": {
+    "ART_ARC_PROCESS_GUARD": "fork-token",
+    "ART_LXR_COLLECTION_LOG": "1",
+    "ART_LXR_CONCURRENT_AUDIT": "1",
+    "ART_LXR_AUDIT_MUTATION": "none"
+  },
+  "collector_sha256": "c157fa00a19656ee20a5b74d647385c9e58520c6dab6ee93c01fdef6490860b1",
+  "native_receipt_sha256": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878",
+  "native_receipt": "/record/closeout/native-fix-v2-receipt.json",
+  "dex_sha256": "64e6fe4359b90fb50e1abc259560e1cff5d62e8c716436ae80a6e8d4e0735697",
+  "runner_sha256": "344a8b386180943cb8f9d18faee02aaadd0ef4a66e28c21a1b089b5c555ff830",
+  "pid": 9,
+  "exit_code": 0,
+  "process_elapsed_seconds": 10.012471485009883,
+  "native": {
+    "completed_collections": {
+      "RefCount": 2,
+      "Initial": 0,
+      "Final": 0,
+      "Full": 6
+    },
+    "nonempty_sanity_cycles": 6,
+    "concurrent_packets": 0,
+    "packets_overlapping_mutator_progress": 0,
+    "trigger_reasons": {
+      "allocation_policy_poll": 8
+    },
+    "resolved_libraries": [
+      "/record/collector-profiles-stress-v7/debug/libmmtk_art_headless_host.so"
+    ]
+  },
+  "endpoint": {
+    "event": "soft_oom_endpoint",
+    "caught": true,
+    "uncleared_at_first_oom": 0,
+    "retained_allocations": 1655,
+    "rc": 2,
+    "initial": 0,
+    "final": 0,
+    "full": 5
+  },
+  "files": {
+    "stdout.jsonl": "c0232164f6062634fa926f19d64226b3942e55d021e01d44a0182ae08081eab3",
+    "stderr.log": "47abd7a8ac454593d0b51ad8a9fc0bc82e4d817bc59b9ecfd64f70dc8f425f80"
+  },
+  "ended_utc": "2026-11-16T13:04:21.945243+00:00"
+}

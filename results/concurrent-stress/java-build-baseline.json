@@ -1,0 +1,31 @@
+{
+  "commands": [
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+      "--release",
+      "11",
+      "-Xlint:all",
+      "-d",
+      "<WORKSPACE>/results/compiled-ownership-4w9edv64/classes-v4",
+      "<AOSP_ROOT>/out/compiled-ownership-4w9edv64/art/tools/headless-java-smoke/CompiledOwnershipFixture.java"
+    ],
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+      "-cp",
+      "<USER_HOME><ANDROID_SDK>/sdk/build-tools/36.0.0/lib/d8.jar",
+      "com.android.tools.r8.D8",
+      "--min-api",
+      "28",
+      "--output",
+      "<WORKSPACE>/results/compiled-ownership-4w9edv64/dex-v4",
+      "<WORKSPACE>/results/compiled-ownership-4w9edv64/classes-v4/CompiledOwnershipFixture.class"
+    ]
+  ],
+  "source_sha256": "8680513c39c55ed0ff40fb32484043d85e3064cec9acc995e239972df159f626",
+  "dex_sha256": "e213bb87810855d0e230a601593c3753228586796145eabd2cb20722ab0738ae",
+  "dex_checksum": 1415390966,
+  "root_stress": true,
+  "shared_store_contention": true,
+  "real_image_array": true,
+  "benchmark_fixture_aging_collections": 2
+}

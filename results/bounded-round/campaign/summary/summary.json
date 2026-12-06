@@ -1,0 +1,1631 @@
+{
+  "schema": 1,
+  "expected_samples": 120,
+  "counts": {
+    "passed": 110,
+    "failed": 10,
+    "missing": 0,
+    "invalid": 0,
+    "incomplete": 0
+  },
+  "warnings": [
+    "Exploratory container measurements only; these summaries do not establish a collector performance claim.",
+    "RSS is the median process high-water reading through the end-of-timing snapshot, including startup/warmup; not timed-window-only peak or full-process shutdown RSS.",
+    "GC CPU share is the median of per-run GC CPU / process CPU ratios; pause percentiles pool individual pauses, not run percentiles.",
+    "Some cells lack complete paired evidence. Do not infer relative timing or RSS for those cells; restrict comparisons to complete checksum-matched cells and this exploratory configuration."
+  ],
+  "cells": [
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "heap_mib": 8.234375,
+      "collector": "LXR",
+      "expected": 10,
+      "passed": 0,
+      "failed": 10,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {
+        "oom": 10
+      },
+      "metrics": {
+        "wall_seconds": {
+          "n": 0,
+          "missing_passed": 0,
+          "median": null,
+          "min": null,
+          "max": null
+        },
+        "process_cpu_seconds": {
+          "n": 0,
+          "missing_passed": 0,
+          "median": null
+        },
+        "gc_cpu_share": {
+          "n": 0,
+          "missing_passed": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "missing_passed": 0,
+          "median": null
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 0,
+        "missing_passed_runs": 0,
+        "count": 0,
+        "p50_ns": null,
+        "p99_ns": null,
+        "max_ns": null
+      },
+      "gc_kind_counts": null,
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 0,
+      "rss_scopes": [],
+      "issues": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "heap_mib": 8.234375,
+      "collector": "MS",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 9.5806797115,
+          "min": 9.239713006,
+          "max": 10.250774514
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 9.553323016
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.008243427188259812
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 45730.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 220,
+        "p50_ns": 2310000,
+        "p99_ns": 3555000,
+        "max_ns": 4567000
+      },
+      "gc_kind_counts": {
+        "Alloc mark sweep": 110,
+        "Alloc sticky mark sweep": 110
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "heap_mib": 16.46875,
+      "collector": "LXR",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 10.486841616500001,
+          "min": 10.188741573,
+          "max": 10.913124367
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 10.498247192000001
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.053338049559277345
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 67062.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 100,
+        "p50_ns": 48636705,
+        "p99_ns": 105972689,
+        "max_ns": 107007599
+      },
+      "gc_kind_counts": {
+        "LXR kind=1": 80,
+        "LXR kind=2": 10,
+        "LXR kind=3": 10
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "heap_mib": 16.46875,
+      "collector": "MS",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 9.280225176,
+          "min": 9.097990961,
+          "max": 9.663105468
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 9.2775598875
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.0032960416650009237
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 55328.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 50,
+        "p50_ns": 2380000,
+        "p99_ns": 3350000,
+        "max_ns": 3350000
+      },
+      "gc_kind_counts": {
+        "Alloc mark sweep": 30,
+        "Alloc sticky mark sweep": 20
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "heap_mib": 8.234375,
+      "collector": "LXR",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 17.9180757625,
+          "min": 17.327579699,
+          "max": 19.765867568
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 17.91694655
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.09670139652841096
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 58146.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 458,
+        "p50_ns": 37957359,
+        "p99_ns": 55924226,
+        "max_ns": 100727896
+      },
+      "gc_kind_counts": {
+        "LXR kind=1": 450,
+        "LXR kind=2": 4,
+        "LXR kind=3": 4
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "heap_mib": 8.234375,
+      "collector": "MS",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 14.9504483025,
+          "min": 14.786021228,
+          "max": 15.526890757
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 14.888812665
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.008559010087737146
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 45580.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 540,
+        "p50_ns": 1642000,
+        "p99_ns": 2203000,
+        "max_ns": 3533000
+      },
+      "gc_kind_counts": {
+        "Alloc mark sweep": 270,
+        "Alloc sticky mark sweep": 270
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "heap_mib": 16.46875,
+      "collector": "LXR",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 16.319710585,
+          "min": 16.220643129,
+          "max": 17.347681305
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 16.327377345
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.037707820916309046
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 66612.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 130,
+        "p50_ns": 41924970,
+        "p99_ns": 104032725,
+        "max_ns": 111156270
+      },
+      "gc_kind_counts": {
+        "LXR kind=1": 110,
+        "LXR kind=2": 10,
+        "LXR kind=3": 10
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "heap_mib": 16.46875,
+      "collector": "MS",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 14.726295187000002,
+          "min": 14.509644261,
+          "max": 15.238764668
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 14.710350821
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.0037205513396572874
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 56050.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 110,
+        "p50_ns": 1451000,
+        "p99_ns": 2444000,
+        "max_ns": 2480000
+      },
+      "gc_kind_counts": {
+        "Alloc mark sweep": 60,
+        "Alloc sticky mark sweep": 50
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "heap_mib": 8.234375,
+      "collector": "LXR",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 18.3793252515,
+          "min": 17.99249258,
+          "max": 19.264199522
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 18.382098763000002
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.10358346941800221
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 56692.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 461,
+        "p50_ns": 38789988,
+        "p99_ns": 107560565,
+        "max_ns": 126318155
+      },
+      "gc_kind_counts": {
+        "LXR kind=1": 427,
+        "LXR kind=2": 17,
+        "LXR kind=3": 17
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "heap_mib": 8.234375,
+      "collector": "MS",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 15.341456245,
+          "min": 14.894145047,
+          "max": 15.783395684
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 15.283966865
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.007110874152008704
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 45602.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 500,
+        "p50_ns": 1330000,
+        "p99_ns": 1880000,
+        "max_ns": 2041000
+      },
+      "gc_kind_counts": {
+        "Alloc mark sweep": 250,
+        "Alloc sticky mark sweep": 250
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "heap_mib": 16.46875,
+      "collector": "LXR",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 16.736485416,
+          "min": 16.551007711,
+          "max": 18.200871292
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 16.7362120365
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.0349474358642733
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 64428.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 120,
+        "p50_ns": 43114184,
+        "p99_ns": 108666590,
+        "max_ns": 110559082
+      },
+      "gc_kind_counts": {
+        "LXR kind=1": 100,
+        "LXR kind=2": 10,
+        "LXR kind=3": 10
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "heap_mib": 16.46875,
+      "collector": "MS",
+      "expected": 10,
+      "passed": 10,
+      "failed": 0,
+      "missing": 0,
+      "invalid": 0,
+      "incomplete": 0,
+      "failure_categories": {},
+      "metrics": {
+        "wall_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 15.1019182135,
+          "min": 14.749775382,
+          "max": 15.371456748
+        },
+        "process_cpu_seconds": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 15.088150934000002
+        },
+        "gc_cpu_share": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 0.003505974518502792
+        },
+        "peak_rss_kib": {
+          "n": 10,
+          "missing_passed": 0,
+          "median": 56128.0
+        }
+      },
+      "pauses": {
+        "scope": "individual pauses pooled across passed runs in this cell; runs with more pauses have more weight",
+        "quantile_method": "nearest_rank",
+        "contributing_runs": 10,
+        "missing_passed_runs": 0,
+        "count": 113,
+        "p50_ns": 1345000,
+        "p99_ns": 1644000,
+        "max_ns": 2067000
+      },
+      "gc_kind_counts": {
+        "Alloc mark sweep": 60,
+        "Alloc sticky mark sweep": 53
+      },
+      "gc_kind_scope": "LXR pause-phase records by numeric kind; stock GC log lines between native window markers (not necessarily one pause per GC)",
+      "gc_kind_contributing_runs": 10,
+      "rss_scopes": [
+        "process_lifetime_high_water"
+      ],
+      "issues": []
+    }
+  ],
+  "checksum_comparisons": [
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "status": "incomplete",
+      "seeds": [
+        579556872186
+      ],
+      "checksums": {
+        "MS": 8582223257238940118
+      },
+      "reasons": [
+        "LXR: failed or missing endpoint checksum"
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "status": "incomplete",
+      "seeds": [
+        305692840302
+      ],
+      "checksums": {
+        "MS": 1266173951623161456
+      },
+      "reasons": [
+        "LXR: failed or missing endpoint checksum"
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "status": "incomplete",
+      "seeds": [
+        869080318629
+      ],
+      "checksums": {
+        "MS": 5902400643988153005
+      },
+      "reasons": [
+        "LXR: failed or missing endpoint checksum"
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "status": "incomplete",
+      "seeds": [
+        92810588978
+      ],
+      "checksums": {
+        "MS": -5085275997056272738
+      },
+      "reasons": [
+        "LXR: failed or missing endpoint checksum"
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "status": "incomplete",
+      "seeds": [
+        78759004949
+      ],
+      "checksums": {
+        "MS": -6537692473448268829
+      },
+      "reasons": [
+        "LXR: failed or missing endpoint checksum"
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "status": "incomplete",
+      "seeds": [
+        1052284322934
+      ],
+      "checksums": {
+        "MS": 7993339119910484089
+      },
+      "reasons": [
+        "LXR: failed or missing endpoint checksum"
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "status": "incomplete",
+      "seeds": [
+        176869697417
+      ],
+      "checksums": {
+        "MS": -4512812415184636004
+      },
+      "reasons": [
+        "LXR: failed or missing endpoint checksum"
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "status": "incomplete",
+      "seeds": [
+        383805055321
+      ],
+      "checksums": {
+        "MS": -7134294520977510081
+      },
+      "reasons": [
+        "LXR: failed or missing endpoint checksum"
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "status": "incomplete",
+      "seeds": [
+        181121751415
+      ],
+      "checksums": {
+        "MS": 637328392196914251
+      },
+      "reasons": [
+        "LXR: failed or missing endpoint checksum"
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "status": "incomplete",
+      "seeds": [
+        401988367592
+      ],
+      "checksums": {
+        "MS": -218944104382865490
+      },
+      "reasons": [
+        "LXR: failed or missing endpoint checksum"
+      ]
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "status": "matched",
+      "seeds": [
+        579556872186
+      ],
+      "checksums": {
+        "LXR": 8582223257238940118,
+        "MS": 8582223257238940118
+      },
+      "reasons": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "status": "matched",
+      "seeds": [
+        305692840302
+      ],
+      "checksums": {
+        "LXR": 1266173951623161456,
+        "MS": 1266173951623161456
+      },
+      "reasons": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "status": "matched",
+      "seeds": [
+        869080318629
+      ],
+      "checksums": {
+        "LXR": 5902400643988153005,
+        "MS": 5902400643988153005
+      },
+      "reasons": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "status": "matched",
+      "seeds": [
+        92810588978
+      ],
+      "checksums": {
+        "LXR": -5085275997056272738,
+        "MS": -5085275997056272738
+      },
+      "reasons": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "status": "matched",
+      "seeds": [
+        78759004949
+      ],
+      "checksums": {
+        "LXR": -6537692473448268829,
+        "MS": -6537692473448268829
+      },
+      "reasons": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "status": "matched",
+      "seeds": [
+        1052284322934
+      ],
+      "checksums": {
+        "LXR": 7993339119910484089,
+        "MS": 7993339119910484089
+      },
+      "reasons": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "status": "matched",
+      "seeds": [
+        176869697417
+      ],
+      "checksums": {
+        "LXR": -4512812415184636004,
+        "MS": -4512812415184636004
+      },
+      "reasons": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "status": "matched",
+      "seeds": [
+        383805055321
+      ],
+      "checksums": {
+        "LXR": -7134294520977510081,
+        "MS": -7134294520977510081
+      },
+      "reasons": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "status": "matched",
+      "seeds": [
+        181121751415
+      ],
+      "checksums": {
+        "LXR": 637328392196914251,
+        "MS": 637328392196914251
+      },
+      "reasons": []
+    },
+    {
+      "workload": "cache",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "status": "matched",
+      "seeds": [
+        401988367592
+      ],
+      "checksums": {
+        "LXR": -218944104382865490,
+        "MS": -218944104382865490
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "status": "matched",
+      "seeds": [
+        579556872186
+      ],
+      "checksums": {
+        "LXR": -5805445524564554976,
+        "MS": -5805445524564554976
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "status": "matched",
+      "seeds": [
+        305692840302
+      ],
+      "checksums": {
+        "LXR": -2147582839027515360,
+        "MS": -2147582839027515360
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "status": "matched",
+      "seeds": [
+        869080318629
+      ],
+      "checksums": {
+        "LXR": -1835003506734156216,
+        "MS": -1835003506734156216
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "status": "matched",
+      "seeds": [
+        92810588978
+      ],
+      "checksums": {
+        "LXR": 5907388247147862456,
+        "MS": 5907388247147862456
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "status": "matched",
+      "seeds": [
+        78759004949
+      ],
+      "checksums": {
+        "LXR": -8913747741624255632,
+        "MS": -8913747741624255632
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "status": "matched",
+      "seeds": [
+        1052284322934
+      ],
+      "checksums": {
+        "LXR": -1979656378045858176,
+        "MS": -1979656378045858176
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "status": "matched",
+      "seeds": [
+        176869697417
+      ],
+      "checksums": {
+        "LXR": -1549171038943748704,
+        "MS": -1549171038943748704
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "status": "matched",
+      "seeds": [
+        383805055321
+      ],
+      "checksums": {
+        "LXR": -5966117698558162816,
+        "MS": -5966117698558162816
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "status": "matched",
+      "seeds": [
+        181121751415
+      ],
+      "checksums": {
+        "LXR": 4277564222632888592,
+        "MS": 4277564222632888592
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "status": "matched",
+      "seeds": [
+        401988367592
+      ],
+      "checksums": {
+        "LXR": 4741105004100315216,
+        "MS": 4741105004100315216
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "status": "matched",
+      "seeds": [
+        579556872186
+      ],
+      "checksums": {
+        "LXR": -5805445524564554976,
+        "MS": -5805445524564554976
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "status": "matched",
+      "seeds": [
+        305692840302
+      ],
+      "checksums": {
+        "LXR": -2147582839027515360,
+        "MS": -2147582839027515360
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "status": "matched",
+      "seeds": [
+        869080318629
+      ],
+      "checksums": {
+        "LXR": -1835003506734156216,
+        "MS": -1835003506734156216
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "status": "matched",
+      "seeds": [
+        92810588978
+      ],
+      "checksums": {
+        "LXR": 5907388247147862456,
+        "MS": 5907388247147862456
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "status": "matched",
+      "seeds": [
+        78759004949
+      ],
+      "checksums": {
+        "LXR": -8913747741624255632,
+        "MS": -8913747741624255632
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "status": "matched",
+      "seeds": [
+        1052284322934
+      ],
+      "checksums": {
+        "LXR": -1979656378045858176,
+        "MS": -1979656378045858176
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "status": "matched",
+      "seeds": [
+        176869697417
+      ],
+      "checksums": {
+        "LXR": -1549171038943748704,
+        "MS": -1549171038943748704
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "status": "matched",
+      "seeds": [
+        383805055321
+      ],
+      "checksums": {
+        "LXR": -5966117698558162816,
+        "MS": -5966117698558162816
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "status": "matched",
+      "seeds": [
+        181121751415
+      ],
+      "checksums": {
+        "LXR": 4277564222632888592,
+        "MS": 4277564222632888592
+      },
+      "reasons": []
+    },
+    {
+      "workload": "churn",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "status": "matched",
+      "seeds": [
+        401988367592
+      ],
+      "checksums": {
+        "LXR": 4741105004100315216,
+        "MS": 4741105004100315216
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 0,
+      "status": "matched",
+      "seeds": [
+        579556872186
+      ],
+      "checksums": {
+        "LXR": -2213156901684999392,
+        "MS": -2213156901684999392
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 1,
+      "status": "matched",
+      "seeds": [
+        305692840302
+      ],
+      "checksums": {
+        "LXR": 8802080226878545952,
+        "MS": 8802080226878545952
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 2,
+      "status": "matched",
+      "seeds": [
+        869080318629
+      ],
+      "checksums": {
+        "LXR": 187043775292724808,
+        "MS": 187043775292724808
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 3,
+      "status": "matched",
+      "seeds": [
+        92810588978
+      ],
+      "checksums": {
+        "LXR": -4518320798340056648,
+        "MS": -4518320798340056648
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 4,
+      "status": "matched",
+      "seeds": [
+        78759004949
+      ],
+      "checksums": {
+        "LXR": 1822073785596484464,
+        "MS": 1822073785596484464
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 5,
+      "status": "matched",
+      "seeds": [
+        1052284322934
+      ],
+      "checksums": {
+        "LXR": 6814217016613019264,
+        "MS": 6814217016613019264
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 6,
+      "status": "matched",
+      "seeds": [
+        176869697417
+      ],
+      "checksums": {
+        "LXR": -4751411514874569312,
+        "MS": -4751411514874569312
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 7,
+      "status": "matched",
+      "seeds": [
+        383805055321
+      ],
+      "checksums": {
+        "LXR": -5344269390019663744,
+        "MS": -5344269390019663744
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 8,
+      "status": "matched",
+      "seeds": [
+        181121751415
+      ],
+      "checksums": {
+        "LXR": -1902005854881060592,
+        "MS": -1902005854881060592
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 2,
+      "replicate": 9,
+      "status": "matched",
+      "seeds": [
+        401988367592
+      ],
+      "checksums": {
+        "LXR": -3988819897732224944,
+        "MS": -3988819897732224944
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 0,
+      "status": "matched",
+      "seeds": [
+        579556872186
+      ],
+      "checksums": {
+        "LXR": -2213156901684999392,
+        "MS": -2213156901684999392
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 1,
+      "status": "matched",
+      "seeds": [
+        305692840302
+      ],
+      "checksums": {
+        "LXR": 8802080226878545952,
+        "MS": 8802080226878545952
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 2,
+      "status": "matched",
+      "seeds": [
+        869080318629
+      ],
+      "checksums": {
+        "LXR": 187043775292724808,
+        "MS": 187043775292724808
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 3,
+      "status": "matched",
+      "seeds": [
+        92810588978
+      ],
+      "checksums": {
+        "LXR": -4518320798340056648,
+        "MS": -4518320798340056648
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 4,
+      "status": "matched",
+      "seeds": [
+        78759004949
+      ],
+      "checksums": {
+        "LXR": 1822073785596484464,
+        "MS": 1822073785596484464
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 5,
+      "status": "matched",
+      "seeds": [
+        1052284322934
+      ],
+      "checksums": {
+        "LXR": 6814217016613019264,
+        "MS": 6814217016613019264
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 6,
+      "status": "matched",
+      "seeds": [
+        176869697417
+      ],
+      "checksums": {
+        "LXR": -4751411514874569312,
+        "MS": -4751411514874569312
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 7,
+      "status": "matched",
+      "seeds": [
+        383805055321
+      ],
+      "checksums": {
+        "LXR": -5344269390019663744,
+        "MS": -5344269390019663744
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 8,
+      "status": "matched",
+      "seeds": [
+        181121751415
+      ],
+      "checksums": {
+        "LXR": -1902005854881060592,
+        "MS": -1902005854881060592
+      },
+      "reasons": []
+    },
+    {
+      "workload": "list",
+      "heap_ratio": 4,
+      "replicate": 9,
+      "status": "matched",
+      "seeds": [
+        401988367592
+      ],
+      "checksums": {
+        "LXR": -3988819897732224944,
+        "MS": -3988819897732224944
+      },
+      "reasons": []
+    }
+  ],
+  "failures_and_missing": [
+    {
+      "label": "bounded-round-lxr-cache-2x-r00",
+      "state": "failed",
+      "category": "oom",
+      "error": "AssertionError('ART process failed')",
+      "issues": []
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r01",
+      "state": "failed",
+      "category": "oom",
+      "error": "AssertionError('ART process failed')",
+      "issues": []
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r02",
+      "state": "failed",
+      "category": "oom",
+      "error": "AssertionError('ART process failed')",
+      "issues": []
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r03",
+      "state": "failed",
+      "category": "oom",
+      "error": "AssertionError('ART process failed')",
+      "issues": []
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r04",
+      "state": "failed",
+      "category": "oom",
+      "error": "AssertionError('ART process failed')",
+      "issues": []
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r05",
+      "state": "failed",
+      "category": "oom",
+      "error": "AssertionError('ART process failed')",
+      "issues": []
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r06",
+      "state": "failed",
+      "category": "oom",
+      "error": "AssertionError('ART process failed')",
+      "issues": []
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r07",
+      "state": "failed",
+      "category": "oom",
+      "error": "AssertionError('ART process failed')",
+      "issues": []
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r08",
+      "state": "failed",
+      "category": "oom",
+      "error": "AssertionError('ART process failed')",
+      "issues": []
+    },
+    {
+      "label": "bounded-round-lxr-cache-2x-r09",
+      "state": "failed",
+      "category": "oom",
+      "error": "AssertionError('ART process failed')",
+      "issues": []
+    }
+  ],
+  "manifest_path": "<WORKSPACE>/results/lxr-bounded-round-20261123/campaign/manifest.json",
+  "runs_dir": "<WORKSPACE>/results/lxr-bounded-round-20261123/runs"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "terminated_per_root_scope_direction",
+  "process_groups": [
+    61248,
+    61326,
+    61619
+  ],
+  "resume_required": false,
+  "reason": "Use existing pinned manifest plus prepared clean ART archive; non-ART working tree not freshly swept. Avoid expensive audit layers for one-day exploratory signal.",
+  "time_utc": "2026-11-20T20:46:33.671702+00:00"
+}

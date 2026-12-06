@@ -1,0 +1,6 @@
+{
+  "functional_evidence": "passed",
+  "nonempty_sanity": "rejected",
+  "error": "sanity traversal counts missing or invalid",
+  "scope": "offline_validator_selfcheck_not_new_ART_test"
+}

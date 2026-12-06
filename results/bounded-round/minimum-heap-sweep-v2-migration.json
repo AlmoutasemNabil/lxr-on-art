@@ -1,0 +1,240 @@
+{
+  "status": "audited_migration_no_runtime",
+  "prepared_utc": "2026-11-23T18:01:08.998331+00:00",
+  "original_state_sha256": "07d2a1eb892c25024b91943e294a6eac572d863287cd79f6b193083c269e864c",
+  "original_controller_sha256": "d5e33a68e31b4815ddaee7924968e04b1e18c05fe099f1e2488fd1da5b4fcdf6",
+  "helper_sha256": "5ccc26cec8528d952960579a68fe8763435ba2ccd7f5936413c69a6ccf65f1f8",
+  "controller_sha256": "bbd9166e257d3a902b74d915a5b869a9744f3c70a9b3897c3fda153a53b94aa6",
+  "processes_reused": 7,
+  "passed_reused": 6,
+  "capacity_oom_reused": 1,
+  "reclassified_labels": [
+    "minheap-cache-p2108-r0"
+  ],
+  "rows": [
+    {
+      "label": "minheap-churn-p2108-r0",
+      "replicate": 0,
+      "old_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "new_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "evidence_sha256": {
+        "runs/minheap-churn-p2108-r0/run.json": "0bf25260f0a7d2193ae28946e2ca847d1faf8bb4bd1e3d0bdb78906ed2a80b66",
+        "runs/minheap-churn-p2108-r0/stderr.log": "695414e641d148e063a3b14e46dc9835594de1d7f6bd07dd85eb75c03d05257d",
+        "runs/minheap-churn-p2108-r0/stdout.jsonl": "490cde2fa0f76d0ae3ea7a9d64bbc37d17d77986cc925291bc053b41daddda46",
+        "minheap-churn-p2108-r0-launch.json": "dffef970de8abe7bac60c85d0cd021d787bf2ae28f1286c1e9f193bf0d41b680",
+        "minheap-churn-p2108-r0-launch.log": "4fda6540ca95717565dadccac6c3acd0a83f4e0485fd02328df9313f50e5f572"
+      },
+      "facts": {
+        "launcher_exit": 0,
+        "art_exit": 0,
+        "status": "passed",
+        "android_data_cleaned": true
+      },
+      "classifier": "capacity_failure.classify_java_oom"
+    },
+    {
+      "label": "minheap-churn-p2108-r1",
+      "replicate": 1,
+      "old_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "new_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "evidence_sha256": {
+        "runs/minheap-churn-p2108-r1/run.json": "f106a09182f4631e6db18d15adff2e8b043f3bd2e215f871f2897fe29b3855d9",
+        "runs/minheap-churn-p2108-r1/stderr.log": "69acc49b65925b0e74281d513eba9ced33e4828bc7e63f76d830f0d4b62a678e",
+        "runs/minheap-churn-p2108-r1/stdout.jsonl": "e575383739d87f24838e9e4b32f251fd988b1060875a3b5c2808ca7a80df94ad",
+        "minheap-churn-p2108-r1-launch.json": "3b29fa0fd690c869f3052b866896cbb6a06703f242e9d7ea4f844a56f46473a9",
+        "minheap-churn-p2108-r1-launch.log": "fb1f080926f60942add67b8eda84f103a307ca921114e84f89989067c068f515"
+      },
+      "facts": {
+        "launcher_exit": 0,
+        "art_exit": 0,
+        "status": "passed",
+        "android_data_cleaned": true
+      },
+      "classifier": "capacity_failure.classify_java_oom"
+    },
+    {
+      "label": "minheap-churn-p2108-r2",
+      "replicate": 2,
+      "old_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "new_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "evidence_sha256": {
+        "runs/minheap-churn-p2108-r2/run.json": "c2cfbf80b84ae61aef71032f24045f23e079107fc5dbfd0dfe51ba9bffe63dd0",
+        "runs/minheap-churn-p2108-r2/stderr.log": "a6fb92e3553964b80f3624be964f403f589b22698a8e421afa46bfd2748fa2f9",
+        "runs/minheap-churn-p2108-r2/stdout.jsonl": "67802c6fda0ae45ddb55ca7f15e6f7eab4d0acd8b8491bc955ea1f091202861f",
+        "minheap-churn-p2108-r2-launch.json": "11721291a38e8b0ab4497628660055e1c24d69bac7d16d083e3d020ba01aa6de",
+        "minheap-churn-p2108-r2-launch.log": "aa197c7495d7605d998788913647268cfe0deaf71546a5242f07a46da1c90444"
+      },
+      "facts": {
+        "launcher_exit": 0,
+        "art_exit": 0,
+        "status": "passed",
+        "android_data_cleaned": true
+      },
+      "classifier": "capacity_failure.classify_java_oom"
+    },
+    {
+      "label": "minheap-list-p2108-r0",
+      "replicate": 0,
+      "old_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "new_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "evidence_sha256": {
+        "runs/minheap-list-p2108-r0/run.json": "ebe7784a9b2d8208afa62400e3015b4f964af9ff05c6075dbd1e59b62d9c6e05",
+        "runs/minheap-list-p2108-r0/stderr.log": "dcbf010724f3228a7cdd1e52a75bb5d7436ff604cc7b55f68a0eb699f267669e",
+        "runs/minheap-list-p2108-r0/stdout.jsonl": "16389f79289008b798c9a6244fce115f7d886b1a65a1cda2c0bbcf0f08413f51",
+        "minheap-list-p2108-r0-launch.json": "5707f32eff4d51968aafa67ce250229ec1e8e8a5b72fe1573552a83f900e092f",
+        "minheap-list-p2108-r0-launch.log": "3971d17988f156edd1cb8118e1fbc2c76768a34e68450e5ac266140067265ce9"
+      },
+      "facts": {
+        "launcher_exit": 0,
+        "art_exit": 0,
+        "status": "passed",
+        "android_data_cleaned": true
+      },
+      "classifier": "capacity_failure.classify_java_oom"
+    },
+    {
+      "label": "minheap-list-p2108-r1",
+      "replicate": 1,
+      "old_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "new_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "evidence_sha256": {
+        "runs/minheap-list-p2108-r1/run.json": "c403f7bc4bcbb5d91f96b81b5fbe583de93ffa57bf8e532dd2d81cf1d651f21d",
+        "runs/minheap-list-p2108-r1/stderr.log": "925e0ce578136333c510a69d20de138324d12448ea220eb1b79d72177f638957",
+        "runs/minheap-list-p2108-r1/stdout.jsonl": "1a92f4c110b6ca79a1e1970f847b8720eca49a9b7e50f7c7daf4ebd3dd503cce",
+        "minheap-list-p2108-r1-launch.json": "ea78c749fb0e21310c1dda0d240ff348a37f86ef2b22077f6455657474bbc656",
+        "minheap-list-p2108-r1-launch.log": "e4cfedd93e2268ec95413ad60c7b8d99bf756f9962aeddcae6c46cf413609ee8"
+      },
+      "facts": {
+        "launcher_exit": 0,
+        "art_exit": 0,
+        "status": "passed",
+        "android_data_cleaned": true
+      },
+      "classifier": "capacity_failure.classify_java_oom"
+    },
+    {
+      "label": "minheap-list-p2108-r2",
+      "replicate": 2,
+      "old_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "new_classification": {
+        "passed": true,
+        "oom": false
+      },
+      "evidence_sha256": {
+        "runs/minheap-list-p2108-r2/run.json": "eb54c685f650170e3d69ef789ed4f7602461bf5c3bbef1144d817073ad18bc76",
+        "runs/minheap-list-p2108-r2/stderr.log": "dd14f2e84f4b070286335c1a9e02f239841f7af94d540a4addb6bdda2424a25f",
+        "runs/minheap-list-p2108-r2/stdout.jsonl": "f33814d55108f7bd770c47531e12bba54c435663f80a43611703115e3c8a1653",
+        "minheap-list-p2108-r2-launch.json": "49626659d165648ecd8d1fc9da831394156a59e7d2aa422f63bc296795cf4251",
+        "minheap-list-p2108-r2-launch.log": "cf2ecf39948a0ebd5e17d60596aaffeafde19d10384bacfc735147faa865def3"
+      },
+      "facts": {
+        "launcher_exit": 0,
+        "art_exit": 0,
+        "status": "passed",
+        "android_data_cleaned": true
+      },
+      "classifier": "capacity_failure.classify_java_oom"
+    },
+    {
+      "label": "minheap-cache-p2108-r0",
+      "replicate": 0,
+      "old_classification": {
+        "passed": false,
+        "oom": false
+      },
+      "new_classification": {
+        "passed": false,
+        "oom": true
+      },
+      "evidence_sha256": {
+        "runs/minheap-cache-p2108-r0/run.json": "db3f3b0104853583922a3b1dd40d51e6bc258cec6ccee126d591c2e26f73154a",
+        "runs/minheap-cache-p2108-r0/stderr.log": "8359e934c33eba07bfbf5dbc538d3e7168af1e94d1f3ca80108942c507f946b3",
+        "runs/minheap-cache-p2108-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+        "minheap-cache-p2108-r0-launch.json": "6369c80785716d2dff725863f61e3088e873c90dcf07994d85707c8887de07be",
+        "minheap-cache-p2108-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+      },
+      "facts": {
+        "launcher_exit": 1,
+        "art_exit": 1,
+        "status": "failed",
+        "android_data_cleaned": true
+      },
+      "classifier": "capacity_failure.classify_java_oom"
+    }
+  ],
+  "preserved_evidence_sha256": {
+    "minimum-heap-sweep-state.json": "07d2a1eb892c25024b91943e294a6eac572d863287cd79f6b193083c269e864c",
+    "run_minimum_heap_sweep.py": "d5e33a68e31b4815ddaee7924968e04b1e18c05fe099f1e2488fd1da5b4fcdf6",
+    "runs/minheap-churn-p2108-r0/run.json": "0bf25260f0a7d2193ae28946e2ca847d1faf8bb4bd1e3d0bdb78906ed2a80b66",
+    "runs/minheap-churn-p2108-r0/stderr.log": "695414e641d148e063a3b14e46dc9835594de1d7f6bd07dd85eb75c03d05257d",
+    "runs/minheap-churn-p2108-r0/stdout.jsonl": "490cde2fa0f76d0ae3ea7a9d64bbc37d17d77986cc925291bc053b41daddda46",
+    "minheap-churn-p2108-r0-launch.json": "dffef970de8abe7bac60c85d0cd021d787bf2ae28f1286c1e9f193bf0d41b680",
+    "minheap-churn-p2108-r0-launch.log": "4fda6540ca95717565dadccac6c3acd0a83f4e0485fd02328df9313f50e5f572",
+    "runs/minheap-churn-p2108-r1/run.json": "f106a09182f4631e6db18d15adff2e8b043f3bd2e215f871f2897fe29b3855d9",
+    "runs/minheap-churn-p2108-r1/stderr.log": "69acc49b65925b0e74281d513eba9ced33e4828bc7e63f76d830f0d4b62a678e",
+    "runs/minheap-churn-p2108-r1/stdout.jsonl": "e575383739d87f24838e9e4b32f251fd988b1060875a3b5c2808ca7a80df94ad",
+    "minheap-churn-p2108-r1-launch.json": "3b29fa0fd690c869f3052b866896cbb6a06703f242e9d7ea4f844a56f46473a9",
+    "minheap-churn-p2108-r1-launch.log": "fb1f080926f60942add67b8eda84f103a307ca921114e84f89989067c068f515",
+    "runs/minheap-churn-p2108-r2/run.json": "c2cfbf80b84ae61aef71032f24045f23e079107fc5dbfd0dfe51ba9bffe63dd0",
+    "runs/minheap-churn-p2108-r2/stderr.log": "a6fb92e3553964b80f3624be964f403f589b22698a8e421afa46bfd2748fa2f9",
+    "runs/minheap-churn-p2108-r2/stdout.jsonl": "67802c6fda0ae45ddb55ca7f15e6f7eab4d0acd8b8491bc955ea1f091202861f",
+    "minheap-churn-p2108-r2-launch.json": "11721291a38e8b0ab4497628660055e1c24d69bac7d16d083e3d020ba01aa6de",
+    "minheap-churn-p2108-r2-launch.log": "aa197c7495d7605d998788913647268cfe0deaf71546a5242f07a46da1c90444",
+    "runs/minheap-list-p2108-r0/run.json": "ebe7784a9b2d8208afa62400e3015b4f964af9ff05c6075dbd1e59b62d9c6e05",
+    "runs/minheap-list-p2108-r0/stderr.log": "dcbf010724f3228a7cdd1e52a75bb5d7436ff604cc7b55f68a0eb699f267669e",
+    "runs/minheap-list-p2108-r0/stdout.jsonl": "16389f79289008b798c9a6244fce115f7d886b1a65a1cda2c0bbcf0f08413f51",
+    "minheap-list-p2108-r0-launch.json": "5707f32eff4d51968aafa67ce250229ec1e8e8a5b72fe1573552a83f900e092f",
+    "minheap-list-p2108-r0-launch.log": "3971d17988f156edd1cb8118e1fbc2c76768a34e68450e5ac266140067265ce9",
+    "runs/minheap-list-p2108-r1/run.json": "c403f7bc4bcbb5d91f96b81b5fbe583de93ffa57bf8e532dd2d81cf1d651f21d",
+    "runs/minheap-list-p2108-r1/stderr.log": "925e0ce578136333c510a69d20de138324d12448ea220eb1b79d72177f638957",
+    "runs/minheap-list-p2108-r1/stdout.jsonl": "1a92f4c110b6ca79a1e1970f847b8720eca49a9b7e50f7c7daf4ebd3dd503cce",
+    "minheap-list-p2108-r1-launch.json": "ea78c749fb0e21310c1dda0d240ff348a37f86ef2b22077f6455657474bbc656",
+    "minheap-list-p2108-r1-launch.log": "e4cfedd93e2268ec95413ad60c7b8d99bf756f9962aeddcae6c46cf413609ee8",
+    "runs/minheap-list-p2108-r2/run.json": "eb54c685f650170e3d69ef789ed4f7602461bf5c3bbef1144d817073ad18bc76",
+    "runs/minheap-list-p2108-r2/stderr.log": "dd14f2e84f4b070286335c1a9e02f239841f7af94d540a4addb6bdda2424a25f",
+    "runs/minheap-list-p2108-r2/stdout.jsonl": "f33814d55108f7bd770c47531e12bba54c435663f80a43611703115e3c8a1653",
+    "minheap-list-p2108-r2-launch.json": "49626659d165648ecd8d1fc9da831394156a59e7d2aa422f63bc296795cf4251",
+    "minheap-list-p2108-r2-launch.log": "cf2ecf39948a0ebd5e17d60596aaffeafde19d10384bacfc735147faa865def3",
+    "runs/minheap-cache-p2108-r0/run.json": "db3f3b0104853583922a3b1dd40d51e6bc258cec6ccee126d591c2e26f73154a",
+    "runs/minheap-cache-p2108-r0/stderr.log": "8359e934c33eba07bfbf5dbc538d3e7168af1e94d1f3ca80108942c507f946b3",
+    "runs/minheap-cache-p2108-r0/stdout.jsonl": "463226edfeed1a667e1e15dfe89f3d399a2409cb263dc6f42b8e01782021176c",
+    "minheap-cache-p2108-r0-launch.json": "6369c80785716d2dff725863f61e3088e873c90dcf07994d85707c8887de07be",
+    "minheap-cache-p2108-r0-launch.log": "2c5c817ea669759ec511152591781e9192a11d928fec1d1c68036606321972ab"
+  },
+  "original_started_utc": "2026-11-23T17:53:36.515750+00:00",
+  "deadline_utc": "2026-11-23T23:53:36.515750+00:00",
+  "runs_started": 0
+}

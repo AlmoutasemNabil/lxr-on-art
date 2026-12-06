@@ -1,0 +1,3 @@
+{"event":"timing_seed","seed":113203}
+{"event":"mutation_graph_promoted","case":"weak-java","mode":"interpreted","counts":[1,0,0,0],"black_owner":8260792,"source":8260808,"target":8260864,"cycle_peer":8260880}
+{"event":"controlled_store_completed","case":"weak-java","mode":"interpreted","compiled_prewrites":0}

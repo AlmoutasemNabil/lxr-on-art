@@ -1,0 +1,93 @@
+{
+  "label": "final-metadata-v1-measurement-release",
+  "profile": "release",
+  "source_snapshot": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-snapshots/final-metadata-v1",
+  "build_snapshot": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-snapshots/final-metadata-v1-measurement-release",
+  "target": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-final-metadata-v1-measurement-release",
+  "requested_features": [
+    "headless_host_trial",
+    "headless_concurrent"
+  ],
+  "exact_expected_binding_features": [
+    "headless_concurrent",
+    "headless_host_trial",
+    "headless_immix_non_moving",
+    "headless_metadata_32bit",
+    "headless_no_evac",
+    "headless_vo_bit",
+    "simple_scan_object"
+  ],
+  "exact_expected_core_features": [
+    "eager_sweeping",
+    "immix_non_moving",
+    "lxr_no_evac",
+    "lxr_no_lazy",
+    "lxr_no_mature_evac",
+    "lxr_no_nursery_evac",
+    "non_moving_root",
+    "object_pinning",
+    "side_metadata_32bit",
+    "single_worker",
+    "vm_space",
+    "vo_bit"
+  ],
+  "archive_only": true,
+  "metadata_expected_applied": true,
+  "status": "built_archive_only",
+  "features": [
+    "headless_host_trial",
+    "headless_concurrent"
+  ],
+  "abi_upcalls_size": 200,
+  "abi_native_owner_kind_offset": 192,
+  "abi_struct_sha256": "ddd8aa152940bf502068010651d66b49581bc9ee168c0ba3c7b2c85bedad235c",
+  "abi_validation": "exact snapshot repr(C) definition and assertions match executed pinned-target layout test",
+  "abi_layout_test_receipt_sha256": "2494f2c8bc08b6ae0b8fd302266b5f0763c901c31fbc5f5e11647b8499703469",
+  "abi_reference_rust_receipt_sha256": "d3355b7366a54881fc601175549a7a589a0dd71804d75c584fde73aafc79fbbf",
+  "archive_path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-final-metadata-v1-measurement-release/release/libmmtk_art_headless_host.a",
+  "archive_container_path": "/round/rust-target-final-metadata-v1-measurement-release/release/libmmtk_art_headless_host.a",
+  "archive_sha256": "10c25850c2109705e29ea91fa7284d497603867d650c2f615f3162b350159409",
+  "source_manifest": "<WORKSPACE>/results/lxr-bounded-round-20261123/final-metadata-v1-measurement-release-sources.json",
+  "source_manifest_sha256": "522b07d029805e32f43cd823fa2a6b08a6edd04ba7d23ceaf1a807bc0c4893ce",
+  "audit_enabled": false,
+  "sanity_enabled": false,
+  "oom_diagnostics_compiled": false,
+  "detail_compiled": false,
+  "metadata_change_applied": true,
+  "native_linked": false,
+  "cargo_fingerprints": [
+    {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-final-metadata-v1-measurement-release/release/.fingerprint/mmtk-art-headless-host-95abacd705eb6c9a/lib-mmtk_art_headless_host.json",
+      "sha256": "b65e5ac839845bb3dece956c11074e0ea6c4f1ba68196a0dea8bd27aef69d84b",
+      "features": [
+        "headless_concurrent",
+        "headless_host_trial",
+        "headless_immix_non_moving",
+        "headless_metadata_32bit",
+        "headless_no_evac",
+        "headless_vo_bit",
+        "simple_scan_object"
+      ]
+    },
+    {
+      "path": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-final-metadata-v1-measurement-release/release/.fingerprint/mmtk-de6b307b8cbf3451/lib-mmtk.json",
+      "sha256": "2a5cf06e40a9be2d2435476160d383ea33c624356e174cd00289bc8bbcb44353",
+      "features": [
+        "eager_sweeping",
+        "immix_non_moving",
+        "lxr_no_evac",
+        "lxr_no_lazy",
+        "lxr_no_mature_evac",
+        "lxr_no_nursery_evac",
+        "non_moving_root",
+        "object_pinning",
+        "side_metadata_32bit",
+        "single_worker",
+        "vm_space",
+        "vo_bit"
+      ]
+    }
+  ],
+  "core_dependency_fingerprint": 18249657102949686579,
+  "feature_verification": "exact sets; archive inode -> binding fingerprint -> direct core dependency hash"
+}

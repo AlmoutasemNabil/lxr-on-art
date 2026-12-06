@@ -1,0 +1,3 @@
+{"event":"timing_seed","seed":835029184671}
+{"event":"mutation_graph_promoted","case":"weak-jni","mode":"interpreted","counts":[1,0,0,0],"black_owner":8261224,"source":8261240,"target":8261296,"cycle_peer":8261312}
+{"event":"controlled_store_completed","case":"weak-jni","mode":"interpreted","compiled_prewrites":0}

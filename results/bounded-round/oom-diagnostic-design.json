@@ -1,0 +1,69 @@
+{
+  "status": "design_only",
+  "original_heap_bytes": 8634368,
+  "recommendation": "Rust-only opt-in diagnostic first; no native ART rebuild initially. Not a performance build.",
+  "request_capture": {
+    "entry": "binding/binding-src/api.rs:417-435 mmtk_alloc",
+    "fields": [
+      "size_bytes",
+      "alignment",
+      "offset",
+      "AllocationSemantics(Default/LOS/etc)",
+      "mutator_address",
+      "Linux TID",
+      "request sequence"
+    ],
+    "storage": "thread_local Cell<Copy Request>, scoped save/restore around alloc, so reentrant OOME construction cannot overwrite original request. Separate first-OOM/in-upcall guard; diagnostic feature/env only."
+  },
+  "failure_hook": "binding/binding-src/collection.rs:75-84 out_of_memory, before native throw_out_of_memory_error. Emit original request and heap header BEFORE managed exception construction or any optional symbolization.",
+  "heap_snapshot": {
+    "plan": [
+      "get_total_pages",
+      "get_used_pages (already includes metadata; not object live bytes)",
+      "get_reserved_pages (includes collection reserves and VM live pages)",
+      "get_collection_reserved_pages",
+      "get_available_pages (total-reserved saturating)",
+      "get_free_pages (total-used saturating)"
+    ],
+    "per_space": [
+      "static space name",
+      "page_resource.reserved_pages (data including pending reservations)",
+      "page_resource.committed_pages",
+      "estimate_side_meta_pages(data_reserved)",
+      "reserved_pages=data+metadata",
+      "available_physical_pages"
+    ],
+    "refs": [
+      "core/src/plan/global.rs:281-319,343-354",
+      "core/src/policy/space.rs:345-360",
+      "core/src/util/heap/pageresource.rs:78-84"
+    ],
+    "snapshot_caveat": "Best-effort counters at failure, not a stop-the-world atomic snapshot; record GC epoch/phase and never label page use as exact live object bytes."
+  },
+  "live_bytes": {
+    "mechanism": "Enable count_live_bytes_in_gc only in diagnostic builder (util/options.rs:1002; scheduler/scheduler.rs:700-709). Cache memory_manager::live_bytes_in_last_gc at pre-resume into fixed-size/atomic last-tracing-GC snapshot; OOM reads cache only. No extra object scan at failure.",
+    "fields": [
+      "last tracing GC id/kind/time",
+      "per-space live_bytes and used_pages/bytes",
+      "cache_available/stale marker"
+    ],
+    "caveat": "Default option false; empty map means unavailable, not zero. RC-only collections may not update exact tracing counts. Do not call clone/borrow while GC mutably updates; aggregate/cache at GC completion."
+  },
+  "native_callsite": {
+    "mechanism": "On first OOM, libc backtrace into fixed stack array of PCs, no backtrace_symbols/string symbolization. Warm unwinder once before workload; preserve /proc/self/maps + exact DSO build IDs at startup, symbolize PCs offline.",
+    "output": "Bounded stack formatting buffer and one libc::write to preopened fd/stderr; no String/Vec, managed allocation, Java StackTraceElement, or managed stack walk.",
+    "limits": "Native frames/callsite may be inlined or coarse without frame/DWARF info. This is native callsite evidence, not an exact Java allocation site."
+  },
+  "type_limit": "Existing mmtk_alloc and HostHeap::Allocate ABI have no Java Class argument. Rust can name allocator semantics and bytes, NOT honestly recover exact actual Java class.",
+  "optional_type_site_marker": "Diagnostic-only tiny JNI helper + Java integer kind/site markers before known explicit workload allocations can mark intended Node/byte[]/container-array site without ART rebuild. Report as intended-site marker, not exact Class: implicit VM allocations can intervene. No such markers in final performance build.",
+  "exact_class_fallback": {
+    "source": "ART runtime/gc/heap-inl.h:97-101 rooted_class survives blocking allocation; HostHeap::Allocate only gets bytes/nonmoving at host_heap.cc:106-130",
+    "option": "If Rust diagnostics cannot disambiguate, add bounded native failure-return log where allocation.object==nullptr, using rooted_class metadata/native descriptor and byte_count; no managed stacktrace or managed allocation. This rebuilds ART header users and is intentionally second choice. Detect/log OOM reentrancy so original failure is retained."
+  },
+  "run_sequence": [
+    "One diagnostic process at original cap for each previously failing shape, same fixed seed/ops/warmup/samples; stop after first original OOM record.",
+    "Compare pre/post metadata patch at identical cap and config; never inflate cap to hide original failure.",
+    "All diagnostic output excluded from performance; no performance process while builds/profiling active."
+  ],
+  "no_runtime_launched": true
+}

@@ -1,0 +1,11 @@
+{
+  "original": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/run_stress_case.py",
+  "original_sha256": "80979edae9d2f20abf8890337e769acb34f71c124609188f74b1e338064a0e59",
+  "adapted_sha256": "74799087a46c868a8ac442cfc308d7a11d879352b287b8fcb9262d8a1015eb0f",
+  "changes": [
+    "New results/ledger root /measurement; historical dex location remains /record/dex/classes.dex",
+    "sanity_required metadata false",
+    "Call existing validator require_sanity=False; no other oracle removed"
+  ],
+  "scope": "Audit-on/sanity-off diagnostic binary only; not measurement binary controls"
+}

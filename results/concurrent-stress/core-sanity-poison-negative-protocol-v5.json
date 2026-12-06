@@ -1,0 +1,8 @@
+{
+  "negative_core": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-poison-negative-v5",
+  "test": "v5 header-sensitive mock, v4 poison ordering",
+  "negative_mature_sha256": "0047d7ca9f5c4c1aeb9ba9000f64de22a8610dce9bde5794e742feba6e0c7d1b",
+  "test_sha256": "1fd8e4e0cac44ece684972b8d9d622c064b6730df2cd95c22b892050e808f42a",
+  "expected": "exact selected test fails with sweep queried object size after poisoning its header",
+  "v5_source_unchanged": true
+}

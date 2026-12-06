@@ -1,0 +1,226 @@
+{
+  "schema_version": 2,
+  "status": "final_unused_seed_tail_running_after_two_documented_validator_corrections",
+  "scope": "Phase 1 concurrent-closure correctness only; no performance evaluation or final-completion claim.",
+  "baseline_matrix": "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/feature-matrix-concurrent.json",
+  "current_protocol": "protocol.json",
+  "artifacts": {
+    "art_build": "build-receipt.json (label stress-v4; LXR audit, concurrent and sanity enabled)",
+    "rust_build_and_tests": "rust-build-receipt-stress-v7.json, rust-build-receipt-stress-v7-debug.json, rust-test-receipt-stress-v7.json",
+    "core_test_summary": "core-cm-test-summary-stress-v7.json",
+    "native_control_matrix": "control-matrix-v7-native/summary.json",
+    "control_evidence_validation": "validator-v4-evidence-check/revalidation.json",
+    "native_campaign": "legacy-v7-verified.json (complete)",
+    "seeded_pilot": "seed-pilot-v7-native/summary.json and seed-pilot-v7-jobs8-native/summary.json (complete)",
+    "seeded_original": "seed-stress-v7-native/summary.json (failed_partial; original validator failure retained)",
+    "seeded_revalidation": "partial-v7-revalidation-v6/summary.json (33893 passed, two original validator failures retained)",
+    "seeded_remainder": "seed-remainder-v7-v5-native/summary.json (failed_partial8513; second validator assumption under investigation)",
+    "seeded_tail": "seed-tail-v7-v6-native/summary.json (running,14107 unused original seeds)",
+    "validator_provenance": "v6-validator-integrity-after-replay.json and harness-candidate-v7/manifest.json"
+  },
+  "features": [
+    {
+      "feature": "Normal RC collections",
+      "status": "Enabled and independently demonstrated without tracing",
+      "evidence": [
+        "diagnostics-v7-summary.json",
+        "diagnostics-v7-debug-trace_young/stdout.jsonl",
+        "diagnostics-v7-debug-trace_young/stderr.log"
+      ],
+      "details": "Acyclic young garbage is retired by the first allocation-triggered RC pause after its final reference is dropped: RC1 Initial0 Final0 Full0, pause_selected user=false emergency=false. Mature/LOS and original-schedule diagnostics also pass. This is distinct from the known RC-only reference/finalizer gap."
+    },
+    {
+      "feature": "Concurrent tracing backup",
+      "status": "Enabled with InitialMark / concurrent packets / FinalMark",
+      "evidence": [
+        "control-matrix-v7-native/debug-cycle-interpreted-none/stdout.jsonl",
+        "control-matrix-v7-native/release-cycle-interpreted-none/stdout.jsonl"
+      ],
+      "details": "Cyclic garbage survives three RC pauses, then is unallocated after Final: RC4 Initial1 Final1 Full0. Normal policy may choose Full for emergency pressure. Seeded cycle/reference stress remains subject to its separate completion and replay gate."
+    },
+    {
+      "feature": "Compiled execution scope",
+      "status": "Restricted fixture methods only",
+      "evidence": [
+        "fixtures-candidate-v5/sources/CompiledOwnershipFixture.java",
+        "protocol.json"
+      ],
+      "details": "Concurrent compiled tests exercise single and clearSource array-store fixture methods in conservative, optimized and inline modes. Allocation-heavy general application code, general field stores/calls and compiled Reference.get are outside this validated subset."
+    },
+    {
+      "feature": "ART build candidate",
+      "status": "Built as stress-v4",
+      "evidence": [
+        "build-receipt.json",
+        "native-build-stress-v4.json"
+      ],
+      "details": "Six ART/dex2oat artifacts plus collector are receipt-hashed; lxr_audit, concurrent, and sanity enabled. Receipt labels the execution profile interpreter_and_restricted_compiled."
+    },
+    {
+      "feature": "Rust core tests",
+      "status": "Complete at core-test layer",
+      "evidence": [
+        "core-cm-test-summary-stress-v7.json"
+      ],
+      "details": "12/12 selected stress core tests passed; summary includes two sanity-related tests. These are not native ART stress repetitions."
+    },
+    {
+      "feature": "Rust binding contracts and sanity",
+      "status": "Complete at staged Rust test/build layer",
+      "evidence": [
+        "rust-build-receipt-stress-v7.json",
+        "rust-build-receipt-stress-v7-debug.json",
+        "rust-test-receipt-stress-v7.json",
+        "collector-profiles-stress-v7/debug/receipt.json"
+      ],
+      "details": "Current v7 release and debug Rust profiles link into their matching ART stress runs. Supplemental v7 receipts record 20 contracts, 55 concurrent binding tests and 1 stopped-gate test. Native per-process resolved library paths and artifact hashes are checked."
+    },
+    {
+      "feature": "Native controlled schedule sensitivity matrix",
+      "status": "COMPLETE: 48/48 validated outcomes",
+      "evidence": [
+        "control-matrix-v7-native/summary.json",
+        "validator-v4-evidence-check/revalidation.json"
+      ],
+      "details": "26 clean debug/release executions passed and 22 deliberate omission controls produced expected premature reclamation. Offline evidence validation passed all 48. Clean controls include SATB modes, Java weak and JNI weak exposure, cycle and reference cases. Validation demonstrates behavior under the exercised audit-gate schedules, not arbitrary scheduling."
+    },
+    {
+      "feature": "Nonempty native MMTk sanity traversal",
+      "status": "PROVEN in validated clean controls",
+      "evidence": [
+        "validator-v4-evidence-check/revalidation.json"
+      ],
+      "details": "Every clean control has nonempty FinalMark sanity evidence; 30 traversal records across the 26 clean executions. This is targeted native correctness evidence, not bulk stress or throughput."
+    },
+    {
+      "feature": "Compiled SATB and Java/JNI weak exposure",
+      "status": "Controlled native correctness and omission sensitivity passed; bulk stress pending",
+      "evidence": [
+        "control-matrix-v7-native/summary.json",
+        "validator-v4-evidence-check/revalidation.json"
+      ],
+      "details": "Clean executions passed and corresponding barrier-omission controls showed expected premature reclamation in debug/release. Cases use controlled audit-gate scheduling; campaign repetition has not completed."
+    },
+    {
+      "feature": "Seeded campaign pilot",
+      "status": "PASSED: 48/48 at six processes and48/48 at eight",
+      "evidence": [
+        "seed-pilot-v7-native/summary.json",
+        "seed-pilot-v7-jobs8-native/summary.json"
+      ],
+      "details": "Each pilot has26 clean passes and22 detected deliberate omissions; pilots do not establish1000 seeds per group."
+    },
+    {
+      "feature": "Legacy compatibility matrix and diagnostics",
+      "status": "PASSED: 38 positive,7 expected rejection,10 RC diagnostics",
+      "evidence": [
+        "legacy-v7-verified.json",
+        "diagnostics-v7-summary.json"
+      ],
+      "details": "Legacy ART debug/release used the release Rust collector. Two diagnostic passes reproduce the known RC-only reference gap, not correct reference processing."
+    },
+    {
+      "feature": "Bulk seeded stress",
+      "status": "RUNNING final14107 seeds after33893 saved outcomes validated",
+      "evidence": [
+        "seed-stress-v7-native/summary.json",
+        "partial-v7-revalidation-v5/summary.json",
+        "gate-order-investigation-v1.json",
+        "validator-v5-order-selfcheck/summary.json",
+        "gate-order-v5-pair-native/summary.json",
+        "seed-remainder-v7-v5-native/summary.json",
+        "cycle-endpoint-investigation-v1.json",
+        "partial-v7-revalidation-v6/summary.json",
+        "validator-v6-cycle-selfcheck-v3/summary.json",
+        "cycle-endpoint-v6-pair-native/summary.json",
+        "seed-tail-v7-v6-native/summary.json"
+      ],
+      "details": "Two native segments stopped on documented validator assumptions: parked-log ordering and Java endpoint quiescence. Their original failed_partial summaries remain. All33893 saved raw records pass source-backed v6 checks, preserving every previous successful evidence record exactly; both original failures remain separately counted. Native and Java candidate unchanged. Only14107 unused original seeds are now running. Full1000/group claim awaits final combined audit."
+    },
+    {
+      "feature": "Full/FinalMark reference processing",
+      "status": "Current candidate Final-only endpoints proven; pressure clearing is separate",
+      "evidence": [
+        "control-matrix-v7-native/debug-references-interpreted-none/stdout.jsonl",
+        "control-matrix-v7-native/release-references-interpreted-none/stdout.jsonl",
+        "legacy-v7-verified.json"
+      ],
+      "details": "Current debug/release Final-only endpoint: RC1 Initial1 Final1 Full0, weak cleared, nonemergency soft retained, ordinary phantom enqueued and finalizer ran with child visible. Later Full controls are distinct. This does not prove soft clearing under allocation pressure or all finalizer/resurrection cases."
+    },
+    {
+      "feature": "RC-only Java reference semantics",
+      "status": "OPEN GAP-REF-001",
+      "evidence": [
+        "diagnostics-v7-summary.json",
+        "protocol.json"
+      ],
+      "details": "OPEN GAP-REF-001: RC-only diagnostics reproduce uncleared weak/soft references, empty reference queue, and no finalizers after six RC pauses without Full. Fix requires a retention/processing fixpoint before zero-count retirement with ART soft/weak/finalizer/phantom ordering and recursive RC reconciliation, then pressure, queue, resurrection, exactly-once, holder-death, JNI and cycle tests. FinalMark processing does not close this gap."
+    },
+    {
+      "feature": "Compiled Reference.get",
+      "status": "Not compiled in these fixtures",
+      "evidence": [
+        "protocol.json",
+        "fixtures-candidate-v5/receipt.json"
+      ],
+      "details": "Reference.get itself executes interpreted; publication into the target owner uses restricted compiled methods. Avoid saying weak get is compiled."
+    },
+    {
+      "feature": "Audit gate scheduling",
+      "status": "Validated only under constrained controlled schedules",
+      "evidence": [
+        "control-matrix-v7-native/summary.json",
+        "validator-v4-evidence-check/revalidation.json"
+      ],
+      "details": "The audited gate controls the tested sequence and supports mutation sensitivity; do not generalize to arbitrary unscheduled concurrent interleavings."
+    },
+    {
+      "feature": "Evacuation",
+      "status": "Disabled; REQUIRED before performance evaluation or an explicitly handicapped result",
+      "evidence": [
+        "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/feature-matrix-concurrent.json"
+      ],
+      "details": "Moving compressed references/native writeback remain unvalidated."
+    },
+    {
+      "feature": "Parallel GC workers",
+      "status": "Disabled; REQUIRED before performance evaluation or an explicitly handicapped result",
+      "evidence": [
+        "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/feature-matrix-concurrent.json"
+      ],
+      "details": "Current bridge and campaign use a single worker."
+    },
+    {
+      "feature": "Collector configuration",
+      "status": "One-worker nonmoving x86_64 Linux container only",
+      "evidence": [
+        "build-receipt.json",
+        "protocol.json"
+      ],
+      "details": "Lazy decrements and nursery lazy sweeping remain disabled while the eager single-worker bridge and retirement ordering are validated. Evacuation and parallel workers need moving-reference/native-writeback and worker synchronization validation. No ARM64, CMC or bare-metal result."
+    },
+    {
+      "feature": "FinalMark discovery cost",
+      "status": "Enabled with O(all allocated objects) stopped enumeration",
+      "evidence": [
+        "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/feature-matrix-concurrent.json"
+      ],
+      "details": "Must be optimized or explicitly disclosed before performance evaluation."
+    },
+    {
+      "feature": "Performance readiness",
+      "status": "NOT READY",
+      "evidence": [
+        "protocol.json",
+        "<WORKSPACE>/results/lxr-concurrent-7wfxhngl/feature-matrix-concurrent.json"
+      ],
+      "details": "Evacuation and parallel workers are required before evaluation; any earlier comparison must be explicitly labeled handicapped."
+    }
+  ],
+  "not_claimed": [
+    "No completed bulk seeded-stress claim before combined audit.",
+    "GAP-REF-001 remains open.",
+    "No arbitrary-interleaving, all-ART-tests, ARM64 or production-readiness claim.",
+    "No performance result or Phase2 work."
+  ]
+}

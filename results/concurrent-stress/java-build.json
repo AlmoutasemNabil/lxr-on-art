@@ -1,0 +1,46 @@
+{
+  "commands": [
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+      "--release",
+      "11",
+      "-Xlint:all",
+      "-d",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/sources/CompiledOwnershipFixture.java",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/sources/ConcurrentMutationFixture.java",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/sources/ConcurrentTiming.java",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/sources/RcConcurrentFixture.java",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/sources/ReferenceConcurrentFixture.java"
+    ],
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+      "-cp",
+      "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/build/host/linux-x86/framework/d8.jar",
+      "com.android.tools.r8.D8",
+      "--min-api",
+      "28",
+      "--output",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/dex",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/CompiledOwnershipFixture.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ConcurrentMutationFixture$MarkerStarter.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ConcurrentMutationFixture.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ConcurrentTiming.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/RcConcurrentFixture$AllocationMutator.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/RcConcurrentFixture.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ReferenceConcurrentFixture$AllocationMutator.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ReferenceConcurrentFixture$Child.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ReferenceConcurrentFixture$Finalizable.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ReferenceConcurrentFixture$Holders.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v5/classes/ReferenceConcurrentFixture.class"
+    ]
+  ],
+  "source_sha256": "c2cee42576f20b056b75bf24b5c601907cf749fe195cee12e43720334b8e03f0",
+  "dex_sha256": "aad113c217bae0b22208f3362df1098b8dc7263e83b707acfc19e702424678f8",
+  "dex_checksum": 386632834,
+  "root_stress": true,
+  "shared_store_contention": true,
+  "real_image_array": true,
+  "benchmark_fixture_aging_collections": 2,
+  "fixture_receipt": "fixtures-candidate-v5/receipt.json"
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-phase1-stress-v7-final.tar.gz",
+    "member": "lxr-phase1-stress-v7/failures.jsonl",
+    "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-phase1-stress-v7-final/lxr-phase1-stress-v7/failures.jsonl",
+    "bytes": 17067904,
+    "sha256": "2cbe4e63bb95f53525dd543d0883f8395549be44ea6db3dbe23936e5355b1289"
+  },
+  {
+    "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-phase1-stress-v7-final.tar.gz",
+    "member": "lxr-phase1-stress-v7/fixtures-candidate-v5/sources/CompiledOwnershipFixture.java",
+    "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-phase1-stress-v7-final/lxr-phase1-stress-v7/fixtures-candidate-v5/sources/CompiledOwnershipFixture.java",
+    "bytes": 17033,
+    "sha256": "c2cee42576f20b056b75bf24b5c601907cf749fe195cee12e43720334b8e03f0"
+  },
+  {
+    "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-phase1-stress-v7-final.tar.gz",
+    "member": "lxr-phase1-stress-v7/harness-candidate-v7/run_stress_case.py",
+    "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-phase1-stress-v7-final/lxr-phase1-stress-v7/harness-candidate-v7/run_stress_case.py",
+    "bytes": 9049,
+    "sha256": "80979edae9d2f20abf8890337e769acb34f71c124609188f74b1e338064a0e59"
+  },
+  {
+    "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-phase1-stress-v7-final.tar.gz",
+    "member": "lxr-phase1-stress-v7/harness-candidate-v7/validate_stress_case.py",
+    "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-phase1-stress-v7-final/lxr-phase1-stress-v7/harness-candidate-v7/validate_stress_case.py",
+    "bytes": 14469,
+    "sha256": "2a7838da0ba318ecf9fdcfa56d7071d1bb1ea5c3e886c3ec93be35ded141febe"
+  },
+  {
+    "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-phase1-stress-v7-final.tar.gz",
+    "member": "lxr-phase1-stress-v7/source-checkpoint-v7/stress-v7-source-snapshot/core/Cargo.toml",
+    "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-phase1-stress-v7-final/lxr-phase1-stress-v7/source-checkpoint-v7/stress-v7-source-snapshot/core/Cargo.toml",
+    "bytes": 13386,
+    "sha256": "a5d1d20e6d6fa60072e2ca5f7e1328f00877244264062083937d5dcabea3c30e"
+  },
+  {
+    "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-phase1-stress-v7-final.tar.gz",
+    "member": "lxr-phase1-stress-v7/source-checkpoint-v7/stress-v7-source-snapshot/core/src/util/lxr_audit.rs",
+    "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-phase1-stress-v7-final/lxr-phase1-stress-v7/source-checkpoint-v7/stress-v7-source-snapshot/core/src/util/lxr_audit.rs",
+    "bytes": 16447,
+    "sha256": "5a1bdefe8b4e95460ddd460af7d83657f025ebf477a5a2243ae024d76b60e268"
+  },
+  {
+    "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-concurrent-phase1-20261114-7wfxhngl.tar.gz",
+    "member": "lxr-concurrent-phase1/evidence/cm-fixture-staging/failures.jsonl",
+    "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-concurrent-phase1-20261114-7wfxhngl/lxr-concurrent-phase1/evidence/cm-fixture-staging/failures.jsonl",
+    "bytes": 903,
+    "sha256": "f6d5e877d3c4adee41888683f368104917de0943ed18da3f701ae83bf555cecf"
+  },
+  {
+    "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-concurrent-phase1-20261114-7wfxhngl.tar.gz",
+    "member": "lxr-concurrent-phase1/evidence/cm-reference-staging/failures.jsonl",
+    "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-concurrent-phase1-20261114-7wfxhngl/lxr-concurrent-phase1/evidence/cm-reference-staging/failures.jsonl",
+    "bytes": 278,
+    "sha256": "7caf4a146ae802413b8c1b47ec54b2c89a30d815d009161f8e2f9a371985bd5b"
+  },
+  {
+    "archive": "<USER_HOME><PROJECT_WORKSPACE>/checkpoints/AndroidARC-lxr-concurrent-phase1-20261114-7wfxhngl.tar.gz",
+    "member": "lxr-concurrent-phase1/evidence/failures.jsonl",
+    "destination": "<USER_HOME><PROJECT_WORKSPACE>/results/lxr-exploratory-20261120/recovered/AndroidARC-lxr-concurrent-phase1-20261114-7wfxhngl/lxr-concurrent-phase1/evidence/failures.jsonl",
+    "bytes": 25246,
+    "sha256": "3e4e2c02417d67507e6ebafac489c523183856113a5b479aa7cd542b25813ab7"
+  }
+]

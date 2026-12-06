@@ -1,0 +1,57 @@
+{
+  "status": "built_unrun",
+  "label": "fixtures-candidate-v3",
+  "commands": [
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/javac",
+      "--release",
+      "11",
+      "-Xlint:all",
+      "-d",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/sources/CompiledOwnershipFixture.java",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/sources/ConcurrentMutationFixture.java",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/sources/ConcurrentTiming.java",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/sources/RcConcurrentFixture.java",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/sources/ReferenceConcurrentFixture.java"
+    ],
+    [
+      "<ANDROID_STUDIO>/Contents/jbr/Contents/Home/bin/java",
+      "-cp",
+      "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/build/host/linux-x86/framework/d8.jar",
+      "com.android.tools.r8.D8",
+      "--min-api",
+      "28",
+      "--output",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/dex",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/CompiledOwnershipFixture.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/ConcurrentMutationFixture$MarkerStarter.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/ConcurrentMutationFixture.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/ConcurrentTiming.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/RcConcurrentFixture$AllocationMutator.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/RcConcurrentFixture.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/ReferenceConcurrentFixture$AllocationMutator.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/ReferenceConcurrentFixture$Child.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/ReferenceConcurrentFixture$Finalizable.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/ReferenceConcurrentFixture$Holders.class",
+      "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/fixtures-candidate-v3/classes/ReferenceConcurrentFixture.class"
+    ]
+  ],
+  "manifest_sha256": "42a36b81bb8e36b2fc5cea3edf2596adbb1b8bdc649eca9c9257398e1cbb3c71",
+  "dex_sha256": "80f2b06885016f3c7a7a3f4701738e5350d6223be77d8ff5d32ca00133cadba5",
+  "dex_checksum": 916228854,
+  "artifacts": {
+    "classes/ReferenceConcurrentFixture$Finalizable.class": "712b2a53f51384a19854e11748a312210d34c546df109ae4ee4dba5c149c2dd7",
+    "classes/ConcurrentMutationFixture$MarkerStarter.class": "609ab572e9ea7228be3e380bd43cd1df42020201cb6432ee745c6ae8674a270f",
+    "classes/ReferenceConcurrentFixture$AllocationMutator.class": "5a5fbb9f5f3b4da7402322df7f61f6f4d05fd7da67632f7aa93bb660355b14b7",
+    "classes/RcConcurrentFixture$AllocationMutator.class": "9577f660370fdb3d04cbcb13f5a8013e9f6d1fce9f31825b17d59f9d96eab5d4",
+    "classes/ReferenceConcurrentFixture$Child.class": "ca2419180fb5c649d4b5f83099403365b68588d76e22e699d9ed8aa54be3c090",
+    "classes/RcConcurrentFixture.class": "b8a692e627a95c0e99cd505d0cf417870beb30fbe71247d24542e313e2a6a0e5",
+    "classes/ConcurrentTiming.class": "de1b7806ffb91a21bd21bb107df70cc3055e2e5f00c0ec1376ab9a651a6fe1b5",
+    "classes/ReferenceConcurrentFixture$Holders.class": "a95f79093afdb876c9a457cf7b7b4bcf538e4b4ccce89940c82f603bbd2363f2",
+    "classes/ReferenceConcurrentFixture.class": "4aee63200225c89057436f2fa1da6b522586d970bae46db94dbaafbe17c25cdd",
+    "classes/CompiledOwnershipFixture.class": "fa6353a9e4dafe873a6b45db80a3191a96addfc97be7a6d7301513cc3d65f6c2",
+    "classes/ConcurrentMutationFixture.class": "bd4ddc0e65823ebdac885e7bdc591c21c70cc39e648a5b0a14ae3b88d94b51b8",
+    "dex/classes.dex": "80f2b06885016f3c7a7a3f4701738e5350d6223be77d8ff5d32ca00133cadba5"
+  }
+}

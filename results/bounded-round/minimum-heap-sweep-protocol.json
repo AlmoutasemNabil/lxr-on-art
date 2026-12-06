@@ -1,0 +1,20 @@
+{
+  "status": "proposal_only_no_sweep_launched",
+  "basis_bytes_fixed": 4317184,
+  "basis_pages": 1054,
+  "original_2x_bytes": 8634368,
+  "upper_4x_bytes": 17268736,
+  "quantum_bytes": 4096,
+  "ratio_resolution": 0.0009487666034155598,
+  "candidate": "Freeze candidate and exact build hash first; no profiling/OOM instrumentation in completion sweep. Keep same workloads/seed/ops1000000/warmup100000/samples120, one worker, interpreted/nonmoving profile.",
+  "first_probe": "Original2x for all3 workloads before minimum search. This remains mandatory final gate; no recalibration.",
+  "search": "Per workload, test1x and2x endpoints if2x completes; if2x fails test4x as upper bracket. A passing lower endpoint may be reduced in0.25L steps to bounded0.5L, or report <=lower endpoint without claiming a lower failure bound. Binary search integer pages only after observed failure/success bracket, retain every cap/outcome.",
+  "replication": "3 fresh processes per candidate cap, fixed input/checksum verification and existing runner timeout. Passing tested cap requires3/3 completion. OOM/timeout is noncompletion; correctness error stops sweep and is not relabeled heap capacity.",
+  "nonmonotonic_guard": "Concurrent schedule can make completion nonmonotonic. If a lower cap passes after a higher cap failed, rerun both and neighbors; report empirical outcomes rather than asserting binary-search monotonicity or an exact mathematical minimum.",
+  "bounds": "At most24 distinct caps per workload and6h total sweep; stop earlier when adjacent4096-byte fail/pass bracket obtained. Report smallest tested3/3-completing cap plus largest tested noncompleting neighbor and tested interval/resolution.",
+  "final_confirmation": "Report per-workload minimum and maximum across shapes. Final gate still requires original2x10-process cells plus all other protocol gates; sweep success is not a gate substitute.",
+  "failure_ledger": "Append each OOM/timeout/correctness failure to failures.jsonl with shape, seed, exact cap/page count, profile/build ID, exit/signal, raw log paths, last checkpoint and diagnostic availability. No repeated warmed process.",
+  "amended_before_any_sweep_execution_utc": "2026-11-23T15:13:39.613447+00:00",
+  "upper_bracket_extension": "If4xdoesnotcomplete, doubleupperbracketto8xthen16x, boundedbyunchanged24caps/workload and6h. This answers minimumcompletion request evenif4xfails. Nochange tooriginal2xgo/no-go or120campaigncaps.",
+  "completion_only_scope": "Use sample-runner --pilot solely to allow zero timedGC at a large upperbracket. Same workload/operations/seeds/checksums; sweep timing is not campaign evidence. Fixed120campaign retains mandatory timedGC."
+}

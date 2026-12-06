@@ -1,0 +1,89 @@
+{
+  "source_manifest": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-cm-source-manifest-stress-v4.json",
+  "source_manifest_sha256": "4fe86003be4d3078b52f62675d246a2d364f7a1e58320fb79736c51e7d902356",
+  "source_files_verified": 473,
+  "strict_selectors": 10,
+  "tests_selected": 12,
+  "tests_passed": 12,
+  "results": [
+    {
+      "name": "core-stress-snapshot-v4r",
+      "profile": "cm",
+      "selected": 3,
+      "passed": 3,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-snapshot-v4r-validated.json"
+    },
+    {
+      "name": "core-stress-cycle-v4r",
+      "profile": "cm",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-cycle-v4r-validated.json"
+    },
+    {
+      "name": "core-stress-stw-rc-v4r",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-stw-rc-v4r-validated.json"
+    },
+    {
+      "name": "core-stress-stw-full-v4r",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-stw-full-v4r-validated.json"
+    },
+    {
+      "name": "core-stress-stw-image-rc-v4r",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-stw-image-rc-v4r-validated.json"
+    },
+    {
+      "name": "core-stress-stw-image-full-v4r",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-stw-image-full-v4r-validated.json"
+    },
+    {
+      "name": "core-stress-stw-atomic-v4r",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-stw-atomic-v4r-validated.json"
+    },
+    {
+      "name": "core-stress-image-startup-cm-v4r",
+      "profile": "cm",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-image-startup-cm-v4r-validated.json"
+    },
+    {
+      "name": "core-stress-image-startup-stw-v4r",
+      "profile": "stw",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-image-startup-stw-v4r-validated.json"
+    },
+    {
+      "name": "core-stress-image-cycle-cm-v4r",
+      "profile": "cm",
+      "selected": 1,
+      "passed": 1,
+      "validated_receipt": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/core-stress-image-cycle-cm-v4r-validated.json"
+    }
+  ],
+  "audit_sanity_tests": {
+    "core-stress-clean-mutant-sanity-v4": 1,
+    "core-stress-cm-lifecycle-sanity-v4": 1
+  },
+  "prior_failed_run": {
+    "run": "core-stress-snapshot-v4",
+    "reason": "Docker create/mount stall, exit143, empty log; preserved failure receipt; rerun v4r passed"
+  },
+  "native_integration": "pending archive/native build"
+}

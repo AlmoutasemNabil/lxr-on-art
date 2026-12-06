@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "scope": "raw excerpt selection only; no completed campaign/report claim",
+  "control_blocks": [
+    {
+      "label": "Compiled SATB clean ordering",
+      "run": "debug-satb-conservative-none",
+      "file": "stderr.log",
+      "lines": 7
+    },
+    {
+      "label": "Compiled SATB clean endpoint",
+      "run": "debug-satb-conservative-none",
+      "file": "stdout.jsonl",
+      "lines": 1
+    },
+    {
+      "label": "Compiled SATB omission and sanity failure",
+      "run": "debug-satb-conservative-compiled-satb",
+      "file": "stderr.log",
+      "lines": 7
+    },
+    {
+      "label": "Java weak clean exposure order",
+      "run": "debug-weak-java-optimized-none",
+      "file": "stderr.log",
+      "lines": 4
+    },
+    {
+      "label": "Java weak clean publication endpoint",
+      "run": "debug-weak-java-optimized-none",
+      "file": "stdout.jsonl",
+      "lines": 1
+    },
+    {
+      "label": "Java weak omission order and retirement",
+      "run": "debug-weak-java-optimized-java-weak",
+      "file": "stderr.log",
+      "lines": 5
+    },
+    {
+      "label": "JNI weak clean exposure order",
+      "run": "debug-weak-jni-optimized-none",
+      "file": "stderr.log",
+      "lines": 4
+    },
+    {
+      "label": "JNI weak clean publication endpoint",
+      "run": "debug-weak-jni-optimized-none",
+      "file": "stdout.jsonl",
+      "lines": 1
+    },
+    {
+      "label": "JNI weak omission order and retirement",
+      "run": "debug-weak-jni-optimized-jni-weak",
+      "file": "stderr.log",
+      "lines": 5
+    },
+    {
+      "label": "Final-only reference endpoint",
+      "run": "debug-references-interpreted-none",
+      "file": "stdout.jsonl",
+      "lines": 1
+    },
+    {
+      "label": "Nonempty native sanity counts",
+      "run": "debug-references-interpreted-none",
+      "file": "stderr.log",
+      "lines": 1
+    }
+  ],
+  "cycle_endpoint_lines": 1,
+  "cycle_native_lines": 12
+}

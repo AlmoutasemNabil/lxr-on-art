@@ -1,0 +1,111 @@
+{
+  "method": "copy2 identical to generated Ninja cp install edges; exact fresh same-build dexpreopt directory",
+  "time_utc": "2026-11-20T23:07:11.100932+00:00",
+  "mapping": [
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-apache-xml.art",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-apache-xml.art",
+      "bytes": 16400
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-apache-xml.oat",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-apache-xml.oat",
+      "bytes": 17328
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-apache-xml.vdex",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-apache-xml.vdex",
+      "bytes": 18248
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-bouncycastle.art",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-bouncycastle.art",
+      "bytes": 100928
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-bouncycastle.oat",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-bouncycastle.oat",
+      "bytes": 167776
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-bouncycastle.vdex",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-bouncycastle.vdex",
+      "bytes": 21252
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-conscrypt.art",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-conscrypt.art",
+      "bytes": 16416
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-conscrypt.oat",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-conscrypt.oat",
+      "bytes": 72384
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-conscrypt.vdex",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-conscrypt.vdex",
+      "bytes": 9768
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-core-icu4j.art",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-core-icu4j.art",
+      "bytes": 16432
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-core-icu4j.oat",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-core-icu4j.oat",
+      "bytes": 35840
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-core-icu4j.vdex",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-core-icu4j.vdex",
+      "bytes": 32956
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-core-libart.art",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-core-libart.art",
+      "bytes": 100144
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-core-libart.oat",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-core-libart.oat",
+      "bytes": 701704
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-core-libart.vdex",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-core-libart.vdex",
+      "bytes": 12944
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-okhttp.art",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-okhttp.art",
+      "bytes": 66672
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-okhttp.oat",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-okhttp.oat",
+      "bytes": 547920
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot-okhttp.vdex",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot-okhttp.vdex",
+      "bytes": 5156
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.art",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot.art",
+      "bytes": 888144
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.oat",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot.oat",
+      "bytes": 6573280
+    },
+    {
+      "generated_source": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.vdex",
+      "installed_destination": "<AOSP_ROOT>/out/lxr-signal-ms-20261120/host/linux-x86/apex/art_boot_images/javalib/x86_64/boot.vdex",
+      "bytes": 111604
+    }
+  ]
+}

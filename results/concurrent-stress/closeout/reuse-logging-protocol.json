@@ -1,0 +1,10 @@
+{
+  "written_utc": "2026-11-16T13:27:06.936433+00:00",
+  "hypothesis": "Formatting stale-range diagnostics fully before emitting through the existing Line writer prevents multi-part eprintln interleaving with concurrent native records; allocator semantics are unchanged.",
+  "falsifiers": [
+    "Any malformed native JSON record in rerun.",
+    "Any previous allocator/reference/live graph/sanity failure."
+  ],
+  "source": "core-reuse-fix-v2",
+  "validation": "Same two pilot profiles, existing 48 controls, soft-before-OOME in both profiles, then required long pair. No checker changes."
+}

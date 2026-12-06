@@ -1,0 +1,30 @@
+LXR on ART: a research integration and correctness case study
+
+Research modifications and release preparation: December 2026.
+This artifact contains modifications to ART, MMTk core and the MMTk ART
+binding, plus independent fixtures, harness and documentation. It is not an
+official release of those projects. Implementation, experiments, analysis
+and drafting were AI-assisted under human direction.
+
+ART: Copyright (c) 2005-2013, The Android Open Source Project, and the
+copyright holders named in individual source files. Apache License 2.0.
+The exact upstream ART NOTICE is preserved in LICENSES/ART-NOTICE.
+
+MMTk core: copyrights retained by the MMTk contributors. The upstream
+COPYRIGHT and both MIT and Apache licence texts are in LICENSES/.
+MMTk ART binding: inherited from k-sareen/mmtk-art, with its upstream MIT
+and Apache licence texts in LICENSES/. Neither component is relicensed.
+Original file notices and attribution names remain authoritative.
+
+The top-level Apache-2.0 LICENSE covers newly authored standalone harness,
+analysis, documentation and release tooling, consistent with the original
+research workspace licence. Changes to inherited components retain the
+applicable component licence. Individual third-party notices take precedence.
+Small AOSP atrace/cutils support files retain their Apache licence notices.
+
+No runtime binary, vendored Cargo registry, AOSP tree or full upstream source
+tree is distributed. Generated aggregate licence lists for excluded prebuilt
+Rust binaries are also excluded; recreating/distributing those binaries
+requires the corresponding transitive dependency notices. Cargo lockfiles
+identify dependencies that must be obtained independently under their terms.
+See docs/LICENSING.md and docs/provenance/upstream-licences.json.

@@ -1,0 +1,17 @@
+# V4 infrastructure review
+
+Prepared only; no containers, ART processes, calibration, regression, measurement, attribution, or builds were started. All old files and records are preserved. Root owns benchmark-v4 and both new contexts.
+
+New scripts:
+
+- sample_runner_pooled_v4.py: inner exec calls this new runner. Uses the supplied runtime context. Requires exactly one setup event with logging_preallocated:true; calibration requires exactly setup followed by calibration. Timed endpoint/native-window validation and metric calculations are unchanged. Existing fresh Python/ART process, unique ANDROID_DATA, cleanup, ownership, source-hash and first-attempt-evidence behavior is preserved.
+- prepare_experiment_v4.py: creates the same two owned containers with the unchanged shared layout and serial execution. Runs LXR/MS × churn/list/cache calibrations at 64 MiB, labels lxr|ms-WORKLOAD-calibration-v4, using the preserved live nodes, payload, work, warmup and replicate-0 seed. Then runs regression-v4-ms-cache-old2x at the old manifest's 8.109375 MiB and regression-v4-lxr-cache-old4x at 16.21875 MiB. These are separate pilot labels, outside the 120 measurement cells. Calibration failures stop; regression OOMs are retained only after logging setup was observed, ART exited nonzero, and ANDROID_DATA cleanup succeeded. No retries. It records v4-calibration-regression.json and removes only owned containers on exit/signals. It does not freeze or run the measurement campaign.
+- freeze_campaign_pooled_v4.py: uses campaign-v4/planned-order.json, six v4 calibration labels, and runtime-context-v4.json. Checks logging setup and the calibration context. Preserves the old common graph/bootstrap basis formula, 4096-byte rounding, ratio caps, work and seeds; writes campaign-v4/manifest.json only if absent. Hashes the new pooled runner/controller/freezer and unchanged layout/original validation source.
+- run_campaign_pooled_v4.py: same serial owned-pool controller, reading campaign-v4/manifest.json and writing campaign-v4/state.json; uses runtime-context-v4.json and the v4 runner. It requires 120 samples and ten fresh ART processes per cell. No execution until root approves a newly frozen manifest.
+- run_attribution_campaign_v4.py: separate diagnostics only, gated on campaign-v4/state.json complete; reads campaign-v4/manifest.json and runtime-context-attribution-v5-benchmark-v4.json. Uses the v4 runner and unique attribution-v5-benchmark-v4-* labels. Writes attribution-campaign-v4.json and attribution-summary-v4.json. It must wait until measurement completion and container cleanup.
+
+campaign-v4/planned-order.json preserves all 120 old sample positions, collector/workload/ratio/replicate/seed fields, and work settings. Only label prefixes become campaign-v4-. It has no frozen heap caps yet. v4-infrastructure.patch shows the four copied-script diffs; the preparation driver is a new standalone file.
+
+Static verification: all five scripts parse, all 120 ordered samples match after reversing the label prefix, work settings match, the timed validation body is byte-for-byte unchanged, contexts select benchmark-v4, and the calibration guard accepts setup+calibration while rejecting absent/false logging setup. Root's Java setup event matches the expected schema.
+
+After review and explicit root approval, the first execution command is python3 -u prepare_experiment_v4.py with output captured to a new log. Inspect calibration and regression records before freezing or running campaign-v4. No command was run during this preparation.

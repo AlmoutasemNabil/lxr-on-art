@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "offline_manifest_only": true,
+  "manifest_sha256": "19798950a23c1bf3a1e48fb88bc4f3f57f1eb8dba27aca72814cc8fbf42ffbc8",
+  "groups": 48,
+  "rows": 48000,
+  "distinct_seeds_per_group": 1000,
+  "clean_rows": 26000,
+  "omission_rows": 22000
+}

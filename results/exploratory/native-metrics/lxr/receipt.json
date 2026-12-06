@@ -1,0 +1,12 @@
+{
+  "variant": "lxr",
+  "source_sha256": "1873788ab512cef12947e4157c7ae44d4a3a3298800db9199e8c515117a4a3b6",
+  "dso_sha256": "0d76ddc4671dd0dcca1ebc817f8db082b6bc3096e84c8ae0b72ecd759a823924",
+  "built_ns": 1795208065216731365,
+  "getter_source_sha256": "6c0685a97a11b0bc200e53d574e5cab919964f4731b2733d0854d295a7fbe39b",
+  "compiler_command_sha256": "53852afce5a4ee971f7e48cfa072b05ec2abafa38a04fb924af1fd51f940d7d9",
+  "art_source_host": "<AOSP_ROOT>/out/lxr-phase1-closeout-v2/art",
+  "source_freeze": "source-freeze-attempt5.json",
+  "build_log": "lxr-build-attempt5.log",
+  "status": "built_linked_no_undefined_rtld_now_passed_java_probe_pending"
+}

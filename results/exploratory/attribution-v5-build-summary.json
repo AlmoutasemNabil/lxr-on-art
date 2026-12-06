@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "collector": {
+    "profile": "release",
+    "path": "/measurement/collector-attribution-v5-release/libmmtk_art_headless_host.so",
+    "sha256": "b3fba6fa24e0fad286dfc131247c19188a6b882c471228574b029099eaca6e9e",
+    "wrapper": "/measurement/collector-attribution-v5-release/launch.sh",
+    "wrapper_sha256": "e41397aa0440c21ccae50dd30d96125b908a5acce7989f623647cfa18d46ea01",
+    "archive_sha256": "db7e078b09ffc4716183e937689b4bfa9781f608ea944f91d379429e760fedeb",
+    "rust_receipt_sha256": "3d3422f8fda8ed25308f8e67f9e06c899d74bc21b11b7e46f807b2cf45956498",
+    "rust_features": [
+      "headless_host_trial",
+      "headless_concurrent",
+      "headless_measurement_detail"
+    ],
+    "sanity_enabled": false,
+    "audit_enabled": false,
+    "source_manifest_sha256": "5bff42ae42ab51c94c6de0cf4013d209c1959b583a7edef551bb0e0f4ce97800",
+    "base_native_receipt_sha256": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878",
+    "link_protocol_sha256": "aa44c6f6146950b6959b44a419d7afa6f546a9447ba4f07767ce2492d4bbeaa7"
+  },
+  "runtime_verified": false,
+  "root_review_patch": "attribution-v5.patch",
+  "notes": "attribution-v5-notes.txt",
+  "scope": "diagnostic_attribution_only",
+  "no_per_barrier_timing": true,
+  "whole_finalmark_contains_enumeration_do_not_sum": true,
+  "measurement_v3_unchanged": true,
+  "v4_superseded": "attribution-v4-superseded.json",
+  "native_integrity": "inherited_session_v2_hash_receipt_plus_pre_post_stat",
+  "further_builds_planned": false
+}

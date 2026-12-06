@@ -1,0 +1,2 @@
+{"event":"setup","logging_preallocated":true}
+{"event":"calibration","workload":"list","live_nodes":32768,"payload_bytes":64,"graph_bytes":3670096,"aligned_graph_bytes":3932240,"baseline_managed_bytes":28056,"post_full_managed_bytes":3960864,"runtime_max_memory":67108864,"consumed_checksum":753059736175203440}

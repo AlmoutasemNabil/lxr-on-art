@@ -1,0 +1,4 @@
+{
+  "hypothesis": "Determine whether Full-before-Initial is specific to compiled fixture setup or Rust debug profile; compare unchanged natural-cycle fixture under full debug and controlled SATB under full release. No source or policy change.",
+  "v1_failure": "Python -c started in /src; module import path omitted; no ART process launched. v2 explicitly adds /record."
+}

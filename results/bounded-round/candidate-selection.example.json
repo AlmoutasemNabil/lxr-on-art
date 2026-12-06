@@ -1,0 +1,7 @@
+{
+  "stage": "final_combined",
+  "art_host": "REQUIRED_NEW_CANDIDATE_ART",
+  "output_host": "REQUIRED_NEW_CANDIDATE_OUTPUT",
+  "native_receipt_host": "<WORKSPACE>/results/lxr-bounded-round-20261123/REQUIRED_NATIVE_RECEIPT.json",
+  "collector_profiles_host": "<WORKSPACE>/results/lxr-bounded-round-20261123/REQUIRED_DIAGNOSTIC_PROFILES"
+}

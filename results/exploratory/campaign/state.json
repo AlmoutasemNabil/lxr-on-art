@@ -1,0 +1,484 @@
+{
+  "status": "stopped",
+  "started_utc": "2026-11-20T23:19:35.721335+00:00",
+  "manifest_sha256": "391a446065954987d68e21f2b36be834cfe68fd4445179f0c2dca3c99debb142",
+  "completed": [
+    {
+      "label": "campaign-lxr-list-2x-r00",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r00",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-list-2x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-list-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-cache-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r00",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-churn-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-list-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-cache-2x-r00",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r00",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-churn-2x-r00",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-cache-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-churn-2x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-list-2x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-churn-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-list-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r01",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-list-2x-r01",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r01",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r01",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-cache-2x-r01",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-list-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r01",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r02",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-churn-2x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-list-2x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-churn-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-list-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-cache-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r02",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r02",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-cache-2x-r02",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-list-2x-r02",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-list-4x-r02",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-cache-2x-r03",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-list-2x-r03",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-churn-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-churn-2x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-cache-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r03",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r03",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-churn-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-list-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-list-4x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r03",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-list-2x-r03",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-cache-2x-r04",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-list-2x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-list-4x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-list-2x-r04",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-ms-churn-2x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-churn-2x-r04",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    },
+    {
+      "label": "campaign-lxr-list-4x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-ms-cache-4x-r04",
+      "exit_code": 0,
+      "status": "passed",
+      "capacity_failure": false
+    },
+    {
+      "label": "campaign-lxr-cache-4x-r04",
+      "exit_code": 1,
+      "status": "failed",
+      "capacity_failure": true
+    }
+  ],
+  "active": {
+    "label": "campaign-ms-churn-4x-r04",
+    "collector": "MS",
+    "workload": "churn",
+    "heap_ratio": 4,
+    "replicate": 4,
+    "seed": 78759004949,
+    "heap_bytes": 17006592,
+    "heap_mib": 16.21875
+  },
+  "pool_token": "053115499c78439aacca87accc456bac",
+  "containers": {
+    "LXR": "lxr-signal-pool-053115499c78439aacca87accc456bac-lxr",
+    "MS": "lxr-signal-pool-053115499c78439aacca87accc456bac-ms"
+  },
+  "execution_mode": "fresh_processes_in_two_persistent_collector_containers",
+  "process_scope": "one fresh Python interpreter and ART process per sample; containers persist across samples",
+  "container_creation": [
+    {
+      "collector": "LXR",
+      "name": "lxr-signal-pool-053115499c78439aacca87accc456bac-lxr",
+      "argv": [
+        "docker",
+        "run",
+        "--detach",
+        "--init",
+        "--pull=never",
+        "--network=none",
+        "--ulimit",
+        "core=0",
+        "--name",
+        "lxr-signal-pool-053115499c78439aacca87accc456bac-lxr",
+        "--label",
+        "androidarc.signal.pool=053115499c78439aacca87accc456bac",
+        "--label",
+        "androidarc.signal.collector=LXR",
+        "--cpuset-cpus",
+        "0,1",
+        "--memory=4g",
+        "--memory-swap=4g",
+        "--tmpfs",
+        "/tmp:rw,exec,size=512m",
+        "--workdir",
+        "/src",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>,dst=/src,readonly",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>/out/lxr-phase1-closeout-v2/art,dst=/src/art,readonly",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>/out/lxr-phase1-closeout-v2/build,dst=/src/out/mmtk-headless-v2,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93,dst=/record,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120,dst=/measurement",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/tools,dst=/tools,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/boot-images-v4/generated/javalib,dst=/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib,readonly",
+        "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+        "sleep",
+        "infinity"
+      ],
+      "status": "running",
+      "exit_code": 0,
+      "stdout": "d419da44c22a6043b41d97c2a5574622877816f88298bd2840a04f590b5f3978\n",
+      "stderr": "",
+      "container_id": "<REDACTED_HOST>"
+    },
+    {
+      "collector": "MS",
+      "name": "lxr-signal-pool-053115499c78439aacca87accc456bac-ms",
+      "argv": [
+        "docker",
+        "run",
+        "--detach",
+        "--init",
+        "--pull=never",
+        "--network=none",
+        "--ulimit",
+        "core=0",
+        "--name",
+        "lxr-signal-pool-053115499c78439aacca87accc456bac-ms",
+        "--label",
+        "androidarc.signal.pool=053115499c78439aacca87accc456bac",
+        "--label",
+        "androidarc.signal.collector=MS",
+        "--cpuset-cpus",
+        "0,1",
+        "--memory=4g",
+        "--memory-swap=4g",
+        "--tmpfs",
+        "/tmp:rw,exec,size=512m",
+        "--workdir",
+        "/src",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>,dst=/src,readonly",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>/out/lxr-phase2-stock-20261117/art,dst=/src/art,readonly",
+        "--mount",
+        "type=bind,src=<AOSP_ROOT>/out/lxr-signal-ms-20261120,dst=/src/out/lxr-signal-ms-20261120,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93,dst=/record,readonly",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/results/lxr-exploratory-20261120,dst=/measurement",
+        "--mount",
+        "type=bind,src=<WORKSPACE>/tools,dst=/tools,readonly",
+        "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+        "sleep",
+        "infinity"
+      ],
+      "status": "running",
+      "exit_code": 0,
+      "stdout": "89819ae29e55b88aab287c6d401de1572f7ed7f6a9c8aa5b12707640c5e45914\n",
+      "stderr": "",
+      "container_id": "<REDACTED_HOST>"
+    }
+  ],
+  "container_cleanup": [
+    {
+      "name": "lxr-signal-pool-053115499c78439aacca87accc456bac-ms",
+      "status": "removed",
+      "exit_code": 0,
+      "stdout": "lxr-signal-pool-053115499c78439aacca87accc456bac-ms\n",
+      "stderr": ""
+    },
+    {
+      "name": "lxr-signal-pool-053115499c78439aacca87accc456bac-lxr",
+      "status": "removed",
+      "exit_code": 0,
+      "stdout": "lxr-signal-pool-053115499c78439aacca87accc456bac-lxr\n",
+      "stderr": ""
+    }
+  ],
+  "updated_utc": "2026-11-20T23:31:43.141596+00:00",
+  "error": "KeyboardInterrupt('Controller interrupted by signal 15')"
+}

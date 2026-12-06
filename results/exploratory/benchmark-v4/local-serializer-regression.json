@@ -1,0 +1,59 @@
+{
+  "scope": "local JVM functional serializer/endpoint parity only; no ART/GC/performance claim",
+  "checks": [
+    {
+      "workload": "churn",
+      "seed": 0,
+      "status": "passed",
+      "checksum": -8186488400295636950
+    },
+    {
+      "workload": "churn",
+      "seed": -9223372036854775808,
+      "status": "passed",
+      "checksum": -1038711763348582358
+    },
+    {
+      "workload": "churn",
+      "seed": 9223372036854775807,
+      "status": "passed",
+      "checksum": -4117548601688141526
+    },
+    {
+      "workload": "list",
+      "seed": 0,
+      "status": "passed",
+      "checksum": -7342468489858791382
+    },
+    {
+      "workload": "list",
+      "seed": -9223372036854775808,
+      "status": "passed",
+      "checksum": -3208292072589588438
+    },
+    {
+      "workload": "list",
+      "seed": 9223372036854775807,
+      "status": "passed",
+      "checksum": 6735223646369418538
+    },
+    {
+      "workload": "cache",
+      "seed": 0,
+      "status": "passed",
+      "checksum": -8133149193114377616
+    },
+    {
+      "workload": "cache",
+      "seed": -9223372036854775808,
+      "status": "passed",
+      "checksum": 4037303913057931888
+    },
+    {
+      "workload": "cache",
+      "seed": 9223372036854775807,
+      "status": "passed",
+      "checksum": 6234826180298936144
+    }
+  ]
+}

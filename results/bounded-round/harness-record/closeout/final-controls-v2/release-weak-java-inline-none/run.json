@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "variant": "release",
+  "case": "weak-java",
+  "mode": "inline",
+  "seed": 835029184671,
+  "collector_profile": "release",
+  "collector_path": "/round/candidate-diagnostic-final-v1/release/libmmtk_art_headless_host.so",
+  "collector_sha256": "bd5afac4e3c383f17bc2450dfc7cc2fdd338174ea3578c948b87a4c5f64a78c7",
+  "mutation": "none",
+  "scope": "correctness_only",
+  "sanity_required": true,
+  "started_ns": 1795448707081254633,
+  "native_receipt_sha256": "3771e790d02beadac7ce2bc8c5454fe6862f19772f256a3bcd70c19063896c63",
+  "java_receipt_sha256": "432c53d6d96dc97201b1f722ada979b88019517f49d8564c4472ab3b59bb6ea7",
+  "driver_sha256": "80979edae9d2f20abf8890337e769acb34f71c124609188f74b1e338064a0e59",
+  "validator_sha256": "2a7838da0ba318ecf9fdcfa56d7071d1bb1ea5c3e886c3ec93be35ded141febe",
+  "argv": [
+    "bash",
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/art",
+    "--64",
+    "--no-compile",
+    "--invoke-with",
+    "/round/candidate-diagnostic-final-v1/release/launch.sh",
+    "-Xbootclasspath:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Xbootclasspath-locations:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar:/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+    "-Ximage:/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib/boot.art",
+    "-Xint",
+    "-Xusejit:true",
+    "-Xjitthreshold:65535",
+    "-Xgc:MS",
+    "-XX:BackgroundGC=MS",
+    "-Xms64m",
+    "-Xmx64m",
+    "-XX:MMTkHostTrial",
+    "-cp",
+    "/record/dex/classes.dex",
+    "ConcurrentMutationFixture",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+    "weak-java",
+    "inline",
+    "835029184671",
+    "/record/closeout/final-controls-v2/release-weak-java-inline-none/code"
+  ],
+  "environment": {
+    "ART_ARC_PROCESS_GUARD": "fork-token",
+    "ART_LXR_COLLECTION_LOG": "1",
+    "ART_LXR_CONCURRENT_AUDIT": "1",
+    "ART_LXR_AUDIT_MUTATION": "none",
+    "ART_ARC_COMPILED_OWNERSHIP": "optimized",
+    "ART_ARC_COMPILED_DEX_CHECKSUM": "386632834",
+    "ART_ARC_COMPILED_FAST_LOG": "1"
+  },
+  "exit_code": 0,
+  "completed_collections": {
+    "RefCount": 2,
+    "Initial": 1,
+    "Final": 1,
+    "Full": 0
+  },
+  "selected_collections": {
+    "RefCount": 2,
+    "InitialMark": 1,
+    "FinalMark": 1,
+    "Full": 0
+  },
+  "code": {
+    "clearSource.bin": "85dda0cd7670b35c4e7029c7147baf1075f5cb41c7a93094e3f1f01b5a914680",
+    "single.bin": "ea55ce4086f23db960992459928d75df5522db9dbd9f32e46f6ce41234078a9e"
+  },
+  "ended_ns": 1795448707991406936
+}

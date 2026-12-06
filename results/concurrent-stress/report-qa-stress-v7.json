@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "report_sha256": "8c34cd63423c22a1d56dae005802c7dadb69d34e0981c3477e52e83dc153c501",
+  "report_bytes": 25191,
+  "table_rows": 26,
+  "original_harness_failure_rows": 2,
+  "all_local_links_exist": true,
+  "raw_control_blocks": 11,
+  "raw_endpoint_blocks": 3,
+  "scope": "document consistency and evidence links; combined raw audit is separate"
+}

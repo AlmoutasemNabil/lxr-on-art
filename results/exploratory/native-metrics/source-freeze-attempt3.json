@@ -1,0 +1,8 @@
+{
+  "sha256": "1873788ab512cef12947e4157c7ae44d4a3a3298800db9199e8c515117a4a3b6",
+  "frozen_ns": 1795207426419568000,
+  "api": "snapshot()[7], capture(long[>=7],stage), sizeOf(Object)",
+  "first_lxr_build": "superseded_source_changed",
+  "getter_sha256": "ed28f78735f390c0b0822ff5e4259ee7b6ae88c83ff9820ef11d0c38f787d9cd",
+  "getter_reason": "Exact hidden getter definitions copied into helper DSO for read-only access; no ART edits."
+}

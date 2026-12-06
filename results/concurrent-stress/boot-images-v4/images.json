@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "complete": true,
+  "source_root": "/src",
+  "out_dir": "/src/out/mmtk-headless-v2",
+  "host_out": "/src/out/mmtk-headless-v2/host/linux-x86",
+  "created_ns": 1794626211620936601,
+  "commands": {
+    "x86_64": {
+      "query_argv": [
+        "/src/prebuilts/build-tools/linux-x86/bin/ninja",
+        "-f",
+        "/src/out/mmtk-headless-v2/combined-module_x86_64-build-art-host.ninja",
+        "-t",
+        "commands",
+        "-s",
+        "/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.art"
+      ],
+      "original_argv": [
+        "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd",
+        "--avoid-storing-invocation",
+        "--write-invocation-to=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.invocation",
+        "--runtime-arg",
+        "-Xms64m",
+        "--runtime-arg",
+        "-Xmx64m",
+        "--profile-file=/src/out/mmtk-headless-v2/soong/.intermediates/build/soong/dex_bootjars/android_common/art/boot.prof",
+        "--profile-file=/src/out/mmtk-headless-v2/soong/.intermediates/art/build/boot/art-bootclasspath-fragment/android_common_com.android.art/art-bootclasspath-fragment/boot.prof",
+        "--base=0x70000000",
+        "--preloaded-classes=art/build/boot/preloaded-classes",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-oj.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-libart.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/okhttp.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/bouncycastle.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/apache-xml.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-icu4j.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/conscrypt.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+        "--generate-debug-info",
+        "--generate-build-id",
+        "--image-format=lz4hc",
+        "--oat-symbols=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_unstripped/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.oat",
+        "--oat-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.oat",
+        "--oat-location=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/boot.oat",
+        "--image=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.art",
+        "--instruction-set=x86_64",
+        "--android-root=/src/out/mmtk-headless-v2/empty",
+        "--no-inline-from=core-oj.jar",
+        "--force-determinism",
+        "--abort-on-hard-verifier-error",
+        "--compiler-filter=speed-profile",
+        "--generate-mini-debug-info"
+      ],
+      "argv": [
+        "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd",
+        "--avoid-storing-invocation",
+        "--write-invocation-to=/record/boot-images-v4/generated/javalib/x86_64/boot.invocation",
+        "--runtime-arg",
+        "-Xms64m",
+        "--runtime-arg",
+        "-Xmx64m",
+        "--profile-file=/src/out/mmtk-headless-v2/soong/.intermediates/build/soong/dex_bootjars/android_common/art/boot.prof",
+        "--profile-file=/src/out/mmtk-headless-v2/soong/.intermediates/art/build/boot/art-bootclasspath-fragment/android_common_com.android.art/art-bootclasspath-fragment/boot.prof",
+        "--base=0x70000000",
+        "--preloaded-classes=art/build/boot/preloaded-classes",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-oj.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-libart.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/okhttp.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/bouncycastle.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/apache-xml.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-icu4j.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/conscrypt.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+        "--generate-debug-info",
+        "--generate-build-id",
+        "--image-format=lz4hc",
+        "--oat-symbols=/record/boot-images-v4/generated/unstripped/x86_64/boot.oat",
+        "--oat-file=/record/boot-images-v4/generated/javalib/x86_64/boot.oat",
+        "--oat-location=/record/boot-images-v4/generated/javalib/boot.oat",
+        "--image=/record/boot-images-v4/generated/javalib/x86_64/boot.art",
+        "--instruction-set=x86_64",
+        "--android-root=/src/out/mmtk-headless-v2/empty",
+        "--no-inline-from=core-oj.jar",
+        "--force-determinism",
+        "--abort-on-hard-verifier-error",
+        "--compiler-filter=speed-profile",
+        "--generate-mini-debug-info"
+      ],
+      "changes": [
+        {
+          "old": "--write-invocation-to=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.invocation",
+          "new": "--write-invocation-to=/record/boot-images-v4/generated/javalib/x86_64/boot.invocation"
+        },
+        {
+          "old": "--oat-symbols=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_unstripped/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.oat",
+          "new": "--oat-symbols=/record/boot-images-v4/generated/unstripped/x86_64/boot.oat"
+        },
+        {
+          "old": "--oat-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.oat",
+          "new": "--oat-file=/record/boot-images-v4/generated/javalib/x86_64/boot.oat"
+        },
+        {
+          "old": "--oat-location=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/boot.oat",
+          "new": "--oat-location=/record/boot-images-v4/generated/javalib/boot.oat"
+        },
+        {
+          "old": "--image=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars/linux_glibc/apex/art_boot_images/javalib/x86_64/boot.art",
+          "new": "--image=/record/boot-images-v4/generated/javalib/x86_64/boot.art"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd",
+          "sha256": "2d5c13ad2856ffbee3be205c43d6b06c84e0a4859210fc26e8f01db91247f2e0"
+        },
+        {
+          "path": "/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-oj.jar",
+          "sha256": "a219b0e9bf505ddf72363039e91a3aaf8236bc75f814135dd704ab4d5eff4af4"
+        },
+        {
+          "path": "/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-libart.jar",
+          "sha256": "6310594261034180b9ccac3b912c18cdba1517c22152e89b075949ea7e4c6ef0"
+        },
+        {
+          "path": "/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/okhttp.jar",
+          "sha256": "d5f4ead977e8ce3058c4f80ade4df9ac76d7fa590d7272d462906478326834c0"
+        },
+        {
+          "path": "/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/bouncycastle.jar",
+          "sha256": "e9fe1c19ad6de6297fccf2a720919e2119cc3157b2f59ceb1c7040f98f2394eb"
+        },
+        {
+          "path": "/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/apache-xml.jar",
+          "sha256": "3bb9166a2fcdb150b6e392647f4b72a5e63629caf2e1409d96d23e0258277934"
+        },
+        {
+          "path": "/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-icu4j.jar",
+          "sha256": "e55e50e11e80f6c85207323ffe59e3873fd2026a7e9f0eac728b62f24d4b37a8"
+        },
+        {
+          "path": "/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/conscrypt.jar",
+          "sha256": "83bf914ede22cd75e76d2d75fe7ace0dee6f027edc449c269a39d91f2f33e219"
+        },
+        {
+          "path": "/src/out/mmtk-headless-v2/soong/.intermediates/build/soong/dex_bootjars/android_common/art/boot.prof",
+          "sha256": "482c95967a411fc50006e911f17d016f76ceb40592347c831cd9c5b9a638305b"
+        },
+        {
+          "path": "/src/out/mmtk-headless-v2/soong/.intermediates/art/build/boot/art-bootclasspath-fragment/android_common_com.android.art/art-bootclasspath-fragment/boot.prof",
+          "sha256": "52bca180d6a39167ba065c72b22b05a5c424090313b90a6df7a1d77e4210340e"
+        },
+        {
+          "path": "/src/art/build/boot/preloaded-classes",
+          "sha256": "afb1ceadca8474f6fd7914ad3e891c3d6abf74fe42491d44514c4dfeb1ef07e4"
+        }
+      ],
+      "cwd": "/src",
+      "env": {
+        "ANDROID_BUILD_TOP": "/src",
+        "ANDROID_HOST_OUT": "/src/out/mmtk-headless-v2/host/linux-x86",
+        "ANDROID_ROOT": "/src/out/mmtk-headless-v2/host/linux-x86",
+        "OUT_DIR": "/src/out/mmtk-headless-v2",
+        "ANDROID_ART_ROOT": "/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art",
+        "ANDROID_I18N_ROOT": "/src/out/mmtk-headless-v2/host/linux-x86/com.android.i18n",
+        "ANDROID_TZDATA_ROOT": "/src/out/mmtk-headless-v2/host/linux-x86/com.android.tzdata",
+        "ANDROID_LOG_TAGS": "*:w",
+        "TMPDIR": "/src/out/mmtk-headless-v2/soong/.temp"
+      },
+      "execution_argv": [
+        "timeout",
+        "--foreground",
+        "-k",
+        "30s",
+        "600s",
+        "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd",
+        "--avoid-storing-invocation",
+        "--write-invocation-to=/record/boot-images-v4/generated/javalib/x86_64/boot.invocation",
+        "--runtime-arg",
+        "-Xms64m",
+        "--runtime-arg",
+        "-Xmx64m",
+        "--profile-file=/src/out/mmtk-headless-v2/soong/.intermediates/build/soong/dex_bootjars/android_common/art/boot.prof",
+        "--profile-file=/src/out/mmtk-headless-v2/soong/.intermediates/art/build/boot/art-bootclasspath-fragment/android_common_com.android.art/art-bootclasspath-fragment/boot.prof",
+        "--base=0x70000000",
+        "--preloaded-classes=art/build/boot/preloaded-classes",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-oj.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-libart.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/okhttp.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/bouncycastle.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/apache-xml.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/core-icu4j.jar",
+        "--dex-file=/src/out/mmtk-headless-v2/soong/dexpreopt_x86_64/dex_artjars_input/conscrypt.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar",
+        "--dex-location=/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+        "--generate-debug-info",
+        "--generate-build-id",
+        "--image-format=lz4hc",
+        "--oat-symbols=/record/boot-images-v4/generated/unstripped/x86_64/boot.oat",
+        "--oat-file=/record/boot-images-v4/generated/javalib/x86_64/boot.oat",
+        "--oat-location=/record/boot-images-v4/generated/javalib/boot.oat",
+        "--image=/record/boot-images-v4/generated/javalib/x86_64/boot.art",
+        "--instruction-set=x86_64",
+        "--android-root=/src/out/mmtk-headless-v2/empty",
+        "--no-inline-from=core-oj.jar",
+        "--force-determinism",
+        "--abort-on-hard-verifier-error",
+        "--compiler-filter=speed-profile",
+        "--generate-mini-debug-info"
+      ],
+      "started_ns": 1794626217049743700,
+      "ended_ns": 1794626240784370461,
+      "exit_code": 0,
+      "log": {
+        "path": "/record/boot-images-v4/generate-x86_64.log",
+        "sha256": "f35b29738ebfa32c7bf15a48f2dd6ed965c7885aad87b3f08fb9fa4e435117d0"
+      }
+    }
+  },
+  "original_images": {
+    "x86_64/boot.art": "642507e530c746c121653c35d626f1924a254fbf0d0d1e179ee29cfd62421db2",
+    "x86_64/boot.oat": "ed540488ed8d0188507e79ad6dd43fc2a93e363989056c22852fd6bcd82bc3df",
+    "x86_64/boot.vdex": "68fe95c8948f7a861d20efd46329c3e4772e07ed7ec6251d0b7be924a347c3a1",
+    "x86_64/boot-core-libart.art": "66296788e3975be3133dae04018510fa6def2732c39deaaeab406794e4286f8b",
+    "x86_64/boot-core-libart.oat": "aa4ebf44ede77dd6f05dbff2c79dabc95198392babd2f0b5d41b4d684948f9ad",
+    "x86_64/boot-core-libart.vdex": "7a97847053bb00d567c4a8a5425c4c9eb3011ccde72a583166d174340d9e198a",
+    "x86_64/boot-okhttp.art": "3544ad540f2fa6a327fd6ee709c819138debef8c7178c7223d67e5009ece6a02",
+    "x86_64/boot-okhttp.oat": "887b9281d0033c5daa01035b174b0e417cbc2849c6afab82e20cde248b5ce305",
+    "x86_64/boot-okhttp.vdex": "f2f5f5c5c632dd46c9c18a7414f9a290162fad30a09433db167c559c518859da",
+    "x86_64/boot-bouncycastle.art": "74c645937d0e02f58874b3e4d5b07660938317025a47c21b6e655106f944cf48",
+    "x86_64/boot-bouncycastle.oat": "a1f96f123fc9139bd8881dae367e8fbf7d70f8c95fff888f9b19c03fc3355554",
+    "x86_64/boot-bouncycastle.vdex": "854c375a240bf95f5b5f782fd2b9b4c4efcdb65de73b3296ec509f85cc63aa91",
+    "x86_64/boot-apache-xml.art": "64ac84e5c37c84e44f01ffad398091d50cb78ca3cfca59c51bc089947080d2e6",
+    "x86_64/boot-apache-xml.oat": "b6c2ed641742c5b33e5ec621202a5ea42c8a20e14848395688a3e040e19db632",
+    "x86_64/boot-apache-xml.vdex": "c13ca13bd4a510817b1031cf3a66e68bd99deffd9d2f5f628fd08e708addbe7e",
+    "x86_64/boot-core-icu4j.art": "70943a41da78b50ae03ca7601023198423fa15c55d85dfa1877e4fe17a8d658d",
+    "x86_64/boot-core-icu4j.oat": "86b629ab58ad034e9ed127c378c99946654ab56483057886f2aa7c2eefff9643",
+    "x86_64/boot-core-icu4j.vdex": "5363ddd3450c3f1a71f66226df252c1409d737feb7d0aa28a26bd430da1db977",
+    "x86_64/boot-conscrypt.art": "51eb03ec8b3db70df7f52f3b26a10f83b7bcc2f5439e184a437c9a95c39b6613",
+    "x86_64/boot-conscrypt.oat": "cb7e1db6c7df1bdf6291180f4a17ae1fb6aeb6f8a567081690087c93cf42d998",
+    "x86_64/boot-conscrypt.vdex": "b9ea1cb73b1958a095f616b4e28ddb853bc38a1ea7b7cf0dc430283b1235e542"
+  },
+  "installed_jars": [
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-oj.jar",
+      "sha256": "a219b0e9bf505ddf72363039e91a3aaf8236bc75f814135dd704ab4d5eff4af4"
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/core-libart.jar",
+      "sha256": "6310594261034180b9ccac3b912c18cdba1517c22152e89b075949ea7e4c6ef0"
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/okhttp.jar",
+      "sha256": "d5f4ead977e8ce3058c4f80ade4df9ac76d7fa590d7272d462906478326834c0"
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/bouncycastle.jar",
+      "sha256": "e9fe1c19ad6de6297fccf2a720919e2119cc3157b2f59ceb1c7040f98f2394eb"
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.art/javalib/apache-xml.jar",
+      "sha256": "3bb9166a2fcdb150b6e392647f4b72a5e63629caf2e1409d96d23e0258277934"
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.i18n/javalib/core-icu4j.jar",
+      "sha256": "e55e50e11e80f6c85207323ffe59e3873fd2026a7e9f0eac728b62f24d4b37a8"
+    },
+    {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/apex/com.android.conscrypt/javalib/conscrypt.jar",
+      "sha256": "83bf914ede22cd75e76d2d75fe7ace0dee6f027edc449c269a39d91f2f33e219"
+    }
+  ],
+  "ninja": {
+    "path": "/src/prebuilts/build-tools/linux-x86/bin/ninja",
+    "sha256": "1a214aa344ce61c27297b59d929e9576385e29f33157ef336d8d62926e57c126"
+  },
+  "ninja_file": {
+    "path": "/src/out/mmtk-headless-v2/combined-module_x86_64-build-art-host.ninja",
+    "sha256": "e18961748e41cfdb459e9e0d333f98b2fddf3cea428b15723775c16b29d558f4"
+  },
+  "mount": {
+    "source": "/record/boot-images-v4/generated/javalib",
+    "destination": "/src/out/mmtk-headless-v2/host/linux-x86/apex/art_boot_images/javalib",
+    "readonly": true
+  },
+  "policy": "absolute locations for compiled Java fixture; x86_64 only",
+  "generated_images": {
+    "x86_64/boot.art": "e438cbc6e8d748a81e6f0f8e2f596be5f82eb0d12b044fe2425b42592f72444a",
+    "x86_64/boot.oat": "0dfcf7e4c0f0659ef709fb659954f0bd4cca828c71062a4ff4e9407953fcc3be",
+    "x86_64/boot.vdex": "68fe95c8948f7a861d20efd46329c3e4772e07ed7ec6251d0b7be924a347c3a1",
+    "x86_64/boot-core-libart.art": "377f7d2f83aa554a83c73dc307147a5cc2f932d99a2f5efa4426e061f6202763",
+    "x86_64/boot-core-libart.oat": "bbe5c2cef9b77196561f987165db8ece5fdb61cf7021c6aa36c31f67370015f4",
+    "x86_64/boot-core-libart.vdex": "7a97847053bb00d567c4a8a5425c4c9eb3011ccde72a583166d174340d9e198a",
+    "x86_64/boot-okhttp.art": "3544ad540f2fa6a327fd6ee709c819138debef8c7178c7223d67e5009ece6a02",
+    "x86_64/boot-okhttp.oat": "887b9281d0033c5daa01035b174b0e417cbc2849c6afab82e20cde248b5ce305",
+    "x86_64/boot-okhttp.vdex": "f2f5f5c5c632dd46c9c18a7414f9a290162fad30a09433db167c559c518859da",
+    "x86_64/boot-bouncycastle.art": "74c645937d0e02f58874b3e4d5b07660938317025a47c21b6e655106f944cf48",
+    "x86_64/boot-bouncycastle.oat": "a1f96f123fc9139bd8881dae367e8fbf7d70f8c95fff888f9b19c03fc3355554",
+    "x86_64/boot-bouncycastle.vdex": "854c375a240bf95f5b5f782fd2b9b4c4efcdb65de73b3296ec509f85cc63aa91",
+    "x86_64/boot-apache-xml.art": "64ac84e5c37c84e44f01ffad398091d50cb78ca3cfca59c51bc089947080d2e6",
+    "x86_64/boot-apache-xml.oat": "b6c2ed641742c5b33e5ec621202a5ea42c8a20e14848395688a3e040e19db632",
+    "x86_64/boot-apache-xml.vdex": "c13ca13bd4a510817b1031cf3a66e68bd99deffd9d2f5f628fd08e708addbe7e",
+    "x86_64/boot-core-icu4j.art": "a52c7a6874313c2cb5636a77d88f04ad136f340383a23bdef74ed467794e6633",
+    "x86_64/boot-core-icu4j.oat": "f21ee20958033499fa3069b68072c7b48a851c798d802671e9df7af2d0ad2828",
+    "x86_64/boot-core-icu4j.vdex": "5363ddd3450c3f1a71f66226df252c1409d737feb7d0aa28a26bd430da1db977",
+    "x86_64/boot-conscrypt.art": "1e105ab983fe2969c362d04347c15ce849073654f18508e67add2f631566a392",
+    "x86_64/boot-conscrypt.oat": "4b686de7c76a448e3140b7d303c3fc90c8487657fb89ad21021519df9408117f",
+    "x86_64/boot-conscrypt.vdex": "b9ea1cb73b1958a095f616b4e28ddb853bc38a1ea7b7cf0dc430283b1235e542"
+  },
+  "completed_ns": 1794626241271270200
+}

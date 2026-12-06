@@ -1,0 +1,8 @@
+{
+  "time_utc": "2026-11-20T20:35:54.396692+00:00",
+  "component": "stock-ms-build",
+  "attempt": "1",
+  "failure": "docker_start_stalled_created",
+  "detail": "Container lxr-signal-ms-build remained Created with empty build.log after source sparsebundle remount; root centrally restarting Docker Desktop. No compilation began.",
+  "record_dir": "<WORKSPACE>/results/lxr-exploratory-20261120/ms-baseline"
+}

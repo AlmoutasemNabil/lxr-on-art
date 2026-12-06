@@ -1,0 +1,167 @@
+{
+  "status": "passed",
+  "scope": "correctness_only",
+  "runs": [
+    {
+      "run": "diagnostics-v7-debug-reference_gap",
+      "variant": "debug",
+      "case": "reference_gap",
+      "status": "passed",
+      "counts": {
+        "event": "counts",
+        "final_mark": 0,
+        "fixture": "lxr_rc_bringup",
+        "full": 0,
+        "initial_mark": 0,
+        "pressure_bytes": 292552704,
+        "refcount": 6,
+        "stage": "reference-gap-observed"
+      }
+    },
+    {
+      "run": "diagnostics-v7-debug-trace_los",
+      "variant": "debug",
+      "case": "trace_los",
+      "status": "passed",
+      "counts": {
+        "event": "counts",
+        "final_mark": 0,
+        "fixture": "lxr_rc_bringup",
+        "full": 0,
+        "initial_mark": 0,
+        "pressure_bytes": 48758784,
+        "refcount": 2,
+        "stage": "trace_los-reclaimed-first-pause"
+      }
+    },
+    {
+      "run": "diagnostics-v7-debug-trace_mature",
+      "variant": "debug",
+      "case": "trace_mature",
+      "status": "passed",
+      "counts": {
+        "event": "counts",
+        "final_mark": 0,
+        "fixture": "lxr_rc_bringup",
+        "full": 0,
+        "initial_mark": 0,
+        "pressure_bytes": 48758784,
+        "refcount": 2,
+        "stage": "trace_mature-reclaimed-first-pause"
+      }
+    },
+    {
+      "run": "diagnostics-v7-debug-trace_original_schedule",
+      "variant": "debug",
+      "case": "trace_original_schedule",
+      "status": "passed",
+      "counts": {
+        "event": "counts",
+        "final_mark": 0,
+        "fixture": "lxr_rc_bringup",
+        "full": 0,
+        "initial_mark": 0,
+        "pressure_bytes": 48758784,
+        "refcount": 3,
+        "stage": "trace_original_schedule-reclaimed-first-pause"
+      }
+    },
+    {
+      "run": "diagnostics-v7-debug-trace_young",
+      "variant": "debug",
+      "case": "trace_young",
+      "status": "passed",
+      "counts": {
+        "event": "counts",
+        "final_mark": 0,
+        "fixture": "lxr_rc_bringup",
+        "full": 0,
+        "initial_mark": 0,
+        "pressure_bytes": 48758784,
+        "refcount": 1,
+        "stage": "trace_young-reclaimed-first-pause"
+      }
+    },
+    {
+      "run": "diagnostics-v7-release-reference_gap",
+      "variant": "release",
+      "case": "reference_gap",
+      "status": "passed",
+      "counts": {
+        "event": "counts",
+        "final_mark": 0,
+        "fixture": "lxr_rc_bringup",
+        "full": 0,
+        "initial_mark": 0,
+        "pressure_bytes": 292552704,
+        "refcount": 6,
+        "stage": "reference-gap-observed"
+      }
+    },
+    {
+      "run": "diagnostics-v7-release-trace_los",
+      "variant": "release",
+      "case": "trace_los",
+      "status": "passed",
+      "counts": {
+        "event": "counts",
+        "final_mark": 0,
+        "fixture": "lxr_rc_bringup",
+        "full": 0,
+        "initial_mark": 0,
+        "pressure_bytes": 48758784,
+        "refcount": 2,
+        "stage": "trace_los-reclaimed-first-pause"
+      }
+    },
+    {
+      "run": "diagnostics-v7-release-trace_mature",
+      "variant": "release",
+      "case": "trace_mature",
+      "status": "passed",
+      "counts": {
+        "event": "counts",
+        "final_mark": 0,
+        "fixture": "lxr_rc_bringup",
+        "full": 0,
+        "initial_mark": 0,
+        "pressure_bytes": 48758784,
+        "refcount": 2,
+        "stage": "trace_mature-reclaimed-first-pause"
+      }
+    },
+    {
+      "run": "diagnostics-v7-release-trace_original_schedule",
+      "variant": "release",
+      "case": "trace_original_schedule",
+      "status": "passed",
+      "counts": {
+        "event": "counts",
+        "final_mark": 0,
+        "fixture": "lxr_rc_bringup",
+        "full": 0,
+        "initial_mark": 0,
+        "pressure_bytes": 48758784,
+        "refcount": 3,
+        "stage": "trace_original_schedule-reclaimed-first-pause"
+      }
+    },
+    {
+      "run": "diagnostics-v7-release-trace_young",
+      "variant": "release",
+      "case": "trace_young",
+      "status": "passed",
+      "counts": {
+        "event": "counts",
+        "final_mark": 0,
+        "fixture": "lxr_rc_bringup",
+        "full": 0,
+        "initial_mark": 0,
+        "pressure_bytes": 48758784,
+        "refcount": 1,
+        "stage": "trace_young-reclaimed-first-pause"
+      }
+    }
+  ],
+  "known_gap_reproductions": 2
+}

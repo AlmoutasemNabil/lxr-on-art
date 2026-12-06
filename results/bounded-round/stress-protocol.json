@@ -1,0 +1,20 @@
+{
+  "written_before_run_utc": "2026-11-23T15:28:33.764168+00:00",
+  "status": "not_started",
+  "profile": "release",
+  "master_seed": 20261123001,
+  "duration_seconds": 7200,
+  "mutator_threads": 4,
+  "heap_mib": 64,
+  "fixture": "accepted closeout/build-v1 FreeRunningStress",
+  "gates": "No scheduling gate or explicitly requestedGC; independent native log checker rejects gate events/user collections and requires RC,Final and actual concurrent packets overlappingmutatorprogress. Nonempty sanity after every completedFinal/Full.",
+  "prerequisites": [
+    "final_combined selectedprofiles metadatafixapplied",
+    "exact finalcandidate48controls passedwithmatchinghashes",
+    "SoftBeforeOom regression",
+    "no simultaneousbuilds/performance runs"
+  ],
+  "duration_label": "ExistingJava pilot label allows the requested7200secondrelease run; runner independently checks elapsed7200seconds. This is not a new8hour claim.",
+  "failure_policy": "Stop and preserve anyfailure andseed; noreplacement disguised as successfulattempt.",
+  "report": "CompletedRC/Initial/Final/Full counts, sanitycheckedcycles, per1000cyclefailurecounts, actualelapsed and perthreadderivedseeds fromrawstdout."
+}

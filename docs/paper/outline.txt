@@ -1,0 +1,10 @@
+Motivation — runtime integration obligations and the bounded question.
+Design — managed/compiled barriers, native owners, phase boundaries and reference handling.
+Correctness method and findings — focused tests, deliberate faults, weak exposure, ungated stress and harness failures.
+Exploratory measurements — original protocol, failed gate, workloads, timing definitions and complete results.
+Cost attribution before and after — exclusive profiles, remembered owners, image roots and combined-change limits.
+Capacity findings — metadata charge, failing allocation/refill state and empirical completing caps.
+Limitations — restricted collector features, execution platform, measurement scope and finite correctness evidence.
+What a fair evaluation would require — full integration, device/CMC baselines, representative compiled workloads and controlled measurement.
+Related work — LXR, prior MMTk–ART implementations/evaluations, mobile methodology and integration experience.
+Artifact and AI-use disclosure — generated claims, source/harness/raw-data provenance, component licences and human responsibility.

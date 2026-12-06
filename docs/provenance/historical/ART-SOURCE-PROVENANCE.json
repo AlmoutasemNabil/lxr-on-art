@@ -1,0 +1,390 @@
+{
+  "upstream": "https://android.googlesource.com/platform/art",
+  "base_commit": "6484611fd45e69db9f33f98bfd6864014b030ecf",
+  "snapshot": "AndroidARCSource/out/lxr-bounded-round-20261123/art",
+  "receipt_hash_verification": {
+    "runtime/gc/heap-inl.h": true,
+    "runtime/class_linker.cc": true,
+    "runtime/mmtk/host_barrier.cc": true,
+    "runtime/mmtk/host_barrier.h": true,
+    "runtime/mmtk/host_upcalls.cc": true,
+    "runtime/mmtk/host_heap.cc": true,
+    "tools/mmtk-headless-prebuilt/include/mmtk.h": true,
+    "runtime/jit/jit_code_cache.h": true,
+    "runtime/jit/jit_code_cache.cc": true,
+    "openjdkjvmti/ti_redefine.cc": true,
+    "openjdkjvmti/transform.cc": true
+  },
+  "files": [
+    {
+      "path": "build/art.go",
+      "upstream_sha256": "0087a0cf7f187fa1b44b717d34e827443ea99f6d0e03082dd611053eb2670115",
+      "prototype_sha256": "c87227a806b2c6c2b518e069d14c054f6b1f93df778f271f25c4c46f7e49455e"
+    },
+    {
+      "path": "compiler/optimizing/code_generator_x86_64.cc",
+      "upstream_sha256": "ef28aecfb65aff06b4118ad059cbaca82b83c2b9d4b4a1e2e78b3f90ace5a025",
+      "prototype_sha256": "e155cec177d6eb5c85e0204c9d7f703e2fcefea3d75925d1be42464a69652c74"
+    },
+    {
+      "path": "compiler/optimizing/nodes.h",
+      "upstream_sha256": "80bb1d019746f78fa8d14e5a9911a95382bb1ce4b700e2eb5eddee9fc44dcb10",
+      "prototype_sha256": "1efd792e2eb7f341ed274c46c96b90f54a0b7acb64d71a5973c5c6aadcb3e79b"
+    },
+    {
+      "path": "compiler/optimizing/optimizing_compiler.cc",
+      "upstream_sha256": "b5946f521d8cab955644bff8a8f266509a09229db6d310a92691ef906b1df2eb",
+      "prototype_sha256": "94c221a8dd273304537b56b3d6010e60c7fd59f9a4e88e782ddc3384ed500642"
+    },
+    {
+      "path": "openjdkjvmti/ti_redefine.cc",
+      "upstream_sha256": "2a594f736693368e19c13670d3072ef70943493b9524e419195d393edf467a14",
+      "prototype_sha256": "5829dc8f6582a5ac57177231c460df398f68cddb5ee5efb8ad85068c52ee0fed"
+    },
+    {
+      "path": "openjdkjvmti/transform.cc",
+      "upstream_sha256": "9d34a208bce0880ee95eff0c4cf7b0a92aa0c8c410365f61fd0cc044aa3ce6d5",
+      "prototype_sha256": "c437006d1744221d35ef2f67af8f9682bc750864d7cecd9ad297ab02f06ea300"
+    },
+    {
+      "path": "runtime/Android.bp",
+      "upstream_sha256": "00e2876a52af5e0e4e9000c1fb78f1e3a7c96465000968a546a85618cefc14d7",
+      "prototype_sha256": "b6c0113929b9e4179d3ababccec0d007eeddd1081c196af43e1cc8827a13a68c"
+    },
+    {
+      "path": "runtime/arch/x86_64/entrypoints_init_x86_64.cc",
+      "upstream_sha256": "c60a554174c4289d8266028a8edf01f731bc8621a0a5dee05fa1c7af19bafef3",
+      "prototype_sha256": "48c7698eca5777116eab43ec08a02f7373f65250c14657934cb1a3ede90cc43b"
+    },
+    {
+      "path": "runtime/arch/x86_64/quick_entrypoints_x86_64.S",
+      "upstream_sha256": "b434bc186b02a40c1ff6e2fcfc03c2e046be15d7eeadcf697c243828240a081f",
+      "prototype_sha256": "1dda51d5f4e375d1732d3771093ca8a8e3eaf0e10ae792561b2a44f4d0259e8c"
+    },
+    {
+      "path": "runtime/art_method.cc",
+      "upstream_sha256": "bdd852a7fdbe00be0416b0f099795ef23bc14cded4781ad1a07b69837ddf183d",
+      "prototype_sha256": "298f4979044e6225fd52a30c81432d677c1f7ba299df8f8c650ea7627a803038"
+    },
+    {
+      "path": "runtime/class_linker.cc",
+      "upstream_sha256": "17b7b002b230136f5f40d49cfad0316b9dbcda52dc5a5f2a5ad9629680289b88",
+      "prototype_sha256": "848e122997e1c0b0493f937fa3cfc2a4cbb601e55c6eec37c1ee1af75fb5f182"
+    },
+    {
+      "path": "runtime/entrypoints/quick/quick_entrypoints_enum.cc",
+      "upstream_sha256": "b3d021d9cda09e3a287014abf4c47b46ca8f701bfef45cc2293c02a8087109c6",
+      "prototype_sha256": "3e7ac55843308eeb109d923f148b1041cd116a0d502e3a28f59e3b6afd62c1eb"
+    },
+    {
+      "path": "runtime/entrypoints/quick/quick_entrypoints_list.h",
+      "upstream_sha256": "03ad6efcf94921261e5dc03b3e37e03c0cbdcde421e8919201ebcdd9dfdde2da",
+      "prototype_sha256": "78db95f01e1ca7c32aa896d222717e757bddcc7074e545cd719bdf2264549cf7"
+    },
+    {
+      "path": "runtime/gc/heap-inl.h",
+      "upstream_sha256": "f507deffa50b639b80da452ae6f2aad5bea2ca13a8334f3b850d16a6c3350cf6",
+      "prototype_sha256": "1b7a3abfac8e1c2aef3c004b627bbe9f3725d6b72ad8e66b053db0af6b33c35d"
+    },
+    {
+      "path": "runtime/gc/heap-visit-objects-inl.h",
+      "upstream_sha256": "941c5df0913ad1587d1cd84c4c4c209ac9bbe4071970c710f43e56e3838ab9e2",
+      "prototype_sha256": "b6b74c00e20285301dd3a364b67e9f72f619cbc87c5d65f60648f84ea616412b"
+    },
+    {
+      "path": "runtime/gc/heap.cc",
+      "upstream_sha256": "6eb9bbd94fa97620a3d10ac77476e9e6b6c1b56e6930d08cdea27a517dcf8cd2",
+      "prototype_sha256": "0849948ce4edaec240bbb42b731037c41ba1f89e8a9c7e19c77e4e6d0f7ebdb3"
+    },
+    {
+      "path": "runtime/gc/heap.h",
+      "upstream_sha256": "ef4d0bd6567b73bce77e41501309924b8dd23365bd77d15393d5367dfa9ce094",
+      "prototype_sha256": "bb6362e408280fb054a4f05fa8239eba50e786dd05f66a92a8187db01ed9dc36"
+    },
+    {
+      "path": "runtime/gc/reference_processor.cc",
+      "upstream_sha256": "7de6898e7ec5baa58d8b679f33ede1ff4dcb1e40cc04a1d9556c89865e3f4230",
+      "prototype_sha256": "79fd7723e0f698777708f0259a8586901514fe7eae606bb55089d2697f448a69"
+    },
+    {
+      "path": "runtime/gc/reference_processor.h",
+      "upstream_sha256": "d0a55de2d51cccc17842ac21999eeb7e685873aa60647ec8076a317bb1e9ae25",
+      "prototype_sha256": "8b5a8fd7955936377f80016129001aff5ee14dcdc3c5c0c84f28cec886d2ebdf"
+    },
+    {
+      "path": "runtime/gc/reference_queue.cc",
+      "upstream_sha256": "f9f199fb03436a1a028bc20c5a343136ac6c63e8c4f1de6eda38daa82b5761d0",
+      "prototype_sha256": "9ffaefb5906f026e8692413db3d40840ebf3b56ece6ca94ae31a9e95d9fd776c"
+    },
+    {
+      "path": "runtime/gc/reference_queue.h",
+      "upstream_sha256": "114c01b3015130fa05b71282391aac3279ef131e044ad352b0d850f225d4a22f",
+      "prototype_sha256": "49e6aa811bfc1a38ad41fbde54439a24a058724f82f0a8c6e1108eb33b18c565"
+    },
+    {
+      "path": "runtime/instrumentation.cc",
+      "upstream_sha256": "33a94eaad8d62bd2fe925694dabfb989dff9baa4904971c40c3be7bc6598b96a",
+      "prototype_sha256": "05e59382d5de3349cc31dd6b4fa3d889de9fa80ccc35c44a97fb2ffab17bf532"
+    },
+    {
+      "path": "runtime/intern_table.cc",
+      "upstream_sha256": "4840575e6712e639c46b484f67bc462f1c93eab04fe5c5840f698a6761b8915d",
+      "prototype_sha256": "28e6f83334305b1113fbd4419b2c142eb4e5e3c3427e5e071031ad78759e8569"
+    },
+    {
+      "path": "runtime/jit/jit.cc",
+      "upstream_sha256": "612ef8149e1a030e16bf4a2b95a95ecf31cba3b58f3b933bdc554bd6af33a4c6",
+      "prototype_sha256": "8dbb21bbad06958db3723507dcedfedc48400e2ee4774e0ef0c2984594e921e0"
+    },
+    {
+      "path": "runtime/jit/jit_code_cache.cc",
+      "upstream_sha256": "c900f29a2c35a4914cfb4541196b91d99ca63594b813d59f3cf1caf65fe32c2a",
+      "prototype_sha256": "ede84a2c8d482a62d7bc62e9592462a57687ef86134515c9b907fd6becff225d"
+    },
+    {
+      "path": "runtime/jit/jit_code_cache.h",
+      "upstream_sha256": "6e9e79917eb4961da50c5052a42cad2b6a3138682205ebefb7d367bfa9d900cf",
+      "prototype_sha256": "015c52d2cef7e77db5c3d06ea4bc242e5b99503cd45575e04eaeac2f1b9be54e"
+    },
+    {
+      "path": "runtime/jit/jit_memory_region.cc",
+      "upstream_sha256": "8f5ba3008edd64721fe3559c86d10674eaf483d4fd90658416e640cc34c5cd18",
+      "prototype_sha256": "cea727dd9d28fbaae09766a679fa208172fb2ec197e8e28906347fa676299026"
+    },
+    {
+      "path": "runtime/jni/java_vm_ext.cc",
+      "upstream_sha256": "9df185cc3b9dca4a41ed7b5a6e8c1efbfd3abb8d5329cd458ee4a660e90acb3f",
+      "prototype_sha256": "aee9b79f4a32132696906c33e2085667306c503a68ee7b42b04c31dad503863c"
+    },
+    {
+      "path": "runtime/mirror/object-inl.h",
+      "upstream_sha256": "c4669af31a2c89fc13df807077bccd71839f66e98d17bae8b26ca7fe05ca4859",
+      "prototype_sha256": "75b07fef548313e45c45683cee78af3365569aadfffc7f2f37beb15110595893"
+    },
+    {
+      "path": "runtime/mirror/object.cc",
+      "upstream_sha256": "72b17a4533717550c2cbcf13c04e60c52b8034d52bf9f3d5dc73dd63a9187ef6",
+      "prototype_sha256": "37c1f3d59dd891d22a280537d499725f1cc4d67aa59f6659f6ca16e28edf4127"
+    },
+    {
+      "path": "runtime/mirror/object_array-inl.h",
+      "upstream_sha256": "c91d93e9f921cfc32bde68a8186fba866ee854a6ca47c90b1d451c371542c52c",
+      "prototype_sha256": "0b5c2693be5ef10f80bc0321276d869b5c9796365efc3ab5560ad305d4e4359a"
+    },
+    {
+      "path": "runtime/mmtk/collection_epoch.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "67ce661793433769ce7f664b818517ca4930f6e3ca088b6b1a1a66b0ab78ac37"
+    },
+    {
+      "path": "runtime/mmtk/host_audit.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "b3a0c5a4fce91910ae2a7ea604a0f41d9110a3c61443434498508f5efd32ac82"
+    },
+    {
+      "path": "runtime/mmtk/host_barrier.cc",
+      "upstream_sha256": null,
+      "prototype_sha256": "ed69a946358cd82be867f543b26ad283fd7a3e5edd90fe2f04590b1d3819875e"
+    },
+    {
+      "path": "runtime/mmtk/host_barrier.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "39adb89d73a8653d29b64310e12e764a1ad7a55a008e29e67da6397f28dd816e"
+    },
+    {
+      "path": "runtime/mmtk/host_collection.cc",
+      "upstream_sha256": null,
+      "prototype_sha256": "a2a35ff88d35cc32e93c4baedf50d1e957d529f5d448b85ce7fc0e1afb7c0db1"
+    },
+    {
+      "path": "runtime/mmtk/host_collection.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "bcfcfcb204dbee42ca1147751fb19556266bf51a45fea13fe805a0031900a619"
+    },
+    {
+      "path": "runtime/mmtk/host_compiled.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "003a0f5e9cb2b60975f6837609816a5541dac301002b3eac0bfe454658e2fb01"
+    },
+    {
+      "path": "runtime/mmtk/host_compiled_log.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "9fc9b844c7b2ced62e6e69077119f2e9e386c507674d63e2948bb7e81872812c"
+    },
+    {
+      "path": "runtime/mmtk/host_heap.cc",
+      "upstream_sha256": null,
+      "prototype_sha256": "dd33bd4d01ab0656817361c5d2dc87666452502da649aa3f3b031f873fb0b208"
+    },
+    {
+      "path": "runtime/mmtk/host_heap.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "6b10cbdf1d30e004a6994aedc8870d2ee09cacc11faeb93d2c1c4449a0b46561"
+    },
+    {
+      "path": "runtime/mmtk/host_inspection.cc",
+      "upstream_sha256": null,
+      "prototype_sha256": "01c1350f90716c406da9236d87009aa698fe6229e3d199a82f38bf05c910e1e3"
+    },
+    {
+      "path": "runtime/mmtk/host_inspection.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "f6dd59704a21e5a54a5304db36a7c214d9f687be1e4722c214ac7394d7c036ba"
+    },
+    {
+      "path": "runtime/mmtk/host_mode.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "576f67f4ad84edb1fdda560e0b5d5a65e5d0f8abcf8e3889b4e55cef51dc350a"
+    },
+    {
+      "path": "runtime/mmtk/host_references.cc",
+      "upstream_sha256": null,
+      "prototype_sha256": "52af05989594e70bf3990a7a0c31e5c0b2db895255dd4f0ec8fc3e182bf5a24e"
+    },
+    {
+      "path": "runtime/mmtk/host_references.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "bcecac0c703226adaefe57be8b8def04841f04c8298d553e27ee49c28519d102"
+    },
+    {
+      "path": "runtime/mmtk/host_scanning.cc",
+      "upstream_sha256": null,
+      "prototype_sha256": "58081f3181770001c63c3d2132c222ae4d74efda673d228e6d66d549038bbcdc"
+    },
+    {
+      "path": "runtime/mmtk/host_scanning.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "3a9b60c93ad3518b2a25f3ccdf54ab4879afe9d4ab8f7de3b76bedfcab947615"
+    },
+    {
+      "path": "runtime/mmtk/host_upcalls.cc",
+      "upstream_sha256": null,
+      "prototype_sha256": "ac8be9ea49d6c2b9229bc21d679d092bb1d9b43206205ab0597970e4ff3fd984"
+    },
+    {
+      "path": "runtime/mmtk/host_upcalls.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "1028e4d6d3f59947ae9d5107eb66aa2c3d4ba77ddc40d5872b0011fa70686895"
+    },
+    {
+      "path": "runtime/mmtk/object_scanning.cc",
+      "upstream_sha256": null,
+      "prototype_sha256": "edbcde59bc5116d86663c58ab2d499c942eaf7183c7aab07dc7d25f7f528c981"
+    },
+    {
+      "path": "runtime/mmtk/object_scanning.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "4112096bc6ec658c7254d2e819ae9d40f9a82ee937fbef9f332ba33671b9ffc4"
+    },
+    {
+      "path": "runtime/mmtk/root_snapshot.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "789b6fa6dfde09fe5be01c202c869c9ff19d8ceacecd741b10b904429f438e69"
+    },
+    {
+      "path": "runtime/oat/oat_file_manager.cc",
+      "upstream_sha256": "990c437703da5a941b00d98c8ed1c4fb397cfe03cc0f015d09cf5a02ae7e095e",
+      "prototype_sha256": "d9d1590a896f1cd85d4d7b541bfa2857c4da29d974687fe016f33bdff59489f4"
+    },
+    {
+      "path": "runtime/parsed_options.cc",
+      "upstream_sha256": "4abd9b2ab71031d94c0932c4f80ac39df9bcc360a630528c9c17279ed32c97e3",
+      "prototype_sha256": "d209e4099d03c86942f5930e96471ba25121707d600016bef4fe4e6adeab1584"
+    },
+    {
+      "path": "runtime/runtime.cc",
+      "upstream_sha256": "cfd9fb7f24e211718c43f32f5d571d821a6757b126c0758d9b0827a4b48dcbd7",
+      "prototype_sha256": "a65e287d9cc736f713dbc586657503774f943442afa8acf0d92fd6f157732a46"
+    },
+    {
+      "path": "runtime/runtime.h",
+      "upstream_sha256": "ae8aaece0853e00df8ef1eb89c945856f4cc8e7196cf3a8cf12864af7548728b",
+      "prototype_sha256": "ef65884653074bf9991103b7957cf00aa61738db23e1478b8f42dd0be04ca35d"
+    },
+    {
+      "path": "runtime/runtime_options.def",
+      "upstream_sha256": "61a723416a46fe83d9647f01afa12ac9ca4fc0984f9ba929dd62f2a951f16417",
+      "prototype_sha256": "748c967cc4e12903808a18a22638479fbc3d81f0b307d58d13259d8717cb04f3"
+    },
+    {
+      "path": "runtime/thread.cc",
+      "upstream_sha256": "4bf68f778167fc35309b57f95ab43ba3d769b1c6edbd9446cf638b1821d91822",
+      "prototype_sha256": "7bb1c6360febadd5647e6feb24183ff8874436f0580fd35698b865d3a0fdf850"
+    },
+    {
+      "path": "runtime/thread.h",
+      "upstream_sha256": "82c16e0c1175c706833331540db99464c24901169d33cf9a43c4f8962037252e",
+      "prototype_sha256": "efa4a5cba6639f11b2dd9f515f9003c4d6be985b3b7f0ad1f6ec271b7a5f6d4d"
+    },
+    {
+      "path": "runtime/thread_list.cc",
+      "upstream_sha256": "ef1f730092fe19c65fdf08b4f2bdee68d055139593291f3553c15edd3536e3c2",
+      "prototype_sha256": "65a365a97748280cfd1dc1e3b805fab48d4535704847cd73f97b34d197dfb9c5"
+    },
+    {
+      "path": "runtime/write_barrier-inl.h",
+      "upstream_sha256": "66d957cd04bdb6f366dac2b9609c0373a60369e179cf30f030ad36e17f1b2d44",
+      "prototype_sha256": "180474b5d3c97cc26989b087ff12b99e49a2a55bcc8934733f470ff4840be384"
+    },
+    {
+      "path": "tools/headless-java-smoke/Android.bp",
+      "upstream_sha256": null,
+      "prototype_sha256": "65d5b3e26df10b33c05edc218b74d4ccf9fb117726fd23025ca9902c239667d5"
+    },
+    {
+      "path": "tools/headless-java-smoke/CompiledOwnershipFixture.java",
+      "upstream_sha256": null,
+      "prototype_sha256": "c2cee42576f20b056b75bf24b5c601907cf749fe195cee12e43720334b8e03f0"
+    },
+    {
+      "path": "tools/headless-java-smoke/RcBringupFixture.java",
+      "upstream_sha256": null,
+      "prototype_sha256": "8d9c548affd73cdb79aa0f4bb1060c0cc05a6c2351195a01df0d1cf0256d4790"
+    },
+    {
+      "path": "tools/headless-java-smoke/headless_reference_smoke_jni.cc",
+      "upstream_sha256": null,
+      "prototype_sha256": "8d0aebf52c39239ee08767e3922ce06b71b2b3d2aa25d100d1bbb03db4c5a604"
+    },
+    {
+      "path": "tools/mmtk-headless-prebuilt/Android.bp",
+      "upstream_sha256": null,
+      "prototype_sha256": "9d9bc22a9088657c67772f0d8e13414d3d8b18bc1bbd23a25e60eaeb769bf974"
+    },
+    {
+      "path": "tools/mmtk-headless-prebuilt/NOTICE",
+      "upstream_sha256": null,
+      "prototype_sha256": "1eda37f8a2c9487fad24fa2b9b4d93fc47cd0eeabb1158140e566b576a6f0382"
+    },
+    {
+      "path": "tools/mmtk-headless-prebuilt/include/mmtk.h",
+      "upstream_sha256": null,
+      "prototype_sha256": "6a35ee3a057e025186e84310111d70edbc16cf8d33cadc78a3e11598a720bd7e"
+    },
+    {
+      "path": "tools/mmtk-headless-prebuilt/licenses.json",
+      "upstream_sha256": null,
+      "prototype_sha256": "c77297b45f709b73c04538c09c109dabf091ccefa05773a58291b0670bde5495"
+    },
+    {
+      "path": "tools/mmtk-headless-prebuilt/mmtk-headless.map",
+      "upstream_sha256": null,
+      "prototype_sha256": "d6b36a0b6b35f47be8afa92c78e71cbd761e1aa7e181a851df7a9a91cb9504db"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "tools/mmtk-headless-prebuilt/lib/libmmtk_art_headless_host.a",
+      "reason": "binary generated/native fixture",
+      "bytes": 36318974
+    }
+  ],
+  "patch_sha256": "fd4fed3978c8ec7b754cfb5a19093e646fd7a1286bff344f4978371242dfdc38",
+  "apply_check": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "note": "Patch covers every textual git-tracked difference from HEAD plus every textual untracked nonignored file. Prebuilt archives and generated binary outputs deliberately excluded; source recipes must recreate them. Exact source changed-native receipt verified; no compiler or runtime executed.",
+  "release_notice": "Dated textual preamble added to generated source patch; source overlay and tested-source hash values remain exact original bytes. git apply accepts preamble."
+}

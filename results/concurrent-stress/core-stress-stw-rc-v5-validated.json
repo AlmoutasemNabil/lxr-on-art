@@ -1,0 +1,19 @@
+{
+  "run": "core-stress-stw-rc-v5",
+  "profile": "stw",
+  "selector": "plan::lxr::mock_test_lxr_rc_checkpoint::mock_test_lxr_rc_acyclic_cycle_native_and_deferred_referent",
+  "expected": 1,
+  "selected": [
+    1
+  ],
+  "results": [
+    [
+      1,
+      0
+    ]
+  ],
+  "names": [
+    "plan::lxr::mock_test_lxr_rc_checkpoint::mock_test_lxr_rc_acyclic_cycle_native_and_deferred_referent"
+  ],
+  "valid": true
+}

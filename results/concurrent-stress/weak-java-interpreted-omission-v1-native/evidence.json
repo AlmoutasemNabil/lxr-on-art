@@ -1,0 +1,57 @@
+{
+  "status": "expected_premature_reclamation",
+  "target": 8263272,
+  "gate_snapshots": [
+    {
+      "stage": 0,
+      "gate": 7,
+      "target": 8263272,
+      "target_status": 7,
+      "destination": 0,
+      "temporary_source": 0,
+      "compiled_prewrites": 0,
+      "rc": 4,
+      "initial": 1,
+      "final": 0,
+      "full": 0
+    },
+    {
+      "stage": 1,
+      "gate": 7,
+      "target": 8263272,
+      "target_status": 7,
+      "destination": 8263272,
+      "temporary_source": 0,
+      "compiled_prewrites": 0,
+      "rc": 4,
+      "initial": 1,
+      "final": 0,
+      "full": 0
+    }
+  ],
+  "retirements": [
+    {
+      "pause": 6,
+      "event": "identity_retired",
+      "watch": 0,
+      "address": 8263272,
+      "before": 3,
+      "after": 0,
+      "first_at_address": true
+    },
+    {
+      "pause": 6,
+      "event": "identity_retired",
+      "watch": 1,
+      "address": 8263288,
+      "before": 1,
+      "after": 0,
+      "first_at_address": true
+    }
+  ],
+  "compiled_prewrites": 0,
+  "seed": 113204,
+  "case": "weak-java",
+  "mode": "interpreted",
+  "mutation": "java-weak"
+}

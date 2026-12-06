@@ -1,0 +1,142 @@
+{
+  "status": "built",
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--init",
+    "--pull=never",
+    "--network=none",
+    "--ulimit",
+    "core=0",
+    "--name",
+    "lxr-bounded-native-candidate-pre-metadata-v2",
+    "--workdir",
+    "/src",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>,dst=/src,readonly",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>/out/lxr-bounded-round-20261123/art,dst=/src/art,readonly",
+    "--mount",
+    "type=bind,src=<AOSP_ROOT>/out/lxr-bounded-round-20261123/build,dst=/src/out/mmtk-headless-v2",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/results/lxr-bounded-round-20261123,dst=/record",
+    "--mount",
+    "type=bind,src=<WORKSPACE>/tools,dst=/tools,readonly",
+    "--tmpfs",
+    "/tmp:rw,exec,size=2g",
+    "sha256:2ff005964157cdcd391c3103fc57ac6fa5e87ec05d42f4fe4d0dfff36f468aa7",
+    "timeout",
+    "--kill-after=10s",
+    "7200s",
+    "env",
+    "JAVA_HOME=/src/prebuilts/jdk/jdk21/linux-x86",
+    "PATH=/src/prebuilts/jdk/jdk21/linux-x86/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "/src/prebuilts/build-tools/linux-x86/bin/ninja",
+    "-f",
+    "/src/out/mmtk-headless-v2/combined-module_x86_64-build-art-host.ninja",
+    "-d",
+    "keeprsp",
+    "-d",
+    "keepdepfile",
+    "-j4",
+    "-k1",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64",
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmti.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmtid.so"
+  ],
+  "template": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/native-build-stress-v4.json",
+  "template_sha256": "20654546fafba90aa08c302829d19d8a0fe20a6d0670caef0a55305ba42b4dcb",
+  "native_copy_receipt": "<WORKSPACE>/results/lxr-bounded-round-20261123/native-copy.json",
+  "art_host": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/art",
+  "output_host": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build",
+  "rust_archive": "<WORKSPACE>/results/lxr-bounded-round-20261123/rust-target-candidate-pre-metadata-release-v1/release/libmmtk_art_headless_host.a",
+  "prebuilt_archive_destination": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/art/tools/mmtk-headless-prebuilt/lib/libmmtk_art_headless_host.a",
+  "targets": [
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64",
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmti.so",
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmtid.so"
+  ],
+  "jobs": 4,
+  "caller_requirement": "Run only after profiling/measurement containers have stopped.",
+  "jvmti_guard_verification": "jvmti-target-verification.json and jvmti-existing-compile-flags.json: both host64 object variants carry MMTK_ART_HEADLESS_HOST_TRIAL=1; no build-configuration change needed.",
+  "dependency_policy": "Allow the complete cached-Ninja header-dependent rebuild, including jit_code_cache.h layout changes. Do not copy old objects or suppress dependency checks.",
+  "oom_variant": "Pre-metadata remembered-set variant. New native/Rust ABI and diagnostics; not identical to the historical baseline DSO. Metadata proposal remains unapplied until original2x evidence exists.",
+  "boot_images": "Reuse inherited matching images; same container output pathname and Java object layout. This command does not regenerate boot images.",
+  "rust_archive_sha256": "e1827b08014d7122b9edd4467e068e0e98608e52104e5dc653ea4b9b2012c871",
+  "rust_receipt": "<WORKSPACE>/results/lxr-bounded-round-20261123/candidate-pre-metadata-release-v1-receipt.json",
+  "rust_receipt_sha256": "cd8c6227e7c578472dee99f06ebf494a250f2a3cf3099d75855d8bd68074c18f",
+  "artifacts": {
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libart.so",
+      "sha256": "e36a85e2bf75158968027b8bb745c3244cc9f34f246b8a4d1e92ceb251cf38b0"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libartd.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libartd.so",
+      "sha256": "dd6bfe089538f69fbbbc6e1c3639da8949045454d65c96b6bba7b84c243e351f"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoke.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libart_headless_smoke.so",
+      "sha256": "79c0909021c54072b727e8b72ff17eaba35f0386c5205098bb897ba394d6bacc"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libart_headless_smoked.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libart_headless_smoked.so",
+      "sha256": "226377a189147daf457d4d5478ba56a2f20aef9e508fb7472c7a3b73562bff8d"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oat64",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/bin/dex2oat64",
+      "sha256": "a6cd426905bb6589bd5dd3157d812e449e8876a26ac93d1aea0a8f1c57534119"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/bin/dex2oatd64",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/bin/dex2oatd64",
+      "sha256": "c46b59cb9fc4fc187d35121d50375191f2a413833bbd5dcb0350a837d88212dc"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libmmtk_art_headless_host.so",
+      "sha256": "9048098491613c5b7ad3159cc2abce7fc6baa2d61530166ac101edb76e845149"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmti.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmti.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libopenjdkjvmti.so",
+      "sha256": "2d560decf9a2e14e4f3fbf214f1f3a66115a3c5e3de87bc8ca67887737f4ffef"
+    },
+    "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmtid.so": {
+      "path": "/src/out/mmtk-headless-v2/host/linux-x86/lib64/libopenjdkjvmtid.so",
+      "host_path": "<AOSP_ROOT>/out/lxr-bounded-round-20261123/build/host/linux-x86/lib64/libopenjdkjvmtid.so",
+      "sha256": "151ad72f89aba9f1e569c251ea37fa5e14d5f259ce6072ff68b55438c6b003c0"
+    }
+  },
+  "changed_native_sources": {
+    "runtime/gc/heap-inl.h": "1b7a3abfac8e1c2aef3c004b627bbe9f3725d6b72ad8e66b053db0af6b33c35d",
+    "runtime/class_linker.cc": "848e122997e1c0b0493f937fa3cfc2a4cbb601e55c6eec37c1ee1af75fb5f182",
+    "runtime/mmtk/host_barrier.cc": "ed69a946358cd82be867f543b26ad283fd7a3e5edd90fe2f04590b1d3819875e",
+    "runtime/mmtk/host_barrier.h": "39adb89d73a8653d29b64310e12e764a1ad7a55a008e29e67da6397f28dd816e",
+    "runtime/mmtk/host_upcalls.cc": "ac8be9ea49d6c2b9229bc21d679d092bb1d9b43206205ab0597970e4ff3fd984",
+    "runtime/mmtk/host_heap.cc": "dd33bd4d01ab0656817361c5d2dc87666452502da649aa3f3b031f873fb0b208",
+    "tools/mmtk-headless-prebuilt/include/mmtk.h": "6a35ee3a057e025186e84310111d70edbc16cf8d33cadc78a3e11598a720bd7e",
+    "runtime/jit/jit_code_cache.h": "015c52d2cef7e77db5c3d06ea4bc242e5b99503cd45575e04eaeac2f1b9be54e",
+    "runtime/jit/jit_code_cache.cc": "ede84a2c8d482a62d7bc62e9592462a57687ef86134515c9b907fd6becff225d",
+    "openjdkjvmti/ti_redefine.cc": "5829dc8f6582a5ac57177231c460df398f68cddb5ee5efb8ad85068c52ee0fed",
+    "openjdkjvmti/transform.cc": "c437006d1744221d35ef2f67af8f9682bc750864d7cecd9ad297ab02f06ea300"
+  },
+  "completed_utc": "2026-11-23T15:26:45.677513+00:00"
+}

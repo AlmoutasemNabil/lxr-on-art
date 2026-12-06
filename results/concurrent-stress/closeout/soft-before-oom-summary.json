@@ -1,0 +1,70 @@
+[
+  {
+    "profile": "debug",
+    "status": "passed",
+    "endpoint": {
+      "event": "soft_oom_endpoint",
+      "caught": true,
+      "uncleared_at_first_oom": 0,
+      "retained_allocations": 1655,
+      "rc": 2,
+      "initial": 0,
+      "final": 0,
+      "full": 5
+    },
+    "native": {
+      "completed_collections": {
+        "RefCount": 2,
+        "Initial": 0,
+        "Final": 0,
+        "Full": 6
+      },
+      "nonempty_sanity_cycles": 6,
+      "concurrent_packets": 0,
+      "packets_overlapping_mutator_progress": 0,
+      "trigger_reasons": {
+        "allocation_policy_poll": 8
+      },
+      "resolved_libraries": [
+        "/record/closeout/collector-profiles-reuse-v2/debug/libmmtk_art_headless_host.so"
+      ]
+    },
+    "native_receipt_sha256": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878",
+    "collector_sha256": "a7945e4030ac283ab7a804fe00a45ca0435555cf31e899d77db27b21cd7c419c",
+    "raw_directory": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/closeout/soft-debug-reuse-v2-native"
+  },
+  {
+    "profile": "release",
+    "status": "passed",
+    "endpoint": {
+      "event": "soft_oom_endpoint",
+      "caught": true,
+      "uncleared_at_first_oom": 0,
+      "retained_allocations": 1655,
+      "rc": 2,
+      "initial": 0,
+      "final": 0,
+      "full": 5
+    },
+    "native": {
+      "completed_collections": {
+        "RefCount": 2,
+        "Initial": 0,
+        "Final": 0,
+        "Full": 6
+      },
+      "nonempty_sanity_cycles": 6,
+      "concurrent_packets": 0,
+      "packets_overlapping_mutator_progress": 0,
+      "trigger_reasons": {
+        "allocation_policy_poll": 8
+      },
+      "resolved_libraries": [
+        "/record/closeout/collector-profiles-reuse-v2/release/libmmtk_art_headless_host.so"
+      ]
+    },
+    "native_receipt_sha256": "34ff8faf75c081b681ffe08ae4cfc71d07a74aa76f6ac040ff2a2d9671262878",
+    "collector_sha256": "2caf45d6c3a79ab5c3f91dbfc1ef674e49230f19b659f83b121c6b135f3b71a7",
+    "raw_directory": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93/closeout/soft-release-reuse-v2-native"
+  }
+]

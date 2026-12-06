@@ -1,0 +1,16 @@
+[package]
+name = "aosp-cutils-trace-bindgen"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+links = "cutils_trace_bindgen_wrap"
+
+[lib]
+name = "cutils_trace_bindgen"
+test = false
+doctest = false
+
+[build-dependencies]
+bindgen = "=0.69.5"
+cc = "1.11.1"

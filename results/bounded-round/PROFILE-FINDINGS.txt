@@ -1,0 +1,61 @@
+Baseline RC profile findings — diagnostic attribution only
+
+Four fresh processes: two churn and two list; original benchmark-v4 r00/r01 seeds,
+32,768 nodes, payload64, 100k warmup, 1M timed operations, original4x cap17,268,736bytes.
+All four Java validations passed and checksums/logical graph sizes match the original
+corresponding baseline processes. 136 fully contained timed RC pauses (34 per process).
+Every pause, including untimed pauses, has exactly balanced exclusive CPU and wall sums.
+
+Pooled top five exclusive current-worker CPU contributors:
+Rank  Contributor                            Mean ms/RC     CPU share
+   1  Native-owner rescan                       72.756       40.12%
+   2  Mature ProcessIncs (KIND2)                52.096       28.73%
+   3  VM-space image-root object scan           26.326       14.52%
+   4  Nursery ProcessIncs (KIND1)               16.018        8.83%
+   5  ProcessDecs                               12.256        6.76%
+
+These five account for 98.97% of timed RC worker CPU.
+Total mean instrumented worker CPU per RC: 181.327ms.
+
+Fixed versus variable work (algorithmic interpretation, not a new scaling experiment):
+- Native-owner rescan is O(tracked native-owner entries), including empty snapshots.
+  About65,915 owner entries were revisited per RC here. With a stable live graph this
+  creates a near-fixed per-pause floor, but it is not independent of live-object count.
+  Site: source-profile/core/src/plan/lxr/full_references.rs:331 (RefreshNative).
+- VM-space root scanning repeats over the registered image corpus every pause:
+  exactly5 work packets per RC in these runs. This is fixed with respect to Java
+  workload churn, conditional on the same boot images; metadata initialization,
+  managed field scans and image-native scans are included.
+  Site: source-profile/core/src/policy/vmspace.rs:460.
+- Both ProcessIncs variants are per logged field/new object graph work, including
+  recursive promotion and native snapshot capture. KIND2 is mature; KIND1 nursery.
+  List processes much of its nursery recursion inside mature packets; churn creates
+  more separate nursery packets. Do not interpret that type split as separate
+  independent algorithm costs. Combined cost is68.114ms per RC; list69.167ms versus
+  churn67.060ms. Sites: core/src/plan/lxr/gc_work/rc.rs:247,625, and constants:598.
+- ProcessDecs is per decremented/retired object, including recursive decrements and
+  object-field processing; site: source-profile/core/src/plan/lxr/gc_work/rc.rs:945.
+
+Other measured costs:
+FinishRC whole-VO retirement scan:0.576ms/RC; scheduler/unscoped:0.189ms/RC;
+native suspend upcall:0.0119ms/RC; mutator flush:0.0045ms/RC. Thus native suspension
+and unexplained scheduler time do not explain the missing ~100ms. Resume itself is
+outside the declared pre-suspend-to-pre-resume pause interval and was not attributed.
+
+Method and limits:
+The thread-local nested stack charges time only to its innermost scope. Work packets
+crossing a pause boundary are clipped using the exact saved measurement endpoints.
+Logs are aggregated and emitted after resume. Direct do_work calls bypassing the
+statistics wrapper remain charged to their enclosing packet. Existing coarse scopes
+are nested in packet scopes; no overlapping times were added.
+Profiler clocks, map/stack bookkeeping and existing detail logs have overhead which
+is included in these diagnostic times. No paired fresh uninstrumented overhead control
+was run, so overhead has not been separately isolated or subtracted. Conservation
+proves accounting completeness, not zero instrumentation cost. These are not accepted
+performance figures, nor all-thread CPU or barrier CPU measurements.
+
+Artifacts: profile-ranking.json; per-workload profile-ranking-{churn,list}.json;
+profile-functional-comparison.json; raw runs/profile-20261123-*/{stderr.log,stdout.jsonl,run.json};
+profile.patch; profile-feature-proof.json; collector-profile-release/receipt.json.
+Source-base, source-candidate and the previous-round directory were not modified.
+The initial Docker-start-stalled attempt was preserved; attempt2 built successfully.

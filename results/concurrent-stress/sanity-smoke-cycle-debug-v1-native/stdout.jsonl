@@ -1,0 +1,6 @@
+{"event":"timing_seed","seed":113110}
+{"event":"cycle_start","counts":[0,0,0,0]}
+{"event":"cycle_promoted","counts":[1,0,0,0]}
+{"event":"cycle_survived_rc","counts":[3,0,0,0]}
+Setting SIGSEGV to SIG_DFL
+reverting to SIG_DFL handler for signal 11, ucontext 0x7fabbc00a180

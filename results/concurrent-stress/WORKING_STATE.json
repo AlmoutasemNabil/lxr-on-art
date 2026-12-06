@@ -1,0 +1,30 @@
+{
+  "stage": "Phase1 concurrent closure implementation; Docker startup stall recurrence under diagnosis",
+  "record": "<WORKSPACE>/results/lxr-concurrent-stress-s7yyir93",
+  "source": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/art",
+  "output": "<AOSP_ROOT>/out/lxr-concurrent-stress-s7yyir93/build",
+  "baseline": "../lxr-concurrent-7wfxhngl",
+  "passed": [
+    "Final-only native debug/release on baseline binaries, raw explicit finalized=1/full=0",
+    "corev4 clean/mutant audit1, lifecycle sanity1, binding55, non-audit check"
+  ],
+  "pending_jobs": [
+    "native-precompile-stress-v1 (root session91399)",
+    "core-stress-snapshot-v4 (runtime agent)"
+  ],
+  "native_source_manifest": "native-cm-source-manifest-stress-v1.json",
+  "core_rust_source_manifest": "stress-source-manifest-v4.json",
+  "java": "fixtures-candidate-v2 built; source fixtures-stress-v1; not yet run native",
+  "core_agent": "ownership_runtime building full12+contracts20+stoppedgate1+release archive onceDocker starts; source frozen",
+  "compiler_agent": "read-only review complete; A no further edits pending",
+  "docker_agent": "ownership_build read-only stall diagnosis",
+  "next": [
+    "resolve Docker stall without losing receipts",
+    "complete core/Rust and native build",
+    "run clean versus omission cases, fix any failures",
+    "freeze final candidate, run >=1000 seeds each13cases xdebug/release with sanity",
+    "report rawlogs ledger featurematrix; no Phase2"
+  ],
+  "stress_started": false,
+  "scope": "container correctness only"
+}
